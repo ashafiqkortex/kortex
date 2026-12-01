@@ -197,8 +197,8 @@ export function HeroBrainV2() {
             className="mt-14 grid grid-cols-3 gap-6 max-w-md"
           >
             {[
-              { n: "48%", l: "productivity gains" },
-              { n: "4–8 weeks", l: "to go live" },
+              { n: "Your data", l: "not a demo" },
+              { n: "Tested", l: "before handoff" },
               { n: "Fully owned", l: "by your business" },
             ].map((m) => (
               <div key={m.l}>

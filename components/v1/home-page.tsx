@@ -142,9 +142,9 @@ export default function KortexHomeV11() {
       </div>
       <div className="hero-stats">
         <div className="stat"><strong>$500K</strong><span>SAVED</span></div>
-        {/* 10+ and 4->1 are provisional (Bharathi, 27 Aug: numbers expected;
-            confirm before paid traffic). */}
-        <i/><div className="stat"><strong>10+</strong><span>COMPANIES</span></div><i/><div className="stat"><strong>4 &rarr; 1</strong><span>TOOLS REPLACED</span></div>
+        {/* 10+ companies and 4-to-1 tools removed 1 Dec 2026: unverified, and they
+            were rendering live despite the draft-only intent. Re-add only with a source. */}
+        
       </div>
     </section>
 
