@@ -28,7 +28,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "QuickBooks Desktop integration over Web Connector — full round trip proven against a company file",
       "Monthly fringe reconciliation against QuickBooks, with the variance surfaced",
       "Complete audit trail — original values preserved through every recalculation",
-      "Fleet and fuel-card anomaly detection",
+      "Fleet and fuel-card anomaly detection (built, rolling out)",
       "Live operational dashboard across tickets, time, and technicians",
     ],
     outcome:
@@ -37,9 +37,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Field-service platforms export raw hours. Payroll systems classify them afterwards. Nobody classifies union wage categories at the moment work is logged — ServiceTitan's own documentation concedes what that costs: \"If a technician works a prevailing wage job without being assigned a labor type, their standard hourly rate applies and their gross pay will be incorrect.\" We built it the other way round. And the system is theirs — not rented, not exit-fee'd, not renegotiated at renewal.",
     stack: ["Next.js", "QuickBooks Desktop (qbXML / Web Connector)", "Claude API", "Wex Telematics", "ExxonMobil fuel cards"],
     metrics: [
-      { value: "5–6 hrs", label: "Weekly re-typing removed" },
-      { value: "0", label: "Spreadsheets in the loop" },
-      { value: "Live", label: "Union wages classified at entry" },
+      { value: "At entry", label: "Union wages classified" },
+      { value: "Monthly", label: "Fringe reconciled to QuickBooks" },
+      { value: "Offline", label: "Mobile tickets keep working" },
     ],
     starterQuestions: [
       "How do you classify union wages at entry when the contract rules are this complex?",
