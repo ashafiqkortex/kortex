@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // /v1 is a retired homepage variant kept for reference — keep it out of the index.
-        disallow: ["/v1", "/api/"],
+        disallow: ["/v1", "/v2", "/api/"],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,
