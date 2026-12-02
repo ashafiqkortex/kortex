@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { V2 } from "@/components/v2/chrome";
+import { HOME as V2 } from "@/components/v1/home-v2-links";
 
 type Lane = "software" | "ai" | "you" | "daytwo";
 
