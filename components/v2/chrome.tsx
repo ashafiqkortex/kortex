@@ -12,14 +12,9 @@ export const V2 = {
 } as const;
 
 function Mark() {
-  return (
-    <svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true">
-      <path d="M1 15 H13" stroke="#4A5C58" strokeWidth="2" />
-      <path d="M13 15 L22 5 H29" stroke="#3CC8B4" strokeWidth="2" fill="none" />
-      <circle cx="13" cy="15" r="7" fill="#3CC8B4" opacity=".18" />
-      <circle cx="13" cy="15" r="3.4" fill="#E8EEEB" />
-    </svg>
-  );
+  // Same official lockup as /v1 (public/brand).
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/brand/kortex-lockup-horizontal-field.svg" alt="Kortex" width={151} height={36} />;
 }
 
 const NAV = [
@@ -33,7 +28,7 @@ export function V2Header() {
   return (
     <header className="kx2-header">
       <div className="wrap hdr">
-        <Link className="logo" href={V2.home}><Mark />Kortex</Link>
+        <Link className="logo" href={V2.home}><Mark /></Link>
         <nav className="navl" aria-label="Main">
           {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
         </nav>

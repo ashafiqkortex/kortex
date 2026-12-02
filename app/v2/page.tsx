@@ -39,11 +39,11 @@ export default function V2Home() {
       <div className="wrap">
         <section className="hero" id="top">
           <svg className="mesh" viewBox="0 0 1280 620" preserveAspectRatio="none" aria-hidden="true">
-            <g stroke="#3CC8B4" strokeWidth="1" fill="none" opacity=".35">
+            <g stroke="#F0A020" strokeWidth="1" fill="none" opacity=".35">
               <path d="M640 90 L820 40 L1010 120 L1240 60" /><path d="M820 40 L900 260 L1010 120" />
               <path d="M900 260 L1180 330 L1240 60" /><path d="M640 560 L900 260" />
             </g>
-            <g fill="#3CC8B4"><circle cx="820" cy="40" r="3" /><circle cx="1010" cy="120" r="3" /><circle cx="900" cy="260" r="4" /><circle cx="1180" cy="330" r="3" /><circle cx="1240" cy="60" r="2.5" /></g>
+            <g fill="#F0A020"><circle cx="820" cy="40" r="3" /><circle cx="1010" cy="120" r="3" /><circle cx="900" cy="260" r="4" /><circle cx="1180" cy="330" r="3" /><circle cx="1240" cy="60" r="2.5" /></g>
           </svg>
           <div style={{ position: "relative" }}>
             <h1>Most of your business doesn&rsquo;t need AI. <span>The part that does needs it built right.</span></h1>
@@ -139,18 +139,18 @@ export default function V2Home() {
           </div>
           <div className="loop">
             <svg viewBox="0 0 1216 120" role="img" aria-label="Six steps: decide, build, guard, trace, run, then evolve, which loops back to decide">
-              <path d="M40 50 H1176" stroke="#2A3936" strokeWidth="2" />
-              <path d="M1176 50 C1210 50 1210 108 1176 108 H40 C6 108 6 50 40 50" stroke="#3CC8B4" strokeWidth="1.5" fill="none" strokeDasharray="4 5" opacity=".6" />
+              <path d="M40 50 H1176" stroke="#33353A" strokeWidth="2" />
+              <path d="M1176 50 C1210 50 1210 108 1176 108 H40 C6 108 6 50 40 50" stroke="#F0A020" strokeWidth="1.5" fill="none" strokeDasharray="4 5" opacity=".6" />
               {LOOP.map(([t, s], i) => {
                 const x = 40 + i * 227.2;
                 const last = i === LOOP.length - 1;
                 const anchor = i === 0 ? "start" : last ? "end" : "middle";
                 return (
                   <g key={t} fontFamily="var(--font-geist-sans), system-ui, sans-serif">
-                    {last && <circle cx={x} cy={50} r={12} fill="#3CC8B4" opacity=".25" />}
-                    <circle cx={x} cy={50} r={7} fill={last ? "#3CC8B4" : "#E8EEEB"} />
-                    <text x={x} y={26} textAnchor="middle" fontSize="17" fontWeight="600" fill={last ? "#3CC8B4" : "#E8EEEB"}>{t}</text>
-                    <text x={x} y={82} textAnchor={anchor} fontSize="13" fill="#A3B3AE">{s}</text>
+                    {last && <circle cx={x} cy={50} r={12} fill="#F0A020" opacity=".25" />}
+                    <circle cx={x} cy={50} r={7} fill={last ? "#F0A020" : "#E8E6E1"} />
+                    <text x={x} y={26} textAnchor="middle" fontSize="17" fontWeight="600" fill={last ? "#F0A020" : "#E8E6E1"}>{t}</text>
+                    <text x={x} y={82} textAnchor={anchor} fontSize="13" fill="#A8A7A3">{s}</text>
                   </g>
                 );
               })}
