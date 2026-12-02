@@ -8,13 +8,19 @@ type Lane = "software" | "ai" | "you" | "daytwo";
 
 // Six questions. Each answer adds weight to one lane. The result is a starting point
 // for a conversation, not a diagnosis, and the page says so.
-const QUESTIONS: { id: string; q: string; hint: string; lane: Lane; item: string }[] = [
+const QUESTIONS: { id: string; q: string; hint: string; lane: Lane; item: string; yesNo?: boolean }[] = [
   { id: "retype", q: "How often does the same information get typed into more than one place?", hint: "A job into the schedule, the timesheet and the invoice, for example.", lane: "software", item: "Type each job once and let it flow to payroll and billing" },
   { id: "reconcile", q: "How often does someone reconcile numbers by hand?", hint: "Receivables, job costs, fringe totals, inventory counts.", lane: "software", item: "Check the totals automatically against the books" },
   { id: "documents", q: "How often does your team read messy documents to pull out the details?", hint: "Supplier bills, PDFs, emails, scanned forms.", lane: "ai", item: "Let AI read the documents, with software checking what it read" },
   { id: "questions", q: "How often do customers or staff ask the same questions?", hint: "“Where’s my tech?”, “What’s the status?”, “What did we quote?”", lane: "ai", item: "Answer routine questions from your own records, with the source shown" },
   { id: "money", q: "How often does money go out, or a promise get made, without a second look?", hint: "Paying a supplier, approving overtime, quoting a price.", lane: "you", item: "Have the system prepare it and a person approve it" },
-  { id: "tried", q: "Have you already paid for an AI tool that didn’t change much?", hint: "A chatbot, an AI add-on to your software, a pilot that stalled.", lane: "daytwo", item: "Engineer the part around your AI: sources, rules and upkeep" },
+  { id: "tried", q: "Have you already paid for an AI tool that didn’t change much?", hint: "A chatbot, an AI add-on to your software, a pilot that stalled.", lane: "daytwo", item: "Engineer the part around your AI: sources, rules and upkeep", yesNo: true },
+];
+
+const YESNO = [
+  { label: "Yes", w: 2 },
+  { label: "Partly", w: 1 },
+  { label: "No", w: 0 },
 ];
 
 const ANSWERS = [
@@ -48,7 +54,7 @@ export function FitCheck() {
           <legend>{i + 1}. {q.q}</legend>
           <p className="hint">{q.hint}</p>
           <div className="opts">
-            {ANSWERS.map((o) => (
+            {(q.yesNo ? YESNO : ANSWERS).map((o) => (
               <label key={o.label}>
                 <input type="radio" name={q.id} id={`${q.id}-${o.w}`} checked={a[q.id] === o.w} onChange={() => setA({ ...a, [q.id]: o.w })} />
                 <span>{o.label}</span>
