@@ -65,3 +65,4 @@ to an outside party.
   PyTorch 2.14. Self-hosted video models (Wan needs 24-48 GB on ONE GPU) will not run usefully. Decision: generative
   b-roll via pay-per-use (a few seconds per video); revisit our own GPU only if monthly generation spend exceeds the cost of
   a modern 24 GB+ card.
+- 3 Dec: Asim did not know he had ElevenLabs; the Creator plan comes only from CLAUDE.md section 10 (May 2026), UNCONFIRMED. Same for CapCut/HeyGen/Canva. Confirm each account before relying on it.
