@@ -299,3 +299,35 @@
 .kx2 .fc2{max-width:1000px}
 .kx2 .fc2-sizes button svg{width:160px!important;height:96px!important;max-width:100%;flex:none}
 .kx2 .fc2-sizes button{padding:26px 24px 24px}
+
+/* Hero evidence (2 Dec 2026): labelled evidence chips that open the source document */
+.kx2 .ask{position:relative}
+.kx2 .ask-src{align-items:center}
+.kx2 .ask-src .ev-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:none;border:0;padding:0 4px 0 0}
+.kx2 .ask-src button{font-family:var(--mono);font-size:11.5px;color:var(--amber);background:rgba(127,196,232,.08);border:1px solid rgba(127,196,232,.3);border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .2s,border-color .2s}
+.kx2 .ask-src button:hover{background:rgba(127,196,232,.18);border-color:var(--amber)}
+.kx2 .ev-sheet{position:absolute;inset:0;z-index:5;background:var(--panel);border-radius:14px;padding:16px 18px;overflow:auto;animation:kxIn .25s ease both;box-shadow:0 0 0 1px var(--amber)}
+.kx2 .ev-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kx2 .ev-hd .mono{color:var(--amber)}
+.kx2 .ev-hd button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.kx2 .ev-name{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin:8px 0 10px}
+.kx2 .ev-note{margin:10px 0 0;font-size:12.5px;color:var(--ink2)}
+/* the documents themselves: paper, like a real page or inbox */
+.kx2 .ev-pdf,.kx2 .ev-mail,.kx2 .ev-table{background:#F6F4EF;color:#1C1D1F;border-radius:6px;padding:16px 18px;font-size:13.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kx2 .ev-pdf{font-family:Georgia,"Times New Roman",serif}
+.kx2 .ev-pdf-hd{display:flex;flex-direction:column;border-bottom:1px solid #CFCBC2;padding-bottom:8px;margin-bottom:10px}
+.kx2 .ev-pdf-hd b{font-family:var(--sans);letter-spacing:.06em;font-size:14px}
+.kx2 .ev-pdf-hd span{font-size:12px;color:#55544F}
+.kx2 .ev-pdf p,.kx2 .ev-mail p{margin:0 0 8px;padding:2px 4px;border-radius:3px}
+.kx2 .ev-pdf p.hi,.kx2 .ev-mail p.hi,.kx2 .ev-table tr.hi td{background:rgba(240,160,32,.35);box-shadow:inset 3px 0 0 #F0A020}
+.kx2 .ev-mail{font-family:var(--sans)}
+.kx2 .ev-mail dl{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #CFCBC2;display:grid;gap:2px;font-size:12.5px}
+.kx2 .ev-mail dl div{display:grid;grid-template-columns:58px 1fr}
+.kx2 .ev-mail dt{color:#55544F}.kx2 .ev-mail dd{margin:0}
+.kx2 .ev-attach{display:inline-block;font-size:12px;border:1px solid #CFCBC2;border-radius:6px;padding:4px 8px;background:#fff}
+.kx2 .ev-table{font-family:var(--sans)}
+.kx2 .ev-t-title{font-weight:600;margin-bottom:8px}
+.kx2 .ev-table table{width:100%;border-collapse:collapse;font-size:12.5px}
+.kx2 .ev-table th{text-align:left;font-weight:600;color:#55544F;border-bottom:1px solid #CFCBC2;padding:4px 6px}
+.kx2 .ev-table td{padding:5px 6px;border-bottom:1px solid #E4E0D7}
+.kx2 .ev-foot{margin-top:8px;font-size:12px;color:#55544F;font-weight:600}
