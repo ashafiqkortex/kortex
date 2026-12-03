@@ -6,8 +6,8 @@ import "../work.css";
 // Legal case vault (WORK_INVENTORY.md section 2; SITE_V3_PLAN.md "Facts that change what we may say").
 // True as built: passkey sign-in, invite-only entry, two languages, sealed read-only evidence,
 // case-by-case overview, counts and emails from the sealed copies only, access log.
-// Owner decision 3 Dec 2026: being built (Rewterz/ksa_vault_v3_*). NOT true until switched on, so stated as "being added now": a local model ("data never leaves"; the AI steps
-// call a hosted model today) and encryption at rest (no code found). No client, country, domain,
+// 3 Dec 2026: local model + data-level encryption built and proven on sample data (Rewterz/ksa_vault_v3_*: 20/21 quality
+// set, 16/16 tests, real-model screenshots). The LIVE vault still uses a hosted model until the switch-over (his yes). No client, country, domain,
 // party, language or jurisdiction detail. Sample data only; the live instance holds real dispute evidence.
 export const metadata: Metadata = {
   title: "Legal case vault: evidence you can find, prove and control | Kortex",
@@ -103,11 +103,12 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
   ],
   status:
-    "Built and in use on a real legal matter. Names and data withheld. Being added now: AI on a model inside our own infrastructure, so documents never leave it, and an encrypted vault. Until that switch, the AI steps use a hosted model; the counts and results come only from the sealed copies.",
+    "Built and in use on a real legal matter. Names and data withheld. The next version is built and tested on sample data: the AI runs on a model inside our own infrastructure, so documents never leave it, and every file and index is encrypted. Switching the live vault over is next; until then its AI steps use a hosted model. Counts and results always come only from the sealed copies.",
   shots: [
     { src: "/work/legal-case-vault/02_overview.png", alt: "Vault overview: deadlines, open items, cases and sealed evidence", caption: "Overview: every deadline, open item and case in one place, with the evidence sealed." },
     { src: "/work/legal-case-vault/03_case_page.png", alt: "A case page with where it stands, strongest points, next moves and deadlines", caption: "One case: where it stands, the strongest points, what to ask counsel, what is missing." },
-    { src: "/work/legal-case-vault/04_ask_the_evidence.png", alt: "Ask the evidence: a question turned into filters, results from the sealed copies", caption: "Ask in plain language. The AI only sets the filters; every result comes from the sealed copies." },
+    { src: "/work/legal-case-vault/04_ask_the_evidence.png", alt: "Ask the evidence: a question turned into filters, results from the sealed copies", caption: "Ask in plain language. The AI, running on our own server, only sets the filters; every result comes from the sealed copies." },
+    { src: "/work/legal-case-vault/05_protection_status.png", alt: "Protection page: local model running, every stored file and index encrypted, passkey sign-in", caption: "Protection: the AI model runs on our own server, and every stored file and search index is encrypted on the data itself." },
     { src: "/work/legal-case-vault/01_login.png", alt: "Passkey sign-in", caption: "Sign in with a passkey: face, fingerprint or security key. No passwords." },
   ],
   buildable: [
