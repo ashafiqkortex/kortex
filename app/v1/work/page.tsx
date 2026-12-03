@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CtaBand } from "@/components/v1/home-v2-links";
+import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL } from "@/components/v1/labels";
+import "../home-v2.css";
+import "./work.css";
+
+// "Our work" hub (3 Dec 2026, SITE_V3_PLAN.md). Six pieces grouped by business area. Each card
+// carries its honest label: one client (Hot & Cold), one built for a real legal matter with
+// names withheld, four built and tested in our own software. Labels must match the work pages.
+export const metadata: Metadata = {
+  title: "Our work | Kortex",
+  description:
+    "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support. Each one labelled for what it is.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://kortexconsulting.com/work" },
+};
+
+const CLIENT = CLIENT_HOT_COLD_LABEL;
+const LEGAL = "Built and in use on a real legal matter. Names and data withheld.";
+const OWN = OWN_SOFTWARE_LABEL;
+
+// isQuote (default false): only a verbatim quote gets quote marks; paraphrased friction is a plain statement.
+const WORK: { area: string; title: string; friction: string; isQuote?: boolean; label: string; href: string }[] = [
+  { area: "Field & operations", title: "Each job typed once, from the ticket to the invoice", friction: "We were running a multimillion dollar business on spreadsheets, which is insane.", isQuote: true, label: CLIENT, href: "/v1/work/field-operations" },
+  { area: "Legal & documents", title: "A secure evidence vault for a legal dispute", friction: "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.", label: LEGAL, href: "/v1/work/legal-case-vault" },
+  { area: "Team knowledge", title: "Everyone decides from the same facts", friction: "Sales, finance and delivery each have half the picture.", label: OWN, href: "/v1/work/team-rooms" },
+  { area: "Revenue & deals", title: "What your pipeline really says", friction: "The CRM is either empty or wrong. Reps don't update it.", label: OWN, href: "/v1/work/deal-truth" },
+  { area: "Finance & approvals", title: "See the document behind the number", friction: "Approvals happen in email, so nobody can prove what the approver actually looked at.", label: OWN, href: "/v1/work/finance-approvals" },
+  { area: "Customer support", title: "The fix is prepared, a person decides", friction: "Support tickets wait for a person to reproduce the problem.", label: NOT_RELEASED_LABEL, href: "/v1/work/support-loop" },
+];
+
+export default function WorkHub() {
+  return (
+    <div className="kx2 kxv1">
+      <div className="wrap sec kx-top">
+        <p className="kx-eyebrow">Our work</p>
+        <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Friction we removed, across the business.</h1>
+        <p className="lede" style={{ maxWidth: "60ch" }}>
+          Six systems we have built, grouped by the part of the business they serve. Each one says plainly what it is:
+          client work, work built for a real matter with names withheld, or work built and tested in our own software.
+        </p>
+        <div className="wk-hub">
+          {WORK.map((w) => (
+            <Link className="wk-card" key={w.href} href={w.href}>
+              <span className="wk-area">{w.area}</span>
+              <h3>{w.title}</h3>
+              <p className="wk-f">{w.isQuote ? <>&ldquo;{w.friction}&rdquo;</> : w.friction}</p>
+              <span className="wk-cl">{w.label}</span>
+              <span className="g">See how it works →</span>
+            </Link>
+          ))}
+        </div>
+        <div className="ctas" style={{ marginTop: 32 }}>
+          <Link className="btn solid" href="/v1/contact">Book a Straight Talk call</Link>
+          <Link className="btn" href="/v1/fit-check">Take the AI + Automation Fit Check</Link>
+        </div>
+      </div>
+      <CtaBand />
+    </div>
+  );
+}

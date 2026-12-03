@@ -8,17 +8,21 @@ export type NavSection = { heading?: string; lead?: NavLink; nested?: NavLink[];
 // written page (the old "Operations System" pages were unwritten placeholders) and the two offers are one click away.
 export const NAV: (NavGroup | NavLink)[] = [
   {
-    label: "What we build",
+    label: "What we solve",
     items: [
       {
-        lead: { href: "/how-we-work", label: "HOW WE WORK", note: "One way of working, from finding the real problem to keeping it running." },
+        lead: { href: "/solutions", label: "WHAT WE SOLVE", note: "Start with the problem. The technology comes after." },
         nested: [
-          { href: "/fit-check", label: "AI + Automation Fit Check" },
-          { href: "/case-studies/hot-and-cold", label: "A real build: Hot & Cold" },
+          { href: "/solutions/revenue", label: "Revenue and deals" },
+          { href: "/solutions/finance", label: "Finance and approvals" },
+          { href: "/solutions/legal", label: "Legal and documents" },
+          { href: "/solutions/knowledge", label: "Team knowledge" },
+          { href: "/solutions/support", label: "Customer support" },
+          { href: "/solutions/operations", label: "Field and operations" },
         ],
       },
       {
-        heading: "AI + AUTOMATION FOR",
+        heading: "HOW THE PARTS ARE BUILT",
         links: [
           { href: "/ai-agents-for-business", label: "AI agents" },
           { href: "/ai-customer-service", label: "Customer service" },
@@ -30,28 +34,23 @@ export const NAV: (NavGroup | NavLink)[] = [
     ],
   },
   {
-    label: "Who it's for",
+    label: "Industries",
     width: "audience-dropdown",
     items: [
       {
-        heading: "BY SIZE",
+        lead: { href: "/industries", label: "WHO WE BUILD FOR", note: "Small business to enterprise." },
         links: [
-          { href: "/how-we-work", label: "Small, mid-market and enterprise" },
-        ],
-      },
-      {
-        heading: "CONTRACTORS",
-        links: [
-          { href: "/mep-contractors", label: "Mechanical, electrical and plumbing" },
-          { href: "/construction-contractors", label: "Self-performing trades" },
-          { href: "/builders-and-general-contractors", label: "Builders and general contractors" },
-          { href: "/servicetitan-alternative", label: "Compared with ServiceTitan" },
-          { href: "/procore-alternative", label: "Compared with Procore" },
+          { href: "/industries/contractors", label: "Contractors" },
+          { href: "/industries/legal", label: "Legal" },
+          { href: "/industries/accounting", label: "Accounting firms" },
+          { href: "/industries/sales", label: "Sales organisations" },
+          { href: "/industries/operations", label: "Business operations" },
         ],
       },
     ],
   },
-  { href: "/case-studies/hot-and-cold", label: "Our work" },
+  { href: "/work", label: "Our work" },
+  { href: "/process", label: "Our process" },
   {
     label: "Resources",
     width: "resource-dropdown",
@@ -59,6 +58,7 @@ export const NAV: (NavGroup | NavLink)[] = [
       {
         lead: { href: "/fit-check", label: "AI + Automation Fit Check", note: "Two minutes, eight questions. Your result shows on screen." },
         links: [
+          { href: "/how-we-work", label: "Three sizes of business" },
           { href: "/tools", label: "Free calculators" },
           { href: "/certified-payroll", label: "Certified payroll guides" },
           { href: "/blog", label: "Blog" },

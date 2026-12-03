@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import { WorkPage, type WorkData } from "@/components/v1/work-panel";
+import "../../home-v2.css";
+import "../work.css";
+
+// Legal case vault (WORK_INVENTORY.md section 2; SITE_V3_PLAN.md "Facts that change what we may say").
+// True as built: passkey sign-in, invite-only entry, two languages, sealed read-only evidence,
+// case-by-case overview, counts and emails from the sealed copies only, access log.
+// NOT true today, so offered only as buildable: a local model ("data never leaves"; the AI steps
+// call a hosted model today) and encryption at rest (no code found). No client, country, domain,
+// party, language or jurisdiction detail. Sample data only; the live instance holds real dispute evidence.
+export const metadata: Metadata = {
+  title: "Legal case vault: evidence you can find, prove and control | Kortex",
+  description:
+    "A secure evidence vault for a legal dispute: sealed read-only evidence, case-by-case documents, passkey sign-in, invite-only access, in two languages. Built and in use on a real legal matter.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://kortexconsulting.com/work/legal-case-vault" },
+};
+
+const D: WorkData = {
+  area: "Legal & documents",
+  title: "Dispute evidence you can find in seconds, prove unaltered, and control who sees.",
+  label: "Built and in use on a real legal matter. Names and data withheld.",
+  lede:
+    "A secure evidence vault for a legal dispute. Mailboxes and drives from several people are sealed into one read-only copy, organised case by case, searchable in plain language, in two languages, and open only to the people invited in.",
+  friction: [
+    "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.",
+    "The lawyers keep asking for “that email”, and nobody can find it fast, prove it is unaltered, or say who has seen it.",
+  ],
+  steps: [
+    { t: "Evidence is sealed, read-only", d: "Mailboxes and drives are copied without changing the originals. Each item is fingerprinted, and the vault opens its copy read-only, so what the lawyers see is what was collected." },
+    { t: "Each case has its own page", d: "Deadlines, open items to answer and attach, the case's files and its evidence sets, kept case by case rather than in one shared pile." },
+    { t: "Ask the evidence in plain language", d: "AI turns the question into search filters. The counts and emails on screen come from the sealed copies, not from the AI. When nothing matches, the page says so instead of filling the gap." },
+    { t: "Add new evidence the same way", d: "Upload, fingerprint, then describe it yourself or accept a suggested description." },
+    { t: "Research stays labelled as research", d: "Legal research uses web search limited to a list of sources chosen for the matter, and the results are marked as research, separate from evidence." },
+    { t: "Two languages, one switch", d: "The whole interface switches between the two languages the team works in." },
+    { t: "Passkey sign-in, invite-only", d: "No passwords: Face ID, Touch ID, Windows Hello or a security key, tied to this site so it can't be phished. Entry is by a one-time owner invite or an access request the owner approves. Removing a person ends their sessions at once, and views and downloads are logged." },
+  ],
+  panel: {
+    app: "Case vault",
+    company: "fictional matter",
+    screens: [
+      {
+        tab: "Sign in", title: "Sign in with your passkey", sub: "Invite-only · no passwords",
+        rows: [
+          { k: "Use Face ID, Touch ID or a security key", tag: "passkey", tone: "hi" },
+          { k: "Invite from the matter owner", v: "valid 72 h", tag: "one-time" },
+          { k: "No invite? Request access", tag: "owner approves", tone: "dim" },
+        ],
+      },
+      {
+        tab: "Case", title: "Matter 26-031 · Fenwick Tiles v. Ostrander Supply", sub: "Case overview",
+        rows: [
+          { k: "Witness statements due", v: "14 Jan", tag: "deadline", tone: "hi" },
+          { k: "Answer: date of first delivery complaint", tag: "open item", tone: "warn" },
+          { k: "Evidence set A · sales mailbox", v: "sealed" },
+          { k: "Evidence set B · shared drive", v: "sealed" },
+        ],
+      },
+      {
+        tab: "Ask", title: "“Emails about cracked tiles before March”", sub: "Filters: keyword “cracked” · before 1 Mar · sets A, B",
+        rows: [
+          { k: "Found in the sealed copies", v: "14 emails", tone: "hi" },
+          { k: "Earliest: 3 Feb · Warehouse lead to Sales", tag: "set A" },
+          { k: "Attachment: inspection-photos.zip", tag: "fingerprinted" },
+        ],
+        note: "Counts and emails come from the sealed copies, not from the AI.",
+      },
+      {
+        tab: "Add evidence", title: "Add evidence · delivery-log-feb.pdf", sub: "Uploaded and fingerprinted",
+        rows: [
+          { k: "Fingerprint", v: "9f3c…a41e", tag: "recorded", tone: "hi" },
+          { k: "Suggested description", v: "February delivery log, warehouse 2" },
+          { k: "Your description", tag: "optional", tone: "dim" },
+        ],
+        act: { ok: "Accept description", who: "You decide" },
+      },
+      {
+        tab: "Second language", title: "Matter 26-031 · Case overview", sub: "The same screen in the team's second language",
+        rows: [
+          { k: "Interface language", v: "second language", tag: "one switch", tone: "hi" },
+          { k: "Deadlines, open items, evidence sets", v: "same records" },
+          { k: "Counts and emails", v: "from the sealed copies" },
+        ],
+        note: "Every screen switches language; the evidence underneath stays the same.",
+      },
+    ],
+  },
+  forYou: [
+    "Evidence from many mailboxes and drives in one place, organised case by case",
+    "The lawyers find “that email” by asking for it, and see where it came from",
+    "What was collected stays as it was collected, and you can show it",
+    "Only invited people get in, with no passwords to steal or share",
+    "Both languages your team works in, in the same system",
+  ],
+  areas: [
+    { label: "Legal & documents", slug: "legal" },
+    { label: "Team knowledge", slug: "knowledge" },
+  ],
+  industries: [
+    { label: "Legal", slug: "legal" },
+    { label: "Accounting firms", slug: "accounting" },
+    { label: "Business operations", slug: "operations" },
+  ],
+  status:
+    "Built and in use on a real legal matter. Names and data withheld. Today the AI steps use a hosted model; the counts and results come only from the sealed copies.",
+  buildable: [
+    "AI that runs on a model inside your own infrastructure, so documents never leave it",
+    "Encryption at rest for the evidence store, with keys you hold",
+    "Your own list of research sources, jurisdictions and languages",
+    "Matter-by-matter access so a person sees only the cases they are on",
+  ],
+};
+
+export default function LegalCaseVaultWork() {
+  return <WorkPage d={D} />;
+}

@@ -10,18 +10,18 @@ import { Journey } from "./journey";
 //  - Photo slots stay marked until real, permitted photos arrive. No stock, no AI images.
 
 const PROBLEMS: [string, string, string][] = [
-  ["Operations", "“Every job gets typed three times.”", V2.fitCheck],
-  ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", V2.fitCheck],
-  ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", V2.fitCheck],
-  ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", V2.fitCheck],
-  ["Finance", "“We don’t trust our own receivables number.”", V2.fitCheck],
-  ["Sales", "“It just became four different CRMs, and I’m the one updating them.”", V2.fitCheck],
-  ["Legal", "“Nobody can find what we agreed to in that contract.”", V2.fitCheck],
-  ["Legal", "“Our evidence is spread across mailboxes and drives.”", V2.fitCheck],
-  ["Leadership", "“Projects slip, and we find out when it’s too late.”", V2.fitCheck],
-  ["Leadership", "“When our ops manager leaves, the know-how walks out.”", V2.fitCheck],
-  ["Customer service", "“Customers ask the same five questions all day.”", V2.fitCheck],
-  ["People", "“New hires take months to learn where everything is.”", V2.fitCheck],
+  ["Operations", "“Every job gets typed three times.”", "/v1/solutions/operations"],
+  ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", "/v1/solutions/operations"],
+  ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", "/v1/solutions/operations"],
+  ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", "/v1/solutions/finance"],
+  ["Finance", "“We don’t trust our own receivables number.”", "/v1/solutions/finance"],
+  ["Sales", "“It just became four different CRMs, and I’m the one updating them.”", "/v1/solutions/revenue"],
+  ["Legal", "“Nobody can find what we agreed to in that contract.”", "/v1/solutions/legal"],
+  ["Legal", "“Our evidence is spread across mailboxes and drives.”", "/v1/solutions/legal"],
+  ["Leadership", "“Projects slip, and we find out when it’s too late.”", "/v1/solutions/operations"],
+  ["Leadership", "“When our ops manager leaves, the know-how walks out.”", "/v1/solutions/knowledge"],
+  ["Customer service", "“Customers ask the same five questions all day.”", "/v1/solutions/support"],
+  ["People", "“New hires take months to learn where everything is.”", "/v1/solutions/knowledge"],
   ["Already tried AI", "“We spend more time checking the AI’s work than doing it ourselves.”", "#daytwo"],
   ["Already tried AI", "“It was fine on the sample files. On our real files, it made numbers up.”", "#daytwo"],
   ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
@@ -92,6 +92,7 @@ export default function KortexHomeV2() {
             <blockquote className="q">&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;<span className="qby">COO, Hot &amp; Cold Corporation</span></blockquote>
             <p className="sub" style={{ marginTop: 24, fontSize: 15 }}><b style={{ color: "var(--paper-ink)" }}>More than $500,000 saved</b> for companies across Kortex engagements, through operational-efficiency improvements.</p>
             <Link className="more" href={V2.work}>Read the Hot &amp; Cold story →</Link>
+            <Link className="more" href="/v1/work" style={{ marginLeft: 24 }}>See all six pieces of our work →</Link>
           </div>
         </div>
       </section>
@@ -135,6 +136,7 @@ export default function KortexHomeV2() {
             <p className="sub">No promises you can&rsquo;t check. Each step ends with something you can see.</p>
           </div>
           <Journey />
+          <p style={{ marginTop: 18 }}><Link className="more" href="/v1/process">Our process, step by step, with what you receive at each →</Link></p>
         </div>
       </section>
 

@@ -3,9 +3,11 @@ import { v1 } from "./paths";
 import { PHONE, PHONE_HREF, EMAIL } from "./nav-data";
 
 const COLUMNS = [
-  { title: "WHAT WE BUILD", links: [
-    ["/how-we-work", "How we work"],
-    ["/case-studies/hot-and-cold", "Our work"],
+  { title: "WHAT WE SOLVE", links: [
+    ["/solutions", "What we solve"],
+    ["/industries", "Industries"],
+    ["/work", "Our work"],
+    ["/process", "Our process"],
     ["/ai-agents-for-business", "AI agents"],
     ["/ai-customer-service", "Customer service"],
     ["/ai-receptionist", "Calls and bookings"],

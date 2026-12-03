@@ -41,6 +41,8 @@ No other offer names ("working session", "workflow review", "audit", "Software F
 - **Own-system numbers** (always with "Measured on systems we built and run ourselves, May to November 2026. Not
   client results."): 19,547; 11,360 emails in 57 min for $10.22; $19.26 for 15,595 calls; 1,297 slips, half with an
   early warning; 529,396 passages; 149 s restore.
+- Work built and run in our own software: label "Built and run in our own software. Not client results." Never name it.
+- Legal case vault: "Built and in use on a real legal matter. Names and data withheld.", sample data only.
 - Mid-market and enterprise (multi-brand hotel group) examples are **SCENARIOS with sample data**, labelled so.
 - "More than $500,000 saved for companies across Kortex engagements, through operational-efficiency improvements"
   is approved (Asim, 2 Dec 2026) ONLY with that company-wide qualifier, never tied to one product or as an AI result.

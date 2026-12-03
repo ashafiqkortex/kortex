@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import { IndustryPage, type IndustryPageProps } from "@/components/v1/industry-page";
+import { CLIENT_HOT_COLD_LABEL } from "@/components/v1/labels";
+import "../../home-v2.css";
+import "../industries.css";
+
+// Contractors industry page (site v3, 3 Dec 2026). Claims rules: Hot & Cold is the only named
+// client; scenarios are SCENARIOS with sample data, built only from capabilities that run today
+// in our own systems (research-2026-12-03/MAUJI_FOR_CUSTOMERS.md §3, LIVE items only). Portal
+// automation is built but not live, so it appears only under "what we can build for you".
+export const metadata: Metadata = {
+  title: "AI + Automation for Contractors | Kortex",
+  description:
+    "For HVAC, plumbing, electrical, MEP and general contractors: the office problems we hear most, the parts of the business that fix them, and the work behind it, starting with Hot & Cold.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://kortexconsulting.com/industries/contractors" },
+};
+
+const DATA: IndustryPageProps = {
+  industry: "Contractors",
+  title: "The office should run as well as the crews do.",
+  lede:
+    "We build AI + Automation platforms around how your company already works: field tickets, payroll, quotes and the books, connected so each job is typed once. Contractors are where our first client work lives.",
+  audience: "contractors",
+  pains: [
+    ["Every job gets typed three times.", "The field ticket, the payroll sheet and the invoice each get the same job entered again, by hand, by a different person."],
+    ["Payroll and compliance problems show up at the deadline.", "Wage classes, overtime and fringe benefits are fixed at payroll time, so the exceptions surface when there is no time left to fix them."],
+    ["Dispatch lives in calls, texts and memory.", "Changes to the day happen in a phone call. Whoever took the call is the only one who knows."],
+    ["Quotes go quiet and nobody chases them.", "Open quotes sit without a follow-up because the office is busy with today's jobs."],
+    ["The owner does the admin after hours.", "Quoting, invoicing and approvals pile up for evenings and weekends."],
+    ["Checking the AI takes longer than the work.", "Generic AI tools give confident answers about your jobs that someone then has to check line by line."],
+  ],
+  quote: {
+    text: "Everything else i spend more time checking the AIs work than it would take me to actually do it myself.",
+    cite: "POSTED IN A CONSTRUCTION MANAGERS’ FORUM ON REDDIT",
+  },
+  unit: "business",
+  areas: [
+    ["/v1/solutions/operations", "Field & operations", "Each job typed once, used everywhere", "Field tickets that work offline, flow into payroll and the books, and give the office one place to see each job."],
+    ["/v1/solutions/finance", "Finance & approvals", "Bills and payments with a clear sign-off", "Approvals that show the documents behind them, with a record of who approved exactly what."],
+    ["/v1/solutions/revenue", "Revenue & deals", "Quotes that get followed up", "Follow-ups drafted for open quotes, sent only after a person approves them."],
+    ["/v1/solutions/knowledge", "Team knowledge", "Answers from your own jobs and documents", "Ask about a job, a contract or a past decision and get the answer with the document it came from."],
+  ],
+  workTitle: "One client system, and the pieces we built to the same standard.",
+  work: [
+    { href: "/v1/work/field-operations", title: "Hot & Cold: from spreadsheets to one system", text: "A union mechanical contractor. Field tickets, union payroll and the books in one system. Union wage class applied as hours go in, fringe benefits reconciled to QuickBooks every month, tickets that work offline.", label: CLIENT_HOT_COLD_LABEL, client: true },
+    { href: "/v1/work/finance-approvals", title: "Approvals that keep what the approver saw", text: "The approver sees the packet with its documents and duplicate checks. The record keeps exactly what was approved, and the person who asked can't approve their own request." },
+    { href: "/v1/work/deal-truth", title: "Follow-ups that close the loop", text: "When a thread goes quiet, a nudge is drafted. A person presses Send. After repeated silence, the manager sees it." },
+    { href: "/v1/work/team-rooms", title: "One room per job, with outsiders on a time limit", text: "Bring in a subcontractor as a guest with a named sponsor and an end date. When the date passes, access ends." },
+  ],
+  scenariosTitle: "Two scenarios, step by step.",
+  scenarios: [
+    {
+      t: "Open quotes get followed up, and approved before they send",
+      who: "An HVAC company with a busy office and an owner who spends the day on job sites.",
+      steps: [
+        "A scheduled run lists open quotes with no reply from the customer.",
+        "It drafts a follow-up for each one, in the wording the owner set.",
+        "The office manager reviews them in one inbox where everything waiting on a person lives.",
+        "An approved email sends once, even if the connection drops mid-send.",
+        "The owner approves the larger quotes from his phone between jobs.",
+      ],
+      res: "Quotes stop going quiet by accident. Sends wait for a person, and nobody gets the same email twice.",
+    },
+    {
+      t: "Branch two gets branch one's working setup, checked before it runs",
+      who: "A plumbing business with three branches and one way of dispatching that works.",
+      steps: [
+        "The dispatch and reporting workflow that works at branch one is packaged with its rules and checks.",
+        "It installs at branch two switched off. Installing it turns nothing on.",
+        "A dry run shows what it will read, what it is allowed to do and what it will cost, and writes nothing.",
+        "A named person signs off, and only then does it start.",
+        "Each branch sees its own jobs and customers, not the others'.",
+      ],
+      res: "A proven way of working spreads branch by branch, without a risky go-live day.",
+    },
+  ],
+  build:
+    "checks of supplier and permit portals run automatically, limited to the sites you allow, with screenshots kept as proof and a clear next step when a check fails.",
+  trades: [
+    ["/v1/mep-contractors", "MEP contractors"],
+    ["/v1/hvac-operations-software", "HVAC"],
+    ["/v1/plumbing-software", "Plumbing"],
+    ["/v1/electrical-contractor-software", "Electrical"],
+    ["/v1/construction-contractors", "Construction contractors"],
+    ["/v1/builders-and-general-contractors", "Builders and general contractors"],
+    ["/v1/certified-payroll", "Certified payroll"],
+    ["/v1/servicetitan-alternative", "Compared with ServiceTitan"],
+    ["/v1/procore-alternative", "Compared with Procore"],
+  ],
+};
+
+export default function ContractorsPage() {
+  return <IndustryPage {...DATA} />;
+}
