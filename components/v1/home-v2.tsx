@@ -12,17 +12,17 @@ import { Journey } from "./journey";
 const PROBLEMS: [string, string, string][] = [
   ["Operations", "“Every job gets typed three times.”", V2.fitCheck],
   ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", V2.fitCheck],
+  ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", V2.fitCheck],
   ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", V2.fitCheck],
   ["Finance", "“We don’t trust our own receivables number.”", V2.fitCheck],
-  ["Sales", "“Our CRM doesn’t match reality.”", V2.fitCheck],
+  ["Sales", "“It just became four different CRMs, and I’m the one updating them.”", V2.fitCheck],
   ["Legal", "“Nobody can find what we agreed to in that contract.”", V2.fitCheck],
   ["Legal", "“Our evidence is spread across mailboxes and drives.”", V2.fitCheck],
-  ["Leadership", "“I get the numbers late, and I don’t trust them.”", V2.fitCheck],
   ["Leadership", "“Projects slip, and we find out when it’s too late.”", V2.fitCheck],
   ["Leadership", "“When our ops manager leaves, the know-how walks out.”", V2.fitCheck],
   ["Customer service", "“Customers ask the same five questions all day.”", V2.fitCheck],
   ["People", "“New hires take months to learn where everything is.”", V2.fitCheck],
-  ["Already tried AI", "“We bought AI. Nothing changed.”", "#daytwo"],
+  ["Already tried AI", "“We spend more time checking the AI’s work than doing it ourselves.”", "#daytwo"],
   ["Already tried AI", "“It was fine on the sample files. On our real files, it made numbers up.”", "#daytwo"],
   ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
 ];
@@ -51,12 +51,12 @@ export default function KortexHomeV2() {
           </svg>
           <div style={{ position: "relative" }}>
             <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
-            <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams, with a view for each role. Answers show their source, risky steps wait for your approval, and the code and data are yours.</p>
+            <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so nobody re-checks the AI. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
             <div className="ctas">
               <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
               <Link className="btn" href={V2.book}>Book a Straight Talk call</Link>
             </div>
-            <p className="note">Free. Pick your company size, answer seven questions. Your result shows on screen, no email needed.</p>
+            <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
           </div>
           <figure style={{ margin: 0, position: "relative" }}>
             <span className="tag">SAMPLE DATA · ONE PLATFORM, A VIEW PER ROLE</span>
@@ -177,7 +177,7 @@ export default function KortexHomeV2() {
           <p className="kx-eyebrow">Not ready for a project? Don&rsquo;t start one.</p>
           <h2>Two free ways to get a straight answer.</h2>
           <div className="offer">
-            <div className="o"><div className="p">Free · 2 minutes</div><h3>AI + Automation Fit Check</h3><p>Pick your company size and answer seven questions. See which parts of your business need AI, which need automation, and which to leave alone.</p><Link className="btn" href={V2.fitCheck}>Take the Fit Check</Link></div>
+            <div className="o"><div className="p">Free · 2 minutes</div><h3>AI + Automation Fit Check</h3><p>Pick your company size and answer eight questions. See which parts of your business need AI, which need automation, and which to leave alone.</p><Link className="btn" href={V2.fitCheck}>Take the Fit Check</Link></div>
             <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={V2.book}>Book a Straight Talk call</Link></div>
           </div>
           <p className="sub" style={{ marginTop: 24 }}><b style={{ color: "var(--ink)" }}>Then, if it&rsquo;s worth it:</b> we quote the build, hand you the system to own, and keep it running for you only if you want us to.</p>

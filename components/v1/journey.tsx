@@ -11,7 +11,7 @@ const STOPS = [
     k: "Find",
     t: "Find the real problem",
     d: "We sit with the people doing the work and map where the hours, errors and money actually go, across documents, systems and handoffs.",
-    p: "A measured baseline you sign off: hours, errors and cost per task, before anything is built.",
+    p: "A measured baseline you sign off: hours (including time spent checking), errors and cost per task, before anything is built.",
   },
   {
     k: "Decide",
@@ -22,7 +22,7 @@ const STOPS = [
   {
     k: "Build",
     t: "Build your platform",
-    d: "Connected to the tools you keep, standing on its own where they fall short, with a view for each role.",
+    d: "It shows up where your people already work, so it isn’t one more login to ignore. It stands on its own where your tools fall short, with a view for each role.",
     p: "Tested on your own data and your own edge cases, not on a demo.",
   },
   {
@@ -41,7 +41,7 @@ const STOPS = [
     k: "Run",
     t: "Watch it every day",
     d: "Checks that catch a wrong answer, a stuck job or a monitor that says “all clear” when it isn’t.",
-    p: "A monthly report: what broke, what was caught, and AI cost against plan.",
+    p: "A monthly report: time saved after checking, what broke, what was caught, and AI cost against plan.",
   },
   {
     k: "Evolve",

@@ -4,7 +4,7 @@ import "../home-v2.css";
 
 export const metadata: Metadata = {
   title: "AI + Automation Fit Check | Kortex",
-  description: "Pick your company size and answer seven questions. See where AI + Automation would help your business, and where it would not. No email needed.",
+  description: "Pick your company size and answer eight questions. See where AI + Automation would help your business, and where it would not. No email needed.",
   alternates: { canonical: "https://kortexconsulting.com/fit-check" },
   robots: { index: false, follow: false },
 };
@@ -15,7 +15,7 @@ export default function FitCheckPage() {
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow">Free · about 2 minutes · no email</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>AI + Automation Fit Check</h1>
-        <p className="lede">Pick your company size, then seven quick questions. Your result shows on this page, and nothing is sent anywhere.</p>
+        <p className="lede">Pick your company size, then eight quick questions. Your result shows on this page, and nothing is sent anywhere.</p>
         <FitCheck />
       </div>
     </div>

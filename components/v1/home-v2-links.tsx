@@ -13,7 +13,7 @@ export function CtaBand() {
     <section className="cta" id="cta">
       <div className="wrap">
         <div style={{ flex: "1 1 480px", minWidth: 0 }}>
-          <h2>Two minutes. Seven questions.</h2>
+          <h2>Two minutes. Eight questions.</h2>
           <p>You&rsquo;ll know where AI + Automation fits in your business, and where it doesn&rsquo;t.</p>
         </div>
         <div className="ctas">

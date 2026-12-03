@@ -5,7 +5,7 @@ import Link from "next/link";
 import { HOME as V2 } from "@/components/v1/home-v2-links";
 
 // AI + Automation Fit Check (rewritten 2 Dec 2026 from Asim's brief): pick a company size,
-// pick the business functions that matter, then seven questions, one per screen. The hints
+// pick the business functions that matter, then eight questions, one per screen. The hints
 // change with company size. The result is a starting point for a conversation, not a
 // diagnosis, and the page says so. Nothing is sent anywhere; the result shows on screen.
 
@@ -95,13 +95,24 @@ const QUESTIONS: Q[] = [
     id: "aitools",
     q: "Are your people using several AI tools on their own, with answers nobody can check and no shared rules?",
     hint: {
-      smb: "Everyone has their own chatbot, and client data goes wherever it goes.",
+      smb: "Everyone has their own chatbot, and client or customer data goes into personal accounts.",
       mid: "Different teams, different tools, made-up answers and no company policy built in.",
       ent: "Shadow AI across units: siloed, unaudited, and outside your guardrails.",
     },
     lane: "control",
     item: "Give everyone one AI with your rules, your data boundaries and a source on every answer",
     yn: true,
+  },
+  {
+    id: "checking",
+    q: "How much time goes into checking what AI or software gives you before you can trust it?",
+    hint: {
+      smb: "Re-reading a contract summary, re-adding a quote, double-checking a bill the system read.",
+      mid: "Reviewing every draft, re-running reports, fixing numbers that came out wrong on real files.",
+      ent: "Whole teams reviewing AI output, because nobody can see where an answer came from.",
+    },
+    lane: "control",
+    item: "Answers that link to their source, so checking takes seconds instead of a redo",
   },
   {
     id: "oneplatform",
