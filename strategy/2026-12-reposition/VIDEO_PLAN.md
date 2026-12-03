@@ -22,3 +22,19 @@ with the proof line. Silent-first with captions (most views are muted), voiceove
 Hero background loop: 8–12 s, no text, slowed and darkened: clips 1, 4 and 7 cut together, amber highlight on the
 clicked source. Process videos for blogs: one 60–90 s walk per article, same caption style.
 Hotel: no demo site exists; enterprise scenario uses an animated mock (shared library → three brand sites), built by us.
+
+## Revised 3 Dec 2026 (Asim): a demo stage, not screen recording
+- Each product's REAL code at a pinned commit runs on a demo server with synthetic data and fake names
+  (Hot & Cold app from its repo, read-only deploy key on builder-01 ~/.ssh/kortex_demo_hc_ro; TF pieces from their
+  existing test copy; the vault from its synthetic copy). Outside connections (accounting, email, telematics) stubbed.
+- Pictures AND videos come from the same scripted walks: Playwright (open source) takes the stills and records
+  the video; ffmpeg cuts; whisper captions; ElevenLabs voice. Asim records nothing.
+- Upkeep: when a product's code changes, the walk re-runs and regenerates its pictures and clips.
+- Honesty: real screens from real code; only the data is invented, labelled "Sample data". Nothing drawn or generated.
+- Host (measured 3 Dec 05:15Z, read-only): proxmox2 10.10.20.17 has 32 threads (load ~3), 440 GB RAM (171 GB available),
+  VM_ZFS 134 TB free (HDD raidz2: slow on heavy disk writes), local-lvm 332 GB free. Demo stage needs ~4 vCPU, 16 GB, 100 GB.
+- No screen-recorder app needed: Playwright records the browser itself on the server.
+- Asim 3 Dec, standing pipeline: whatever he builds in any product is productized on the Kortex site. Flow: feature
+  works in its product -> runs on the demo stage with sample data -> scripted walk makes stills + clip -> work page
+  updated -> claims check (label per MESSAGING_BRIEF: client work / built in our own software / built on sample data,
+  not yet in use) -> preview -> live on his yes. Features built only on the demo stage are labelled as such, never as live.
