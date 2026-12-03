@@ -8,7 +8,7 @@ import "./agent.css";
 // Standing rules from it, do not undo:
 //  - Legacy search doorway. It stays OUT of the primary navigation; the
 //    Operations System remains the lead offer. Footer/resource links only.
-//  - The Free 20-Minute Workflow Review is the only dominant offer; every
+//  - The Straight Talk call is the only dominant offer; every
 //    primary CTA scrolls to the same form (#review-form). Secondary action
 //    is the phone.
 //  - The proof section is NOT rendered: no real production agent with a
@@ -203,7 +203,7 @@ export default function V1AiAgentDevelopmentPage() {
               before expanding.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Book my free workflow review <Arrow /></a>
+              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="agd-support">
@@ -314,7 +314,7 @@ export default function V1AiAgentDevelopmentPage() {
           {/* Editable-looking operating card with the four required fields.
               Amber marks only stop conditions and escalation. */}
           <aside className="agd-opcard" aria-label="Example agent operating card">
-            <span className="agd-opcard-tag">OPERATING CARD &mdash; EXAMPLE, WRITTEN DURING YOUR REVIEW</span>
+            <span className="agd-opcard-tag">OPERATING CARD &mdash; EXAMPLE</span>
             <ul>
               {OPERATING_CARD.map((r) => (
                 <li key={r.k} className={r.stop ? "is-stop" : undefined}>
@@ -346,7 +346,7 @@ export default function V1AiAgentDevelopmentPage() {
         </p>
       </section>
 
-      {/* 06 — free workflow review centerpiece: one workflow, four outcomes */}
+      {/* 06 — Straight Talk call centerpiece: one workflow, four outcomes */}
       <section className="agd-review section-pad">
         <div className="agd-review-panel">
           <p className="eyebrow"><span /> DO NOT START BY BUYING AN AGENT</p>
@@ -354,24 +354,25 @@ export default function V1AiAgentDevelopmentPage() {
           <div className="agd-review-grid">
             <div>
               <p className="agd-review-lede">
-                Bring one process where the path changes from case to case and a person currently
-                has to gather information, make a judgment and move the work forward.
+                On a free 30-minute Straight Talk call, tell us about a process where the path changes
+                from case to case and a person currently has to gather information, make a judgment
+                and move the work forward.
               </p>
-              <p className="agd-review-label">Kortex will help identify:</p>
+              <p className="agd-review-label">On the call, Kortex will help identify:</p>
               <ul className="agd-review-list">
                 {REVIEW_IDENTIFIES.map((r) => <li key={r}><Check /> {r}</li>)}
               </ul>
               <p className="agd-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
-                <a className="button" href="#review-form">Book my free workflow review <Arrow /></a>
+                <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
               </div>
-              <p className="agd-reassure">20 MINUTES &middot; ONE WORKFLOW &middot; HONEST GO / NO-GO VIEW</p>
-              <p className="agd-note">{ph("[CONFIRM THAT THE REVIEW IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
+              <p className="agd-reassure">30 MINUTES &middot; ONE WORKFLOW &middot; HONEST GO / NO-GO VIEW</p>
+              <p className="agd-note">{ph("[CONFIRM THAT THE STRAIGHT TALK CALL IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
             </div>
             {/* One workflow entering four possible recommendations. Kortex is
                 willing to recommend any of the four. */}
             <div className="agd-outcomes" aria-label="Four possible recommendations">
-              <div className="agd-outcomes-in"><span>YOUR WORKFLOW</span><p>One process. Reviewed in 20 minutes.</p></div>
+              <div className="agd-outcomes-in"><span>YOUR WORKFLOW</span><p>One process. Talked through in 30 minutes.</p></div>
               <span className="agd-outcomes-feed" aria-hidden="true" />
               <ol>
                 {OUTCOMES.map((o, i) => <li key={o}><span>0{i + 1}</span>{o}</li>)}
@@ -414,7 +415,7 @@ export default function V1AiAgentDevelopmentPage() {
             <p className="eyebrow"><span /> START WITH THE JOB, NOT THE AGENT</p>
             <h2>Bring us the messy process.</h2>
             <p>
-              Twenty minutes. One real workflow. Kortex will help determine whether an agent
+              A free 30-minute Straight Talk call. Kortex will help determine whether an agent
               belongs, what it could safely own and when a person must remain in control.
             </p>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>

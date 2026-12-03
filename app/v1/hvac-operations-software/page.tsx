@@ -182,7 +182,7 @@ export default function HvacOperationsSoftwarePage() {
             own. No per-seat fees.
           </p>
           <div className="actions">
-            <a className="button" href={v1("/contact")}>Book a working session <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/case-studies/hot-and-cold")}>See the first build <Arrow /></a>
           </div>
           <p className="hv-cta-note">Start with the workflow costing your office the most hours.</p>
@@ -235,7 +235,7 @@ export default function HvacOperationsSoftwarePage() {
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
         <div className="hv-effect"><strong>BUSINESS EFFECT</strong><p>{fx}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a working session <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
     </section>
 
     {/* 04 — proof. The one trade page allowed to carry the full Hot & Cold
@@ -317,9 +317,9 @@ export default function HvacOperationsSoftwarePage() {
       <div className="grid-overlay" />
       <p className="eyebrow"><span /> 07 / NO DEMO SCRIPT, NO FEATURE TOUR</p>
       <h2>Show us one job, first call to paid invoice.</h2>
-      <p>Bring the workflow that costs your office the most hours — the dispatch board, the tune-up backlog, the tickets that come back half-blank. We will map how it moves today and show you what one connected record would change.</p>
+      <p>Bring the workflow that costs your office the most hours — the dispatch board, the tune-up backlog, the tickets that come back half-blank. On a free 30-minute Straight Talk call, tell us where it breaks and we will tell you the one fix worth doing first.</p>
       <div className="contact-actions">
-        <a className="button" href={v1("/contact")}>Book a working session <Arrow /></a>
+        <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>
     </section>

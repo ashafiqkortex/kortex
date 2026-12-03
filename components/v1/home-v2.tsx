@@ -14,7 +14,6 @@ const PROBLEMS: [string, string, string][] = [
   ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", V2.fitCheck],
   ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", V2.fitCheck],
   ["Finance", "“We don’t trust our own receivables number.”", V2.fitCheck],
-  ["Finance", "“Month-end takes two weeks, and by then the numbers are old.”", V2.fitCheck],
   ["Sales", "“Our CRM doesn’t match reality.”", V2.fitCheck],
   ["Legal", "“Nobody can find what we agreed to in that contract.”", V2.fitCheck],
   ["Legal", "“Our evidence is spread across mailboxes and drives.”", V2.fitCheck],
@@ -24,6 +23,7 @@ const PROBLEMS: [string, string, string][] = [
   ["Customer service", "“Customers ask the same five questions all day.”", V2.fitCheck],
   ["People", "“New hires take months to learn where everything is.”", V2.fitCheck],
   ["Already tried AI", "“We bought AI. Nothing changed.”", "#daytwo"],
+  ["Already tried AI", "“It was fine on the sample files. On our real files, it made numbers up.”", "#daytwo"],
   ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
 ];
 

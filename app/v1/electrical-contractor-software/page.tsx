@@ -183,7 +183,7 @@ export default function ElectricalContractorSoftwarePage() {
             Built to how you run, and yours to own.
           </p>
           <div className="actions">
-            <a className="button" href={v1("/contact")}>Book a working session <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/mep-contractors")}>How we work with MEP trades <Arrow /></a>
           </div>
           <p className="el-cta-note">Start with the workflow costing your office the most hours.</p>
@@ -245,7 +245,7 @@ export default function ElectricalContractorSoftwarePage() {
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
         <div className="el-effect"><strong>BUSINESS EFFECT</strong><p>{fx}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a working session <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
     </section>
 
     {/* 04 — proof, cross-trade and honest. No mechanical numbers wall here;
@@ -319,9 +319,9 @@ export default function ElectricalContractorSoftwarePage() {
       <div className="grid-overlay" />
       <p className="eyebrow"><span /> 08 / NO DEMO SCRIPT, NO FEATURE TOUR</p>
       <h2>Show us one job, bid to paid invoice.</h2>
-      <p>Bring the workflow that costs your office the most — the extras that never got billed, the Friday time texts, the ticket in the glovebox. We will map how it moves today and show you what one connected record would change.</p>
+      <p>Bring the workflow that costs your office the most — the extras that never got billed, the Friday time texts, the ticket in the glovebox. On a free 30-minute Straight Talk call, tell us where it breaks and we will tell you the one fix worth doing first.</p>
       <div className="contact-actions">
-        <a className="button" href={v1("/contact")}>Book a working session <Arrow /></a>
+        <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>
     </section>

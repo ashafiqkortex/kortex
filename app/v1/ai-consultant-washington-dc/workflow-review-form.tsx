@@ -5,7 +5,7 @@ import { Arrow, Check } from "@/components/v1/icons";
 
 type Phase = "idle" | "sending" | "sent" | "error";
 
-// Two-step Free Workflow Review request for the Washington DC local page.
+// Two-step Straight Talk call request for the Washington DC local page.
 // Submits to the existing /api/contact route: the structured answers are
 // composed into its `message` field so no shared code changes. CAREFUL: that
 // route treats a non-empty `website` field as its bot honeypot — the real
@@ -41,7 +41,7 @@ export function WorkflowReviewForm() {
     setError("");
     const d = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     const message = [
-      "FREE 20-MINUTE WORKFLOW REVIEW REQUEST — /ai-consultant-washington-dc",
+      "STRAIGHT TALK CALL REQUEST — /ai-consultant-washington-dc",
       "",
       `Website:            ${d.site || "—"}`,
       `City and state:     ${d.cityState || "—"}`,
@@ -82,7 +82,7 @@ export function WorkflowReviewForm() {
         <h3>That&apos;s with us.</h3>
         <p>
           Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
-          arrange the 20-minute Workflow Review and confirm whether an online or in-person
+          arrange the 30-minute Straight Talk call and confirm whether an online or in-person
           conversation makes the most sense. If it&apos;s urgent, call{" "}
           <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>
@@ -140,7 +140,7 @@ export function WorkflowReviewForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Book my free workflow review"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
         </button>
       </div>
 

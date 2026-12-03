@@ -5,7 +5,7 @@ import { Arrow, Check } from "@/components/v1/icons";
 
 type Phase = "idle" | "sending" | "sent" | "error";
 
-// Two-step Free Workflow Review request for /about — the same offer and form
+// Two-step Straight Talk call request for /about — the same offer and form
 // used on the principal conversion pages. Submits to the existing
 // /api/contact route: the structured answers are composed into its `message`
 // field so no shared code changes. CAREFUL: that route treats a non-empty
@@ -41,7 +41,7 @@ export function WorkflowReviewForm() {
     setError("");
     const d = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     const message = [
-      "FREE WORKFLOW REVIEW REQUEST — /about",
+      "STRAIGHT TALK CALL REQUEST — /about",
       "",
       `Website:  ${d.site || "—"}`,
       "",
@@ -83,7 +83,7 @@ export function WorkflowReviewForm() {
         <h3>That&apos;s with us.</h3>
         <p>
           Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
-          arrange the 20-minute Workflow Review and confirm who from Kortex will join. If
+          arrange the 30-minute Straight Talk call and confirm who from Kortex will join. If
           it&apos;s urgent, call <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>
       </div>
@@ -93,7 +93,7 @@ export function WorkflowReviewForm() {
   return (
     <form className="v1-form" onSubmit={submit} noValidate>
       <p className="abt-form-step">STEP {step} OF 2 &mdash; {step === 1 ? "THE WORKFLOW" : "CONTACT"}</p>
-      <p className="form-index">BOOK MY FREE WORKFLOW REVIEW</p>
+      <p className="form-index">BOOK A STRAIGHT TALK CALL</p>
 
       <div data-step="1" style={step === 1 ? undefined : { display: "none" }}>
         <div className="form-row">
@@ -137,7 +137,7 @@ export function WorkflowReviewForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Book my free workflow review"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
         </button>
       </div>
 

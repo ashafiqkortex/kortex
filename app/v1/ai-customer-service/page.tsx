@@ -14,7 +14,7 @@ import "./customer-service.css";
 //    calls; AI Customer Service helps EXISTING customers after the request
 //    or job is in the operation; AI SDR is pre-sale follow-up; the
 //    Operations System is the larger field-to-office workflow.
-//  - The Free Customer Service Audit is the only dominant offer; every
+//  - The Straight Talk call is the only dominant offer; every
 //    primary CTA scrolls to the same form (#audit-form). Secondary action
 //    is the phone. No formulaic badge ("20 minutes · one workflow · ...").
 //  - The proof section is NOT rendered and leaves no placeholder space:
@@ -199,12 +199,12 @@ export default function V1AiCustomerServicePage() {
               to the right person.
             </p>
             <div className="actions">
-              <a className="button" href="#audit-form">Get my free customer service audit <Arrow /></a>
+              <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="acs-support">
-              No presentation needed. Show us a small sample of the questions your office keeps
-              answering&mdash;or simply talk us through them.
+              No presentation needed. A free 30-minute Straight Talk call: simply talk us through
+              the questions your office keeps answering.
             </p>
             <ul className="acs-trust">
               <li><Check /> APPROVED ANSWERS</li>
@@ -341,18 +341,18 @@ export default function V1AiCustomerServicePage() {
           <div className="acs-audit-grid">
             <div>
               <p className="acs-audit-lede">
-                Share a small sample of recent calls, texts, emails or requests&mdash;or tell us
-                what the office keeps dealing with.
+                On a free 30-minute Straight Talk call, tell us what the office keeps dealing with.
+                We will tell you the one fix worth doing first.
               </p>
-              <p className="acs-audit-label">Kortex will help identify:</p>
+              <p className="acs-audit-label">On the call, Kortex will help identify:</p>
               <ul className="acs-audit-list">
                 {AUDIT_IDENTIFIES.map((t) => <li key={t}><Check /> {t}</li>)}
               </ul>
               <p className="acs-note">
-                {ph("Where the sample is sufficient, Kortex can estimate the staff time tied up in the current process and the portion that may be recoverable. [CONFIRM THAT THIS ESTIMATE IS INCLUDED IN THE FREE AUDIT AND DEFINE THE METHOD USED.]")}
+                {ph("Where the sample is sufficient, Kortex can estimate the staff time tied up in the current process and the portion that may be recoverable. [CONFIRM THAT THIS ESTIMATE IS INCLUDED IN THE STRAIGHT TALK CALL AND DEFINE THE METHOD USED.]")}
               </p>
               <div className="actions">
-                <a className="button" href="#audit-form">Get my free customer service audit <Arrow /></a>
+                <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
               </div>
               <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
               <p className="acs-reassure">
@@ -391,12 +391,12 @@ export default function V1AiCustomerServicePage() {
           <p className="eyebrow"><span /> START WITH THE QUESTIONS YOU ALREADY RECEIVE</p>
           <h2>Let&rsquo;s see what your office could stop answering manually.</h2>
           <p>
-            Send a small sample or tell us what keeps coming up. Kortex will show you what may be
+            Tell us what keeps coming up on a free 30-minute Straight Talk call. Kortex will show you what may be
             handled safely, what should stay with your team and whether the improvement is worth
             pursuing.
           </p>
           <div className="actions">
-            <a className="button" href="#audit-form">Get my free customer service audit <Arrow /></a>
+            <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
         </div>

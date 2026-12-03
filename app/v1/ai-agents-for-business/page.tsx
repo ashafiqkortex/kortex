@@ -11,7 +11,7 @@ import "./afb.css";
 //    peer offer. It stays OUT of the primary navigation; the Operations
 //    System remains the lead offer. Link it from the footer, /ai-consulting,
 //    /ai-agent-development and relevant articles only.
-//  - The Free 20-Minute Workflow Review is the only dominant offer; every
+//  - The Straight Talk call is the only dominant offer; every
 //    primary CTA scrolls to the same form (#review-form). Secondary action
 //    is the phone.
 //  - The proof section is NOT rendered: no real production agent, named
@@ -147,7 +147,7 @@ const REVIEW_IDENTIFIES = [
   "The result that would tell you whether it helped",
 ];
 
-/* Workflow Review centerpiece visual: one workflow entering four honest
+/* Straight Talk call centerpiece visual: one workflow entering four honest
    recommendations — Kortex is willing to recommend any of the four. */
 const OUTCOMES = [
   "Use a standard product",
@@ -216,10 +216,10 @@ export default function V1AiAgentsForBusinessPage() {
               improving&mdash;and tells you when a simpler answer is better.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Book my free workflow review <Arrow /></a>
+              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
-            <p className="afb-support">Bring one repetitive process. No AI knowledge required.</p>
+            <p className="afb-support">Tell us about one repetitive process. No AI knowledge required.</p>
             <p className="afb-trust">ONE WORKFLOW <i>&middot;</i> CLEAR LIMITS <i>&middot;</i> A PERSON REMAINS RESPONSIBLE</p>
           </div>
           {/* One ordinary workflow moving until a consequential decision
@@ -369,7 +369,7 @@ export default function V1AiAgentsForBusinessPage() {
         </div>
       </section>
 
-      {/* 06 — Free Workflow Review: high-contrast centerpiece, one workflow
+      {/* 06 — Straight Talk call: high-contrast centerpiece, one workflow
           entering four honest recommendations */}
       <section className="afb-review afb-dark section-pad">
         <div className="afb-review-panel">
@@ -378,23 +378,23 @@ export default function V1AiAgentsForBusinessPage() {
           <div className="afb-review-grid">
             <div>
               <p className="afb-review-lede">
-                Bring one process that repeatedly requires someone to gather information, decide
-                the next step and chase the work forward.
+                On a free 30-minute Straight Talk call, tell us about a process that repeatedly requires
+                someone to gather information, decide the next step and chase the work forward.
               </p>
-              <p className="afb-review-label">In a Free 20-Minute Workflow Review, Kortex will help identify:</p>
+              <p className="afb-review-label">On a free 30-minute Straight Talk call, Kortex will help identify:</p>
               <ul className="afb-review-list">
                 {REVIEW_IDENTIFIES.map((r) => <li key={r}><Check /> {r}</li>)}
               </ul>
               <p className="afb-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
-                <a className="button" href="#review-form">Book my free workflow review <Arrow /></a>
+                <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
                 <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
               </div>
-              <p className="afb-reassure">20 MINUTES <i>&middot;</i> ONE WORKFLOW <i>&middot;</i> HONEST GO / NO-GO VIEW</p>
-              <p className="afb-note">{ph("[CONFIRM THAT THE REVIEW IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
+              <p className="afb-reassure">30 MINUTES <i>&middot;</i> ONE WORKFLOW <i>&middot;</i> HONEST GO / NO-GO VIEW</p>
+              <p className="afb-note">{ph("[CONFIRM THAT THE STRAIGHT TALK CALL IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
             </div>
             <div className="afb-outcomes" aria-label="Four possible recommendations">
-              <div className="afb-outcomes-in"><span>YOUR WORKFLOW</span><p>One process. Reviewed in 20 minutes.</p></div>
+              <div className="afb-outcomes-in"><span>YOUR WORKFLOW</span><p>One process. Talked through in 30 minutes.</p></div>
               <span className="afb-outcomes-feed" aria-hidden="true" />
               <ol>
                 {OUTCOMES.map((o, i) => <li key={o}><span>0{i + 1}</span>{o}</li>)}
@@ -407,7 +407,7 @@ export default function V1AiAgentsForBusinessPage() {
       {/* 07 — FAQ and final form, one visual section */}
       <section className="afb-faq faq section-pad">
         <p className="section-index">FREQUENTLY ASKED QUESTIONS</p>
-        <h2>Plain answers before the review.</h2>
+        <h2>Plain answers before the call.</h2>
         <div className="faq-grid">
           {FAQS.map(([q, a], i) => (
             <details key={q} {...(i === 0 ? { open: true } : {})}>
@@ -422,10 +422,10 @@ export default function V1AiAgentsForBusinessPage() {
         <div className="grid-overlay" />
         <div className="afb-final-grid">
           <div className="afb-final-copy">
-            <p className="eyebrow"><span /> FREE 20-MINUTE WORKFLOW REVIEW</p>
+            <p className="eyebrow"><span /> FREE 30-MINUTE STRAIGHT TALK CALL</p>
             <h2>Which workflow keeps requiring manual attention?</h2>
             <p>
-              Bring one repetitive process. No AI knowledge required. If an agent is unnecessary,
+              Tell us about one repetitive process. No AI knowledge required. If an agent is unnecessary,
               we will say so.
             </p>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>

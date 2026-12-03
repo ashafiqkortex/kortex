@@ -342,14 +342,14 @@ export default function HotAndColdCaseStudy() {
 
       <section className="contact">
         <div className="grid-overlay" />
-        <p className="eyebrow"><span /> START WITH ONE REAL JOB</p>
-        <h2>Show us how one job moves through your company.</h2>
+        <p className="eyebrow"><span /> START WITH A STRAIGHT TALK CALL</p>
+        <h2>Tell us your toughest challenge.</h2>
         <p>
-          We&apos;ll trace it from the first call to the money landing, the way we did here, and
-          tell you plainly whether this is something you should build or buy off the shelf.
+          On a free 30-minute call, we&apos;ll tell you the one fix worth doing first, and plainly
+          whether it is something you should build or buy off the shelf.
         </p>
         <div className="contact-actions">
-          <a className="button" href="/v1/contact">Book a working session <Arrow /></a>
+          <a className="button" href="/v1/contact">Book a Straight Talk call <Arrow /></a>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
         </div>
       </section>

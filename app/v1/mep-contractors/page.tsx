@@ -70,7 +70,7 @@ const questions = [
   "How many people touch it?",
   "What usually goes missing, gets repeated or arrives late?",
   "What does the breakdown delay or cost?",
-  "Who should join the working session?",
+  "Who should join the call?",
 ];
 
 export default function MepContractorsPage() {
@@ -82,8 +82,8 @@ export default function MepContractorsPage() {
       <p className="eyebrow"><span /> OPERATIONAL SYSTEMS FOR MEP CONTRACTORS</p>
       <h1>Add more field capacity. <em>Not more office chaos.</em></h1>
       <p className="mepx-lede">Connect dispatch, technicians, job records, payroll and billing in one system built around the way your company already works.</p>
-      <div className="actions"><a className="button" href={v1("/contact")}>Map one workflow with us <Arrow /></a></div>
-      <p className="mepx-cta-note">Start with the process creating the most chasing, correction or delay.</p>
+      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+      <p className="mepx-cta-note">A free 30-minute Straight Talk call about the process creating the most chasing, correction or delay.</p>
       <div className="mepx-trust"><span>BUILT AROUND YOUR OPERATION · TESTED WITH YOUR CREW · OWNED BY YOUR COMPANY</span></div>
     </section>
 
@@ -121,7 +121,7 @@ export default function MepContractorsPage() {
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
         <div className="mepx-effect"><strong>BUSINESS EFFECT</strong><p>{fx}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Find your first module <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
     </section>
 
     <section className="mepx-growth section-pad">
@@ -153,7 +153,7 @@ export default function MepContractorsPage() {
         <ul className="mepx-checks">{pilotChecks.map((c) => <li key={c}><Check />{c}</li>)}</ul>
         <aside><strong>BEFORE YOU DECIDE ANYTHING</strong><p>Spend five minutes looking at the workflow with the person who would use it most.</p></aside>
       </div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Bring your field lead <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
     </section>
 
     <section className="mepx-case section-pad">
@@ -178,9 +178,9 @@ export default function MepContractorsPage() {
       <div className="grid-overlay" />
       <p className="eyebrow"><span /> DO NOT START WITH A SOFTWARE SHOPPING LIST</p>
       <h2>Let&rsquo;s improve one workflow first.</h2>
-      <p>Bring us the process creating the most chasing, correction or delay. We will map how it moves today, find the first useful improvement and show you what a working system could look like.</p>
+      <p>On a free 30-minute Straight Talk call, tell us about the process creating the most chasing, correction or delay. We will tell you the one fix worth doing first, and whether it needs AI, automation or neither.</p>
       <div className="contact-actions">
-        <a className="button" href={v1("/contact")}>Map one workflow with us <Arrow /></a>
+        <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>
       <div className="mepx-questions">

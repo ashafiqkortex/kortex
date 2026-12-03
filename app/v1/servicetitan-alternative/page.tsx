@@ -157,7 +157,7 @@ export default function ServiceTitanAlternativePage() {
               commit your team, data and operating process to either approach.
             </p>
             <div className="actions">
-              <a className="button" href="#fit-review">Book my free Software Fit Review <Arrow /></a>
+              <a className="button" href="#fit-review">Book a Straight Talk call <Arrow /></a>
               <a className="inline-link" href={v1("/tools/rent-vs-own")}>Use the rent-vs-own calculator <Arrow /></a>
             </div>
             <p className="st-support">
@@ -379,7 +379,7 @@ export default function ServiceTitanAlternativePage() {
         <div className="st-review-grid">
           <div className="st-review-copy">
             <p>
-              Bring the workflow that matters most — service-to-invoice, dispatch, certified
+              On a free 30-minute Straight Talk call, tell us about the workflow that matters most — service-to-invoice, dispatch, certified
               payroll, project approvals, change work or another process your company cannot run
               cleanly today. Kortex will help you compare:
             </p>
@@ -388,10 +388,10 @@ export default function ServiceTitanAlternativePage() {
             </ul>
             <p className="st-honest">If ServiceTitan is the stronger fit, we will say so.</p>
             <div className="st-review-cta">
-              <a className="button" href="#fit-review-form">Book my free Software Fit Review <Arrow /></a>
+              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
               <span className="st-reassure">ONE WORKFLOW · FAIR COMPARISON · NO OBLIGATION</span>
             </div>
-            <p className="st-support">{ph("[CONFIRM SESSION LENGTH, ATTENDEES, DELIVERABLE AND WHETHER IT IS FREE.]")}</p>
+            <p className="st-support">{ph("[CONFIRM CALL ATTENDEES AND DELIVERABLE.]")}</p>
           </div>
           <div className="st-outcomes">
             <span>FOUR POSSIBLE RECOMMENDATIONS — WE WILL MAKE ANY OF THEM</span>
@@ -432,11 +432,11 @@ export default function ServiceTitanAlternativePage() {
         <div className="st-final-grid" style={{ position: "relative", zIndex: 2 }}>
           <div className="st-final-promise">
             <p>
-              Bring one important workflow. Kortex will help you see whether ServiceTitan, a custom
+              Tell us about one important workflow. Kortex will help you see whether ServiceTitan, a custom
               system or a combination of both is the more sensible answer.
             </p>
             <p>
-              We read every request, and the review is a working session, not a demo — you leave
+              We read every request, and the call is a conversation, not a demo — you leave
               knowing which of the four recommendations fits, and why.
             </p>
             <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>

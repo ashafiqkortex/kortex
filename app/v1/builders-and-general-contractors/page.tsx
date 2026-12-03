@@ -15,13 +15,13 @@ import "./bgc.css";
 //    measured builder/GC result exists.
 //  - Do not promise a Procore, ERP or accounting integration until scoped.
 //  - Do not publish implementation time, client hours, ownership or commercial
-//    terms until verified — they stay in the working session.
+//    terms until verified — they stay in the Straight Talk call.
 //  - Builder vocabulary: prime, sub, buyout, pay app, retainage, closeout.
 //    Subcontractors are never called "vendors".
 //  - Hero and problem visuals are explanatory interface concepts built in
 //    HTML/CSS — not product screenshots, not stock photography, no generated
 //    people, no fictional executive dashboard presented as proof.
-//  - "Map One Project Workflow" is the only dominant offer; every primary CTA
+//  - The Straight Talk call is the only dominant offer; every primary CTA
 //    scrolls to the same form (#workflow-form). Secondary action is the phone.
 // Bracketed copy renders highlighted via ph() so reviewers can spot every
 // claim that still needs sign-off before publishing.
@@ -184,8 +184,8 @@ export default function BuildersAndGeneralContractorsPage() {
           <p className="eyebrow"><span /> OPERATIONS SYSTEMS FOR BUILDERS AND GENERAL CONTRACTORS</p>
           <h1>Know which projects need attention <em>before the monthly report</em> tells you.</h1>
           <p className="bgc-lede">Kortex connects subcontractor readiness, open decisions, change exposure and pay-application gaps across the company&mdash;without replacing the systems your teams already use.</p>
-          <div className="actions"><a className="button" href="#workflow-form">Map one project workflow <Arrow /></a></div>
-          <p className="bgc-cta-note">Start with one live job and one handoff affecting margin, cash or payment.</p>
+          <div className="actions"><a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a></div>
+          <p className="bgc-cta-note">A free 30-minute Straight Talk call about one handoff affecting margin, cash or payment.</p>
         </div>
         <div className="bgc-hero-visual" aria-hidden="true">
           {/* Three active projects feeding one company-standard view. */}
@@ -288,7 +288,7 @@ export default function BuildersAndGeneralContractorsPage() {
         </article>)}
       </div>
       <p className="bgc-starts-note">Once one workflow is working, the same definitions can be used across projects so leadership sees where attention is required without becoming the reporting system.</p>
-      <div className="actions"><a className="button" href="#workflow-form">Choose the first workflow <Arrow /></a></div>
+      <div className="actions"><a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a></div>
     </section>
 
     {/* ---- 04 Existing systems: keep / fix ---- */}
@@ -320,9 +320,9 @@ export default function BuildersAndGeneralContractorsPage() {
       <p className="section-index">05 / PROVE THE IMPACT BEFORE EXPANDING</p>
       <div className="bgc-pilot-panel">
         <h2>Do not begin with a company-wide software rollout.</h2>
-        <p>Bring one workflow where missing information, an unclear responsibility or a late decision affects margin, cash, compliance or payment. Kortex will map the handoff, build the smallest useful improvement and test it with the people who already do the work.</p>
+        <p>On a free 30-minute Straight Talk call, tell us about a workflow where missing information, an unclear responsibility or a late decision affects margin, cash, compliance or payment. We will tell you the one fix worth doing first.</p>
         <ol>{pilotSteps.map((s, i) => <li key={s}><span>0{i + 1}</span>{s}</li>)}</ol>
-        <div className="actions"><a className="button" href="#workflow-form">Map one project workflow <Arrow /></a></div>
+        <div className="actions"><a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a></div>
         <p className="bgc-reassure">ONE LIVE JOB <i>&middot;</i> ONE DEFINED HANDOFF <i>&middot;</i> NO COMPANY-WIDE COMMITMENT</p>
       </div>
     </section>
@@ -334,7 +334,7 @@ export default function BuildersAndGeneralContractorsPage() {
     {/* ---- 06 FAQ ---- */}
     <section className="bgc-faq faq section-pad">
       <p className="section-index">06 / FREQUENTLY ASKED QUESTIONS</p>
-      <h2>Straight answers before the working session.</h2>
+      <h2>Straight answers before the call.</h2>
       <div className="faq-grid">
         {faqs.map(([q, a], i) => (
           <details key={q} open={i === 0}>
@@ -354,7 +354,7 @@ export default function BuildersAndGeneralContractorsPage() {
       </div>
       <div className="bgc-final-grid">
         <div className="bgc-final-promise">
-          <p>Bring one process being held together by spreadsheets, email or individual follow-up. We will map where it breaks, identify the smallest useful improvement and decide whether a custom system is justified.</p>
+          <p>On a free 30-minute Straight Talk call, tell us about a process held together by spreadsheets, email or individual follow-up. We will tell you the one fix worth doing first, and whether it needs AI, automation or neither.</p>
           <p>Common starting points: subcontractor readiness before mobilization, change exposure that never reaches a priced decision, approval routing, and the backup a pay app or closeout package depends on.</p>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
           <p className="bgc-related">Self-performing or project-based contractor instead? See <a className="inline-link" href={v1("/construction-contractors")}>construction contractors <Arrow /></a> or <a className="inline-link" href={v1("/mep-contractors")}>MEP contractors <Arrow /></a>.</p>

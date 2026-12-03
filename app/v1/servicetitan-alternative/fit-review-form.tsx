@@ -5,7 +5,7 @@ import { Arrow, Check } from "@/components/v1/icons";
 
 type Phase = "idle" | "sending" | "sent" | "error";
 
-// Two-step Software Fit Review request. Submits to the existing /api/contact
+// Two-step Straight Talk call request. Submits to the existing /api/contact
 // route: the structured answers are composed into its `message` field so no
 // shared code changes. CAREFUL: that route treats a non-empty `website` field
 // as its bot honeypot — the real website URL is therefore named `site` here,
@@ -40,7 +40,7 @@ export function FitReviewForm() {
     setError("");
     const d = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     const message = [
-      "SOFTWARE FIT REVIEW REQUEST — /servicetitan-alternative",
+      "STRAIGHT TALK CALL REQUEST — /servicetitan-alternative",
       "",
       `Website:            ${d.site || "—"}`,
       `Contractor type:    ${d.contractorType || "—"}`,
@@ -84,7 +84,7 @@ export function FitReviewForm() {
         <h3>That&apos;s with us.</h3>
         <p>
           Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
-          arrange the Software Fit Review and confirm who should join. If it&apos;s urgent, call{" "}
+          arrange your Straight Talk call and confirm who should join. If it&apos;s urgent, call{" "}
           <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>
       </div>
@@ -153,7 +153,7 @@ export function FitReviewForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Book my free Software Fit Review"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
         </button>
       </div>
 

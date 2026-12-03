@@ -10,7 +10,7 @@ import "./sdr.css";
 // Standing rules from it, do not undo:
 //  - Legacy search doorway. /ai-sdr stays OUT of the primary navigation; the
 //    Operations System remains the lead offer. Footer/resource links only.
-//  - The Free Follow-Up Audit is the only dominant offer; every primary CTA
+//  - The Straight Talk call is the only dominant offer; every primary CTA
 //    opens or scrolls to the same form (#audit-form). Secondary action is the
 //    phone. One mid-page CTA after the revenue-leak section — same offer,
 //    not a second one.
@@ -142,7 +142,7 @@ const FAQS: [string, string][] = [
   ["Can it work with our current CRM or estimating software?",
    "Possibly. It depends on the software, access, permissions, data quality and security requirements. Kortex should verify each connection before promising it."],
   ["How much revenue are we losing from poor follow-up?",
-   "Open pipeline without a next step is not automatically lost revenue. The audit can show the value currently receiving no documented follow-up; closed revenue impact requires measured results over time."],
+   "Open pipeline without a next step is not automatically lost revenue. Kortex can show the value currently receiving no documented follow-up; closed revenue impact requires measured results over time."],
 ];
 
 const jsonLd = [
@@ -192,12 +192,12 @@ export default function V1AiSdrPage() {
               to your sales team.
             </p>
             <div className="actions">
-              <a className="button" href="#audit-form">Get my free follow-up audit <Arrow /></a>
+              <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="sdr-support">
-              Show us a sample of open leads or estimates. We&rsquo;ll identify where follow-up
-              stops, what can be handled automatically and where a real salesperson should step in.
+              On a free 30-minute Straight Talk call, tell us where open leads or estimates go quiet.
+              We&rsquo;ll tell you the one fix worth doing first, what can be handled automatically and where a real salesperson should step in.
             </p>
             <ul className="sdr-trust">
               <li><Check /> WARM OPPORTUNITIES</li>
@@ -259,9 +259,9 @@ export default function V1AiSdrPage() {
             {INVESTED.map((c) => <li key={c}>{c}</li>)}
           </ul>
         </div>
-        {/* Mid-page CTA — the same Follow-Up Audit, not a second offer. */}
+        {/* Mid-page CTA — the same Straight Talk call, not a second offer. */}
         <div className="actions">
-          <a className="button" href="#audit-form">Get my free follow-up audit <Arrow /></a>
+          <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
         </div>
       </section>
 
@@ -353,7 +353,7 @@ export default function V1AiSdrPage() {
         </div>
       </section>
 
-      {/* 07 — Free Follow-Up Audit: question-led centerpiece with the form.
+      {/* 07 — Straight Talk call: question-led centerpiece with the form.
           Every primary CTA on the page lands here. No formulaic three-part
           reassurance badge. */}
       <section id="audit-form" className="sdr-audit sdr-dark section-pad">
@@ -363,18 +363,18 @@ export default function V1AiSdrPage() {
           <div className="sdr-audit-grid">
             <div>
               <p className="sdr-audit-lede">
-                Share a small sample of recent inquiries, estimates, proposals or
-                service-agreement opportunities.
+                On a free 30-minute Straight Talk call, tell us about recent inquiries, estimates,
+                proposals or service-agreement opportunities.
               </p>
-              <p className="sdr-audit-label">Kortex will help identify:</p>
+              <p className="sdr-audit-label">On the call, Kortex will help identify:</p>
               <ul className="sdr-audit-list">
                 {AUDIT_IDENTIFIES.map((a) => <li key={a}><Check /> {a}</li>)}
               </ul>
               <p className="sdr-audit-value">
-                Where the data is sufficient, the audit can total the current pipeline value
+                Where the data is sufficient, Kortex can total the current pipeline value
                 sitting without a documented next step. That is not the same as lost revenue, but
                 it shows what deserves attention.{" "}
-                {ph("[CONFIRM THIS CALCULATION IS INCLUDED IN THE FREE AUDIT.]")}
+                {ph("[CONFIRM THIS CALCULATION IS INCLUDED IN THE STRAIGHT TALK CALL.]")}
               </p>
               <p className="sdr-reassure">
                 No polished report needed. Start with a simple list of open leads or
@@ -423,12 +423,12 @@ export default function V1AiSdrPage() {
           <p className="eyebrow"><span /> YOU ALREADY DID THE EXPENSIVE PART</p>
           <h2>Let&rsquo;s find the good opportunities nobody is following up.</h2>
           <p>
-            Show us where inquiries, estimates or agreements go quiet. Kortex will tell you
+            Tell us where inquiries, estimates or agreements go quiet on a free 30-minute Straight Talk call. Kortex will tell you
             whether the answer is a better process, a standard product, simple automation or a
             system connected to the rest of your operation.
           </p>
           <div className="contact-actions">
-            <a className="button" href="#audit-form">Get my free follow-up audit <Arrow /></a>
+            <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
         </div>

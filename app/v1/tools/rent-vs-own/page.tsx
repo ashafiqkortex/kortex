@@ -58,14 +58,14 @@ export default function RentVsOwnPage() {
 
       <section className="tools-close">
         <div className="grid-overlay" />
-        <h2>Got your number? Bring it to a working session.</h2>
+        <h2>Got your number? Bring it to a Straight Talk call.</h2>
         <p>
-          We&apos;ll follow one real job through your company, show you what a system built
-          around how you already work would cover, and scope it against the number you just
-          calculated. If renting is still the cheaper path at your size, we&apos;ll say so.
+          On a free 30-minute call, tell us your toughest challenge and we&apos;ll weigh it
+          against the number you just calculated. If renting is still the cheaper path at your
+          size, we&apos;ll say so.
         </p>
         <div className="tools-close-actions">
-          <Link className="button" href={v1("/contact")}>Book a working session <Arrow /></Link>
+          <Link className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></Link>
           <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
         </div>
       </section>

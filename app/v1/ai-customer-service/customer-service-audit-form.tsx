@@ -7,7 +7,7 @@ type Phase = "idle" | "sending" | "sent" | "error";
 
 const CHANNELS = ["Phone", "Text", "Email", "Website", "Other"] as const;
 
-// Two-step Free Customer Service Audit request for /ai-customer-service.
+// Two-step Straight Talk call request for /ai-customer-service.
 // Submits to the existing /api/contact route: the structured answers are
 // composed into its `message` field so no shared code changes. CAREFUL: that
 // route treats a non-empty `website` field as its bot honeypot — the real
@@ -54,7 +54,7 @@ export function CustomerServiceAuditForm() {
     const d = Object.fromEntries(fd.entries()) as Record<string, string>;
     const channels = fd.getAll("channels").join(", ");
     const message = [
-      "FREE CUSTOMER SERVICE AUDIT REQUEST — /ai-customer-service",
+      "STRAIGHT TALK CALL REQUEST — /ai-customer-service",
       "",
       `Website:            ${d.site || "—"}`,
       `Request channels:   ${channels || "—"}`,
@@ -98,7 +98,7 @@ export function CustomerServiceAuditForm() {
         <h3>That&apos;s with us.</h3>
         <p>
           Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
-          arrange the audit and explain what sample, if any, would be useful. If it&apos;s urgent,
+          arrange the 30-minute Straight Talk call and explain what, if anything, would be useful to bring. If it&apos;s urgent,
           call <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>
       </div>
@@ -166,7 +166,7 @@ export function CustomerServiceAuditForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Get my free customer service audit"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
         </button>
       </div>
 

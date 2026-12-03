@@ -15,7 +15,7 @@ import "./employee.css";
 //  - Banned vocabulary: "digital worker", "digital workforce", "AI workforce",
 //    "always-on worker", autonomy, orchestration, model, reasoning,
 //    staff-replacement or equivalent-headcount cost claims.
-//  - The Free Operations Bottleneck Review is the only dominant offer; every
+//  - The Straight Talk call is the only dominant offer; every
 //    primary CTA scrolls to the same form (#review-form). Secondary action is
 //    the phone. Internal note: use this offer only if Kortex can provide the
 //    stated diagnostic — otherwise switch to the standard Free Workflow
@@ -203,7 +203,7 @@ export default function V1AiEmployeePage() {
               moving approved next steps forward and bringing only the real decisions to your team.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">See what could run without me <Arrow /></a>
+              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="aie-support">
@@ -376,7 +376,7 @@ export default function V1AiEmployeePage() {
         </div>
       </section>
 
-      {/* 07 — Free Operations Bottleneck Review: question-led diagnostic with
+      {/* 07 — Straight Talk call: question-led diagnostic with
           four honest recommendations, beside the form. */}
       <section id="review-form" className="aie-review aie-dark section-pad">
         <div className="aie-review-panel">
@@ -385,9 +385,9 @@ export default function V1AiEmployeePage() {
           <div className="aie-review-grid">
             <div>
               <p className="aie-review-lede">
-                Tell us where the team keeps waiting for your answer, your memory or your approval.
+                On a free 30-minute Straight Talk call, tell us where the team keeps waiting for your answer, your memory or your approval.
               </p>
-              <p className="aie-review-label">KORTEX WILL HELP SEPARATE:</p>
+              <p className="aie-review-label">ON THE CALL, KORTEX WILL HELP SEPARATE:</p>
               <ol className="aie-separates">
                 {SEPARATES.map((s, i) => <li key={s}><span>0{i + 1}</span>{s}</li>)}
               </ol>
@@ -442,7 +442,7 @@ export default function V1AiEmployeePage() {
             System.
           </p>
           <div className="actions aie-final-actions">
-            <a className="button" href="#review-form">See what could run without me <Arrow /></a>
+            <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
         </div>

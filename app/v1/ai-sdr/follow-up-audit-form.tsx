@@ -7,7 +7,7 @@ type Phase = "idle" | "sending" | "sent" | "error";
 
 const OPPORTUNITY_TYPES = ["Inquiries", "Estimates", "Proposals", "Service agreements", "Other"];
 
-// Two-step Free Follow-Up Audit request for /ai-sdr. Submits to the existing
+// Two-step Straight Talk call request for /ai-sdr. Submits to the existing
 // /api/contact route: the structured answers are composed into its `message`
 // field so no shared code changes. CAREFUL: that route treats a non-empty
 // `website` field as its bot honeypot — the real website URL is therefore
@@ -55,7 +55,7 @@ export function FollowUpAuditForm() {
     const opportunities = fd.getAll("opportunities").join(", ");
     const d = Object.fromEntries(fd.entries()) as Record<string, string>;
     const message = [
-      "FREE FOLLOW-UP AUDIT REQUEST — /ai-sdr",
+      "STRAIGHT TALK CALL REQUEST — /ai-sdr",
       "",
       `Website:                       ${d.site || "—"}`,
       `Opportunities needing follow-up: ${opportunities || "—"}`,
@@ -96,7 +96,7 @@ export function FollowUpAuditForm() {
         <h3>That&apos;s with us.</h3>
         <p>
           Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
-          arrange the audit and explain what sample, if any, would be useful. If it&apos;s urgent,
+          arrange your Straight Talk call and explain what sample, if any, would be useful. If it&apos;s urgent,
           call <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>
       </div>
@@ -171,7 +171,7 @@ export function FollowUpAuditForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Get my free follow-up audit"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
         </button>
       </div>
 

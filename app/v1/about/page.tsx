@@ -160,7 +160,7 @@ export default function AboutPage() {
           <h1>Know who is responsible before you trust them with your operation.</h1>
           <p className="abt-lede">Custom systems can touch how work is scheduled, documented, approved and billed. Kortex is a Bethesda-based operations systems firm that helps established contractors improve the workflows standard software cannot solve.</p>
           <div className="actions">
-            <a className="button" href="#workflow-form">Book my free workflow review <Arrow /></a>
+            <a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
           <a className="abt-quiet" href="#people">MEET THE PEOPLE RESPONSIBLE ↓</a>
@@ -318,16 +318,16 @@ export default function AboutPage() {
       </div>
     </section>
 
-    {/* ---- Final CTA + Workflow Review form ---- */}
+    {/* ---- Final CTA + Straight Talk call form ---- */}
     <section className="abt-final section-pad">
       <div className="grid-overlay" />
       <div className="abt-final-grid">
         <div className="abt-final-copy">
-          <p className="eyebrow"><span /> START WITH ONE WORKFLOW</p>
+          <p className="eyebrow"><span /> START WITH A STRAIGHT TALK CALL</p>
           <h2>Meet the people who would be responsible for improving it.</h2>
-          <p>Bring one process that keeps slowing the company down. Kortex will help determine whether the answer is a standard product, a process change, an automation or a system built around your operation.</p>
+          <p>On a free 30-minute Straight Talk call, tell us the toughest challenge slowing the company down. We will tell you the one fix worth doing first, and whether the answer is a standard product, a process change, an automation or a system built around your operation.</p>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
-          <p className="abt-reassure">20 MINUTES <i>&middot;</i> ONE WORKFLOW <i>&middot;</i> PLAIN-ENGLISH NEXT STEP</p>
+          <p className="abt-reassure">30 MINUTES <i>&middot;</i> ONE CHALLENGE <i>&middot;</i> PLAIN-ENGLISH NEXT STEP</p>
         </div>
         <div className="abt-form-wrap" id="workflow-form">
           <WorkflowReviewForm />

@@ -32,7 +32,7 @@ const SITE = "https://kortexconsulting.com";
 export const metadata: Metadata = {
   title: "AI Consultant in Washington DC for Contractors | Kortex",
   description:
-    "Bethesda-based AI consulting for established contractors across Washington DC, Maryland and Northern Virginia. Start with a free 20-minute workflow review.",
+    "Bethesda-based AI consulting for established contractors across Washington DC, Maryland and Northern Virginia. Start with a free 30-minute Straight Talk call.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-consultant-washington-dc` },
 };
@@ -53,7 +53,7 @@ const FAQS: [string, string][] = [
    "No. Bring the business problem. Kortex will help determine whether the answer is AI, automation, integration, a custom system or a simpler process change."],
   ["Do you work with contractors handling public or government projects?",
    "Yes, but any security, data-handling or compliance requirements must be identified before a solution is proposed. They can affect where information is stored, which systems may connect and what can sensibly be automated."],
-  ["What should I bring to the Workflow Review?",
+  ["What should I bring to the Straight Talk call?",
    "Bring one process that is slow, repetitive, inconsistent or too dependent on a few people. It helps to know who touches it, where it breaks and what the problem delays or costs."],
   ["What if the problem does not need AI?",
    "Kortex will recommend the simpler answer when it is better. Automating an unclear process usually makes the confusion move faster."],
@@ -192,10 +192,10 @@ export default function AiConsultantWashingtonDcPage() {
           <h1>A local AI consultant who starts with the work&mdash;<em>not the technology.</em></h1>
           <p className="wdc-lede">Based in Bethesda, Kortex helps established contractors across DC, Maryland and Northern Virginia find one workflow where AI&mdash;or a simpler system&mdash;can remove real office work.</p>
           <div className="actions">
-            <a className="button" href="#review-form">Book my free workflow review <Arrow /></a>
+            <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
-          <p className="wdc-cta-note">A focused 20-minute conversation about one slow, repetitive or unreliable process. Meet online, in Bethesda or at your office when geography allows.</p>
+          <p className="wdc-cta-note">A free 30-minute Straight Talk call about your toughest challenge. Meet online, in Bethesda or at your office when geography allows.</p>
         </div>
         <div className="wdc-hero-visual" aria-hidden="true">
           {/* Bethesda base connected to the three regions. */}
@@ -223,7 +223,7 @@ export default function AiConsultantWashingtonDcPage() {
         <div className="wdc-local-copy">
           <h2>The fastest way to understand a workflow is often to see it happen.</h2>
           <p>A process can sound simple on a call. In practice, it may include a text thread, a spreadsheet, an undocumented approval and one experienced person who knows what to do when something is missing.</p>
-          <p>When the first review needs more than a video call, Kortex can sit with the people doing the work and follow the handoff. The goal is not an on-site meeting. It is a clearer process with less work being carried manually between people.</p>
+          <p>When the first conversation needs more than a video call, Kortex can sit with the people doing the work and follow the handoff. The goal is not an on-site meeting. It is a clearer process with less work being carried manually between people.</p>
         </div>
         {/* Typography-and-workflow fallback — no authentic observation
             photograph exists yet, and no fake employee or client is shown. */}
@@ -269,9 +269,9 @@ export default function AiConsultantWashingtonDcPage() {
     {/* ---- 4 Free Workflow Review: high-contrast centerpiece ---- */}
     <section className="wdc-review section-pad">
       <div className="wdc-review-panel">
-        <p className="section-index">ONE WORKFLOW. TWENTY MINUTES. AN HONEST NEXT STEP.</p>
+        <p className="section-index">ONE CHALLENGE. THIRTY MINUTES. AN HONEST NEXT STEP.</p>
         <h2>Find out whether the problem is worth solving.</h2>
-        <p className="wdc-review-lede">This is not a broad AI assessment. We focus on one real process inside the company.</p>
+        <p className="wdc-review-lede">This is not a broad AI assessment. We focus on your toughest challenge.</p>
         <div className="wdc-review-cols">
           <div>
             <h3>You bring</h3>
@@ -283,9 +283,9 @@ export default function AiConsultantWashingtonDcPage() {
           </div>
         </div>
         <p className="wdc-honest">If there is no meaningful opportunity&mdash;or AI is not the right answer&mdash;we will say so.</p>
-        <div className="actions"><a className="button" href="#review-form">Book my free workflow review <Arrow /></a></div>
-        <p className="wdc-reassure">20 MINUTES <i>&middot;</i> DIRECT WITH KORTEX <i>&middot;</i> NO OBLIGATION</p>
-        <p className="wdc-verify">{ph("[CONFIRM THAT THE REVIEW IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
+        <div className="actions"><a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a></div>
+        <p className="wdc-reassure">30 MINUTES <i>&middot;</i> DIRECT WITH KORTEX <i>&middot;</i> NO OBLIGATION</p>
+        <p className="wdc-verify">{ph("[CONFIRM THAT THE STRAIGHT TALK CALL IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
       </div>
     </section>
 
@@ -313,7 +313,7 @@ export default function AiConsultantWashingtonDcPage() {
           <h2>Meet in person when seeing the operation will improve the answer.</h2>
           <p>Kortex is based at 6604 Millwood Rd, Bethesda, MD 20817 and works across:</p>
           <ul className="wdc-regions">{regions.map((r) => <li key={r}><Check />{r}</li>)}</ul>
-          <p>Most build work can happen remotely. When geography allows, the early workflow review can happen with the people doing the work, inside the environment where the handoff actually breaks.</p>
+          <p>Most build work can happen remotely. When geography allows, the early conversation can happen with the people doing the work, inside the environment where the handoff actually breaks.</p>
           {/* NAP — must match the Google Business Profile character for
               character before launch. */}
           <div className="wdc-nap">
@@ -345,7 +345,7 @@ export default function AiConsultantWashingtonDcPage() {
     {/* ---- 7 FAQ ---- */}
     <section className="wdc-faq faq section-pad">
       <p className="section-index">FREQUENTLY ASKED QUESTIONS</p>
-      <h2>Straight answers before the review.</h2>
+      <h2>Straight answers before the call.</h2>
       <div className="faq-grid">
         {FAQS.map(([q, a], i) => (
           <details key={q} open={i === 0}>
@@ -365,7 +365,7 @@ export default function AiConsultantWashingtonDcPage() {
       </div>
       <div className="wdc-final-grid">
         <div className="wdc-final-promise">
-          <p>Twenty minutes. One real process. Kortex will help identify where the work is breaking, whether AI belongs and what the smallest useful next step could be.</p>
+          <p>A free 30-minute Straight Talk call. Tell us your toughest challenge and we will tell you the one fix worth doing first, and whether it needs AI, automation or neither.</p>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
         </div>
         <div className="wdc-form-wrap" id="review-form">

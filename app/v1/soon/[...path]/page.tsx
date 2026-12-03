@@ -33,7 +33,7 @@ export default async function SoonPage({ params }: { params: Promise<{ path: str
       </p>
       <div className="soon-actions">
         <Link className="button" href="/v1">Back to the home page <Arrow /></Link>
-        <Link className="button ghost" href="/v1/contact">Book a working session <Arrow /></Link>
+        <Link className="button ghost" href="/v1/contact">Book a Straight Talk call <Arrow /></Link>
       </div>
     </section>
   );
