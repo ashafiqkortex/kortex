@@ -104,6 +104,12 @@ const D: WorkData = {
   ],
   status:
     "Built and in use on a real legal matter. Names and data withheld. Being added now: AI on a model inside our own infrastructure, so documents never leave it, and an encrypted vault. Until that switch, the AI steps use a hosted model; the counts and results come only from the sealed copies.",
+  shots: [
+    { src: "/work/legal-case-vault/02_overview.png", alt: "Vault overview: deadlines, open items, cases and sealed evidence", caption: "Overview: every deadline, open item and case in one place, with the evidence sealed." },
+    { src: "/work/legal-case-vault/03_case_page.png", alt: "A case page with where it stands, strongest points, next moves and deadlines", caption: "One case: where it stands, the strongest points, what to ask counsel, what is missing." },
+    { src: "/work/legal-case-vault/04_ask_the_evidence.png", alt: "Ask the evidence: a question turned into filters, results from the sealed copies", caption: "Ask in plain language. The AI only sets the filters; every result comes from the sealed copies." },
+    { src: "/work/legal-case-vault/01_login.png", alt: "Passkey sign-in", caption: "Sign in with a passkey: face, fingerprint or security key. No passwords." },
+  ],
   buildable: [
     "AI that runs on a model inside your own infrastructure, so documents never leave it",
     "An encrypted vault, with keys you hold",

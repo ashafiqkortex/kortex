@@ -42,6 +42,8 @@ export type WorkData = {
   measured?: { n: string; d: string; src: string }[];
   buildable?: string[];
   related?: { href: string; label: string };
+  /** Real screenshots of the system, taken on synthetic data only. */
+  shots?: { src: string; alt: string; caption: string }[];
 };
 
 export function WorkPanel({ panel }: { panel: Panel }) {
@@ -176,6 +178,25 @@ export function WorkPage({ d }: { d: WorkData }) {
           </div>
         </div>
       </section>
+
+      {d.shots && (
+        <section className="sec">
+          <div className="wrap">
+            <p className="kx-eyebrow">The real screens, on synthetic data</p>
+            <h2>What the people using it see.</h2>
+            <p className="sub">Screenshots of the system itself, filled with a fictional firm and fictional cases. No real names, matters or figures.</p>
+            <div className="wk-shots">
+              {d.shots.map((x) => (
+                <figure key={x.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={x.src} alt={x.alt} loading="lazy" />
+                  <figcaption>{x.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {d.buildable && (
         <section className="sec">
