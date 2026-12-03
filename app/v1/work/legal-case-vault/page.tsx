@@ -6,7 +6,7 @@ import "../work.css";
 // Legal case vault (WORK_INVENTORY.md section 2; SITE_V3_PLAN.md "Facts that change what we may say").
 // True as built: passkey sign-in, invite-only entry, two languages, sealed read-only evidence,
 // case-by-case overview, counts and emails from the sealed copies only, access log.
-// NOT true today, so offered only as buildable: a local model ("data never leaves"; the AI steps
+// Owner decision 3 Dec 2026: being built (Rewterz/ksa_vault_v3_*). NOT true until switched on, so stated as "being added now": a local model ("data never leaves"; the AI steps
 // call a hosted model today) and encryption at rest (no code found). No client, country, domain,
 // party, language or jurisdiction detail. Sample data only; the live instance holds real dispute evidence.
 export const metadata: Metadata = {
@@ -103,7 +103,7 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
   ],
   status:
-    "Built and in use on a real legal matter. Names and data withheld. Today the AI steps use a hosted model; the counts and results come only from the sealed copies.",
+    "Built and in use on a real legal matter. Names and data withheld. Being added now: AI on a model inside our own infrastructure, so documents never leave it, and encryption of the stored evidence. Until that switch, the AI steps use a hosted model; the counts and results come only from the sealed copies.",
   buildable: [
     "AI that runs on a model inside your own infrastructure, so documents never leave it",
     "Encryption at rest for the evidence store, with keys you hold",
