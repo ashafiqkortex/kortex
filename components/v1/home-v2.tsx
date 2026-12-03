@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { HOME as V2, CtaBand } from "./home-v2-links";
+import { HeroAsk } from "./hero-ask";
+import { Journey } from "./journey";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
 //  - No absolutes ("every", "always", "never") about what our systems do.
@@ -9,20 +11,30 @@ import { HOME as V2, CtaBand } from "./home-v2-links";
 
 const PROBLEMS: [string, string, string][] = [
   ["Operations", "“Every job gets typed three times.”", V2.fitCheck],
+  ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", V2.fitCheck],
   ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", V2.fitCheck],
   ["Finance", "“We don’t trust our own receivables number.”", V2.fitCheck],
+  ["Finance", "“Month-end takes two weeks, and by then the numbers are old.”", V2.fitCheck],
   ["Sales", "“Our CRM doesn’t match reality.”", V2.fitCheck],
+  ["Legal", "“Nobody can find what we agreed to in that contract.”", V2.fitCheck],
+  ["Legal", "“Our evidence is spread across mailboxes and drives.”", V2.fitCheck],
+  ["Leadership", "“I get the numbers late, and I don’t trust them.”", V2.fitCheck],
+  ["Leadership", "“Projects slip, and we find out when it’s too late.”", V2.fitCheck],
   ["Leadership", "“When our ops manager leaves, the know-how walks out.”", V2.fitCheck],
+  ["Customer service", "“Customers ask the same five questions all day.”", V2.fitCheck],
+  ["People", "“New hires take months to learn where everything is.”", V2.fitCheck],
   ["Already tried AI", "“We bought AI. Nothing changed.”", "#daytwo"],
+  ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
 ];
 
-const LOOP = [
-  ["Decide", "software, AI or you"],
-  ["Build", "into tools you use"],
-  ["Guard", "rules and approvals"],
-  ["Trace", "answers show sources"],
-  ["Run", "watched, problems shown"],
-  ["Evolve", "monthly, as you grow"],
+// Measured on systems we built and run ourselves (sources checked 2 Dec 2026). Never client results.
+const PROOF: [string, string, string][] = [
+  ["19,547", "financial figures, each one linked to the document it came from", "Every number your controller signs can be traced."],
+  ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
+  ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
+  ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],
+  ["529,396", "passages of company documents searchable, each answer citing its source", "Built to grow from one team to the whole company."],
+  ["149 s", "to restore a whole server from backup, in a timed drill", "If something breaks, you’re back in minutes."],
 ];
 
 export default function KortexHomeV2() {
@@ -38,30 +50,17 @@ export default function KortexHomeV2() {
             <g fill="#F0A020"><circle cx="820" cy="40" r="3" /><circle cx="1010" cy="120" r="3" /><circle cx="900" cy="260" r="4" /><circle cx="1180" cy="330" r="3" /><circle cx="1240" cy="60" r="2.5" /></g>
           </svg>
           <div style={{ position: "relative" }}>
-            <h1>Most of your business doesn&rsquo;t need AI. <span>The part that does needs it built right.</span></h1>
-            <p className="lede">We decide what AI may do, what plain software must check, and what stays your call. Then we build it into the tools you already use.</p>
+            <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
+            <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams, with a view for each role. Answers show their source, risky steps wait for your approval, and the code and data are yours.</p>
             <div className="ctas">
-              <Link className="btn solid" href={V2.fitCheck}>Take the 2-minute AI Fit Check</Link>
+              <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
               <Link className="btn" href={V2.book}>Book a Straight Talk call</Link>
             </div>
-            <p className="note">Free. Six questions. Your result shows on screen, no email needed.</p>
+            <p className="note">Free. Pick your company size, answer seven questions. Your result shows on screen, no email needed.</p>
           </div>
           <figure style={{ margin: 0, position: "relative" }}>
-            <span className="tag">SAMPLE DATA · A SYSTEM WE BUILT</span>
-            <div className="app" role="img" aria-label="A supplier bill checked against the books: AI read the bill, software found a 730 dollar difference, a person decides">
-              <div className="apphd"><b>Supplier bill 1042 · Velvet Comet Supplies</b><span className="mono">checked 2 min ago</span></div>
-              <div className="steps">
-                <div><b style={{ color: "var(--teal)" }}>AI</b>Read the PDF bill</div>
-                <div><b>Software</b>Compared it to the books</div>
-                <div><b style={{ color: "var(--amber)" }}>You</b>Decide what to pay</div>
-              </div>
-              <div className="cmp">
-                <div className="box"><div className="mono">THE BOOKS SAY</div><div className="big">$4,850.00</div></div>
-                <div className="box"><div className="mono">THE BILL SAYS</div><div className="big">$4,120.00</div><span className="src">↗ bill-1042.pdf · line 6</span></div>
-              </div>
-              <div className="diff"><b>$730.00 apart.</b> Freight is on the books but not on the bill.</div>
-              <div className="act"><span>Ask the supplier</span><span className="ok">Pay $4,120.00</span></div>
-            </div>
+            <span className="tag">SAMPLE DATA · ONE PLATFORM, A VIEW PER ROLE</span>
+            <HeroAsk />
           </figure>
         </section>
       </div>
@@ -122,50 +121,45 @@ export default function KortexHomeV2() {
             <div>
               <p className="mono" style={{ margin: "0 0 10px" }}>THE QUESTIONS NOBODY ASKED</p>
               <div className="qs">
+                <p><b>Does it work on our real data?</b>The demo used clean examples. Your business doesn&rsquo;t.</p>
                 <p><b>What happens on day two?</b>When the data changes, or the person who built it moves on.</p>
                 <p><b>Where did that answer come from?</b>Without a source you can check, nobody trusts it.</p>
                 <p><b>What is it allowed to do?</b>Without rules, it does what it guesses you meant.</p>
                 <p><b>Who looks after it?</b>Someone has to watch it, fix it and improve it next month.</p>
+                <p><b>Is it worth what it costs?</b>Without a baseline, nobody can say what it saved.</p>
               </div>
             </div>
           </div>
-          <div className="loop">
-            <svg viewBox="0 0 1216 120" role="img" aria-label="Six steps: decide, build, guard, trace, run, then evolve, which loops back to decide">
-              <path d="M40 50 H1176" stroke="#33353A" strokeWidth="2" />
-              <path d="M1176 50 C1210 50 1210 108 1176 108 H40 C6 108 6 50 40 50" stroke="#F0A020" strokeWidth="1.5" fill="none" strokeDasharray="4 5" opacity=".6" />
-              {LOOP.map(([t, s], i) => {
-                const x = 40 + i * 227.2;
-                const last = i === LOOP.length - 1;
-                const anchor = i === 0 ? "start" : last ? "end" : "middle";
-                return (
-                  <g key={t} fontFamily="var(--font-geist-sans), system-ui, sans-serif">
-                    {last && <circle cx={x} cy={50} r={12} fill="#F0A020" opacity=".25" />}
-                    <circle cx={x} cy={50} r={7} fill={last ? "#F0A020" : "#E8E6E1"} />
-                    <text x={x} y={26} textAnchor="middle" fontSize="17" fontWeight="600" fill={last ? "#F0A020" : "#E8E6E1"}>{t}</text>
-                    <text x={x} y={82} textAnchor={anchor} fontSize="13" fill="#A8A7A3">{s}</text>
-                  </g>
-                );
-              })}
-            </svg>
+          <div className="jr-head">
+            <h3>How we make sure it solves the right problem, is worth what it costs, and keeps working.</h3>
+            <p className="sub">No promises you can&rsquo;t check. Each step ends with something you can see.</p>
           </div>
+          <Journey />
         </div>
       </section>
 
       <section className="sec" id="decide">
         <div className="wrap">
-          <p className="kx-eyebrow">How we decide</p>
-          <h2>Plain software where it works. AI where it earns its place. You where it matters.</h2>
+          <p className="kx-eyebrow">Not everything needs AI</p>
+          <h2>Automation where it works. AI where it earns its place. You where it matters.</h2>
           <div className="lanes">
-            <div className="lane"><div className="kk" style={{ color: "var(--ink2)" }}>Plain software</div><h3>Maths, rules, moving data</h3><p>Cheaper, faster, and it gives the same answer twice. Most of your work lands here.</p><ul><li>Job typed once, used everywhere</li><li>Fringe totals checked</li></ul></div>
-            <div className="lane"><div className="kk" style={{ color: "var(--teal)" }}>AI, built right</div><h3>Messy documents, questions</h3><p>Reading bills, explaining numbers, answering questions. Each answer shows its source.</p><ul><li>Reading supplier invoices</li><li>&ldquo;Where&rsquo;s my tech?&rdquo;</li></ul></div>
-            <div className="lane"><div className="kk" style={{ color: "var(--amber)" }}>Your sign-off</div><h3>Money out, promises</h3><p>Anything hard to undo. The system prepares it, and a person approves it.</p><ul><li>Paying a supplier</li><li>Quoting a customer</li></ul></div>
+            <div className="lane"><div className="kk" style={{ color: "var(--ink2)" }}>Automation</div><h3>Rules, maths, moving data</h3><p>Cheaper, faster, and it gives the same answer twice. Most of your work lands here.</p><ul><li>Each job typed once, used everywhere</li><li>Invoices raised the moment work is signed off</li></ul></div>
+            <div className="lane"><div className="kk" style={{ color: "var(--teal)" }}>AI + Automation</div><h3>Your whole business, connected</h3><p>Contracts, emails, bills, messages and systems, read and linked, so you see how each one moves revenue, progress, productivity and cost. Every answer shows its source.</p><div className="outc"><span>Revenue</span><span>Progress</span><span>Productivity</span><span>Cost</span></div><ul><li>&ldquo;What did we agree to in contract 2207?&rdquo;</li><li>&ldquo;Which late invoices are holding up cash?&rdquo;</li></ul></div>
+            <div className="lane"><div className="kk" style={{ color: "var(--amber)" }}>You stay in control</div><h3>Your rules, your approvals</h3><p>AI and automation prepare the work. Your rules decide who signs off on money, prices, contracts and anything hard to undo. Every step is logged.</p><ul><li>Supplier payment over your limit: owner approves</li><li>Quote below your margin floor: sales lead approves</li></ul></div>
           </div>
-          <div className="pg">
-            <div><div className="n">19,547</div><p>financial figures, each one linked to the document it came from</p></div>
-            <div><div className="n">$19.26</div><p>for 15,595 AI calls in a day. Cheap models for routine work.</p></div>
-            <div><div className="n">15, not 0</div><p>backups found after a safeguard caught a monitor&rsquo;s false &ldquo;nothing here&rdquo;</p></div>
+        </div>
+      </section>
+
+      <section className="sec" id="proof" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <p className="kx-eyebrow">Proof from systems we run ourselves</p>
+          <h2>Numbers we measured, not numbers we hope for.</h2>
+          <div className="pg pg6">
+            {PROOF.map(([n, what, why]) => (
+              <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p></div>
+            ))}
           </div>
-          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run ourselves, August to December 2026. Not client results.</p>
+          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run ourselves, May to November 2026. Not client results.</p>
         </div>
       </section>
 
@@ -183,7 +177,7 @@ export default function KortexHomeV2() {
           <p className="kx-eyebrow">Not ready for a project? Don&rsquo;t start one.</p>
           <h2>Two free ways to get a straight answer.</h2>
           <div className="offer">
-            <div className="o"><div className="p">Free · 2 minutes</div><h3>AI Fit Check</h3><p>Six questions. See which parts of your business need AI, which need plain software, and which to leave alone.</p><Link className="btn" href={V2.fitCheck}>Take the Fit Check</Link></div>
+            <div className="o"><div className="p">Free · 2 minutes</div><h3>AI + Automation Fit Check</h3><p>Pick your company size and answer seven questions. See which parts of your business need AI, which need automation, and which to leave alone.</p><Link className="btn" href={V2.fitCheck}>Take the Fit Check</Link></div>
             <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={V2.book}>Book a Straight Talk call</Link></div>
           </div>
           <p className="sub" style={{ marginTop: 24 }}><b style={{ color: "var(--ink)" }}>Then, if it&rsquo;s worth it:</b> we quote the build, hand you the system to own, and keep it running for you only if you want us to.</p>

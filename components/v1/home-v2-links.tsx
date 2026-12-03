@@ -13,11 +13,11 @@ export function CtaBand() {
     <section className="cta" id="cta">
       <div className="wrap">
         <div style={{ flex: "1 1 480px", minWidth: 0 }}>
-          <h2>Two minutes. Six questions.</h2>
-          <p>You&rsquo;ll know where AI fits in your business, and where it doesn&rsquo;t.</p>
+          <h2>Two minutes. Seven questions.</h2>
+          <p>You&rsquo;ll know where AI + Automation fits in your business, and where it doesn&rsquo;t.</p>
         </div>
         <div className="ctas">
-          <Link className="btn inv" href={HOME.fitCheck}>Take the AI Fit Check</Link>
+          <Link className="btn inv" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
           <Link className="btn" href={HOME.book}>Book a Straight Talk call</Link>
         </div>
       </div>

@@ -59,9 +59,9 @@ export function ContactForm() {
           <input name="phone" type="tel" autoComplete="tel" />
         </label>
       </div>
-      <label><span className="field-label">What&apos;s slowing the business down? <em aria-hidden="true">*</em></span>
+      <label><span className="field-label">What&apos;s your toughest business challenge? <em aria-hidden="true">*</em></span>
         <textarea name="message" rows={5} required
-          placeholder="A sentence is plenty. Where does work get stuck between the field and the invoice?" />
+          placeholder="A sentence is plenty. A number you can't trust, information buried in documents, a process that stalls, AI tools that don't add up." />
       </label>
 
       {/* Honeypot — hidden from people, tempting to bots. */}

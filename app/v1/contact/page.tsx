@@ -4,9 +4,9 @@ import { Arrow } from "@/components/v1/icons";
 import "./contact.css";
 
 export const metadata: Metadata = {
-  title: "Contact Kortex — Operational Systems for Commercial Contractors",
+  title: "Contact Kortex | Tell us your toughest business challenge",
   description:
-    "Call (301) 889-8546 or book a working session. We'll follow one real job from the field to the invoice and tell you honestly whether we can help.",
+    "Call (301) 889-8546 or book a free 30-minute Straight Talk call. Tell us your toughest business challenge and leave with the one fix worth doing first.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/contact" },
 };
@@ -29,9 +29,19 @@ const jsonLd = {
 };
 
 const WHAT_HAPPENS = [
-  ["We follow one job", "Pick a job that went badly, or one that went fine but took too long. We trace it from the first call to the money landing."],
-  ["We find where it stops", "Usually four or five places. Re-entry, waiting on an approval, information that never reached the office."],
-  ["You get the map either way", "A written picture of where the time goes, whether or not you work with us. If off-the-shelf is your answer, we'll say which one."],
+  ["Tell us what stings", "In your own words: a number you can't trust, a process that stalls, information nobody can find, a gap your software and consultants haven't closed."],
+  ["We find where it stops", "Usually a handful of places: information typed twice, buried in documents, or waiting on a person or an approval."],
+  ["You get the map either way", "The one fix worth doing first, and whether it needs AI, automation or neither, whether or not you work with us. If off-the-shelf is your answer, we'll say which one."],
+];
+
+// Challenges we have built systems for. Names and details withheld except Hot & Cold (permission on file).
+const CHALLENGES = [
+  ["Operations", "\u201cWe were running a multimillion dollar business on spreadsheets.\u201d Hot & Cold, union mechanical contractor"],
+  ["Finance", "Every figure in the books needed a source document anyone could open and check."],
+  ["Sales", "The forecast said one thing. The buyers' own emails said another."],
+  ["Legal", "Evidence for a dispute sat across mailboxes and drives, in two languages, with deadlines approaching."],
+  ["Leadership", "Projects kept slipping, and the warning signs were in the history all along."],
+  ["Already tried AI", "Answers nobody could check, and no rules on what the AI was allowed to do."],
 ];
 
 export default function V1ContactPage() {
@@ -41,12 +51,12 @@ export default function V1ContactPage() {
 
       <section className="contact-hero">
         <div className="grid-overlay" />
-        <p className="eyebrow"><span /> START WITH ONE REAL JOB</p>
-        <h1>Show us how one job moves through your company.</h1>
+        <p className="eyebrow"><span /> START WITH YOUR TOUGHEST CHALLENGE</p>
+        <h1>Tell us about your toughest business challenge.</h1>
         <p className="contact-lede">
-          One working session. We follow a real job from the field to the invoice, show you where
-          it stops, and tell you plainly whether this is something you should build or buy off the
-          shelf.
+          A free 30-minute Straight Talk call with the person who would build it. Tell us what slows
+          the business down, and leave with the one fix worth doing first, whether or not you hire
+          us.
         </p>
         <div className="contact-direct">
           <a className="contact-phone" href="tel:+13018898546">(301) 889-8546</a>
@@ -57,7 +67,7 @@ export default function V1ContactPage() {
       <section className="contact-body section-pad">
         <div className="contact-grid">
           <div className="contact-aside">
-            <p className="section-index">WHAT THE SESSION IS</p>
+            <p className="section-index">WHAT THE CALL IS</p>
             <div className="steps">
               {WHAT_HAPPENS.map(([title, copy], i) => (
                 <div className="s" key={title}>
@@ -68,12 +78,21 @@ export default function V1ContactPage() {
             </div>
 
             <div className="contact-card">
-              <strong>NO DECK, NO DEMO</strong>
+              <strong>CHALLENGES WE HAVE BUILT SYSTEMS FOR</strong>
+              <ul className="contact-challenges">
+                {CHALLENGES.map(([fn, text]) => (
+                  <li key={fn}><span>{fn}</span>{text}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="contact-card">
+              <strong>SEE HOW WE WORK FIRST</strong>
               <p>
-                We don&apos;t present. We ask about how you price, dispatch and bill, and we
-                write down what you say. Bring your office manager if you can — she knows where
-                the time actually goes.
+                A short walk through how we work for a small business, a mid-market company and an
+                enterprise: what we look at, what we build, and the proof you get at each step.
               </p>
+              <a className="button ghost" href="/v1/how-we-work">See how we work <Arrow /></a>
             </div>
 
             <div className="contact-details">
