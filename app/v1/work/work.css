@@ -78,3 +78,5 @@
 .kx2 .wk-shots img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:top}
 .kx2 .wk-shots figcaption{padding:12px 16px;font-size:14px;color:var(--ink2)}
 @media(max-width:760px){.kx2 .wk-shots{grid-template-columns:1fr}}
+.kx2 .wk-shots-one{grid-template-columns:1fr;margin-top:0}
+.kx2 .wk-shots-one img{max-height:none}

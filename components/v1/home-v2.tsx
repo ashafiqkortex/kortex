@@ -72,11 +72,10 @@ export default function KortexHomeV2() {
       <section className="client sec" id="work">
         <div className="wrap cgrid">
           <figure className="photo" style={{ margin: 0, minHeight: 600 }}>
-            <div className="ph">[REAL PHOTO · Hot &amp; Cold technician in a mechanical room,<br />finishing a ticket on their phone]</div>
             <div className="phone" role="img" aria-label="Job ticket screen from the app we built for Hot and Cold">
               <div className="grab" />
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15 }}>Ticket 24-018</b><span className="pill">● Saved on phone</span></div>
-              <div style={{ fontSize: 12, color: "var(--paper-ink2)" }}>No signal. Sends when you&rsquo;re back in range.</div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15 }}>Ticket 24-018</b><span className="pill">● Signed 2:14 pm</span></div>
+              <div style={{ fontSize: 12, color: "var(--paper-ink2)" }}>Work performed: spoken in Spanish, written in English.</div>
               <div className="prow"><span>Pipefitter, journeyman</span><span>6.5 h</span></div>
               <div className="prow"><span>Overtime</span><span>1.0 h</span></div>
               <div className="prow"><span>Wage class</span><span>Set at entry</span></div>
@@ -90,7 +89,7 @@ export default function KortexHomeV2() {
             <dl className="facts">
               <div><dt>Payroll</dt><dd>Union wage class applied as hours go in, not fixed at payroll time.</dd></div>
               <div><dt>Books</dt><dd>Fringe benefits reconciled to QuickBooks every month.</dd></div>
-              <div><dt>Field</dt><dd>Tickets work offline and sync when the phone finds signal.</dd></div>
+              <div><dt>Field</dt><dd>Technicians speak the description in their own language; the ticket is written in English.</dd></div>
               <div><dt>Next</dt><dd>Fleet and fuel tracking: built, rolling out now.</dd></div>
             </dl>
             <blockquote className="q">&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;<span className="qby">COO, Hot &amp; Cold Corporation</span></blockquote>
@@ -169,14 +168,6 @@ export default function KortexHomeV2() {
         </div>
       </section>
 
-      <section style={{ paddingBottom: 96 }}>
-        <div className="wrap field">
-          <figure className="photo" style={{ margin: 0, aspectRatio: "4 / 3" }}><div className="ph">[REAL PHOTO · the office:<br />dispatcher with job board]</div></figure>
-          <figure className="photo" style={{ margin: 0, aspectRatio: "4 / 3" }}><div className="ph">[REAL PHOTO · a service truck<br />on a job site]</div></figure>
-          <figure className="photo" style={{ margin: 0, aspectRatio: "4 / 3" }}><div className="ph">[REAL PHOTO · walking a job<br />with the owner]</div></figure>
-        </div>
-        <p className="wrap mono" style={{ paddingTop: 14, margin: "0 auto" }}>Every system starts with a walk through the real work: the truck, the office, the month-end close.</p>
-      </section>
 
       <section className="dark2 sec" id="start">
         <div className="wrap">

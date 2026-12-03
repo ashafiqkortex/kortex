@@ -108,6 +108,12 @@ const D: WorkData = {
     "One lead followed from website enquiry to quote, delivery, invoice and payment, so no hand-off loses it",
     "Outreach sent from inside the system with a real send receipt and consent records",
   ],
+  shotsNote: "Screenshots of our own software, filled with a fictional company and fictional deals. No real names or figures.",
+  shots: [
+    { src: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view: forecast verdict comparing the CRM forecast with what customer behaviour backs", caption: "The pipeline in one verdict: what the CRM says, what the buyers' own behaviour backs, and the gap between them." },
+    { src: "/work/deal-truth/02_suggestions_to_confirm.png", alt: "Deal ledger suggestions with accept, edit and reject", caption: "Suggested record changes, each with the evidence behind it. Nothing lands until a person accepts it." },
+    { src: "/work/deal-truth/03_next_move.png", alt: "A deal's next move: ask the buyer about the budget review", caption: "One deal's next move, taken from what the buyer last said, with a follow-up email one click away." },
+  ],
 };
 
 export default function DealTruthWork() {

@@ -118,6 +118,11 @@ const D: WorkData = {
     "Try a new approval policy on past requests before you switch it on",
     "A full path back for every rejection, so a refused request is fixed and re-raised, not lost",
   ],
+  shotsNote: "Screenshots of our own software, filled with a fictional company and a fictional supplier. No real names or figures.",
+  shots: [
+    { src: "/work/finance-approvals/02_approval_packet.png", alt: "Approval packet: a bill that differs from its document, with the evidence attached", caption: "The approver sees the bill, its document and the difference before deciding. Their own approval limit still applies." },
+    { src: "/work/finance-approvals/01_needs_a_human.png", alt: "Needs a human: findings to confirm or dismiss", caption: "What needs a person, in order: a bill that disagrees with its document, an invoice missing from the books." },
+  ],
 };
 
 export default function FinanceApprovalsWork() {

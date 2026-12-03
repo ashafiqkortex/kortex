@@ -103,6 +103,10 @@ const D: WorkData = {
     "A workspace for a partner or customer with their own assistant, limited to what you share",
     "A weekly “what changed” summary for each decision space",
   ],
+  shotsNote: "Screenshots of our own software, filled with a fictional company and fictional people. No real names or figures.",
+  shots: [
+    { src: "/work/team-rooms/01_team_space.png", alt: "A team space for one renewal: conversation, members with their access level, and the sources in the space", caption: "Sales, delivery and leadership in one space for one renewal. Each person sees only what their own access allows." },
+  ],
 };
 
 export default function TeamRoomsWork() {

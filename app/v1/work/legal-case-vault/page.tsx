@@ -104,6 +104,7 @@ const D: WorkData = {
   ],
   status:
     "Built and in use on a real legal matter. Names and data withheld. The next version is built and tested on sample data: the AI runs on a model inside our own infrastructure, so documents never leave it, and every file and index is encrypted. Switching the live vault over is next; until then its AI steps use a hosted model. Counts and results always come only from the sealed copies.",
+  shotsNote: "Screenshots of the system itself, filled with a fictional firm and fictional cases. No real names, matters or figures.",
   shots: [
     { src: "/work/legal-case-vault/02_overview.png", alt: "Vault overview: deadlines, open items, cases and sealed evidence", caption: "Overview: every deadline, open item and case in one place, with the evidence sealed." },
     { src: "/work/legal-case-vault/03_case_page.png", alt: "A case page with where it stands, strongest points, next moves and deadlines", caption: "One case: where it stands, the strongest points, what to ask counsel, what is missing." },

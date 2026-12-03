@@ -44,6 +44,8 @@ export type WorkData = {
   related?: { href: string; label: string };
   /** Real screenshots of the system, taken on synthetic data only. */
   shots?: { src: string; alt: string; caption: string }[];
+  /** One line under the screenshot gallery heading, saying what the sample data is. */
+  shotsNote?: string;
 };
 
 export function WorkPanel({ panel }: { panel: Panel }) {
@@ -135,8 +137,26 @@ export function WorkPage({ d }: { d: WorkData }) {
             </ol>
           </div>
           <div className="wk-side">
-            <WorkPanel panel={d.panel} />
-            <p className="note">Coded from sample data for a fictional company. No real records, names or figures.</p>
+            {d.shots ? (
+              <>
+                <div className="wk-shots wk-shots-one">
+                  <figure>
+                    <div className="wk-shot-bar" aria-hidden="true"><i /><i /><i /><span>Real screen · sample data</span></div>
+                    <a href={d.shots[0].src} target="_blank" rel="noopener">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={d.shots[0].src} alt={d.shots[0].alt} />
+                    </a>
+                    <figcaption>{d.shots[0].caption}</figcaption>
+                  </figure>
+                </div>
+                <p className="note">A screenshot of the real system, filled with a fictional company. More screens below.</p>
+              </>
+            ) : (
+              <>
+                <WorkPanel panel={d.panel} />
+                <p className="note">Coded from sample data for a fictional company. No real records, names or figures.</p>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -184,7 +204,7 @@ export function WorkPage({ d }: { d: WorkData }) {
           <div className="wrap">
             <p className="kx-eyebrow">The real screens, on synthetic data</p>
             <h2>What the people using it see.</h2>
-            <p className="sub">Screenshots of the system itself, filled with a fictional firm and fictional cases. No real names, matters or figures.</p>
+            <p className="sub">{d.shotsNote ?? "Screenshots of the system itself, filled with a fictional company. No real names, records or figures."}</p>
             <div className="wk-shots">
               {d.shots.map((x) => (
                 <figure key={x.src}>

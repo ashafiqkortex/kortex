@@ -110,6 +110,11 @@ const D: WorkData = {
     "It loses that step on failure: a serious error, a customer coming back on the same issue, or a change to the model or its instructions moves it back down",
     "Some actions stay with a person for good: spending, deleting, permissions, credentials, anything irreversible, sending messages, publishing and live systems",
   ],
+  shotsNote: "Screenshots of our own software, filled with a fictional company. These are the customer-side parts that are built and tested.",
+  shots: [
+    { src: "/work/support-loop/01_permission_ask.png", alt: "Asking the customer once for permission to work their ticket unattended, during hours they choose", caption: "Asked once: may support work this ticket without you, and during which hours?" },
+    { src: "/work/support-loop/02_support_was_here.png", alt: "A notice telling the user support viewed the app as them, when and why", caption: "Afterwards the user is told who looked, when, and why." },
+  ],
 };
 
 export default function SupportLoopWork() {
