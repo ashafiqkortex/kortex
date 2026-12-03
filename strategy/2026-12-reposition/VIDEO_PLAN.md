@@ -66,3 +66,4 @@ to an outside party.
   b-roll via pay-per-use (a few seconds per video); revisit our own GPU only if monthly generation spend exceeds the cost of
   a modern 24 GB+ card.
 - 3 Dec: Asim did not know he had ElevenLabs; the Creator plan comes only from CLAUDE.md section 10 (May 2026), UNCONFIRMED. Same for CapCut/HeyGen/Canva. Confirm each account before relying on it.
+- 3 Dec: ElevenLabs CONFIRMED = Free plan (10,000 credits/month; no commercial licence or voice cloning listed). Pricing page 3 Dec: Starter $6/mo (commercial, instant clone), Creator $22/mo (121k credits, commercial, professional clone), Pro $99. Recommended Creator; awaiting his money yes.
