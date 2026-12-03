@@ -101,7 +101,7 @@ export default function KortexHomeV2() {
           <p className="kx-eyebrow">Start with the problem, not the technology</p>
           <h2>Which one sounds like you?</h2>
           <p className="sub">Pick the one that stings. We&rsquo;ll show you what it costs and what fixing it looks like.</p>
-          <div className="plist">
+          <div className="plist grid">
             {PROBLEMS.map(([d, s, href]) => (
               <Link className="prob" href={href} key={s}><span className="d">{d}</span><span className="s">{s}</span><span className="g">This is us →</span></Link>
             ))}

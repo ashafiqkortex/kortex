@@ -286,3 +286,16 @@
 .kx2 .hw-video{margin:0;min-height:360px;border:1px dashed var(--line);border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
 .kx2 .hw-video .ph{font-family:var(--mono);font-size:13px;color:var(--ink2);line-height:1.7;max-width:36ch}
 @media(max-width:860px){.kx2 .hw-body{grid-template-columns:1fr}.kx2 .hw-video{min-height:220px}}
+
+/* 2 Dec 2026 review fixes: shorter hero lines; problems as a card grid instead of 15 long rows */
+.kxv1 .kx-hero{grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:48px}
+.kxv1 .kx-hero h1{font-size:clamp(38px,4vw,58px);line-height:1.04}
+.kx2 .plist.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;border-top:0}
+.kx2 .plist.grid .prob{flex-direction:column;align-items:flex-start;gap:10px;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .2s,transform .2s}
+.kx2 .plist.grid .prob .d{flex:none}
+.kx2 .plist.grid .prob .s{flex:1 1 auto;font-size:clamp(19px,1.6vw,22px)}
+.kx2 .plist.grid .prob .g{margin-top:auto}
+.kx2 .plist.grid .prob:hover{border-color:var(--teal);transform:translateY(-2px)}
+.kx2 .fc2{max-width:1000px}
+.kx2 .fc2-sizes button svg{width:160px!important;height:96px!important;max-width:100%;flex:none}
+.kx2 .fc2-sizes button{padding:26px 24px 24px}
