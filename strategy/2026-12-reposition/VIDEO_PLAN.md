@@ -60,3 +60,8 @@ to an outside party.
 - Seedance: strong multi-reference control, but official API access outside China and its commercial terms are
   unclear (resellers only, conflicting prices). Not used until terms are confirmed from ByteDance/BytePlus.
 - Next: a bake-off of 3 brand shots across Wan (self-hosted needs a 24-48 GB GPU), Veo, Kling, judged side by side.
+- GPU check 3 Dec: Asim's Tesla M10 (2016, Maxwell) is four separate 8 GB GPUs on one board, made for virtual desktops,
+  not one 32 GB GPU; no fast half-precision. PyTorch's current CUDA builds dropped Maxwell; the last legacy wheels end at
+  PyTorch 2.14. Self-hosted video models (Wan needs 24-48 GB on ONE GPU) will not run usefully. Decision: generative
+  b-roll via pay-per-use (a few seconds per video); revisit our own GPU only if monthly generation spend exceeds the cost of
+  a modern 24 GB+ card.
