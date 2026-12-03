@@ -119,7 +119,7 @@ export default function AboutPage() {
       <div className="abt-hero-grid">
         <div className="abt-hero-copy">
           <p className="eyebrow"><span /> ABOUT KORTEX</p>
-          <h1>Know who is responsible before you trust them with your operation.</h1>
+          <h1>The person who advises you is the person who builds it.</h1>
           <p className="abt-lede">An AI + Automation platform touches how your work is quoted, documented, approved and billed. Kortex is a Bethesda-based firm that builds these platforms around a company&rsquo;s own documents, systems and teams. You own the code and the data, and you should know who built them.</p>
           <div className="actions">
             <a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a>
