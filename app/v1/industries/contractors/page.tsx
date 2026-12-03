@@ -91,8 +91,8 @@ const DATA: IndustryPageProps = {
     ["/v1/construction-contractors", "Construction contractors"],
     ["/v1/builders-and-general-contractors", "Builders and general contractors"],
     ["/v1/certified-payroll", "Certified payroll"],
-    ["/v1/servicetitan-alternative", "Compared with ServiceTitan"],
-    ["/v1/procore-alternative", "Compared with Procore"],
+    ["/v1/custom-field-service-software", "Field-service software built for you"],
+    ["/v1/custom-construction-software", "Construction software built for you"],
   ],
 };
 

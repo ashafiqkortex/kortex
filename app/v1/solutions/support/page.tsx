@@ -75,7 +75,7 @@ const DATA: SolutionAreaProps = {
   parts: [
     ["/v1/ai-customer-service", "AI customer service", "How the reply and routing parts are built."],
     ["/v1/ai-receptionist", "Answering and booking calls", "So callers reach a person or a booking."],
-    ["/v1/best-answering-service", "Answering services compared", "Live, AI and hybrid, side by side."],
+    ["/v1/best-answering-service", "Choosing an answering service", "Live, AI and hybrid, side by side."],
     ["/v1/ai-employee", "What AI can safely handle", "And what should stay with a person."],
   ],
   industries: [

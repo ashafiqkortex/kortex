@@ -193,7 +193,7 @@ export default function AfterHoursPage() {
             ))}
           </div>
           <p className="mt-6 text-[13px] text-[var(--muted)]">
-            Industry figures compiled from Invoca, Housecall Pro, and Contractor in Charge
+            Industry figures compiled from Invoca, published field-service software research, and Contractor in Charge
             call-handling research, 2026.
           </p>
           <p className="mt-8 max-w-2xl text-[16px] leading-[1.7] text-[var(--foreground-dim)]">

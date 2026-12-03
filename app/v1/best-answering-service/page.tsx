@@ -12,15 +12,12 @@ import "./answering.css";
 //    and the AI + Automation Fit Check (/v1/fit-check). The old "Missed-Call
 //    Review" offer name is retired. Kortex's receptionist is one part of a
 //    custom AI + Automation platform the client owns; per-project fee.
-//  - Openly disclosed comparison: Kortex competes with the providers on this
-//    page, and the disclosure stays prominent in the hero.
+//  - Owner rule (3 Dec 2026): never name a competitor or quote a named
+//    provider's prices. Options are described by kind of service only.
+//    The disclosure that Kortex builds AI receptionists stays in the hero.
 //  - Live, AI and hybrid coverage get equal visual weight — no green-check /
 //    red-cross ranking, no "#1" badge on Kortex, no star ratings without a
 //    documented scoring method.
-//  - Provider pricing is sourced and dated (checked August 2026 against
-//    provider-owned pricing pages). Never publish a precise AnswerConnect plan
-//    price without a fresh direct source — their public pages did not expose a
-//    consistent plan table.
 //  - No provider logos, no imitation of their sites, no stock or generated
 //    people. Visuals are HTML/CSS only.
 //  - The proof section is NOT rendered until a real,
@@ -32,9 +29,9 @@ import "./answering.css";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "Best Answering Service in 2026 | Live, AI and Hybrid Compared | Kortex",
+  title: "Best Answering Service in 2026 | Live, AI or Hybrid: How to Choose | Kortex",
   description:
-    "Compare live, AI and hybrid answering services for contractors and other service businesses. See provider pricing, strengths, tradeoffs and whether each service books the job or only takes a message.",
+    "How to choose between live, AI and hybrid answering services for contractors and other service businesses: how each is priced, strengths, tradeoffs and whether it books the job or only takes a message.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/best-answering-service` },
 };
@@ -97,44 +94,44 @@ const COVERAGE: { tag: string; t: string; best: string; strength: string; tradeo
   },
 ];
 
-/* Four provider cards — same structure and visual weight for all four.
-   PATLive and Ruby prices come from their own pricing pages, checked
-   August 2026 (sources in the copy doc). AnswerConnect gets no dollar figure:
-   their public pages did not expose a consistent plan table. */
+/* Four option cards — same structure and visual weight for all four.
+   Owner rule (3 Dec 2026): no provider is named and no provider's prices are
+   quoted. The cards describe kinds of service, so the reader can place any
+   quote they hold. */
 const PROVIDERS: { name: string; type: string; fit: string; priceLabel: string; pricing: React.ReactNode; question: string; tag: string }[] = [
   {
-    name: "AnswerConnect",
+    name: "Plan-based live service",
     type: "Live-human answering service",
     fit: "You want established 24/7 live coverage, appointment scheduling and lead qualification across a wide range of calls.",
-    priceLabel: "PRICING",
-    pricing: "AnswerConnect uses monthly plans based on included minutes. Confirm current plan, rounding, after-call-work and overage terms directly before buying.",
+    priceLabel: "HOW IT IS USUALLY PRICED",
+    pricing: "Monthly plans based on included minutes. Confirm the current plan, rounding, after-call-work and overage terms directly before buying.",
     question: "Does appointment scheduling create a confirmed booking inside the calendar you use, or a preferred time your team must confirm?",
     tag: "REQUEST CURRENT QUOTE",
   },
   {
-    name: "PATLive",
-    type: "Live, US-based receptionist service",
+    name: "Pay-as-you-go live service",
+    type: "Live receptionist service, low commitment",
     fit: "You want human coverage with a low-commitment entry option or variable call volume.",
-    priceLabel: "PUBLISHED PRICING CHECKED AUGUST 2026",
-    pricing: "Pay-as-you-go is listed at $75 per month plus $2.60 per minute. Published plans begin at $250 per month for 75 minutes, with larger minute packages available. Taxes and fees are additional.",
+    priceLabel: "HOW IT IS USUALLY PRICED",
+    pricing: "A small monthly fee plus a per-minute rate, with minute packages for steadier volume. Taxes and fees are often additional.",
     question: "At your actual call length, how quickly will the included minutes be used and what happens during a volume spike?",
-    tag: "VERIFIED AUGUST 2026",
+    tag: "REQUEST CURRENT QUOTE",
   },
   {
-    name: "Ruby",
-    type: "Premium live-human receptionist service",
+    name: "Premium live receptionist",
+    type: "Live-human receptionist service",
     fit: "The warmth and quality of the first conversation matter more than the lowest cost per minute.",
-    priceLabel: "PUBLISHED PRICING CHECKED AUGUST 2026",
-    pricing: "Ruby lists $250 per month for 50 minutes, $395 for 100, $720 for 200 and $1,725 for 500.",
+    priceLabel: "HOW IT IS USUALLY PRICED",
+    pricing: "A higher cost per minute, often with a smaller minute allowance on entry plans. You pay for the quality of each conversation.",
     question: "Is the premium interaction quality valuable enough for the type and value of calls your company receives?",
-    tag: "VERIFIED AUGUST 2026",
+    tag: "REQUEST CURRENT QUOTE",
   },
   {
     name: "Kortex",
     type: "Custom AI receptionist, part of a platform you own",
     fit: "Call volume, long coverage hours or repeated qualification and booking steps make a defined automated workflow valuable.",
     priceLabel: "PRICING",
-    pricing: "A per-project fee to build it, quoted after design, with the expected monthly running cost shown. No retainer and no per-seat pricing. Phone-line and AI running costs are shown in the proposal before you commit.",
+    pricing: "A per-project fee to build it, quoted after design, with the expected monthly running cost shown. No retainer and no per-seat pricing. It is built around the calls that matter to you, not a bundle of features you pay for and never use, so the running cost stays tied to the calls it actually handles.",
     question: "Which calls can safely follow approved rules, and what must always transfer to a person?",
     tag: "REQUEST CURRENT QUOTE",
   },
@@ -223,7 +220,7 @@ export default function BestAnsweringServicePage() {
         <div className="grid-overlay" />
         <div className="bas-hero-grid">
           <div>
-            <p className="eyebrow"><span /> ANSWERING SERVICES &mdash; COMPARED</p>
+            <p className="eyebrow"><span /> ANSWERING SERVICES &mdash; HOW TO CHOOSE</p>
             <h1>The best answering service does not just pick up. It completes the <em>next step</em>.</h1>
             <p className="bas-lede">
               Some services take a message. Others qualify the caller, book the job or transfer an
@@ -244,10 +241,9 @@ export default function BestAnsweringServicePage() {
             <div className="bas-disclosure">
               <span>DISCLOSURE</span>
               <p>
-                Kortex builds custom AI + Automation platforms, including AI receptionists, so we
-                compete with providers discussed on this page. Where a live-human service is the better answer, we say so. Provider
-                information was checked against published sources in August 2026 and should be
-                verified before purchase.
+                Kortex builds custom AI + Automation platforms, including AI receptionists. Where a
+                live-human service is the better answer, we say so. Pricing models described here
+                are typical, not quotes; verify current terms with any provider before purchase.
               </p>
             </div>
           </div>
@@ -360,11 +356,10 @@ export default function BestAnsweringServicePage() {
           ))}
         </div>
         <div className="bas-accuracy">
-          <span>ACCURACY AND AFFILIATION NOTE</span>
+          <span>ACCURACY NOTE</span>
           <p>
-            Provider products, prices and terms change. Verify current information directly.
-            Kortex is not affiliated with, endorsed by or sponsored by AnswerConnect, PATLive or
-            Ruby. All trademarks belong to their respective owners.
+            These are kinds of service, not named providers. Products, prices and terms change;
+            verify current information directly with any provider you are considering.
           </p>
         </div>
       </section>

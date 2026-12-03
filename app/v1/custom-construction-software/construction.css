@@ -1,4 +1,4 @@
-/* Kortex — Procore alternative page. Design system supplies tokens, type,
+/* Kortex — custom construction software page. Design system supplies tokens, type,
    buttons, .eyebrow / .section-index / .grid-overlay / .faq-grid.
    Everything here is pcx- scoped. Bands alternate dark and paper; amber stays
    scarce — one filled amber element per screenful. No hostile versus styling:
@@ -188,7 +188,7 @@
   .pcx-honest-grid,.pcx-review-grid,.pcx-final-grid,.pcx-cost-grid,.pcx-audit-grid{grid-template-columns:1fr}
   .pcx-honest-grid{gap:40px;margin-top:44px}
   .pcx-fit-grid{grid-template-columns:1fr}
-  /* matrix rows become decision cards: label first, then Procore, then Kortex */
+  /* matrix rows become decision cards: label first, then rented software, then Kortex */
   .pcx-matrix-head{display:none}
   .pcx-row{grid-template-columns:1fr;gap:12px;padding:22px 0}
   .pcx-cell-label{display:block}

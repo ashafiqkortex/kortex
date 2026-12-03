@@ -38,6 +38,10 @@ No other offer names ("working session", "workflow review", "audit", "Software F
 ## 5. Proof we may use, and how
 - **Hot & Cold** (union mechanical contractor, real client, quotes permitted): ran the office on spreadsheets, now
   each job is typed once. 5–6 hrs/week was the BEFORE burden, not a claimed saving. Case study: /v1/case-studies/hot-and-cold
+  QuickBooks (read from the app's own guide, 3 Dec): reads customers and jobs; writes NOTHING, at the client's request;
+  invoices are raised in QuickBooks from the reviewed ticket. DECIDED by Asim 3 Dec 2026: two-way sync is in
+  development with launch upcoming, so "two-way" / "in both directions" may be claimed.
+  What the app does today vs designed: research-2026-12-03/FIELD_OPS_APP_FINDINGS.md
 - **Own-system numbers** (always with "Measured on systems we built and run ourselves, May to November 2026. Not
   client results."): 19,547; 11,360 emails in 57 min for $10.22; $19.26 for 15,595 calls; 1,297 slips, half with an
   early warning; 529,396 passages; 149 s restore.

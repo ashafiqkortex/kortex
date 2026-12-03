@@ -40,20 +40,19 @@ export function FitReviewForm() {
     setError("");
     const d = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     const message = [
-      "STRAIGHT TALK CALL REQUEST — /servicetitan-alternative",
+      "STRAIGHT TALK CALL REQUEST — /custom-construction-software",
       "",
-      `Website:            ${d.site || "—"}`,
-      `Contractor type:    ${d.contractorType || "—"}`,
-      `Using ServiceTitan: ${d.usingSt || "—"}`,
+      `Website:         ${d.site || "—"}`,
+      `Contractor type: ${d.contractorType || "—"}`,
+      `On a project platform: ${d.usingPlatform || "—"}`,
       "",
       `Workflow to improve:`,
       d.workflow || "—",
       "",
-      `What stays manual today:`,
+      `What still happens manually:`,
       d.manual || "—",
       "",
-      `Technicians / field users: ${d.techCount || "—"}`,
-      `Current software:          ${d.software || "—"}`,
+      `Current systems: ${d.systems || "—"}`,
     ].join("\n");
     try {
       const res = await fetch("/api/contact", {
@@ -93,7 +92,7 @@ export function FitReviewForm() {
 
   return (
     <form className="v1-form" onSubmit={submit} noValidate>
-      <p className="st-step">STEP {step} OF 2 — {step === 1 ? "YOUR CURRENT DECISION" : "SCALE AND CONTACT"}</p>
+      <p className="pcx-step">STEP {step} OF 2 — {step === 1 ? "THE DECISION" : "SYSTEMS AND CONTACT"}</p>
       <p className="form-index">WHICH WORKFLOW ARE YOU TRYING TO IMPROVE?</p>
 
       <div data-step="1" style={step === 1 ? undefined : { display: "none" }}>
@@ -106,23 +105,23 @@ export function FitReviewForm() {
           </label>
         </div>
         <label><span className="field-label">Type of contractor <em aria-hidden="true">*</em></span>
-          <input name="contractorType" required placeholder="Mechanical, electrical, plumbing, GC, other trade…" />
+          <input name="contractorType" required placeholder="Builder, general contractor, specialty contractor…" />
         </label>
         <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="field-label" style={{ padding: 0 }}>Are you currently using ServiceTitan?</legend>
-          <div className="st-radio-row">
-            <label><input type="radio" name="usingSt" value="Yes" required /> YES</label>
-            <label><input type="radio" name="usingSt" value="No" /> NO</label>
-            <label><input type="radio" name="usingSt" value="Evaluating it" /> EVALUATING IT</label>
+          <legend className="field-label" style={{ padding: 0 }}>Do you use a subscription construction-management platform today?</legend>
+          <div className="pcx-radio-row">
+            <label><input type="radio" name="usingPlatform" value="Yes" required /> YES</label>
+            <label><input type="radio" name="usingPlatform" value="No" /> NO</label>
+            <label><input type="radio" name="usingPlatform" value="Evaluating one" /> EVALUATING ONE</label>
           </div>
         </fieldset>
         <label><span className="field-label">Which workflow are you trying to improve? <em aria-hidden="true">*</em></span>
           <textarea name="workflow" rows={3} required
-            placeholder="Service-to-invoice, dispatch, certified payroll, project approvals, change work…" />
+            placeholder="Subcontractor readiness, an approval path, a project-to-accounting handoff…" />
         </label>
-        <label><span className="field-label">What does the current process force your team to do manually?</span>
+        <label><span className="field-label">What still happens manually?</span>
           <textarea name="manual" rows={3}
-            placeholder="Retyping, chasing approvals, reconciling spreadsheets…" />
+            placeholder="Re-keyed information, email approvals, spreadsheet checks…" />
         </label>
         <button className="button" type="button" onClick={next}>
           Continue <Arrow />
@@ -130,14 +129,9 @@ export function FitReviewForm() {
       </div>
 
       <div data-step="2" style={step === 2 ? undefined : { display: "none" }}>
-        <div className="form-row">
-          <label><span className="field-label">Technicians or field users (optional)</span>
-            <input name="techCount" inputMode="numeric" />
-          </label>
-          <label><span className="field-label">Current software (optional)</span>
-            <input name="software" placeholder="QuickBooks, spreadsheets, ServiceTitan…" />
-          </label>
-        </div>
+        <label><span className="field-label">Current systems (optional)</span>
+          <input name="systems" placeholder="A project platform, QuickBooks, spreadsheets…" />
+        </label>
         <div className="form-row">
           <label><span className="field-label">Name <em aria-hidden="true">*</em></span>
             <input name="name" required={step === 2} autoComplete="name" />

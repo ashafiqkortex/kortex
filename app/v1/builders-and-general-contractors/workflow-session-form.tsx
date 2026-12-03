@@ -120,7 +120,7 @@ export function WorkflowSessionForm() {
 
       <div data-step="2" style={step === 2 ? undefined : { display: "none" }}>
         <label><span className="field-label">Current project-management and accounting systems (optional)</span>
-          <input name="systems" placeholder="Procore, spreadsheets, your accounting system…" />
+          <input name="systems" placeholder="Your project platform, spreadsheets, your accounting system…" />
         </label>
         <div className="form-row">
           <label><span className="field-label">Name <em aria-hidden="true">*</em></span>

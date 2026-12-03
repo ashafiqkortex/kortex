@@ -29,11 +29,11 @@
     <rect x="1250" y="300" width="160" height="120" rx="14" fill="#FAF9F4" stroke="#A8492A" stroke-width="2.5"/>
   </g>
   <g font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">
-    <text x="250" y="367" fill="#54524B">Jobber</text>
-    <text x="520" y="367" fill="#54524B">Housecall</text>
-    <text x="790" y="367" fill="#F0EEE6">ServiceTitan</text>
+    <text x="250" y="367" fill="#54524B">Small-shop app</text>
+    <text x="520" y="367" fill="#54524B">All-in-one app</text>
+    <text x="790" y="367" fill="#F0EEE6">Big platform</text>
     <text x="1060" y="367" fill="#54524B">QuickBooks</text>
-    <text x="1330" y="367" fill="#54524B">CompanyCam</text>
+    <text x="1330" y="367" fill="#54524B">Photo app</text>
   </g>
   <text x="800" y="540" font-family="ui-monospace, monospace" font-size="18" letter-spacing="2" fill="#54524B" text-anchor="middle">FIVE TOOLS · ONE HUMAN HOLDING THEM TOGETHER</text>
 </svg>

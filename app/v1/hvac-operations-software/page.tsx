@@ -145,8 +145,8 @@ const FAQS: { q: string; a: string }[] = [
     a: "Yes, and this is usually the deciding detail. QuickBooks stays at the centre of the business; the system is built to feed it in both directions. The first build kept the client's QuickBooks setup exactly as it was.",
   },
   {
-    q: "How is this different from ServiceTitan or Housecall Pro?",
-    a: "Those are platforms: strong products for companies willing to run the way the platform runs, priced per seat, rented for as long as you use them. Kortex builds a custom platform around your existing process, and your company owns the code and the data. If a platform genuinely fits you, we will say so on the first call.",
+    q: "How is this different from off-the-shelf HVAC software?",
+    a: "Off-the-shelf software is built for the average contractor: you run the way it runs, pay for the package whether you use every feature or not, and rent it for as long as you use it. Kortex builds a custom platform around your existing process, with only what matters to you, and your company owns the code and the data. It keeps changing as you do: friction gets found and fixed, unused parts are retired, so running cost stays tied to what you use. If what you have genuinely fits you, we will say so on the first call.",
   },
 ];
 
@@ -284,7 +284,7 @@ export default function HvacOperationsSoftwarePage() {
         <div>
           <p className="hv-fit-head not">NOT FOR YOU IF</p>
           <ul className="hv-fit-list not">{FIT_NOT.map(([t, c]) => <li key={t}><b>&mdash;</b><div><h3>{t}</h3><p>{c}</p></div></li>)}</ul>
-          <a className="inline-link" href={v1("/servicetitan-alternative")}>Read the honest ServiceTitan comparison <Arrow /></a>
+          <a className="inline-link" href={v1("/custom-field-service-software")}>See what software built around you looks like <Arrow /></a>
         </div>
       </div>
     </section>

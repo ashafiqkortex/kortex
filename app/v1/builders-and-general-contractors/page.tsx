@@ -7,13 +7,14 @@ import "./bgc.css";
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-builders-and-general-contractors-page-copy-and-design.md, Aug 2026).
 // Standing rules from it, do not undo:
-//  - This page must not imply that Kortex replaces Procore, drawings, BIM
-//    coordination, RFIs or submittals. The Procore boundary stays explicit.
+//  - This page must not imply that Kortex replaces the project platform,
+//    drawings, BIM coordination, RFIs or submittals. That boundary stays
+//    explicit. Owner rule (3 Dec 2026): never name a vendor in copy.
 //  - The proof section is NOT rendered: Kortex has no approved builder or GC
 //    case study yet, and a mechanical-subcontractor case study (Hot & Cold)
 //    cannot be presented as builder proof. Add the section only when a real,
 //    measured builder/GC result exists.
-//  - Do not promise a Procore, ERP or accounting integration until scoped.
+//  - Do not promise a project-platform, ERP or accounting integration until scoped.
 //  - Do not publish implementation time, client hours, ownership or commercial
 //    terms until verified — they stay in the Straight Talk call.
 //  - Builder vocabulary: prime, sub, buyout, pay app, retainage, closeout.
@@ -154,8 +155,8 @@ const pilotSteps = [
 ];
 
 const faqs: [string, string][] = [
-  ["Is Kortex a replacement for Procore?",
-   "No. Kortex does not replace drawings, BIM coordination, RFIs, submittals or the core project-management functions Procore is designed to handle. It builds the company-specific office, compliance, approval and handoff workflows still being managed outside those systems."],
+  ["Is Kortex a replacement for our project-management platform?",
+   "No. Kortex does not replace drawings, BIM coordination, RFIs, submittals or the core project-management functions a project platform is designed to handle. It builds the company-specific office, compliance, approval and handoff workflows still being managed outside those systems."],
   ["Do we have to replace our accounting or project software?",
    "No. The starting assumption is that the systems doing their job should stay. Kortex focuses on the operational gaps between the project team, office, leadership and existing systems. Any integration is scoped and verified before it is promised."],
   ["What kind of company is this built for?",
@@ -289,9 +290,9 @@ export default function BuildersAndGeneralContractorsPage() {
     <section className="bgc-systems section-pad">
       <div className="bgc-systems-grid">
         <div>
-          <p className="section-index amber">04 / NOT A PROCORE REPLACEMENT</p>
+          <p className="section-index amber">04 / NOT A PROJECT-PLATFORM REPLACEMENT</p>
           <h2>Fix the work that still escapes into spreadsheets.</h2>
-          <p>Procore and other project platforms can remain the home for drawings, RFIs, submittals and core project records. Financial records can remain in the accounting system.</p>
+          <p>Your project platform can remain the home for drawings, RFIs, submittals and core project records. Financial records can remain in the accounting system.</p>
           <p>Kortex is for the coordination those systems do not fit cleanly: the office checks, approval paths, exceptions and company-specific handoffs people still carry manually.</p>
           <p>The goal is not another place to enter data. It is a clearer handoff between the people and systems already involved.</p>
         </div>

@@ -8,8 +8,8 @@ import "../work.css";
 // app/v1/case-studies/hot-and-cold/page.tsx (quotes permitted 24 Aug 2026).
 // 5-6 hrs/week and 1 hr every Monday are the BEFORE burden counted by the client, never a saving
 // (MESSAGING_BRIEF.md section 5). The panel uses fictional jobs, not Hot & Cold's records.
-// Left out on purpose: "QuickBooks in both directions" (the case study's own draft notes flag it
-// as unconfirmed) and every expectation (service contracts, office manager's time).
+// Flow read from the client app's own user guide, 3 Dec 2026 (research-2026-12-03/FIELD_OPS_APP_FINDINGS.md).
+// Designed-not-live items are listed only under buildable.
 export const metadata: Metadata = {
   title: "Field operations: each job typed once | Kortex",
   description:
@@ -31,70 +31,74 @@ const D: WorkData = {
   isQuote: true,
   frictionBy: "COO · HOT & COLD (THE SECOND ON HER FATHER, FORTY YEARS IN THE BUSINESS)",
   steps: [
-    { t: "The ticket is entered once, at the job", d: "On the phone already in the technician's hand. A ticket without a unit number doesn't submit, so the office stops calling to ask." },
-    { t: "Hours are logged where they happen", d: "Logged at the job and classified as they're logged, instead of being reconstructed in the office every Monday from a stack of paper." },
-    { t: "Approvals live on the record", d: "Not in phone calls and a message thread. The owner looks at the business from wherever he is, instead of coming back to thirty tickets on the desk." },
-    { t: "The invoice is built from the same record", d: "Nothing retyped between the ticket and the invoice. QuickBooks stayed at the centre; the system was built to feed it, and nobody was asked to move their books." },
-    { t: "The photos stay on the ticket", d: "When a customer says you damaged a unit six months ago, open the ticket: the photos are on it, with the unit and what was out of scope." },
+    { t: "The office logs the call once", d: "Pick the customer and the contract it bills to, straight from the accounting system, write the problem in the customer's words, and choose the job-site address from suggestions, so the crew drives to the right building." },
+    { t: "Assigning the crew creates the ticket", d: "The job appears on each technician's phone at once, as one ticket the office and the field both work on. Never two copies to reconcile." },
+    { t: "The machine remembers its history", d: "At the unit, the technician picks the machine and its model, serial and what was done last visit fill themselves in. A machine nobody has recorded yet is added the first time it is typed." },
+    { t: "Speak it instead of typing it", d: "Fill by Voice takes speech in any language and writes the field in English. Model and serial numbers stay typed on purpose, because one wrong character there matters." },
+    { t: "Photos, receipts and the signature stay on the job", d: "Work photos stay with the ticket, receipts are filed apart and never reach the customer, and the customer signs on the phone with the time stamped." },
+    { t: "Handed to a named person, not a pile", d: "The technician answers three questions (complete? anything left? ready to invoice?) and forwards it to a named person in the office, or hands it to a teammate with all the work intact. Sent back, it returns to the phone with the note." },
+    { t: "The office can't bill a job at cost by accident", d: "Customer rates are typed on review, and the system will not mark a ticket invoiced while any labour line has no rate. Before, an untouched ticket billed the customer exactly what the job cost." },
+    { t: "Union hours are classified as they're logged", d: "The contract, the shift window, the holiday calendar and the week's hours decide the category at entry. The monthly fringe report reconciles against the books and lists the likely reasons for any difference." },
   ],
   panel: {
     app: "Job record",
     company: "fictional jobs, not client records",
     screens: [
       {
-        tab: "Ticket", title: "Service ticket · Lakeview Clinic", sub: "Entered on the phone at the job",
+        tab: "Call", title: "New service call · Lakeview Clinic", sub: "Logged once by the office",
         rows: [
-          { k: "Unit", v: "RTU-07", tag: "required", tone: "hi" },
-          { k: "Project", v: "Annual service 2026" },
-          { k: "Work done", v: "Replaced belt, cleaned coil" },
-          { k: "Out of scope", v: "Compressor noise, quote to follow", tone: "warn", tag: "flagged" },
+          { k: "Customer · contract", v: "Lakeview Clinic · annual service", tag: "from the books" },
+          { k: "Problem", v: "“Unit 7 is blowing warm air”" },
+          { k: "Job site", v: "1200 Lakeview Dr, rear roof access", tag: "address match", tone: "hi" },
+          { k: "Priority", v: "Urgent · phone" },
         ],
-        note: "Without a unit number the ticket doesn't submit.",
+        act: { ok: "Assign two technicians", who: "Ticket appears on both phones" },
       },
       {
-        tab: "Hours", title: "Hours · today", sub: "Logged at the job, classified as logged",
+        tab: "Unit", title: "RTU-07 · Lakeview Clinic", sub: "Picked on the phone at the unit",
         rows: [
-          { k: "Lakeview Clinic · RTU-07", v: "3.5 h", tag: "service" },
-          { k: "Harbor St. retrofit", v: "4.0 h", tag: "project" },
-          { k: "Travel", v: "0.5 h", tag: "travel", tone: "dim" },
+          { k: "Model · serial", v: "filled from the record", tag: "auto", tone: "hi" },
+          { k: "Last visit", v: "Belt replaced, coil cleaned", tag: "history" },
+          { k: "Same fault before?", v: "Yes, 14 months ago", tone: "warn", tag: "repeat" },
         ],
-        note: "No Monday retyping. The office sees the week as it happens.",
+        note: "The technician knows the machine's story before opening the panel.",
       },
       {
-        tab: "Approval", title: "Waiting on you · 3", sub: "On the record, from wherever you are",
+        tab: "Voice", title: "Work performed", sub: "Spoken in any language, written in English",
         rows: [
-          { k: "Ticket 1182 · Lakeview Clinic", v: "3.5 h", tag: "approve", tone: "hi" },
-          { k: "Ticket 1183 · Northgate Medical", v: "2.0 h", tag: "approve" },
-          { k: "Ticket 1184 · Corbin Logistics", v: "6.0 h", tag: "approve" },
+          { k: "Spoken", v: "🎙 22 seconds", tag: "voice" },
+          { k: "Written", v: "Replaced condenser fan motor, checked amps, unit cooling", tone: "hi" },
+          { k: "Serial number", v: "typed by hand", tone: "dim", tag: "never by voice" },
         ],
-        act: { ok: "Approve ticket 1182", who: "Owner approves" },
       },
       {
-        tab: "Invoice", title: "Invoice draft · Lakeview Clinic", sub: "Built from the same record as the ticket",
+        tab: "Review", title: "Ticket 1182 · office review", sub: "Forwarded to a named person",
         rows: [
-          { k: "Labour, ticket 1182", v: "3.5 h" },
-          { k: "Belt, RTU-07", v: "1 unit" },
-          { k: "Source", v: "Ticket 1182, approved", tone: "hi", tag: "linked" },
+          { k: "Labour · 3.5 h", v: "rate missing", tone: "warn", tag: "blocks invoicing" },
+          { k: "Materials · fan motor", v: "1 unit" },
+          { k: "PO coverage", v: "Billed extra", tag: "decided" },
+          { k: "Photos · signature", v: "on the ticket", tag: "kept" },
         ],
-        act: { ok: "Send to accounting", who: "Office approves" },
+        act: { ok: "Enter the customer rate", who: "Office reviews" },
       },
       {
-        tab: "Photo record", title: "Ticket 1182 · photos", sub: "Kept with the unit and the scope",
+        tab: "Owner", title: "This month at a glance", sub: "One view across the whole business",
         rows: [
-          { k: "Before: RTU-07 belt", tag: "photo" },
-          { k: "After: RTU-07 belt", tag: "photo" },
-          { k: "Compressor noise noted as out of scope", tag: "on record", tone: "hi" },
+          { k: "Revenue · margin · expenses", v: "this month vs last", tag: "money" },
+          { k: "Receivables", v: "above threshold", tone: "warn", tag: "flagged" },
+          { k: "Harbor St. project · PO coverage", v: "5 tickets not decided", tone: "warn" },
+          { k: "Fringe return vs the books", v: "1 difference, reasons listed", tone: "hi" },
         ],
-        note: "Six months later, the answer to “did you damage that unit?” is on the ticket.",
+        note: "The owner reads the business from one place, from anywhere.",
       },
     ],
   },
   forYou: [
-    "A job is entered once, by the person who did it, and the office stops retyping it",
-    "Hours and tickets arrive complete, so nobody calls the field to ask what a note meant",
-    "Approvals don't wait for one person to be back at one desk",
-    "The invoice comes from the same record as the work, so it can go out when the job finishes",
-    "Your accounting stays where it is; the system feeds it",
+    "A job is typed once, by the person who did it, and the office stops retyping it",
+    "Technicians speak instead of type, in whatever language they think in",
+    "The owner gets one view of money, work and what is waiting on a decision",
+    "Nobody sees what their role doesn't need: a supervisor sees crew hours, never pay",
+    "Only what this business uses was built, so it doesn't pay for features nobody opens",
   ],
   measured: [
     { n: "5–6 hrs", d: "a week on timesheets and tickets, before the build", src: "COUNTED BY THE CLIENT, BEFORE THE BUILD" },
@@ -109,6 +113,13 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
   ],
   status: "Client work. Running in the business at Hot & Cold. The figures above are what the old way cost, counted before the build, not a saving we are claiming.",
+  buildable: [
+    "Calls and emails read by AI and turned into a service call for the office to confirm",
+    "Paper timesheets and supplier receipts photographed and turned into entries the technician confirms",
+    "Certified payroll reports produced from hours already approved",
+    "A retroactive union rate change replayed across past hours, with back pay per person",
+    "Usage and feedback watched after hand-off: friction found, unused or stale pieces retired, so AI, automation and hosting costs stay tied to what you use",
+  ],
   related: { href: "/v1/case-studies/hot-and-cold", label: "Read the full Hot & Cold case study" },
 };
 

@@ -75,3 +75,8 @@ Deep research per industry (Reddit + other forums, Codex web-search route, quote
 contractors, legal, accounting firms, sales organisations, business operations. His reason: "each of my companies had
 these issues and it solved the problems for me, but we have to see what other problems people are complaining about
 for each industry". Output feeds new pains into the work pages, industry pages and the whole site.
+
+## Vault proof (Asim 3 Dec): "check the box that it works"
+The vault demo proves we thought of local AI + an encrypted vault and implemented it. Speed is not a claim and is never
+called slow anywhere: customers get their own hardware (more memory, GPUs), the model of their choice and their own
+encryption choices. Site copy says what it does and that it runs; performance is sized per customer in the proposal.

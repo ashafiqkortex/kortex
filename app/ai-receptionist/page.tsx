@@ -247,7 +247,7 @@ export default function AiReceptionistPage() {
           </div>
 
           <p className="mt-6 text-[13px] text-[var(--muted)]">
-            Industry figures compiled from Invoca, Housecall Pro, and Contractor in Charge call-handling
+            Industry figures compiled from Invoca, published field-service software research, and Contractor in Charge call-handling
             research, 2026.
           </p>
         </Container>

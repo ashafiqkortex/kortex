@@ -34,7 +34,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcome:
       "Before the build, the timesheet and ticket work took five to six hours a week, about $200 worth. The owner put the annual cost of the old way at roughly $200,000 — \"between the tools and the fuel and everything\" — with 15–20% of manpower efficiency lost to it. What the client expects next, not yet measured: about a third of the office manager's task load returned, and 20–30 service contracts on the same team where it previously managed ten.",
     thesis:
-      "Field-service platforms export raw hours. Payroll systems classify them afterwards. Few classify union wage categories at the moment work is logged — ServiceTitan's own documentation concedes what that costs: \"If a technician works a prevailing wage job without being assigned a labor type, their standard hourly rate applies and their gross pay will be incorrect.\" We built it the other way round. And the system is theirs — not rented, not exit-fee'd, not renegotiated at renewal.",
+      "Field-service platforms export raw hours. Payroll systems classify them afterwards. Few classify union wage categories at the moment work is logged — one widely used platform's own documentation concedes what that costs: \"If a technician works a prevailing wage job without being assigned a labor type, their standard hourly rate applies and their gross pay will be incorrect.\" We built it the other way round. And the system is theirs — not rented, not exit-fee'd, not renegotiated at renewal.",
     stack: ["Next.js", "QuickBooks Desktop (qbXML / Web Connector)", "Claude API", "Wex Telematics", "ExxonMobil fuel cards"],
     metrics: [
       { value: "At entry", label: "Union wages classified" },

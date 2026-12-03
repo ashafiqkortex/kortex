@@ -2,55 +2,53 @@ import type { Metadata } from "next";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import { FitReviewForm } from "./fit-review-form";
-import "./procore.css";
+import "./construction.css";
 
-// Source of truth: the senior-reviewed copy + design doc
-// (kortex-procore-alternative-page-copy-and-design.md, Aug 2026).
-// Standing rules from it, do not undo:
-//  - Fair comparison, no platform bashing, no red-cross/green-check aesthetic.
-//  - Never imply Procore lacks configurable workflows, financial tools, APIs,
-//    integrations, training or support. Kortex is not a replacement for
-//    drawings, BIM, RFIs or submittals.
-//  - Never claim Kortex is cheaper. No unverified Procore dollar pricing;
-//    Procore pricing is described only as product- and ACV-based, per its
-//    own published pricing page.
+// Custom construction software: AI + Automation built around one company's
+// project, office and financial workflow, owned by the company.
+// Standing rules, do not undo:
+//  - Owner rule (3 Dec 2026): never name a competitor or any vendor's product
+//    as a comparison. The contrast is "rented, one-size software" vs "built
+//    around you", in general terms only.
+//  - The message: custom means what matters to you, not features you pay for
+//    and never use; the system evolves with you, finds gaps and friction
+//    (automatically and through feedback) and retires what goes unused, so
+//    AI, automation and hosting cost stays tied to what you actually use.
+//  - Kortex does not replace drawings, BIM coordination, RFIs or submittals;
+//    project platforms that handle those well should stay.
+//  - Never claim Kortex is cheaper. No invented numbers, no absolutes.
 //  - Do not visually preselect Kortex. The three paths get equal dignity.
-//  - The proof section is DELIBERATELY ABSENT: no client is verified to have
-//    evaluated Procore, and the mechanical-contractor build must never be
-//    presented as Procore-decision proof. Add proof only with a real,
-//    client-approved Procore story.
-//  - Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is not a competing SaaS
-//    product. It builds custom AI + Automation platforms the client owns. The
-//    offer is the Straight Talk call (no "Software Fit Review" name); the
-//    AI + Automation Fit Check is the only other offer.
+//  - No proof section until a real, client-approved story exists; the
+//    mechanical-contractor build must not stand in as proof here.
+//  - Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is not a SaaS product. It
+//    builds custom AI + Automation platforms the client owns. The offer is the
+//    Straight Talk call; the AI + Automation Fit Check is the only other offer.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "Procore Alternative for Contractors | Procore vs Kortex",
+  title: "Custom Construction Software for Contractors | Built Around You, Owned by You",
   description:
-    "Compare Procore with a custom AI + Automation platform built around your company and owned by you. See which approach fits your project workflows, existing software, ownership needs and long-term cost.",
+    "Construction software built around the workflow your project platform does not cover, owned by your company. Only what matters to you, changed as you change, with unused parts retired so running cost follows real use.",
   robots: { index: false, follow: false },
-  alternates: { canonical: `${SITE}/procore-alternative` },
+  alternates: { canonical: `${SITE}/custom-construction-software` },
 };
 
 const MATRIX: [string, string, string][] = [
-  ["Starting point", "A mature construction platform with established project and financial products", "One company workflow important enough to improve or own"],
-  ["Core strength", "Managing project information, collaboration and construction processes across the project lifecycle", "Building around company-specific roles, approvals, exceptions and handoffs"],
-  ["Breadth", "Broad product suite from preconstruction through closeout", "Only the workflows, views and connections agreed for the build"],
-  ["Workflow fit", "Configure tools, layouts and workflow templates within the platform", "Design the system around the operation, then test it with real users"],
-  ["Ecosystem and support", "Procore states that annual plans include unlimited users, data and 24/7 support, with a product exception; it also offers 500+ integrations and apps", "Access, roles, integrations, hosting and support are designed and agreed for the specific build"],
-  ["Commercial model", "Custom annual quote based on selected products and Annual Construction Volume", "Custom build, hosting and support costs based on agreed scope"],
-  ["Control", "Procore remains the platform under the customer’s contract", "Built to be owned by your company: code and data are yours; exact account, hosting and termination terms are agreed in writing"],
-  ["Best fit", "Contractors that need a broad, established construction platform and can work within its configurable structure", "Contractors with a valuable workflow that remains unusually specific, manual or fragmented"],
+  ["Starting point", "A fixed product, with the company's process adapted to fit it", "One company workflow important enough to improve or own"],
+  ["What you pay for", "Products and tiers, often carrying features nobody on the team uses", "Only the workflows, views and connections agreed for the build"],
+  ["Workflow fit", "Configure tools and templates within the product, and work around the rest", "Design the system around the operation, then test it with real users"],
+  ["Change over time", "Releases follow the vendor's roadmap for all of its customers", "Changes follow your priorities. Gaps and friction are found from use and from your team's feedback"],
+  ["What goes unused", "Usually stays in the package, and in the price", "Retired when it stops earning its place, so it stops costing you to run"],
+  ["Running cost", "Tied to products, volume or seats", "Tied to what you actually use: the AI, automation and hosting the work needs"],
+  ["Control", "You rent access to someone else's software", "Built to be owned by your company: code and data are yours; exact account, hosting and termination terms are agreed in writing"],
 ];
 
-const PROCORE_HANDLES = [
+const PLATFORM_HANDLES = [
   "Drawings",
   "RFIs",
   "Submittals",
   "Core project records",
-  "Construction financial products",
   "External project collaboration",
 ];
 
@@ -62,17 +60,17 @@ const INVESTIGATE = [
   "What reaches leadership too late?",
 ];
 
-const PROCORE_FITS = [
-  "The company needs broad project-management and financial tools.",
-  "Drawings, RFIs, submittals and external-team collaboration are central to the requirement.",
-  "The important workflows fit Procore’s products and configuration.",
-  "Vendor training, support, ongoing releases and a large integration marketplace matter.",
+const KEEP_FITS = [
+  "Your project platform already handles drawings, RFIs, submittals and collaboration well.",
+  "The important workflows fit the tools you have.",
+  "The remaining manual work is small and does not cost real time or money.",
+  "You prefer not to fund and govern a system of your own.",
 ];
 
 const KORTEX_FITS = [
   "One important process still depends on spreadsheets, inboxes or individual memory.",
   "The handoff crosses project, office, compliance or financial roles in a company-specific way.",
-  "The company wants to keep the systems that work and build only the missing part.",
+  "You pay for features nobody uses while the work that matters still happens by hand.",
   "The workflow affects margin, cash, payment or dependence on a few people.",
 ];
 
@@ -92,18 +90,19 @@ const AUDIT_PATH: [string, string | null][] = [
   ["Leadership visibility", null],
 ];
 
-const PROCORE_COSTS = [
-  "Current annual quote, selected products and expected construction volume",
+const RENTED_COSTS = [
+  "Current annual quote and the products or volume it is based on",
   "Implementation, migration, configuration and training",
   "Integrations, specialist help and internal administration",
+  "Features you pay for and never use",
   "Other systems or manual work that will remain",
 ];
 
 const KORTEX_COSTS = [
   "Mapping, design, build and testing",
-  "Data migration and verified integrations",
-  "Hosting, security, maintenance and support",
-  "Future changes and internal process-owner time",
+  "Data migration and verified connections",
+  "AI, automation and hosting, tied to actual use",
+  "Future changes, support if you want it, and process-owner time",
 ];
 
 const EFFECTS = [
@@ -113,42 +112,37 @@ const EFFECTS = [
 ];
 
 const OUTCOMES = [
-  "Use Procore as the standard answer.",
-  "Configure Procore more effectively.",
-  "Keep Procore and add one custom AI + Automation layer you own.",
+  "Keep what you have; it already fits.",
+  "Adjust or connect what you have.",
+  "Keep your project platform and add one custom AI + Automation layer you own.",
   "Build a separate company-owned workflow.",
 ];
 
 const FAQS: { q: string; a: React.ReactNode; jsonA: string | null }[] = [
   {
-    q: "Is Kortex a replacement for Procore?",
-    a: "Not in the usual sense. Kortex does not replace Procore’s core construction-management functions such as drawings, BIM coordination, RFIs or submittals. Kortex is not a software product: it builds custom AI + Automation, owned by your company, where a standard platform does not fit cleanly or where information still has to move between people and systems by hand.",
-    jsonA: "Not in the usual sense. Kortex does not replace Procore’s core construction-management functions such as drawings, BIM coordination, RFIs or submittals. Kortex is not a software product: it builds custom AI + Automation, owned by your company, where a standard platform does not fit cleanly or where information still has to move between people and systems by hand.",
+    q: "Does Kortex replace our project-management platform?",
+    a: "Not in the usual sense. Kortex does not replace core construction-management functions such as drawings, BIM coordination, RFIs or submittals. Kortex is not a software product: it builds custom AI + Automation, owned by your company, where standard software does not fit cleanly or where information still has to move between people and systems by hand.",
+    jsonA: "Not in the usual sense. Kortex does not replace core construction-management functions such as drawings, BIM coordination, RFIs or submittals. Kortex is not a software product: it builds custom AI + Automation, owned by your company, where standard software does not fit cleanly or where information still has to move between people and systems by hand.",
   },
   {
-    q: "When is Procore the better answer?",
-    a: "Procore is likely the better choice when the company needs a broad, established construction platform and its products and configuration fit the important workflows. Rebuilding mature project-management functions would rarely be sensible.",
-    jsonA: "Procore is likely the better choice when the company needs a broad, established construction platform and its products and configuration fit the important workflows. Rebuilding mature project-management functions would rarely be sensible.",
+    q: "What does “custom” actually mean here?",
+    a: "It means the system does what matters to your business and nothing you are charged for and never use. We follow one real workflow first, then build only the pieces that remove real work.",
+    jsonA: "It means the system does what matters to your business and nothing you are charged for and never use. We follow one real workflow first, then build only the pieces that remove real work.",
   },
   {
-    q: "Can Procore be customized?",
-    a: "Yes. Procore states that customers can customize views, layouts and workflows and use more than 500 integrations and apps. The decision is not “customizable versus not customizable.” It is whether the available configuration fits the workflow well enough.",
-    jsonA: "Yes. Procore states that customers can customize views, layouts and workflows and use more than 500 integrations and apps. The decision is not “customizable versus not customizable.” It is whether the available configuration fits the workflow well enough.",
+    q: "What happens after it is built?",
+    a: "The system keeps changing with you. Gaps and friction are found from how it is used and from your team's feedback, then fixed. Parts that go unused or stale are retired, so AI, automation and hosting cost stays tied to what you actually use.",
+    jsonA: "The system keeps changing with you. Gaps and friction are found from how it is used and from your team's feedback, then fixed. Parts that go unused or stale are retired, so AI, automation and hosting cost stays tied to what you actually use.",
   },
   {
-    q: "Can Kortex work with Procore?",
-    a: "Possibly. It depends on the workflow, available access, permissions, security requirements and technical feasibility. Kortex should verify the connection before proposing or promising it.",
-    jsonA: "Possibly. It depends on the workflow, available access, permissions, security requirements and technical feasibility. Kortex should verify the connection before proposing or promising it.",
+    q: "Can Kortex work with the software we already use?",
+    a: "Possibly. It depends on the workflow, available access, permissions, security requirements and technical feasibility. We verify the connection before proposing or promising it.",
+    jsonA: "Possibly. It depends on the workflow, available access, permissions, security requirements and technical feasibility. We verify the connection before proposing or promising it.",
   },
   {
-    q: "Is Kortex cheaper than Procore?",
-    a: "Not necessarily. A custom system can require a larger initial investment. Compare the full three- or five-year cost, the work each option removes and the value of the workflow—not the first invoice alone.",
-    jsonA: "Not necessarily. A custom system can require a larger initial investment. Compare the full three- or five-year cost, the work each option removes and the value of the workflow—not the first invoice alone.",
-  },
-  {
-    q: "Should we replace Procore if we already use it?",
-    a: "Not unless the business case clearly supports replacement. If Procore handles core project work well, the better answer may be to keep it, configure it differently or address only the remaining gap.",
-    jsonA: "Not unless the business case clearly supports replacement. If Procore handles core project work well, the better answer may be to keep it, configure it differently or address only the remaining gap.",
+    q: "Is a custom system cheaper than a subscription?",
+    a: "Not necessarily. A custom system can require a larger initial investment. Compare the full three- or five-year cost, the work each option removes and the value of the workflow, not the first invoice alone.",
+    jsonA: "Not necessarily. A custom system can require a larger initial investment. Compare the full three- or five-year cost, the work each option removes and the value of the workflow, not the first invoice alone.",
   },
   {
     // Excluded from the FAQPage JSON-LD until the verified terms are published.
@@ -165,8 +159,8 @@ const jsonLd = [
     name: "Straight Talk call",
     serviceType: "Custom AI + Automation consulting",
     description:
-      "A free 30-minute call about one real workflow that compares Procore, a custom AI + Automation platform you own or a combined approach, and says which appears to fit better.",
-    url: `${SITE}/procore-alternative`,
+      "A free 30-minute call about one real workflow that compares keeping your current software, a custom AI + Automation platform you own or a combined approach, and says which appears to fit better.",
+    url: `${SITE}/custom-construction-software`,
     provider: {
       "@type": "ProfessionalService",
       name: "Kortex Consulting",
@@ -186,7 +180,7 @@ const jsonLd = [
   },
 ];
 
-export default function ProcoreAlternativePage() {
+export default function CustomConstructionSoftwarePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -196,37 +190,37 @@ export default function ProcoreAlternativePage() {
         <div className="grid-overlay" />
         <div className="pcx-hero-grid">
           <div>
-            <p className="eyebrow"><span /> PROCORE ALTERNATIVE FOR ESTABLISHED CONTRACTORS</p>
-            <h1>Procore gives you a construction platform. Kortex builds around <em>the workflow that still does not fit.</em></h1>
+            <p className="eyebrow"><span /> CUSTOM CONSTRUCTION SOFTWARE FOR ESTABLISHED CONTRACTORS</p>
+            <h1>Your project platform runs the job. We build around <em>the workflow that still does not fit.</em></h1>
             <p className="pcx-lede">
-              Kortex is not another platform. We build custom AI + Automation your company owns.
-              Compare Procore, a platform built around you, and using both, based on one real
-              workflow and what the company will still have to manage by hand.
+              Not a package of features you pay for and never use. We build custom AI + Automation
+              your company owns, around the work that matters to you. It changes as you change, and
+              what goes unused is retired, so the running cost follows what you actually use.
             </p>
             <div className="actions">
               <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
-              <a className="inline-link" href="#comparison">See the comparison <span aria-hidden="true">&darr;</span></a>
+              <a className="inline-link" href="#comparison">See the difference <span aria-hidden="true">&darr;</span></a>
             </div>
             <p className="pcx-support">
-              Bring one important workflow. We will tell you whether Procore, Kortex or a
-              combination appears to fit it better.
+              Bring one important workflow. We will tell you whether what you have, something
+              built for you or a combination appears to fit it better.
             </p>
             <ul className="pcx-trust">
-              <li><Check /> FAIR COMPARISON</li>
-              <li><Check /> NO PLATFORM BASHING</li>
+              <li><Check /> BUILT AROUND YOU</li>
+              <li><Check /> YOURS TO OWN</li>
               <li><Check /> NO OBLIGATION</li>
             </ul>
           </div>
 
           <div className="pcx-fork" role="img"
-            aria-label="One workflow still creating manual work, branching into three equal paths: use Procore as the standard, keep Procore and add one custom layer you own, or build a separate company-owned workflow. No path is marked as the winner.">
+            aria-label="One workflow still creating manual work, branching into three equal paths: keep the current software as the standard, keep it and add one custom layer you own, or build a separate company-owned workflow. No path is marked as the winner.">
             <div className="pcx-fork-top">
               <span>ONE WORKFLOW</span>
               <p>Workflow still creating manual work</p>
             </div>
             <div className="pcx-fork-paths">
-              <div className="pcx-fork-path"><b>01</b><strong>Use Procore as the standard</strong></div>
-              <div className="pcx-fork-path"><b>02</b><strong>Keep Procore and add one custom layer you own</strong></div>
+              <div className="pcx-fork-path"><b>01</b><strong>Keep what you have as the standard</strong></div>
+              <div className="pcx-fork-path"><b>02</b><strong>Keep it and add one custom layer you own</strong></div>
               <div className="pcx-fork-path"><b>03</b><strong>Build a separate company-owned workflow</strong></div>
             </div>
             <div className="pcx-fork-q">THREE POSSIBLE PATHS &mdash; THE STRAIGHT TALK CALL COMPARES ALL OF THEM</div>
@@ -234,21 +228,20 @@ export default function ProcoreAlternativePage() {
         </div>
       </section>
 
-      {/* 01 — the honest answer: Procore's strengths before Kortex appears */}
+      {/* 01 — the honest answer: what a project platform does well, before Kortex appears */}
       <section className="pcx-honest section-pad">
         <div className="pcx-head">
-          <p className="section-index">01 / PROCORE MAY BE THE RIGHT CHOICE</p>
+          <p className="section-index">01 / WHAT YOU HAVE MAY BE ENOUGH</p>
           <h2>Do not rebuild a mature construction platform without a strong reason.</h2>
         </div>
         <div className="pcx-honest-grid">
           <div className="pcx-honest-copy">
             <p>
-              Procore offers project-management and financial tools across the construction
-              lifecycle, including drawings, RFIs, submittals, documents, reporting and
-              collaboration. For many contractors, that breadth is exactly the right answer.
+              Construction-management platforms cover a lot of the lifecycle: drawings, RFIs,
+              submittals, documents and collaboration. When yours does that well, keep it.
             </p>
             <p>
-              Kortex becomes relevant when an important workflow remains outside the platform,
+              Kortex becomes relevant when an important workflow remains outside it,
               crosses several systems or depends on company-specific rules that are still being
               carried through spreadsheets, email and individual follow-up.
             </p>
@@ -259,9 +252,9 @@ export default function ProcoreAlternativePage() {
           </div>
           <div className="pcx-honest-panels">
             <article className="pcx-panel">
-              <span>PROCORE ALREADY HANDLES</span>
+              <span>A PROJECT PLATFORM USUALLY HANDLES</span>
               <ul>
-                {PROCORE_HANDLES.map((h) => <li key={h}><Check />{h}</li>)}
+                {PLATFORM_HANDLES.map((h) => <li key={h}><Check />{h}</li>)}
               </ul>
             </article>
             <article className="pcx-panel">
@@ -277,54 +270,46 @@ export default function ProcoreAlternativePage() {
       {/* 02 — comparison matrix. Decision rows, not feature checkmarks. */}
       <section className="pcx-compare section-pad" id="comparison">
         <div className="pcx-head">
-          <p className="section-index amber">02 / TWO DIFFERENT APPROACHES</p>
+          <p className="section-index amber">02 / RENTED VS BUILT FOR YOU</p>
           <h2>Compare the operating fit&mdash;not a list of checkmarks.</h2>
         </div>
         <div className="pcx-matrix">
           <div className="pcx-matrix-head" aria-hidden="true">
-            <span>DECISION</span><span>PROCORE</span><span>KORTEX: A PLATFORM YOU OWN</span>
+            <span>DECISION</span><span>RENTED, ONE-SIZE SOFTWARE</span><span>KORTEX: A PLATFORM YOU OWN</span>
           </div>
           {MATRIX.map(([label, pc, kx]) => (
             <div className="pcx-row" key={label}>
               <h3>{label}</h3>
-              <div><span className="pcx-cell-label">PROCORE</span><p>{pc}</p></div>
+              <div><span className="pcx-cell-label">RENTED, ONE-SIZE SOFTWARE</span><p>{pc}</p></div>
               <div><span className="pcx-cell-label">KORTEX: A PLATFORM YOU OWN</span><p>{kx}</p></div>
             </div>
           ))}
-        </div>
-        <div className="pcx-accuracy">
-          <span>ACCURACY NOTE</span>
-          <p>
-            Procore&apos;s products, packaging and terms change. Verify current details directly
-            with Procore. Kortex is not affiliated with, endorsed by or sponsored by Procore. All
-            trademarks belong to their respective owners.
-          </p>
         </div>
       </section>
 
       {/* 03 — three fits with equal dignity; Kortex is not preselected */}
       <section className="pcx-fits section-pad">
         <div className="pcx-head">
-          <p className="section-index">03 / THE RIGHT ANSWER MAY BE PROCORE, KORTEX OR BOTH</p>
+          <p className="section-index">03 / THE RIGHT ANSWER MAY BE WHAT YOU HAVE, KORTEX OR BOTH</p>
           <h2>Choose the smallest sensible solution to the real problem.</h2>
         </div>
         <div className="pcx-fit-grid">
           <article className="pcx-fit-card">
-            <span>BROAD ESTABLISHED PLATFORM</span>
-            <h3>Procore may fit better when&hellip;</h3>
+            <span>KEEP WHAT YOU HAVE</span>
+            <h3>Your current tools may be enough when&hellip;</h3>
             <ul>
-              {PROCORE_FITS.map((f) => <li key={f}><Check />{f}</li>)}
+              {KEEP_FITS.map((f) => <li key={f}><Check />{f}</li>)}
             </ul>
             <p className="pcx-fit-close">
-              If Procore already handles the work cleanly, rebuilding it would add cost without
-              creating an advantage.
+              If what you have already handles the work cleanly, rebuilding it would add cost
+              without creating an advantage.
             </p>
           </article>
           <article className="pcx-fit-card">
             <span>CORE PLATFORM PLUS ONE CUSTOM LAYER</span>
-            <h3>Procore plus Kortex may fit better when&hellip;</h3>
+            <h3>Your platform plus a layer you own may fit better when&hellip;</h3>
             <p>
-              Procore can remain the home for core project information while Kortex handles one
+              Your project platform can remain the home for core project information while Kortex handles one
               company-specific workflow around or between existing systems.
             </p>
             <p>
@@ -339,7 +324,7 @@ export default function ProcoreAlternativePage() {
           </article>
           <article className="pcx-fit-card">
             <span>SEPARATE COMPANY-SPECIFIC WORKFLOW</span>
-            <h3>Kortex may fit better when&hellip;</h3>
+            <h3>Something built for you may fit better when&hellip;</h3>
             <ul>
               {KORTEX_FITS.map((f) => <li key={f}><Check />{f}</li>)}
             </ul>
@@ -399,16 +384,15 @@ export default function ProcoreAlternativePage() {
           <p className="section-index">05 / COMPARE THREE TO FIVE YEARS</p>
           <h2>Do not compare one annual quote with one build price.</h2>
           <p>
-            Procore states that pricing depends on the products selected and Annual Construction
-            Volume&mdash;the total dollar value of construction work across the projects covered
-            by the agreement. Its pricing page also says unlimited users, data and 24/7 support
-            are included, with a stated exception for Field Productivity pricing.
+            Rented software is priced on its own terms: products, volume, seats. A system you own
+            costs what it takes to build, and then what it takes to run: the AI, automation and
+            hosting it actually uses, with unused parts retired so they stop costing you.
           </p>
         </div>
         <div className="pcx-cost-grid">
           <div className="pcx-cost-col">
-            <span>FOR PROCORE, INCLUDE</span>
-            <ul>{PROCORE_COSTS.map((c) => <li key={c}>{c}</li>)}</ul>
+            <span>FOR RENTED SOFTWARE, INCLUDE</span>
+            <ul>{RENTED_COSTS.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
           <div className="pcx-cost-col">
             <span>FOR A PLATFORM YOU OWN, INCLUDE</span>
@@ -425,7 +409,7 @@ export default function ProcoreAlternativePage() {
           <a className="button ghost" href={v1("/tools/rent-vs-own")}>Use the rent-vs-own calculator <Arrow /></a>
         </div>
         <p className="pcx-support">
-          The calculator never preloads a Procore price&mdash;you enter your own current quote
+          The calculator never preloads a subscription price. You enter your own current quote
           and assumptions, and results appear only after you do.
         </p>
       </section>
@@ -442,10 +426,10 @@ export default function ProcoreAlternativePage() {
               Bring one process still creating repeated work, delayed decisions or poor
               visibility. Kortex will map how it moves today and compare four possible answers:
             </p>
-            <p className="pcx-honest-line">If Procore is the stronger answer, we will say so.</p>
+            <p className="pcx-honest-line">If what you have is enough, we will say so.</p>
             <div className="pcx-review-cta">
               <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
-              <span className="pcx-reassure">ONE WORKFLOW &middot; FAIR COMPARISON &middot; NO OBLIGATION</span>
+              <span className="pcx-reassure">ONE WORKFLOW &middot; STRAIGHT ANSWER &middot; NO OBLIGATION</span>
             </div>
             <p className="pcx-support">On a free 30-minute Straight Talk call with the person who would build it, you leave with the one fix worth doing first, whether or not you hire us.</p>
           </div>
@@ -458,9 +442,7 @@ export default function ProcoreAlternativePage() {
         </div>
       </section>
 
-      {/* Proof section intentionally absent — see the note at the top of this
-          file. No verified client has evaluated Procore, and the mechanical-
-          contractor build must not stand in as Procore-decision proof. */}
+      {/* Proof section intentionally absent — see the note at the top of this file. */}
 
       {/* 07 — FAQ */}
       <section className="faq pcx-faq section-pad">
@@ -489,7 +471,7 @@ export default function ProcoreAlternativePage() {
           <div className="pcx-final-grid">
             <div className="pcx-final-promise">
               <p>
-                Bring one important process. Kortex will help determine whether Procore, a custom
+                Bring one important process. We will help determine whether what you have, a custom
                 workflow or a combination of both is the more sensible answer.
               </p>
               <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>

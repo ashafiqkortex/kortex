@@ -163,7 +163,7 @@ export default function ConstructionContractorsPage() {
       <div className="conx-stack-grid">
         <div>
           <p className="section-index amber">THIS IS NOT A RIP-AND-REPLACE PROJECT</p>
-          <h2>Keep Procore, QuickBooks and the tools that already do their job.</h2>
+          <h2>Keep your project platform, QuickBooks and the tools that already do their job.</h2>
           <p>Most established contractors already have systems of record. The breakdown usually happens between them — what the field captures, what the PM tracks separately, what accounting needs and what leadership sees too late.</p>
           <p>Kortex builds the AI + Automation layer across those gaps. That may be an integration, a controlled handoff or a custom workflow for the part standard software does not fit.</p>
           <p>If an existing platform already solves the problem cleanly, we will say so. Custom work only makes sense when the workflow is too important or too specific to force into another workaround.</p>

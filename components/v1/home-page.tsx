@@ -173,7 +173,7 @@ export default function KortexHomeV11() {
     {/* Sections 3a + 3b — the old connect section split in two per the
         27 Aug mock ("split into two sections, each with one job"):
         3a = what changes (compare + amber outcome band),
-        3b = two ways in (entry paths + layer diagram + ServiceTitan link). */}
+        3b = two ways in (entry paths + layer diagram + built-for-you link). */}
     <section className="connect section-pad" id="connect">
       <div className="split-heading">
         <div>
@@ -191,7 +191,7 @@ export default function KortexHomeV11() {
           <ul>{workWithKortex.map((t) => <li key={t}><Check/>{t}</li>)}</ul>
         </div>
       </div>
-      {/* Source (internal): consulting/kortex/servicetitan-industry-report-2026.pdf
+      {/* Source (internal): the vendor-published 2026 industry report PDF in consulting/kortex/
           — 1,014 commercial building firms surveyed Jan 2026. Bharathi's call
           27 Aug: never name the report on-page. */}
       <p className="evidence-line">In a 2026 survey of 1,000+ commercial contractors, 57% named timely billing their top profitability lever&mdash;and documentation (55%) and approval workflows (52%) the main causes of payment delays.</p>
@@ -207,8 +207,8 @@ export default function KortexHomeV11() {
             <div><h3>Already have software that works?</h3><p>We move the job information between your tools without someone entering it again.</p></div>
             <div><h3>Outgrown the current setup?</h3><p>We build the missing system around the way your field and office already work.</p></div>
           </div>
-          {/* ServiceTitan link removed here (27 Aug) — it duplicated the one
-              in the difference section, where the comparison context sells it. */}
+          {/* Field-service link removed here (27 Aug) — it duplicated the one
+              in the difference section. */}
           <p className="evidence-line">Only 20% of contractors run on a single platform&mdash;most juggle two to six systems with manual work in between.</p>
         </div>
         {/* Layer diagram: existing tools as the base, the Kortex automation
@@ -355,7 +355,7 @@ export default function KortexHomeV11() {
         <article><span>03</span><h3>Lower software and admin cost</h3><p>Keep only the tools that earn their place and remove the manual work they leave between them.</p></article>
       </div>
       <p className="evidence-line">35% of contractors name rising overhead a top 2026 risk&mdash;and just as many can&rsquo;t find the skilled labor to hire. Adding office staff isn&rsquo;t the answer available.</p>
-      <a className="support-link" href={v1("/servicetitan-alternative")}>Using ServiceTitan? See when to keep, extend or replace it <Arrow/></a>
+      <a className="support-link" href={v1("/custom-field-service-software")}>Already on field-service software? See when to keep, extend or replace it <Arrow/></a>
     </section>
 
     {/* Section 9 — FAQ. Compact rows, closed by default, one open at a time

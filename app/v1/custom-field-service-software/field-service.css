@@ -1,4 +1,4 @@
-/* Kortex — ServiceTitan alternative page. Design system supplies tokens, type,
+/* Kortex — custom field-service software page. Design system supplies tokens, type,
    buttons, .eyebrow / .section-index / .grid-overlay / .faq-grid / .v1-form.
    Everything here is st- scoped. Bands alternate dark and paper; amber stays
    scarce — one filled amber element per screenful. No hostile versus styling:
@@ -228,7 +228,7 @@
   .st-hero{padding:126px 22px 62px}
   .st-decision-grid,.st-review-grid,.st-final-grid,.st-cost-grid,.st-fit-grid{grid-template-columns:1fr}
   .st-decision-grid{gap:36px;margin-top:44px}
-  /* matrix rows become decision cards: label, then ServiceTitan, then Kortex */
+  /* matrix rows become decision cards: label, then rented software, then Kortex */
   .st-matrix-head{display:none}
   .st-row{grid-template-columns:1fr;gap:12px;padding:22px 0}
   .st-cell-label{display:block}

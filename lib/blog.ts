@@ -32,93 +32,93 @@ export type Post = {
 export const POSTS: Post[] = [
   {
     slug: "best-software-for-contractors",
-    title: "The 5 Software Tools Most Contractors Run (and Where Each One Stops)",
+    title: "The 5 Kinds of Software Most Contractors Run (and Where Each One Stops)",
     excerpt:
-      "An honest look at the tools running home services shops — what each one is genuinely good at, and the ceiling you hit with all of them.",
+      "An honest look at the kinds of tools running home services shops: what each is genuinely good at, and the ceiling you hit with all of them.",
     category: "Tools",
     date: "2026-06-03",
-    readingTime: "9 min read",
+    readingTime: "8 min read",
     author: "Asim, Kortex",
     metaDescription:
-      "The best software for HVAC, plumbing and electrical contractors — Jobber, Housecall Pro, ServiceTitan, QuickBooks — what each does well, and its ceiling.",
+      "The software HVAC, plumbing and electrical contractors actually run: field-service apps, all-in-one platforms, big platforms, QuickBooks and photo apps. What each does well, and its ceiling.",
     keywords: [
       "best software for contractors",
       "best HVAC software",
       "best field service software",
       "software for plumbing business",
-      "ServiceTitan vs Housecall vs Jobber",
+      "custom field service software",
     ],
     hero: "/blog/best-software-for-contractors.png",
     heroAlt:
       "Abstract warm illustration of five separate software tools tangled together by manual connections",
     takeaways: [
-      "Jobber and Housecall Pro fit small-to-mid shops; ServiceTitan fits larger operations; QuickBooks and CompanyCam fill the gaps.",
-      "Every one of them is good at its slice — the problem is they don't talk to each other.",
-      "Past a certain size you stop needing another tool and start needing the layer that connects (or replaces) the ones you have.",
+      "Simple field-service apps fit small shops; all-in-one platforms fit small-to-mid shops; big platforms fit large operations; QuickBooks and point tools fill the gaps.",
+      "Every one of them is good at its slice. The problem is they don't talk to each other, and you pay for features you never use.",
+      "Past a certain size you stop needing another tool and start needing the layer that connects (or replaces) the ones you have, built around what matters to you.",
     ],
     faqs: [
       {
         q: "What is the best software for HVAC and plumbing contractors?",
-        a: "There's no single best — it depends on size. Jobber suits small, growing shops. Housecall Pro is a strong all-rounder for SMB home services. ServiceTitan fits larger operations that need deep dispatch and reporting. Most contractors also run QuickBooks for accounting and a tool like CompanyCam for field photos.",
+        a: "There's no single best. It depends on size and on how you work. Simple field-service apps suit small, growing shops. All-in-one platforms suit many small and mid-size home services shops. Big platforms suit larger operations that need deep dispatch and reporting. Most contractors also run QuickBooks for accounting and a separate app for field photos.",
       },
       {
         q: "What software do most contractors actually use?",
-        a: "A typical home services stack is a field service platform (Jobber, Housecall Pro, or ServiceTitan), QuickBooks for accounting, and a point tool or two like CompanyCam for job photos or Podium for reviews. The catch is that these tools rarely connect, so staff end up re-entering data between them.",
+        a: "A typical home services stack is a field-service platform, QuickBooks for accounting, and a point tool or two for job photos or reviews. The catch is that these tools rarely connect, so staff end up re-entering data between them.",
       },
       {
         q: "When should a contractor stop adding software and build a custom system?",
-        a: "When you're running several tools that don't talk to each other and a person — usually your office manager — has become the integration layer between them. At that point another subscription won't help; you need the connective layer that unifies your stack or a custom system built on your data.",
+        a: "When you're running several tools that don't talk to each other and a person, usually your office manager, has become the integration layer between them. At that point another subscription won't help; you need the connective layer that unifies your stack, or a custom system built on your data around what matters to you.",
       },
     ],
     body: [
       {
         type: "p",
-        text: "Search \"best software for contractors\" and you'll drown in listicles written by people who've never ridden along on a service call. So here's a straight one. These are the tools actually running HVAC, plumbing, and electrical shops right now, what each is genuinely good at, and the wall you hit with every one of them.",
+        text: "Search \"best software for contractors\" and you'll drown in listicles written by people who've never ridden along on a service call. So here's a straight one. These are the kinds of tools actually running HVAC, plumbing, and electrical shops right now, what each is genuinely good at, and the wall you hit with every one of them.",
       },
       {
         type: "p",
-        text: "No affiliate links. No \"#1 best.\" Just the honest version.",
+        text: "No affiliate links. No \"#1 best.\" No brand scorecards. Just the honest version.",
       },
-      { type: "h2", text: "1. Jobber — best for small, growing shops" },
+      { type: "h2", text: "1. The simple field-service app, for small, growing shops" },
       {
         type: "p",
-        text: "If you're a few trucks and you've finally outgrown a whiteboard and a shoebox of receipts, [Jobber](https://getjobber.com) is a great first real system. Scheduling, quoting, invoicing, a clean app your techs will actually open. It's cheap to start and you can be running in a weekend.",
+        text: "If you're a few trucks and you've finally outgrown a whiteboard and a shoebox of receipts, a simple field-service app is a great first real system. Scheduling, quoting, invoicing, a clean app your techs will actually open. Cheap to start, and you can be running quickly.",
       },
       {
         type: "p",
-        text: "Where it stops: it's built for simple. Add trucks, add complexity, add the weird jobs, and Jobber starts feeling tight. It won't carry heavy dispatch or the custom logic a bigger operation runs on.",
+        text: "Where it stops: it's built for simple. Add trucks, add complexity, add the weird jobs, and it starts feeling tight. It won't carry heavy dispatch or the custom logic a bigger operation runs on.",
       },
-      { type: "h2", text: "2. Housecall Pro — the SMB all-rounder" },
+      { type: "h2", text: "2. The all-in-one platform, the small-to-mid all-rounder" },
       {
         type: "p",
-        text: "[Housecall Pro](https://www.housecallpro.com) is the do-everything option for small and mid home services shops. Scheduling, dispatch, payments, even some marketing, all in one place, with a solid mobile experience. For a lot of shops it's the sweet spot.",
+        text: "The all-in-one platform is the do-everything option for small and mid home services shops. Scheduling, dispatch, payments, even some marketing, all in one place, usually with a solid mobile experience. For a lot of shops it's the sweet spot.",
       },
       {
         type: "p",
         text: "Where it stops: it's opinionated. You run the business its way, not yours. Reporting and customization get thin once you're past a handful of trucks and you want the software to match how you actually operate.",
       },
-      { type: "h2", text: "3. ServiceTitan — built for the big operations" },
+      { type: "h2", text: "3. The big platform, built for large operations" },
       {
         type: "p",
-        text: "[ServiceTitan](https://www.servicetitan.com) is the heavyweight. Deep field service management, real dispatch, serious reporting, payroll, the works. If you're running a large operation, it can genuinely run your floor.",
+        text: "The big platforms are the heavyweights. Deep field service management, real dispatch, serious reporting, payroll, the works. If you're running a large operation, one can genuinely run your floor.",
       },
       {
         type: "p",
-        text: "Where it stops: price and weight. You're looking at around twenty grand a year, a long onboarding, and a platform that's overkill for plenty of shops. And for all that power, it still doesn't know your specific business — you adapt to it.",
+        text: "Where it stops: price and weight. A long onboarding, a package full of modules many shops never touch, and a bill that includes them anyway. And for all that power, it still doesn't know your specific business. You adapt to it.",
       },
-      { type: "h2", text: "4. QuickBooks — the accounting layer almost everyone runs" },
+      { type: "h2", text: "4. QuickBooks, the accounting layer almost everyone runs" },
       {
         type: "p",
         text: "Nearly every contractor lands on [QuickBooks](https://quickbooks.intuit.com) eventually. Books, invoicing, payroll, and your accountant already speaks it. It's the financial backbone, and it earns its spot.",
       },
       {
         type: "p",
-        text: "Where it stops: it's not a field tool, and it usually doesn't talk cleanly to your scheduling software. So someone keys the same job into QuickBooks and into your FSM. That double entry is the most common leak in the whole stack.",
+        text: "Where it stops: it's not a field tool, and it usually doesn't talk cleanly to your scheduling software. So someone keys the same job into QuickBooks and into your field-service app. That double entry is the most common leak in the whole stack.",
       },
-      { type: "h2", text: "5. CompanyCam — field photos that don't get lost" },
+      { type: "h2", text: "5. The job-photo app, so field photos don't get lost" },
       {
         type: "p",
-        text: "[CompanyCam](https://companycam.com) keeps job-site photos organized by project instead of buried in fifteen phones. Great for documentation, accountability, and settling \"that wasn't us\" disputes. Crews like it because it's dead simple.",
+        text: "A job-photo app keeps site photos organized by project instead of buried in fifteen phones. Great for documentation, accountability, and settling \"that wasn't us\" disputes. Crews like them because they're simple.",
       },
       {
         type: "p",
@@ -127,16 +127,16 @@ export const POSTS: Post[] = [
       { type: "h2", text: "The real problem isn't any of these tools" },
       {
         type: "p",
-        text: "Read those again and notice the pattern. Every tool is good at its own slice. None of them are the problem. The problem is what happens when you run all five at once: they don't talk to each other, so a human ends up being the wiring between them.",
+        text: "Read those again and notice the pattern. Every tool is good at its own slice. None of them is the problem. The problem is what happens when you run all five at once: they don't talk to each other, so a human ends up being the wiring between them.",
       },
       {
         type: "p",
-        text: "That human is usually your office manager, typing the same customer into Housecall, then QuickBooks, then tagging the CompanyCam album by hand. Five good tools, stitched together by a person doing data entry. That's where the hours and the cash quietly go.",
+        text: "That human is usually your office manager, typing the same customer into the field-service app, then QuickBooks, then tagging the photo album by hand. Five good tools, stitched together by a person doing data entry. That's where the hours and the cash quietly go.",
       },
       {
         type: "image",
         src: "/blog/diagram-stack.svg",
-        alt: "Five software tools all feeding into one office manager who acts as the manual integration layer between them",
+        alt: "Five kinds of software tool all feeding into one office manager who acts as the manual integration layer between them",
         caption: "The tools don't talk. A person becomes the wiring.",
       },
       {
@@ -146,104 +146,104 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What to do when you outgrow all of them" },
       {
         type: "p",
-        text: "Outgrowing your stack doesn't mean ripping everything out on a Monday. It means you've hit the point where the next win isn't another app. It's the connective layer — a system built on your data that ties your tools together, or replaces the worst offenders, so a customer is entered once and flows everywhere.",
+        text: "Outgrowing your stack doesn't mean ripping everything out on a Monday. It means you've hit the point where the next win isn't another app. It's the connective layer: a system built on your data that ties your tools together, or replaces the worst offenders, so a customer is entered once and flows everywhere.",
       },
       {
         type: "p",
-        text: "Keep QuickBooks. Keep what works. But the day your team is the glue holding five logins together, the move is to build the layer underneath them — and increasingly that layer includes [agents doing the handoffs themselves](/ai-agents-for-business). One that knows your shop, runs the handoffs on its own, and that you actually own. That's the difference between renting five tools and running one system.",
+        text: "Built around you means it does what matters to your shop, not a list of features you pay for and never use. And it keeps changing with you: the friction your team runs into gets found and fixed, and the parts nobody uses get retired, so what you pay to run it stays tied to what you actually use.",
+      },
+      {
+        type: "p",
+        text: "Keep QuickBooks. Keep what works. But the day your team is the glue holding five logins together, the move is to build the layer underneath them, and increasingly that layer includes [agents doing the handoffs themselves](/ai-agents-for-business). One that knows your shop, runs the handoffs on its own, and that you actually own. That's the difference between renting five tools and running one system.",
       },
     ],
   },
   {
-    slug: "servicetitan-true-cost",
-    title: "ServiceTitan Is Costing You More Than the Subscription",
+    slug: "true-cost-of-field-service-software",
+    title: "Your Field-Service Software Is Costing You More Than the Subscription",
     excerpt:
-      "The $20,000 invoice is the part you can see. The bigger bill is the labor you keep paying because the software never learned how your shop actually works.",
+      "The subscription is the part you can see. The bigger bill is the labor you keep paying because the software never learned how your shop actually works, and the features you pay for and never use.",
     category: "Build vs Buy",
     date: "2026-06-03",
     readingTime: "7 min read",
     author: "Asim, Kortex",
     metaDescription:
-      "Is ServiceTitan worth it? The subscription is only half the cost. The real five-year math — and when a custom-built system beats off-the-shelf.",
+      "Is your field-service software worth it? The subscription is only part of the cost. How to run the real five-year math, and when a system built around you makes more sense than off-the-shelf.",
     keywords: [
-      "is ServiceTitan worth it",
-      "ServiceTitan alternative",
-      "ServiceTitan cost",
+      "field service software cost",
+      "is field service software worth it",
+      "custom field service software",
       "field service software for contractors",
-      "custom software vs ServiceTitan",
+      "custom software vs off-the-shelf",
     ],
-    hero: "/blog/servicetitan-true-cost.png",
+    hero: "/blog/true-cost-of-field-service-software.png",
     heroAlt:
       "Abstract warm illustration of a single software subscription line splitting into many hidden labor costs",
     takeaways: [
-      "ServiceTitan runs about $20,000/year — but the real cost is the labor you still pay to work around it.",
-      "Generic platforms can't encode how you price, route, and close, so your team becomes the integration layer.",
-      "Over five years, a custom system you own can cost less than the SaaS path, and you keep the code.",
+      "The subscription is the visible cost. The bigger one can be the labor you still pay to work around the software.",
+      "Generic platforms can't encode how you price, route, and close, so your team becomes the integration layer, and you pay for modules you never touch.",
+      "A system built around you does only what matters to you, changes as you change, and retires what goes unused, so its running cost stays tied to what you use.",
     ],
     faqs: [
       {
-        q: "How much does ServiceTitan really cost per year?",
-        a: "The subscription itself runs roughly $20,000 a year for most mid-size contractors. But the bigger number is hidden: the staff hours spent re-entering data, chasing quotes, and bridging tools the platform doesn't connect. For many shops that hidden labor cost is larger than the subscription.",
+        q: "What does field-service software really cost per year?",
+        a: "Start with the subscription, then add the hidden part: the staff hours spent re-entering data, chasing quotes, and bridging tools the platform doesn't connect, plus the modules in your package nobody uses. For some shops that hidden cost is larger than the subscription.",
       },
       {
-        q: "When is it worth replacing ServiceTitan with custom software?",
-        a: "When the labor you spend working around the platform costs more than the platform itself. Usually that's when you're entering the same customer into multiple systems, you're paying for features you don't use, and your real pricing or routing logic lives in someone's head instead of the software.",
+        q: "When is it worth replacing off-the-shelf software with a custom system?",
+        a: "When the labor you spend working around the platform costs more than the platform itself. Usually that's when you're entering the same customer into multiple systems, you're paying for features you don't use, and your real pricing or routing logic lives in someone's head instead of the software. Often the better first step is to keep what works and build only the missing layer.",
       },
       {
-        q: "Is custom software cheaper than ServiceTitan over time?",
-        a: "Often, yes. A custom system is a one-time build, priced per project once the design is done, instead of a forever subscription. Over a few years that can cost less than the SaaS path, and you own the code and data instead of renting access.",
+        q: "Is custom software cheaper than a subscription over time?",
+        a: "Not necessarily. A custom system is a one-time build, priced per project once the design is done, and can require a larger initial investment. Compare the full three- to five-year cost, including the work each option removes, not the first invoice alone. What you do get is a system that is yours, built around what you use.",
       },
     ],
     body: [
       {
         type: "p",
-        text: "You bought ServiceTitan because someone promised it would fix everything. A year in, you're cutting a check for about twenty grand, and your dispatcher is still typing the same customer into three different screens. The software works fine. It just doesn't know how you run.",
+        text: "You bought your field-service platform because someone promised it would fix everything. A year in, you're paying the subscription, and your dispatcher is still typing the same customer into three different screens. The software works fine. It just doesn't know how you run.",
       },
       {
         type: "p",
-        text: "That gap is the part of the bill nobody talks about. So let's actually put a number on it.",
+        text: "That gap is the part of the bill nobody talks about. So let's put a number on it, using your own numbers.",
       },
       { type: "h2", text: "The cost you see, and the one you don't" },
       {
         type: "p",
-        text: "The subscription is the easy number. It shows up on a statement once a month. The expensive number is invisible: it's the people you pay to make the software fit a business it was never built for. Off-the-shelf is built for the average contractor. You're not average, so you spend your week bending your shop to match the tool, and you pay staff to do the bending.",
-      },
-      {
-        type: "stat",
-        items: [
-          { value: "$20K", label: "Per tech / yr on paperwork" },
-          { value: "23 days", label: "Average to collect a payment" },
-          { value: "3x", label: "Same customer, three systems" },
-        ],
+        text: "The subscription is the easy number. It shows up on a statement every month. The expensive number is invisible: it's the people you pay to make the software fit a business it was never built for, and the features priced into your package that nobody on your team uses. Off-the-shelf is built for the average contractor. You're not average, so you spend your week bending your shop to match the tool, and you pay staff to do the bending.",
       },
       {
         type: "p",
-        text: "Run the math on one tech. Forty bucks an hour, two hours a day buried in paperwork instead of on a job. That's twenty thousand dollars a year you're paying him to do data entry. Now multiply it by your headcount. Your office manager re-keys the same name into three tools. Quotes sit for three days because somebody has to get to them. Collections crawl past three weeks. None of it shows up on the ServiceTitan invoice. You pay it anyway, every single month.",
+        text: "Run the math on one tech as an example. Say forty dollars an hour, two hours a day on paperwork instead of on a job, about 250 working days a year. That's twenty thousand dollars a year paying him to do data entry. Put in your own rate and hours, then multiply by your headcount. Add the office manager re-keying the same name into three tools, and quotes that sit for days because somebody has to get to them. None of it shows up on the software invoice. You pay it anyway.",
       },
       { type: "h2", text: "Why the platform can't close that gap" },
       {
         type: "p",
-        text: "This isn't a knock on the vendor. It's just how their business works. They price for the middle of the market, which means they can't bake in the stuff that makes your shop yours: how you quote the weird jobs, which tech you send where, what \"done right\" actually means on your trucks. Every quarter they ship a new AI button. But it's bolted onto a platform that still has no idea how you operate.",
+        text: "This isn't a knock on any vendor. It's just how the business works. They build for the middle of the market, which means they can't bake in the stuff that makes your shop yours: how you quote the weird jobs, which tech you send where, what \"done right\" actually means on your trucks. Every quarter there's a new AI button. But it's bolted onto a platform that still has no idea how you operate.",
       },
       {
         type: "quote",
-        text: "We bought ServiceTitan to stop drowning. We pay twenty-five grand a year for it. And I'm still doing quotes at 10pm on a Sunday.",
+        text: "We bought the big platform to stop drowning. We pay a fortune for it. And I'm still doing quotes at 10pm on a Sunday.",
         cite: "Paraphrased from contractor review threads",
       },
       { type: "h2", text: "Now run the five-year math" },
       {
         type: "p",
-        text: "Stay put and you'll pay roughly $20K a year. Call it $100,000 over five years. At the end of it you own nothing, and you're still quoting on Sundays. A custom system flips that. It's a one-time build, priced once the design is done, built on your data and running in your environment. You see the cost against the subscription before you commit. And the code is yours.",
+        text: "Take your annual subscription and multiply it by five. Add five years of the workaround labor above. At the end of it you own nothing, and you may still be quoting on Sundays. A custom system works differently. It's a one-time build, priced once the design is done, built on your data and running in your environment. You see the cost against the subscription before you commit. And the code is yours.",
       },
       {
         type: "image",
         src: "/blog/diagram-5yr-cost.svg",
-        alt: "Line chart showing rented SaaS climbing to about 100K over five years while a one-time custom build stays flat, breaking even near year three",
-        caption: "Rent climbs forever. Own is a one-time spend that flattens out.",
+        alt: "Line chart showing a rented subscription climbing over five years while a one-time custom build stays flatter",
+        caption: "Rent keeps climbing. Own is mostly a one-time spend that flattens out.",
+      },
+      {
+        type: "p",
+        text: "It also doesn't stand still. A system built around you is changed as you change: the friction your team runs into gets found and fixed, and the parts nobody uses get retired. So the AI, automation and hosting you pay to run it stay tied to what you actually use, not to a package.",
       },
       {
         type: "callout",
-        text: "The real question was never \"is ServiceTitan expensive.\" It's whether you're paying twice — once for the software, and again for the people who clean up after it.",
+        text: "The real question was never \"is the software expensive.\" It's whether you're paying twice: once for the software, and again for the people who clean up after it.",
       },
       {
         type: "p",
@@ -294,7 +294,7 @@ export const POSTS: Post[] = [
     body: [
       {
         type: "p",
-        text: "ServiceTitan AI. Housecall AI. Jobber AI. Every platform you already pay for slapped \"AI\" on the box this year. And yet, depending on which study you read, somewhere between 70 and 85 percent of AI projects go nowhere. If this stuff is so powerful, why does most of it die in a pilot?",
+        text: "AI scheduling. AI dispatch. AI everything. Every platform you already pay for slapped \"AI\" on the box this year. And yet, depending on which study you read, somewhere between 70 and 85 percent of AI projects go nowhere. If this stuff is so powerful, why does most of it die in a pilot?",
       },
       {
         type: "p",
@@ -505,7 +505,7 @@ export const POSTS: Post[] = [
       {
         type: "image",
         src: "/blog/diagram-double-entry.svg",
-        alt: "One customer being typed by hand into three separate systems: Housecall Pro, QuickBooks, and CompanyCam",
+        alt: "One customer being typed by hand into three separate systems: a field-service app, QuickBooks, and a job-photo app",
         caption: "One customer, three systems, every record keyed by hand.",
       },
       {
@@ -566,7 +566,7 @@ export const POSTS: Post[] = [
     body: [
       {
         type: "p",
-        text: "Let's be fair to off-the-shelf for a second. When you're starting out, a ServiceTitan or a Jobber is exactly the right move. Cheap to start, quick to set up, good enough to run a small shop. You should not build custom software to run five trucks. So this isn't an anti-SaaS rant. It's a question of timing: when have you outgrown it?",
+        text: "Let's be fair to off-the-shelf for a second. When you're starting out, an off-the-shelf field-service app is exactly the right move. Cheap to start, quick to set up, good enough to run a small shop. You should not build custom software to run five trucks. So this isn't an anti-SaaS rant. It's a question of timing: when have you outgrown it?",
       },
       { type: "h2", text: "The signs you've outgrown the subscription" },
       {
@@ -824,7 +824,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Why does per-minute billing catch people out?" },
       {
         type: "p",
-        text: "The established providers — [Ruby, PATLive, AnswerConnect](/best-answering-service), Abby Connect and most of the traditional field — bill per minute against a monthly allowance, with an overage rate once you go past it. This is not hidden and it is not sinister. It is a direct consequence of paying people to sit and wait for your phone to ring.",
+        text: "The established providers, [most of the traditional field](/best-answering-service), bill per minute against a monthly allowance, with an overage rate once you go past it. This is not hidden and it is not sinister. It is a direct consequence of paying people to sit and wait for your phone to ring.",
       },
       {
         type: "p",
@@ -1264,7 +1264,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "If you would rather compare against a traditional provider first, we put [the published per-minute rates side by side](/best-answering-service), and [what to ask any provider](/blog/choosing-an-answering-service) before signing.",
+        text: "If you would rather compare against a traditional provider first, we explain [how to compare per-minute pricing like for like](/best-answering-service), and [what to ask any provider](/blog/choosing-an-answering-service) before signing.",
       },
       { type: "h2", text: "Where does it fit with everything else?" },
       {

@@ -21,8 +21,8 @@ const COLUMNS = [
     ["/plumbing-software", "Plumbing"],
     ["/construction-contractors", "Self-performing trades"],
     ["/builders-and-general-contractors", "Builders and GCs"],
-    ["/servicetitan-alternative", "Compared with ServiceTitan"],
-    ["/procore-alternative", "Compared with Procore"],
+    ["/custom-field-service-software", "Field-service software, built for you"],
+    ["/custom-construction-software", "Construction software, built for you"],
     ["/certified-payroll", "Certified payroll"],
   ]},
   { title: "FREE", links: [

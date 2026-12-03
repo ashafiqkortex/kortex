@@ -489,14 +489,14 @@ export default function CertifiedPayrollPage() {
               stays manual, and the deciding step is where reports fail.
             </p>
             <p>
-              Field-service platforms have the same seam. ServiceTitan&apos;s own help
+              Field-service platforms have the same seam. One widely used platform&apos;s own help
               documentation concedes it:
             </p>
             <blockquote className="cp-quote">
               &ldquo;If a technician works a prevailing wage job without being assigned a labor
               type, their standard hourly rate applies and their gross pay will be
               incorrect.&rdquo;
-              <cite>&mdash; ServiceTitan help documentation</cite>
+              <cite>&mdash; a field-service platform&apos;s help documentation</cite>
             </blockquote>
           </div>
           <div className="cp-ask">

@@ -3,7 +3,7 @@
 // /v1 path; anything not yet written points at a stub that says so.
 export const BUILT = new Set(["/", "/contact", "/blog", "/case-studies/hot-and-cold",
   "/ai-receptionist", "/answer-engine-optimization", "/mep-contractors", "/construction-contractors",
-  "/servicetitan-alternative", "/tools", "/tools/rent-vs-own", "/best-answering-service", "/builders-and-general-contractors", "/procore-alternative",
+  "/custom-field-service-software", "/tools", "/tools/rent-vs-own", "/best-answering-service", "/builders-and-general-contractors", "/custom-construction-software",
   "/ai-consultant-washington-dc", "/ai-agent-development", "/ai-agents-for-business",
   "/certified-payroll", "/hvac-operations-software", "/electrical-contractor-software",
   "/plumbing-software",

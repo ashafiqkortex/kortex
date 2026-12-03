@@ -6,11 +6,11 @@
 
   <!-- 5 tools -->
   <g font-family="ui-monospace,monospace" font-size="18" text-anchor="middle" fill="#191815">
-    <rect x="120" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="230" y="208">Jobber</text>
-    <rect x="400" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="510" y="208">Housecall</text>
-    <rect x="680" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="790" y="208">ServiceTitan</text>
+    <rect x="120" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="230" y="208">Small-shop app</text>
+    <rect x="400" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="510" y="208">All-in-one app</text>
+    <rect x="680" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="790" y="208">Big platform</text>
     <rect x="960" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="1070" y="208">QuickBooks</text>
-    <rect x="1240" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="1350" y="208">CompanyCam</text>
+    <rect x="1240" y="160" width="220" height="80" rx="12" fill="#FAF9F4" stroke="#C15F3C" stroke-width="2"/><text x="1350" y="208">Photo app</text>
   </g>
   <!-- arrows down to hub -->
   <g stroke="#C15F3C" stroke-width="2" fill="none" marker-end="url(#ar3)">

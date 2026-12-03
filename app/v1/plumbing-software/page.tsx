@@ -279,7 +279,7 @@ export default function PlumbingSoftwarePage() {
         <div>
           <p className="pl-fit-head not">NOT FOR YOU IF</p>
           <ul className="pl-fit-list not">{FIT_NOT.map(([t, c]) => <li key={t}><b>&mdash;</b><div><h3>{t}</h3><p>{c}</p></div></li>)}</ul>
-          <a className="inline-link" href={v1("/servicetitan-alternative")}>Read the honest ServiceTitan comparison <Arrow /></a>
+          <a className="inline-link" href={v1("/custom-field-service-software")}>See what software built around you looks like <Arrow /></a>
         </div>
       </div>
     </section>
