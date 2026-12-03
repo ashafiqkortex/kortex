@@ -6,7 +6,7 @@ import "./contact.css";
 export const metadata: Metadata = {
   title: "Contact Kortex | Tell us your toughest business challenge",
   description:
-    "Call (301) 889-8546 or book a free 30-minute Straight Talk call. Tell us your toughest business challenge and leave with the one fix worth doing first.",
+    "Call (301) 889-8546 or book a free 30-minute Straight Talk call with the person who would build your AI + Automation platform. Leave with the one fix worth doing first.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/contact" },
 };
@@ -123,9 +123,10 @@ export default function V1ContactPage() {
         <p>
           Plenty of companies are better off with something off the shelf, and some of what gets
           sold as an AI problem is an undefined process wearing an AI costume. We&apos;d rather
-          say that on the first call than three months in.
+          say that on the first call than three months in. Not ready to talk? Take the two-minute
+          Fit Check and see where AI + Automation fits in your business, and where it doesn&apos;t.
         </p>
-        <a className="button ghost" href="/v1#faq">Read what owners ask first <Arrow /></a>
+        <a className="button ghost" href="/v1/fit-check">Take the AI + Automation Fit Check <Arrow /></a>
       </section>
     </>
   );

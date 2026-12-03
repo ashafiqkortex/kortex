@@ -11,12 +11,16 @@ import "./electrical.css";
 // implying an electrical client exists. No measured-number wall here; the
 // numbers live on the case study and the HVAC page.
 
+// Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is presented as a custom AI +
+// Automation platform the client owns, not an operations software product. Hot &
+// Cold proof limited to the brief: each job typed once, 5-6 hrs/week only as the
+// BEFORE burden, verbatim quotes only.
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "Electrical Contractor Software Built Around Your Shop | Kortex",
+  title: "Electrical Contractor Software: AI + Automation Built Around Your Shop | Kortex",
   description:
-    "Projects, service calls, T&M extras, timesheets and QuickBooks invoicing in one system built around the way your electrical shop already runs.",
+    "Kortex builds custom AI + Automation platforms you own. For an electrical shop, that means projects, service calls, T&M extras, timesheets and QuickBooks invoicing recorded once, built around the way you already run.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/electrical-contractor-software` },
 };
@@ -30,7 +34,7 @@ const serviceLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Electrical Contractor Software",
-  serviceType: "Custom operations systems for electrical contractors",
+  serviceType: "Custom AI + Automation platforms for electrical contractors",
   url: `${SITE}/electrical-contractor-software`,
   provider: {
     "@type": "ProfessionalService",
@@ -129,7 +133,7 @@ const FIT_NOT: [string, string][] = [
 const FAQS: { q: string; a: string }[] = [
   {
     q: "What is electrical contractor software?",
-    a: "Software that runs an electrical shop's work: project phases, service calls, T&M extras, crew timesheets, job costing and invoicing. Most of it is sold as a subscription platform your shop adapts to. Kortex builds one system around the way your shop already runs, and you own it — no per-seat fees.",
+    a: "Software that runs an electrical shop's work: project phases, service calls, T&M extras, crew timesheets, job costing and invoicing. Most of it is sold as a subscription platform your shop adapts to. Kortex builds a custom AI + Automation platform around the way your shop already runs, and you own the code and the data, with no per-seat fees. Plain automation does most of the work; AI is used only where it earns its place, with its answers showing their source.",
   },
   {
     q: "Does it work with QuickBooks?",
@@ -160,9 +164,9 @@ const faqLd = {
 };
 
 const TRADES: [string, string, string][] = [
-  ["/hvac-operations-software", "HVAC", "HVAC operations software"],
+  ["/hvac-operations-software", "HVAC", "HVAC operations software, the first build"],
   ["/plumbing-software", "PLUMBING", "Plumbing software"],
-  ["/mep-contractors", "THE PARENT PAGE", "Operations systems for MEP contractors"],
+  ["/mep-contractors", "THE PARENT PAGE", "AI + Automation for MEP contractors"],
 ];
 
 export default function ElectricalContractorSoftwarePage() {
@@ -175,18 +179,19 @@ export default function ElectricalContractorSoftwarePage() {
       <div className="grid-overlay" />
       <div className="el-hero-grid">
         <div>
-          <p className="eyebrow"><span /> ELECTRICAL CONTRACTOR SOFTWARE</p>
+          <p className="eyebrow"><span /> ELECTRICAL CONTRACTOR SOFTWARE &middot; AI + AUTOMATION YOU OWN</p>
           <h1>Electrical contractor software built around <em>your shop</em>.</h1>
           <p className="el-lede">
-            Projects and service in one system — phases, T&amp;M extras, crew timesheets
-            and invoicing that lands in QuickBooks the way your jobs are already set up.
-            Built to how you run, and yours to own.
+            Still catching up on time and invoices in the evenings? Extras typed twice, or
+            never billed? Kortex builds custom AI + Automation platforms you own. For an
+            electrical shop, that means phases, T&amp;M extras, crew timesheets and invoicing
+            recorded once and landing in QuickBooks the way your jobs are already set up.
           </p>
           <div className="actions">
             <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/mep-contractors")}>How we work with MEP trades <Arrow /></a>
           </div>
-          <p className="el-cta-note">Start with the workflow costing your office the most hours.</p>
+          <p className="el-cta-note">Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
         </div>
         <div className="el-week" role="img" aria-label="A sketch of one shop week split between project work and service calls, with one signed extra flagged.">
           <div className="el-week-top"><span>ONE SHOP, ONE WEEK</span><span>PROJECTS + SERVICE</span></div>
@@ -239,7 +244,7 @@ export default function ElectricalContractorSoftwarePage() {
     <section className="el-modules section-pad">
       <div className="split-heading">
         <div><p className="section-index">03 / WHAT GETS BUILT</p><h2>Start where the money leaks.</h2></div>
-        <p>Kortex does not sell a fixed feature list. We follow how work moves through your shop — the fit-out, the service van, the extra that never got billed — and build the first module around the leak that costs the most. Then the next, once the first one has earned it.</p>
+        <p>Kortex does not sell a fixed feature list. We measure how work moves through your shop first: the fit-out, the service van, the extra that never got billed. Then we decide piece by piece between plain automation, AI or a person, and build the first piece around the leak that costs the most, tested on your own jobs. Then the next, once the first one has earned it.</p>
       </div>
       <div className="el-module-grid">{MODULES.map(([tag, t, c, fx]) => <article key={tag}>
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
@@ -258,8 +263,8 @@ export default function ElectricalContractorSoftwarePage() {
           <h2>The first build wasn&rsquo;t an electrical shop. Here is why it still matters.</h2>
         </div>
         <div>
-          <p>Kortex&rsquo;s first system runs at a thirty-person commercial mechanical contractor in Maryland — a shop that runs projects and service side by side, the way most electrical contractors do. Their office ran on handwritten tickets, hours retyped off paper, approvals in a message thread and one spreadsheet anyone could edit.</p>
-          <p>That is not an electrical track record, and we will not dress it up as one. But the office problem is the same shape: work done in the field, recorded on paper, rebuilt at a desk before anyone can bill it. The build that replaced it — one record from the job ticket to the QuickBooks invoice — is public, with the client named and their own numbers on the page.</p>
+          <p>Kortex&rsquo;s first build runs at a thirty-person commercial mechanical contractor in Maryland — a shop that runs projects and service side by side, the way most electrical contractors do. Their office ran on handwritten tickets, hours retyped off paper, approvals in a message thread and one spreadsheet anyone could edit.</p>
+          <p>That is not an electrical track record, and we will not dress it up as one. But the office problem is the same shape: work done in the field, recorded on paper, rebuilt at a desk before anyone can bill it. The build that replaced it is one record from the job ticket to the QuickBooks invoice, so each job is typed once. It is public, with the client named and in their own words.</p>
           <div className="el-honest">
             <span>PRESENTED AS WHAT IT IS</span>
             <p>One client. A mechanical contractor, not an electrical one. Judge the build on its record, not on a logo wall we do not have.</p>
@@ -272,7 +277,7 @@ export default function ElectricalContractorSoftwarePage() {
     {/* 05 — who it's for, who it isn't */}
     <section className="el-fit section-pad">
       <div className="split-heading">
-        <div><p className="section-index">05 / IS THIS YOUR PROBLEM?</p><h2>Built for some electrical shops. Honestly not for others.</h2></div>
+        <div><p className="section-index">05 / IS THIS YOUR PROBLEM?</p><h2>Right for some electrical shops. Honestly not for others.</h2></div>
         <p>A custom build is the wrong answer for plenty of shops, and pretending otherwise wastes your time and ours. Here is the actual line.</p>
       </div>
       <div className="el-fit-grid">
@@ -322,6 +327,7 @@ export default function ElectricalContractorSoftwarePage() {
       <p>Bring the workflow that costs your office the most — the extras that never got billed, the Friday time texts, the ticket in the glovebox. On a free 30-minute Straight Talk call, tell us where it breaks and we will tell you the one fix worth doing first.</p>
       <div className="contact-actions">
         <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+        <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>
     </section>

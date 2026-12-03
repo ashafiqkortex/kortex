@@ -12,7 +12,7 @@
 
 const PHONE = "13018898546"; // (301) 889-8546 — digits only, no +, for wa.me
 const MESSAGE =
-  "Hi Kortex — I'd like to talk about an operations system for my company.";
+  "Hi Kortex — I'd like to talk about an AI + Automation platform for my company.";
 
 const HREF = `https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`;
 

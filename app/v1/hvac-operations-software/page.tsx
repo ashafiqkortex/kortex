@@ -5,17 +5,19 @@ import "./hvac.css";
 
 // Trade spoke of /mep-contractors, targeting the F1 HVAC cluster
 // (hvac field service software, hvac software, hvac dispatch software).
-// Proof rules: Hot & Cold is a commercial mechanical contractor, so the HVAC
-// page is the one trade page allowed to present the proof fully — measured
-// numbers as measured, expectations labelled as the client's own expectations,
-// exactly as the case study does. Nothing invented, no second client implied.
+// Proof rules (MESSAGING_BRIEF.md §5, 3 Dec 2026): Hot & Cold is a commercial
+// mechanical contractor, so this is the trade page that carries the proof most
+// fully. Only brief-approved proof: the spreadsheet-run office, each job now typed
+// once, 5-6 hrs/week as the BEFORE burden (never a saving), and verbatim quotes.
+// Nothing invented, no second client implied. Kortex is presented as a custom
+// AI + Automation platform the client owns, not an operations software product.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "HVAC Operations Software Built Around Your Company | Kortex",
+  title: "HVAC Operations Software: AI + Automation Built Around Your Company | Kortex",
   description:
-    "Dispatch, job tickets, timesheets, service agreements and invoicing in one system built around the way your HVAC company already runs — and owned by you.",
+    "Kortex builds custom AI + Automation platforms you own. For an HVAC company, that means dispatch, job tickets, timesheets, service agreements and invoicing typed once, built around the way you already run.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/hvac-operations-software` },
 };
@@ -29,7 +31,7 @@ const serviceLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "HVAC Operations Software",
-  serviceType: "Custom operations systems for HVAC and mechanical contractors",
+  serviceType: "Custom AI + Automation platforms for HVAC and mechanical contractors",
   url: `${SITE}/hvac-operations-software`,
   provider: {
     "@type": "ProfessionalService",
@@ -128,7 +130,7 @@ const FIT_NOT: [string, string][] = [
 const FAQS: { q: string; a: string }[] = [
   {
     q: "What is HVAC field service software?",
-    a: "Software that runs the service side of an HVAC company: dispatch, job tickets, technician hours, service agreements and invoicing. Most vendors sell it as a subscription platform your company adapts to. Kortex builds the system around the way your company already runs, and you own it outright — no per-seat fees.",
+    a: "Software that runs the service side of an HVAC company: dispatch, job tickets, technician hours, service agreements and invoicing. Most vendors sell it as a subscription platform your company adapts to. Kortex builds a custom AI + Automation platform around the way your company already runs, and you own it outright, with no per-seat fees. Plain automation does most of the work; AI is used only where it earns its place, and its answers show their source so nobody has to re-check them blind.",
   },
   {
     q: "Does it handle dispatch?",
@@ -144,7 +146,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How is this different from ServiceTitan or Housecall Pro?",
-    a: "Those are platforms: strong products for companies willing to run the way the platform runs, priced per seat, rented for as long as you use them. Kortex builds one system around your existing process, and your company owns it. If a platform genuinely fits you, we will say so on the first call.",
+    a: "Those are platforms: strong products for companies willing to run the way the platform runs, priced per seat, rented for as long as you use them. Kortex builds a custom platform around your existing process, and your company owns the code and the data. If a platform genuinely fits you, we will say so on the first call.",
   },
 ];
 
@@ -161,7 +163,7 @@ const faqLd = {
 const TRADES: [string, string, string][] = [
   ["/electrical-contractor-software", "ELECTRICAL", "Electrical contractor software"],
   ["/plumbing-software", "PLUMBING", "Plumbing software"],
-  ["/mep-contractors", "THE PARENT PAGE", "Operations systems for MEP contractors"],
+  ["/mep-contractors", "THE PARENT PAGE", "AI + Automation for MEP contractors"],
 ];
 
 export default function HvacOperationsSoftwarePage() {
@@ -174,18 +176,19 @@ export default function HvacOperationsSoftwarePage() {
       <div className="grid-overlay" />
       <div className="hv-hero-grid">
         <div>
-          <p className="eyebrow"><span /> HVAC OPERATIONS SOFTWARE</p>
+          <p className="eyebrow"><span /> HVAC OPERATIONS SOFTWARE &middot; AI + AUTOMATION YOU OWN</p>
           <h1>HVAC operations software built around <em>your company</em>.</h1>
           <p className="hv-lede">
-            Dispatch, job tickets, timesheets, service agreements and invoicing in one
-            system — shaped to how you already run, synced with QuickBooks, and yours to
-            own. No per-seat fees.
+            Still doing tickets and invoices in the evenings? Typing the same job into
+            three places? Kortex builds custom AI + Automation platforms you own. For an
+            HVAC company, that means dispatch, tickets, timesheets, service agreements and
+            invoicing recorded once, synced with QuickBooks. No per-seat fees.
           </p>
           <div className="actions">
             <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/case-studies/hot-and-cold")}>See the first build <Arrow /></a>
           </div>
-          <p className="hv-cta-note">Start with the workflow costing your office the most hours.</p>
+          <p className="hv-cta-note">Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
         </div>
         <div className="hv-board" role="img" aria-label="A sketch of an HVAC dispatch board: three technician columns holding maintenance visits, an install and one urgent no-cool call highlighted.">
           <div className="hv-board-top"><span>DISPATCH — ONE BOARD</span><span>TUE · HIGH 96&deg;</span></div>
@@ -229,7 +232,7 @@ export default function HvacOperationsSoftwarePage() {
     <section className="hv-modules section-pad">
       <div className="split-heading">
         <div><p className="section-index">03 / WHAT GETS BUILT</p><h2>Start where the season hurts most.</h2></div>
-        <p>Kortex does not sell a fixed feature list. We follow how work moves through your company, find where the hours are being lost, and build the first module around that — then the next, once the first one has earned it.</p>
+        <p>Kortex does not sell a fixed feature list. We measure where the hours go first, then decide piece by piece: plain automation, AI, or a person. We build the first piece where your people already work, test it on your own jobs, then the next once the first one has earned it.</p>
       </div>
       <div className="hv-module-grid">{MODULES.map(([tag, t, c, fx]) => <article key={tag}>
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
@@ -246,22 +249,22 @@ export default function HvacOperationsSoftwarePage() {
         <div>
           <h2>The first build runs in a mechanical contractor&rsquo;s business today.</h2>
           <p>Hot &amp; Cold is a thirty-person commercial mechanical contractor in Maryland — HVAC service and install work side by side. Until last year the whole office ran on one spreadsheet anyone could edit, and service calls disappeared when somebody deleted a row.</p>
-          <p>What replaced it is one record from the job to the invoice: tickets entered at the unit, hours logged as they happen, approvals on the record, invoices built without retyping, QuickBooks in both directions.</p>
+          <p>What replaced it is one record from the job to the invoice. Each job is typed once: tickets entered at the unit, hours logged as they happen, approvals on the record, invoices built without retyping, QuickBooks in both directions.</p>
           <a className="hv-case-link" href={v1("/case-studies/hot-and-cold")}>Read the full build <Arrow /></a>
         </div>
         <div>
           <div className="hv-metrics">
-            <span className="hv-metrics-label">MEASURED, AND RUNNING NOW</span>
+            <span className="hv-metrics-label">BEFORE THE BUILD, AND NOW</span>
             <div className="hv-metrics-row">
-              <div><strong>5&ndash;6 hrs</strong><small>A WEEK ON TIMESHEETS<br />AND TICKETS &mdash; GONE</small></div><i />
-              <div><strong>1 hr</strong><small>EVERY MONDAY TYPING<br />LAST WEEK OFF PAPER &mdash; GONE</small></div><i />
-              <div><strong>0</strong><small>SPREADSHEETS RUNNING<br />THE OFFICE</small></div>
+              <div><strong>5&ndash;6 hrs</strong><small>A WEEK ON TIMESHEETS<br />AND TICKETS, BEFORE</small></div><i />
+              <div><strong>1</strong><small>EDITABLE SPREADSHEET<br />RAN THE OFFICE, BEFORE</small></div><i />
+              <div><strong>Once</strong><small>EACH JOB IS<br />TYPED, NOW</small></div>
             </div>
-            <p>Counted in the business before the build — the client&rsquo;s own numbers, not ours. What it replaced was one editable spreadsheet, and the paper it was printed from.</p>
+            <p>The hours are the burden the client counted before the build, their own number, not a saving we claim.</p>
           </div>
           <div className="hv-forward">
-            <span>THE CLIENT&rsquo;S OWN EXPECTATIONS &mdash; NOT YET MEASURED</span>
-            <p>Service contracts from <strong>10</strong> to somewhere between <strong>20 and 30</strong> on the same office team, and about a third of the office manager&rsquo;s role returned. We will publish these when they are measured, not before.</p>
+            <span>IN THE CLIENT&rsquo;S WORDS</span>
+            <p>&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;</p>
           </div>
         </div>
       </div>
@@ -270,7 +273,7 @@ export default function HvacOperationsSoftwarePage() {
     {/* 05 — who it's for, who it isn't */}
     <section className="hv-fit section-pad">
       <div className="split-heading">
-        <div><p className="section-index">04 / IS THIS YOUR PROBLEM?</p><h2>Built for some HVAC companies. Honestly not for others.</h2></div>
+        <div><p className="section-index">04 / IS THIS YOUR PROBLEM?</p><h2>Right for some HVAC companies. Honestly not for others.</h2></div>
         <p>A custom build is the wrong answer for plenty of shops, and pretending otherwise wastes your time and ours. Here is the actual line.</p>
       </div>
       <div className="hv-fit-grid">
@@ -320,6 +323,7 @@ export default function HvacOperationsSoftwarePage() {
       <p>Bring the workflow that costs your office the most hours — the dispatch board, the tune-up backlog, the tickets that come back half-blank. On a free 30-minute Straight Talk call, tell us where it breaks and we will tell you the one fix worth doing first.</p>
       <div className="contact-actions">
         <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+        <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>
     </section>

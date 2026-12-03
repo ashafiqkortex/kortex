@@ -30,7 +30,7 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: "AI Consulting & Automation for Business | Kortex",
   description:
-    "Kortex builds AI agents, automation, and operational systems into your business. AI consulting for SMBs across the Washington DC metro and nationwide.",
+    "Kortex builds custom AI + Automation platforms around your business, for small companies through enterprise. Every answer shows its source, and the code and data are yours.",
   alternates: { canonical: "https://kortexconsulting.com" },
   openGraph: {
     title:

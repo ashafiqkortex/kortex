@@ -11,7 +11,7 @@ const slugify = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 export const metadata: Metadata = {
   title: "Field notes — Kortex",
   description:
-    "Notes on operations systems for contractors — build versus buy, what off-the-shelf software really costs, and how to carry more work without adding to the office.",
+    "Notes on AI + Automation for owners: where AI earns its place, where plain automation does the job, build versus buy, and what off-the-shelf really costs.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/blog` },
 };
@@ -49,9 +49,8 @@ export default function V1BlogIndex() {
         <p className="eyebrow"><span /> FIELD NOTES</p>
         <h1>What we learn building these systems.</h1>
         <p className="blog-lede">
-          Written for owners, not for search engines. Build versus buy, what off-the-shelf
-          really costs once it is in, and where the work actually stops between the field and
-          the invoice.
+          Written for owners, not for search engines. Where AI earns its place, where plain
+          automation does the job, and what off-the-shelf really costs once it is in.
         </p>
       </section>
 

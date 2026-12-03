@@ -82,7 +82,7 @@ export function WorkflowReviewForm() {
         <span className="form-sent-mark"><Check /></span>
         <h3>That&apos;s with us.</h3>
         <p>
-          Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
+          Thank you. We will contact you within one business day to
           arrange the 30-minute Straight Talk call and confirm who from Kortex will join. If
           it&apos;s urgent, call <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>
@@ -106,15 +106,15 @@ export function WorkflowReviewForm() {
         </div>
         <label><span className="field-label">Which workflow is slowing the company down? <em aria-hidden="true">*</em></span>
           <textarea name="workflow" rows={2} required
-            placeholder="Scheduling, job paperwork, approvals, invoicing&hellip;" />
+            placeholder="Quoting, invoicing, finding what a contract says, checking the AI&rsquo;s work&hellip;" />
         </label>
         <label><span className="field-label">Who is involved in it today? <em aria-hidden="true">*</em></span>
           <textarea name="involved" rows={2} required
-            placeholder="The owner, the office, field crews, a bookkeeper&hellip;" />
+            placeholder="The owner, the office, a bookkeeper, the field team&hellip;" />
         </label>
         <label><span className="field-label">What happens when it breaks or falls behind? <em aria-hidden="true">*</em></span>
           <textarea name="breaks" rows={3} required
-            placeholder="A delayed invoice, a missed job, a last-minute scramble&hellip;" />
+            placeholder="A late invoice, a missed job, another evening lost to admin&hellip;" />
         </label>
         <button className="button" type="button" onClick={next}>
           Continue <Arrow />

@@ -28,8 +28,10 @@ export function SiteHeader() {
     timer.current = setTimeout(() => setOpen(null), CLOSE_DELAY);
   }, []);
 
-  // Any navigation closes everything.
-  useEffect(() => { setOpen(null); setMobileOpen(false); setMobileSection(null); }, [pathname]);
+  // Any navigation closes everything (reset during render when the path changes, the React-recommended
+  // pattern, instead of setState inside an effect).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) { setLastPath(pathname); setOpen(null); setMobileOpen(false); setMobileSection(null); }
 
   // Escape closes and returns focus to the trigger that opened it.
   useEffect(() => {

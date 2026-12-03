@@ -55,6 +55,8 @@
   text-transform:uppercase;letter-spacing:.015em;margin:0}
 .post-cta p{max-width:60ch;margin:18px auto 28px;font-size:17px;line-height:1.62;color:var(--muted)}
 .post-cta .button{margin:0 auto}
+.post-cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.post-cta-actions .button{margin:0}
 .post-more{background:var(--paper);color:var(--ink)}
 .post-more .section-index{color:#6d6e71}
 .post-more .blog-grid{margin-top:26px}

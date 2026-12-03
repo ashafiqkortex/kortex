@@ -97,7 +97,7 @@ export function CustomerServiceAuditForm() {
         <span className="form-sent-mark"><Check /></span>
         <h3>That&apos;s with us.</h3>
         <p>
-          Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
+          Thank you. We will contact you within one business day to
           arrange the 30-minute Straight Talk call and explain what, if anything, would be useful to bring. If it&apos;s urgent,
           call <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>

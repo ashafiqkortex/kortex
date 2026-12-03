@@ -57,14 +57,16 @@ export default function MissedCallsPage() {
 
       <section className="tools-close">
         <div className="grid-overlay" />
-        <h2>Want the real count instead of an estimate?</h2>
+        <h2>Got your number? Bring it to a Straight Talk call.</h2>
         <p>
-          The free missed-call review measures where your calls actually go for a week — answered,
-          rung out, after-hours — and you get the findings whether or not you do anything about
-          them. If the number turns out to be small, that&apos;s a good outcome too.
+          On a free 30-minute call with the person who would build it, we&apos;ll weigh the number
+          you just calculated and tell you the one fix worth doing first, whether that&apos;s
+          automation, AI or nothing at all. If the number turns out to be small, that&apos;s a good
+          outcome too. Not ready to talk?{" "}
+          <Link href="/v1/fit-check">Take the AI + Automation Fit Check</Link>.
         </p>
         <div className="tools-close-actions">
-          <Link className="button" href={v1("/ai-receptionist")}>Get the free missed-call review <Arrow /></Link>
+          <Link className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></Link>
           <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
         </div>
       </section>

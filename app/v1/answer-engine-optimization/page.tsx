@@ -1,31 +1,35 @@
 import type { Metadata } from "next";
-import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import "./aeo.css";
 
+// Messaging canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md (3 Dec
+// 2026). Two offers only: the Straight Talk call (form at #aeo-form) and the
+// AI + Automation Fit Check (/v1/fit-check). The old "AI Visibility Check" and
+// paid "AI Search Visibility Audit" offer names are retired; any follow-on
+// work is quoted as a per-project fee.
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
   title: "Does Your Company Show Up in AI Search? | Kortex",
   description:
-    "See whether ChatGPT and Google AI recommend your company when customers search for contractors. Get a free AI Visibility Check from Kortex.",
+    "Answer engine optimization: see whether ChatGPT and Google AI recommend your company when customers ask who to hire. Start with a free Straight Talk call with Kortex.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/answer-engine-optimization` },
 };
 
-// Plain-text FAQ copy for JSON-LD; the rendered rows below mark the [3-5]
-// placeholder visibly, which structured data can't.
+// Plain-text FAQ copy for JSON-LD; keep it in step with the rendered rows
+// below (they are written out by hand).
 const FAQS = [
   ["Can you guarantee that ChatGPT will recommend my company?",
-    "No. ChatGPT, Google and other AI tools control their own answers, and those answers can change. The visibility check shows what they say today and identifies the clearest gaps in the information they can find."],
-  ["Is the visibility check really free?",
-    "Yes. The initial check covers 3-5 agreed customer questions and gives you a short summary. If a deeper opportunity exists, you can decide whether to purchase the full audit. There is no obligation."],
+    "No. ChatGPT, Google and other AI tools control their own answers, and those answers can change. We show you what they say today and the clearest gaps in the information they can find."],
+  ["Is the call really free?",
+    "Yes. The Straight Talk call is free, takes 30 minutes and is with the person who would do the work. You leave with the one fix worth doing first, whether or not you hire us. There is no obligation."],
   ["Do I need to understand AI?",
     "No. You only need to tell us what your company does, where it works and which customers matter. We handle the technical part and explain the result in plain English."],
   ["Do we need to rebuild our website?",
-    "Not necessarily. The check may reveal a small information gap, or it may show that a deeper review is justified. We do not recommend a rebuild before understanding the problem."],
-  ["How long does it take?",
-    "You will receive the check within [3-5] business days."],
+    "Not necessarily. We may find a small information gap, or a deeper problem worth fixing. We do not recommend a rebuild before understanding the problem."],
+  ["What happens after the call?",
+    "If there is work worth doing, we send a proposal with the scope, the cost and the expected benefit, quoted as a per-project fee. If there is not, we tell you."],
 ];
 
 const jsonLd = [
@@ -35,7 +39,7 @@ const jsonLd = [
     name: "AI Search Visibility",
     serviceType: "Answer Engine Optimization",
     description:
-      "See whether ChatGPT and Google AI recommend your company when customers search for contractors. Free AI Visibility Check from Kortex.",
+      "Answer engine optimization: see whether ChatGPT and Google AI recommend your company when customers ask who to hire. Start with a free Straight Talk call with Kortex.",
     url: `${SITE}/answer-engine-optimization`,
     provider: {
       "@type": "ProfessionalService",
@@ -70,7 +74,7 @@ const AI_MAY = [
 ];
 
 const YOU_WILL_SEE = [
-  "Whether your company appears for 3-5 agreed customer questions",
+  "Whether your company appears for a few customer questions we agree with you",
   "Which competitors are being recommended",
   "How AI describes your services, locations and experience",
   "Any obvious inaccurate or missing information",
@@ -78,12 +82,10 @@ const YOU_WILL_SEE = [
 ];
 
 const NEXT_STEPS = [
-  ["Free check", "See whether a problem exists"],
-  ["Findings call", "Understand what the result means"],
-  ["Full audit", "Receive the complete diagnosis and 90-day plan"],
+  ["Straight Talk call", "See whether a problem exists, and the one fix worth doing first"],
+  ["Proposal", "If it is worth fixing: the scope, the cost and the expected benefit"],
+  ["The work", "A per-project fee. What we build is yours to keep"],
 ];
-
-const Ph = ({ children }: { children: React.ReactNode }) => <span className="ph">{children}</span>;
 
 export default function V1AeoPage() {
   return (
@@ -97,18 +99,19 @@ export default function V1AeoPage() {
           <p className="eyebrow"><span /> GET FOUND IN AI SEARCH</p>
           <h1>When customers ask AI who to hire, <em>does your company show up?</em></h1>
           <p className="aeo-lede">
-            More customers are using ChatGPT and Google&rsquo;s AI results to compare contractors
+            More customers are using ChatGPT and Google&rsquo;s AI results to compare companies
             before they call. See whether your company appears, which competitors are being
             recommended and whether the information about your business is accurate.
           </p>
           <div className="actions">
-            <a className="button" href="#aeo-form">Get my free visibility check <Arrow /></a>
+            <a className="button" href="#aeo-form">Book a Straight Talk call <Arrow /></a>
+            <a className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></a>
           </div>
           <p className="aeo-support">
-            We test real customer questions and send you the results in plain English. No technical
-            knowledge required.
+            We test real customer questions and walk you through the answers in plain English. No
+            technical knowledge required.
           </p>
-          <p className="aeo-trust">FREE CHECK &middot; NO OBLIGATION &middot; RESULTS IN <Ph>[3-5]</Ph> BUSINESS DAYS</p>
+          <p className="aeo-trust">FREE &middot; 30 MINUTES &middot; NO OBLIGATION</p>
         </div>
 
         <aside className="aeo-answer" aria-label="Sample AI search answer">
@@ -125,7 +128,7 @@ export default function V1AeoPage() {
             <span>YOUR COMPANY</span>
             <p>Not included in this answer</p>
           </div>
-          <p className="aeo-answer-note">This is what the free check reveals.</p>
+          <p className="aeo-answer-note">This is the kind of gap we look for.</p>
         </aside>
       </section>
 
@@ -199,7 +202,7 @@ export default function V1AeoPage() {
         </aside>
       </section>
 
-      {/* Free visibility check — warm-cream centerpiece */}
+      {/* What we look at — warm-cream centerpiece */}
       <section className="aeo-check section-pad">
         <div className="aeo-check-panel">
           <div className="aeo-check-head">
@@ -207,25 +210,26 @@ export default function V1AeoPage() {
             <h2>We will check whether your business is <em>part of the answer.</em></h2>
             <p className="aeo-body">
               Kortex tests a small set of important questions a real customer may ask before hiring
-              a contractor like you.
+              a company like yours.
             </p>
           </div>
 
           <div className="aeo-check-grid">
             <div className="aeo-check-main">
-              <p className="aeo-check-label">You will see:</p>
+              <p className="aeo-check-label">On the call, you will see:</p>
               <ul className="aeo-checklist">
                 {YOU_WILL_SEE.map((item) => <li key={item}><Check />{item}</li>)}
               </ul>
               <p className="aeo-body">
-                You receive the questions, screenshots and a short explanation in plain English.
+                We walk you through the questions, the answers AI gave and what they mean, in plain
+                English.
               </p>
               <p className="aeo-body">
-                This is a focused visibility check&mdash;not a large technical report and not a
-                promise that Kortex can control what AI says.
+                This is a focused look&mdash;not a large technical report and not a promise that
+                Kortex can control what AI says.
               </p>
               <div className="actions">
-                <a className="button" href="#aeo-form">Check if my company shows up <Arrow /></a>
+                <a className="button" href="#aeo-form">Book a Straight Talk call <Arrow /></a>
               </div>
               <p className="aeo-support">
                 Tell us what work and locations matter most. We will handle the technical part.
@@ -233,8 +237,8 @@ export default function V1AeoPage() {
               <p className="aeo-chips"><span>FREE</span><span>NO OBLIGATION</span><span>PLAIN-ENGLISH RESULTS</span></p>
             </div>
 
-            <figure className="aeo-report" aria-label="One-page visibility check template">
-              <figcaption>ONE-PAGE RESULT &middot; TEMPLATE</figcaption>
+            <figure className="aeo-report" aria-label="What we look at, template">
+              <figcaption>WHAT WE LOOK AT &middot; TEMPLATE</figcaption>
               <div className="aeo-report-row"><span>Question tested</span><i /></div>
               <div className="aeo-report-row"><span>Companies recommended</span><i /></div>
               <div className="aeo-report-row"><span>Is your company included?</span><b>YES / NO</b></div>
@@ -249,22 +253,22 @@ export default function V1AeoPage() {
       <section className="aeo-example section-pad">
         <div className="split-heading">
           <div>
-            <p className="section-index amber">WHAT YOUR CHECK MAY REVEAL</p>
+            <p className="section-index amber">WHAT THE ANSWERS MAY REVEAL</p>
             <h2>The opportunity becomes clearer when you see the actual answers.</h2>
           </div>
         </div>
 
-        <div className="aeo-sample" aria-label="Sample visibility check">
-          <span className="aeo-sample-tag">SAMPLE VISIBILITY CHECK</span>
+        <div className="aeo-sample" aria-label="Sample finding">
+          <span className="aeo-sample-tag">SAMPLE FINDING &middot; NOT A CLIENT RESULT</span>
           <div className="aeo-sample-cols">
             <div>
               <span className="aeo-sample-k">BEFORE</span>
               <dl>
                 <dt>Customer question</dt>
-                <dd>&ldquo;<Ph>[EXAMPLE HIGH-VALUE SEARCH RELEVANT TO THE CLIENT]</Ph>&rdquo;</dd>
+                <dd>&ldquo;Who is the best contractor for this kind of job near me?&rdquo;</dd>
                 <dt>What AI currently shows</dt>
                 <dd>
-                  <Ph>[COMPETITOR A]</Ph>, <Ph>[COMPETITOR B]</Ph> and <Ph>[COMPETITOR C]</Ph> are
+                  Three competitors are
                   recommended. Your company does not appear, or the description is incomplete.
                 </dd>
               </dl>
@@ -273,16 +277,13 @@ export default function V1AeoPage() {
               <span className="aeo-sample-k">OPPORTUNITY</span>
               <dl>
                 <dt>The visible gap</dt>
-                <dd>AI cannot clearly confirm <Ph>[SERVICE / LOCATION / PROJECT EXPERIENCE / CREDENTIAL]</Ph>.</dd>
+                <dd>AI cannot clearly confirm a key service, location, project type or credential.</dd>
                 <dt>The first opportunity</dt>
                 <dd>Make that capability clear and support it with real company and project evidence.</dd>
               </dl>
             </div>
           </div>
         </div>
-        <p className="aeo-editor-note">
-          <Ph>[REPLACE THIS WITH A REAL OR CLEARLY LABELED SAMPLE RESULT. NEVER PRESENT A FICTIONAL RESULT AS CLIENT PROOF.]</Ph>
-        </p>
       </section>
 
       {/* Optional next step — compact band */}
@@ -291,15 +292,15 @@ export default function V1AeoPage() {
           <p className="section-index amber">THE NEXT STEP IS YOUR DECISION</p>
           <h2>If there is no meaningful gap, <em>we will tell you.</em></h2>
           <p className="aeo-body">
-            If the check reveals a genuine opportunity, Kortex can complete a paid AI Search
-            Visibility Audit.
+            If the call shows a genuine opportunity, Kortex sends a proposal with the scope, the
+            cost and the expected benefit, quoted as a per-project fee.
           </p>
           <p className="aeo-body">
-            The full audit looks across more customer questions, competitors, services, locations
-            and proof&mdash;then gives you a prioritized 90-day plan.
+            We look at AI search the way we build AI + Automation platforms: start from what is
+            true about your business, make it easy to find, and back it with real evidence.
           </p>
           <p className="aeo-body">
-            There is no obligation to continue. You can use the free check to understand where your
+            There is no obligation to continue. You can use the call to understand where your
             company stands and decide whether the problem is worth solving.
           </p>
         </div>
@@ -309,10 +310,7 @@ export default function V1AeoPage() {
               <li key={t}><span>{i + 1}</span><div><strong>{t}</strong><p>{d}</p></div></li>
             ))}
           </ol>
-          <a className="inline-link" href={v1("#aeo-faq")}>SEE WHAT THE FULL AUDIT INCLUDES <Arrow /></a>
-          <p className="aeo-editor-note">
-            <Ph>[LINK TO A SHORT MODAL, FAQ OR SALES-CONVERSATION BOOKING STEP. DO NOT PUT THE FULL DELIVERY PROCESS ON THIS PAGE.]</Ph>
-          </p>
+          <a className="inline-link" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK <Arrow /></a>
         </div>
       </section>
 
@@ -322,22 +320,22 @@ export default function V1AeoPage() {
           amber divider, numbered rows, closed by default, one open at a time
           via the native exclusive accordion. */}
       <section className="faq aeo-faq section-pad" id="aeo-faq">
-        <div className="faq-heading"><h2>Asked before the check.</h2><i /></div>
+        <div className="faq-heading"><h2>Asked before the call.</h2><i /></div>
         <div className="faq-grid aeo-faq-grid">
           <details name="aeo-faq">
             <summary><span>01</span>Can you guarantee that ChatGPT will recommend my company?<i /></summary>
             <p>
               No. ChatGPT, Google and other AI tools control their own answers, and those answers
-              can change. The visibility check shows what they say today and identifies the clearest
-              gaps in the information they can find.
+              can change. We show you what they say today and the clearest gaps in the information
+              they can find.
             </p>
           </details>
           <details name="aeo-faq">
-            <summary><span>02</span>Is the visibility check really free?<i /></summary>
+            <summary><span>02</span>Is the call really free?<i /></summary>
             <p>
-              Yes. The initial check covers 3-5 agreed customer questions and gives you a short
-              summary. If a deeper opportunity exists, you can decide whether to purchase the full
-              audit. There is no obligation.
+              Yes. The Straight Talk call is free, takes 30 minutes and is with the person who
+              would do the work. You leave with the one fix worth doing first, whether or not you
+              hire us. There is no obligation.
             </p>
           </details>
           <details name="aeo-faq">
@@ -351,14 +349,16 @@ export default function V1AeoPage() {
           <details name="aeo-faq">
             <summary><span>04</span>Do we need to rebuild our website?<i /></summary>
             <p>
-              Not necessarily. The check may reveal a small information gap, or it may show that a
-              deeper review is justified. We do not recommend a rebuild before understanding the
-              problem.
+              Not necessarily. We may find a small information gap, or a deeper problem worth
+              fixing. We do not recommend a rebuild before understanding the problem.
             </p>
           </details>
           <details name="aeo-faq">
-            <summary><span>05</span>How long does it take?<i /></summary>
-            <p>You will receive the check within <Ph>[3-5]</Ph> business days.</p>
+            <summary><span>05</span>What happens after the call?<i /></summary>
+            <p>
+              If there is work worth doing, we send a proposal with the scope, the cost and the
+              expected benefit, quoted as a per-project fee. If there is not, we tell you.
+            </p>
           </details>
         </div>
       </section>
@@ -370,11 +370,11 @@ export default function V1AeoPage() {
           <p className="eyebrow"><span /> START WITH ONE SIMPLE QUESTION</p>
           <h2>When customers ask AI who to hire, are you part of the answer?</h2>
           <p className="aeo-body">
-            We will check how your company appears, which competitors are being recommended and what
-            may be keeping your business out of the conversation.
+            On a free Straight Talk call, we look at how your company appears, which competitors
+            are being recommended and what may be keeping your business out of the conversation.
           </p>
           <a className="aeo-close-phone" href="tel:+13018898546">CALL (301) 889-8546</a>
-          <p className="aeo-trust">FREE CHECK &middot; NO OBLIGATION &middot; RESULTS IN <Ph>[3-5]</Ph> BUSINESS DAYS</p>
+          <p className="aeo-trust">FREE &middot; 30 MINUTES &middot; NO OBLIGATION</p>
         </div>
 
         <form className="aeo-form">
@@ -391,11 +391,11 @@ export default function V1AeoPage() {
             <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
           </div>
           <label>Email<input name="email" type="email" autoComplete="email" /></label>
-          <button className="button" type="submit">Get my free visibility check <Arrow /></button>
+          <button className="button" type="submit">Book a Straight Talk call <Arrow /></button>
           <p className="aeo-form-note">
             <span>AFTER YOU SUBMIT</span>
-            Thank you. We will test a small set of relevant customer questions and send your AI
-            Visibility Check within <Ph>[3-5]</Ph> business days.
+            Thank you. We will contact you within one business day to arrange your free
+            30-minute Straight Talk call, and test a few relevant customer questions before it.
           </p>
         </form>
       </section>

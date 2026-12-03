@@ -19,25 +19,20 @@ import "./procore.css";
 //    evaluated Procore, and the mechanical-contractor build must never be
 //    presented as Procore-decision proof. Add proof only with a real,
 //    client-approved Procore story.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
+//  - Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is not a competing SaaS
+//    product. It builds custom AI + Automation platforms the client owns. The
+//    offer is the Straight Talk call (no "Software Fit Review" name); the
+//    AI + Automation Fit Check is the only other offer.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
   title: "Procore Alternative for Contractors | Procore vs Kortex",
   description:
-    "Compare Procore with a custom Kortex operations system. See which approach fits your project workflows, existing software, ownership needs and long-term cost.",
+    "Compare Procore with a custom AI + Automation platform built around your company and owned by you. See which approach fits your project workflows, existing software, ownership needs and long-term cost.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/procore-alternative` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 const MATRIX: [string, string, string][] = [
   ["Starting point", "A mature construction platform with established project and financial products", "One company workflow important enough to improve or own"],
@@ -46,7 +41,7 @@ const MATRIX: [string, string, string][] = [
   ["Workflow fit", "Configure tools, layouts and workflow templates within the platform", "Design the system around the operation, then test it with real users"],
   ["Ecosystem and support", "Procore states that annual plans include unlimited users, data and 24/7 support, with a product exception; it also offers 500+ integrations and apps", "Access, roles, integrations, hosting and support are designed and agreed for the specific build"],
   ["Commercial model", "Custom annual quote based on selected products and Annual Construction Volume", "Custom build, hosting and support costs based on agreed scope"],
-  ["Control", "Procore remains the platform under the customer’s contract", "Intended as a company-owned system; exact code, account, data, hosting and termination terms must be agreed"],
+  ["Control", "Procore remains the platform under the customer’s contract", "Built to be owned by your company: code and data are yours; exact account, hosting and termination terms are agreed in writing"],
   ["Best fit", "Contractors that need a broad, established construction platform and can work within its configurable structure", "Contractors with a valuable workflow that remains unusually specific, manual or fragmented"],
 ];
 
@@ -120,15 +115,15 @@ const EFFECTS = [
 const OUTCOMES = [
   "Use Procore as the standard answer.",
   "Configure Procore more effectively.",
-  "Keep Procore and add one custom Kortex layer.",
-  "Build a separate Kortex operations workflow.",
+  "Keep Procore and add one custom AI + Automation layer you own.",
+  "Build a separate company-owned workflow.",
 ];
 
 const FAQS: { q: string; a: React.ReactNode; jsonA: string | null }[] = [
   {
     q: "Is Kortex a replacement for Procore?",
-    a: "Not in the usual sense. Kortex does not replace Procore’s core construction-management functions such as drawings, BIM coordination, RFIs or submittals. It builds company-specific operations workflows where a standard platform does not fit cleanly or where information still has to move between people and systems manually.",
-    jsonA: "Not in the usual sense. Kortex does not replace Procore’s core construction-management functions such as drawings, BIM coordination, RFIs or submittals. It builds company-specific operations workflows where a standard platform does not fit cleanly or where information still has to move between people and systems manually.",
+    a: "Not in the usual sense. Kortex does not replace Procore’s core construction-management functions such as drawings, BIM coordination, RFIs or submittals. Kortex is not a software product: it builds custom AI + Automation, owned by your company, where a standard platform does not fit cleanly or where information still has to move between people and systems by hand.",
+    jsonA: "Not in the usual sense. Kortex does not replace Procore’s core construction-management functions such as drawings, BIM coordination, RFIs or submittals. Kortex is not a software product: it builds custom AI + Automation, owned by your company, where a standard platform does not fit cleanly or where information still has to move between people and systems by hand.",
   },
   {
     q: "When is Procore the better answer?",
@@ -156,10 +151,9 @@ const FAQS: { q: string; a: React.ReactNode; jsonA: string | null }[] = [
     jsonA: "Not unless the business case clearly supports replacement. If Procore handles core project work well, the better answer may be to keep it, configure it differently or address only the remaining gap.",
   },
   {
-    // The answer is an unverified placeholder — highlighted on the page and
-    // excluded from the FAQPage JSON-LD until the real terms are published.
-    q: "Who owns a Kortex system?",
-    a: ph("[INSERT VERIFIED TERMS FOR CODE, ACCOUNTS, DATA, HOSTING, THIRD-PARTY SERVICES, MAINTENANCE AND TERMINATION.]"),
+    // Excluded from the FAQPage JSON-LD until the verified terms are published.
+    q: "Who owns what Kortex builds?",
+    a: "Your company does. The code and data are yours, in writing, and we run the system only if you want us to. Detailed terms for accounts, hosting, third-party services, maintenance and termination are agreed with you in writing before the engagement starts.",
     jsonA: null,
   },
 ];
@@ -168,10 +162,10 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Software Fit Review",
-    serviceType: "Software selection and operations consulting",
+    name: "Straight Talk call",
+    serviceType: "Custom AI + Automation consulting",
     description:
-      "A free review of one real workflow that compares Procore, a custom Kortex operations system or a combined approach, and says which appears to fit better.",
+      "A free 30-minute call about one real workflow that compares Procore, a custom AI + Automation platform you own or a combined approach, and says which appears to fit better.",
     url: `${SITE}/procore-alternative`,
     provider: {
       "@type": "ProfessionalService",
@@ -205,11 +199,12 @@ export default function ProcoreAlternativePage() {
             <p className="eyebrow"><span /> PROCORE ALTERNATIVE FOR ESTABLISHED CONTRACTORS</p>
             <h1>Procore gives you a construction platform. Kortex builds around <em>the workflow that still does not fit.</em></h1>
             <p className="pcx-lede">
-              Compare Procore, a custom Kortex system and using both&mdash;based on one real
+              Kortex is not another platform. We build custom AI + Automation your company owns.
+              Compare Procore, a platform built around you, and using both, based on one real
               workflow and what the company will still have to manage by hand.
             </p>
             <div className="actions">
-              <a className="button" href="#fit-review-form">Book my free Software Fit Review <Arrow /></a>
+              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
               <a className="inline-link" href="#comparison">See the comparison <span aria-hidden="true">&darr;</span></a>
             </div>
             <p className="pcx-support">
@@ -224,17 +219,17 @@ export default function ProcoreAlternativePage() {
           </div>
 
           <div className="pcx-fork" role="img"
-            aria-label="One workflow still creating manual work, branching into three equal paths: use Procore as the standard, keep Procore and add one Kortex layer, or build a separate Kortex workflow. No path is marked as the winner.">
+            aria-label="One workflow still creating manual work, branching into three equal paths: use Procore as the standard, keep Procore and add one custom layer you own, or build a separate company-owned workflow. No path is marked as the winner.">
             <div className="pcx-fork-top">
               <span>ONE WORKFLOW</span>
               <p>Workflow still creating manual work</p>
             </div>
             <div className="pcx-fork-paths">
               <div className="pcx-fork-path"><b>01</b><strong>Use Procore as the standard</strong></div>
-              <div className="pcx-fork-path"><b>02</b><strong>Keep Procore and add one Kortex layer</strong></div>
-              <div className="pcx-fork-path"><b>03</b><strong>Build a separate Kortex workflow</strong></div>
+              <div className="pcx-fork-path"><b>02</b><strong>Keep Procore and add one custom layer you own</strong></div>
+              <div className="pcx-fork-path"><b>03</b><strong>Build a separate company-owned workflow</strong></div>
             </div>
-            <div className="pcx-fork-q">THREE POSSIBLE PATHS &mdash; THE FIT REVIEW COMPARES ALL OF THEM</div>
+            <div className="pcx-fork-q">THREE POSSIBLE PATHS &mdash; THE STRAIGHT TALK CALL COMPARES ALL OF THEM</div>
           </div>
         </div>
       </section>
@@ -287,13 +282,13 @@ export default function ProcoreAlternativePage() {
         </div>
         <div className="pcx-matrix">
           <div className="pcx-matrix-head" aria-hidden="true">
-            <span>DECISION</span><span>PROCORE</span><span>KORTEX OPERATIONS SYSTEM</span>
+            <span>DECISION</span><span>PROCORE</span><span>KORTEX: A PLATFORM YOU OWN</span>
           </div>
           {MATRIX.map(([label, pc, kx]) => (
             <div className="pcx-row" key={label}>
               <h3>{label}</h3>
               <div><span className="pcx-cell-label">PROCORE</span><p>{pc}</p></div>
-              <div><span className="pcx-cell-label">KORTEX OPERATIONS SYSTEM</span><p>{kx}</p></div>
+              <div><span className="pcx-cell-label">KORTEX: A PLATFORM YOU OWN</span><p>{kx}</p></div>
             </div>
           ))}
         </div>
@@ -389,10 +384,10 @@ export default function ProcoreAlternativePage() {
             </div>
             <div className="pcx-audit-close">
               <p>
-                A product demonstration shows what the software can do. A workflow review shows
-                what the company will still have to do around it.
+                A product demonstration shows what the software can do. Following one real workflow
+                shows what the company will still have to do around it.
               </p>
-              <a className="button" href="#fit-review-form">Review one real workflow <Arrow /></a>
+              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
             </div>
           </div>
         </div>
@@ -416,7 +411,7 @@ export default function ProcoreAlternativePage() {
             <ul>{PROCORE_COSTS.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
           <div className="pcx-cost-col">
-            <span>FOR A KORTEX SYSTEM, INCLUDE</span>
+            <span>FOR A PLATFORM YOU OWN, INCLUDE</span>
             <ul>{KORTEX_COSTS.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
         </div>
@@ -435,7 +430,7 @@ export default function ProcoreAlternativePage() {
         </p>
       </section>
 
-      {/* 06 — Software Fit Review centerpiece: one workflow, four possible answers */}
+      {/* 06 — Straight Talk call centerpiece: one workflow, four possible answers */}
       <section className="pcx-review section-pad" id="fit-review">
         <div className="pcx-head">
           <p className="section-index amber">06 / START WITH ONE WORKFLOW</p>
@@ -449,10 +444,10 @@ export default function ProcoreAlternativePage() {
             </p>
             <p className="pcx-honest-line">If Procore is the stronger answer, we will say so.</p>
             <div className="pcx-review-cta">
-              <a className="button" href="#fit-review-form">Book my free Software Fit Review <Arrow /></a>
+              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
               <span className="pcx-reassure">ONE WORKFLOW &middot; FAIR COMPARISON &middot; NO OBLIGATION</span>
             </div>
-            <p className="pcx-support">{ph("[CONFIRM SESSION LENGTH, ATTENDEES, DELIVERABLE AND WHETHER IT IS FREE.]")}</p>
+            <p className="pcx-support">On a free 30-minute Straight Talk call with the person who would build it, you leave with the one fix worth doing first, whether or not you hire us.</p>
           </div>
           <div className="pcx-outcomes">
             <span>FOUR POSSIBLE ANSWERS &mdash; WE WILL RECOMMEND ANY OF THEM</span>
@@ -498,6 +493,9 @@ export default function ProcoreAlternativePage() {
                 workflow or a combination of both is the more sensible answer.
               </p>
               <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
+              <p>
+                Not ready to talk? <a className="inline-link" href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check <Arrow /></a>
+              </p>
             </div>
             <div className="pcx-form-wrap" id="fit-review-form">
               <FitReviewForm />

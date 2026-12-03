@@ -19,9 +19,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "Hot & Cold Corporation",
     tag: "Mechanical Services",
     headline: "A multimillion-dollar mechanical contractor, run on spreadsheets.",
-    tagline: "Union hours classified the moment they're logged, not weeks later in payroll — the seam no off-the-shelf platform crosses.",
+    tagline: "Union hours classified the moment they're logged, not weeks later in payroll — a seam field-service platforms typically leave to payroll.",
     problem:
-      "Hot & Cold runs union mechanical service work for institutional customers. The owner was the point of contact and the point of failure — thirty service tickets stacked on his desk after every trip. The office manager spent five to six hours a week re-typing timesheets and tickets, an hour of it every Monday morning. Union wage classification happened downstream, in payroll, weeks after the work. Visibility capped the business at ten service contracts. In the owner's words: \"We were running a multimillion dollar business on spreadsheets, which is insane.\"",
+      "Hot & Cold runs union mechanical service work for institutional customers. The owner was the point of contact and the point of failure — thirty service tickets stacked on his desk after every trip. The office manager spent five to six hours a week re-typing timesheets and tickets, an hour of it every Monday morning. Union wage classification happened downstream, in payroll, weeks after the work. Visibility capped the business at ten service contracts. In the COO's words: \"We were running a multimillion dollar business on spreadsheets, which is insane.\"",
     built: [
       "Union wage classification at the moment of entry — contract, shift window, holiday calendar and hours-to-date decide the category when work is logged, not weeks later",
       "Mobile ticketing for technicians, with on-device storage for work logged out of signal",
@@ -32,9 +32,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Live operational dashboard across tickets, time, and technicians",
     ],
     outcome:
-      "The owner put the annual cost of the old way at roughly $200,000 — \"between the tools and the fuel and everything\" — with 15–20% of manpower efficiency lost to it. The office manager's role, $80K a year, loses about a third of its task load once the system is fully running; the timesheet work alone ran about $200 a week. With visibility across the work, the business can carry 20–30 service contracts where it previously managed ten.",
+      "Before the build, the timesheet and ticket work took five to six hours a week, about $200 worth. The owner put the annual cost of the old way at roughly $200,000 — \"between the tools and the fuel and everything\" — with 15–20% of manpower efficiency lost to it. What the client expects next, not yet measured: about a third of the office manager's task load returned, and 20–30 service contracts on the same team where it previously managed ten.",
     thesis:
-      "Field-service platforms export raw hours. Payroll systems classify them afterwards. Nobody classifies union wage categories at the moment work is logged — ServiceTitan's own documentation concedes what that costs: \"If a technician works a prevailing wage job without being assigned a labor type, their standard hourly rate applies and their gross pay will be incorrect.\" We built it the other way round. And the system is theirs — not rented, not exit-fee'd, not renegotiated at renewal.",
+      "Field-service platforms export raw hours. Payroll systems classify them afterwards. Few classify union wage categories at the moment work is logged — ServiceTitan's own documentation concedes what that costs: \"If a technician works a prevailing wage job without being assigned a labor type, their standard hourly rate applies and their gross pay will be incorrect.\" We built it the other way round. And the system is theirs — not rented, not exit-fee'd, not renegotiated at renewal.",
     stack: ["Next.js", "QuickBooks Desktop (qbXML / Web Connector)", "Claude API", "Wex Telematics", "ExxonMobil fuel cards"],
     metrics: [
       { value: "At entry", label: "Union wages classified" },
@@ -51,7 +51,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "truth-layer",
     client: "Kortex in-house build (not a client engagement)",
     tag: "AI Oversight",
-    headline: "Real-time visibility into what their AI was actually doing.",
+    headline: "Real-time visibility into what our own AI was actually doing.",
     tagline: "Live monitoring that catches drift, data leaks, and policy violations the moment they happen — not at the next quarterly audit.",
     problem:
       "AI governance was a compliance exercise — a PDF of principles disconnected from the code. Meanwhile, real issues were compounding silently: prompt drift across agents, data bleeds between contexts, duplicated logic producing inconsistent outputs, customer trust fractures invisible until churn. Traditional governance tools couldn't see any of it, because they were never wired into the product in the first place.",
@@ -65,25 +65,25 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Self-updating: regenerates understanding when code or business logic changes",
     ],
     outcome:
-      "Governance moved from a quarterly review meeting to a live system inside the product. Drift events are now caught pre-production. Compliance posture is continuously attested, not annually reconstructed.",
+      "Built and run on our own systems, not a client engagement. Governance checks run inside the product as code and prompts change, instead of waiting for a quarterly review. We have not published a measured result for it.",
     thesis:
-      "Most governance tools describe what an AI system should do. Truth Layer observes what it's actually doing — and surfaces the gap.",
+      "Most governance tools describe what an AI system should do. This one observes what it's actually doing — and surfaces the gap.",
     stack: ["Python", "Claude API", "Vector DB", "Git webhooks", "Custom rule engine"],
     metrics: [
-      { value: "Cited", label: "Every answer traced to source" },
+      { value: "Cited", label: "Answers traced to their source" },
       { value: "Live", label: "Compliance posture" },
       { value: "Auto", label: "Regeneration on change" },
     ],
     starterQuestions: [
       "How is this different from tools like Credo AI or OneTrust?",
-      "What compliance frameworks does the Truth Layer map to out of the box?",
+      "What compliance frameworks could a system like this map to for us?",
       "How quickly after a prompt change does it detect drift?",
     ],
   },
   {
     slug: "sales-intelligence",
     client: "Kortex in-house build (not a client engagement)",
-    tag: "Sales Intelligence",
+    tag: "Deal Health",
     headline: "An AI layer that knew which deals were actually dying.",
     tagline: "Behavior-based deal health that surfaced silent churn weeks before the CRM caught up — and got reps acting on it before pipeline collapsed.",
     problem:
@@ -96,9 +96,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       "End-to-end awareness: each rep sees full buyer-side activity, not just their own touches",
     ],
     outcome:
-      "Forecast accuracy moved from guesswork to evidence-backed. Deals close faster because reps see the truth of the funnel in real time.",
+      "Built and run on our own systems, not a client engagement. Each deal signal comes with the evidence behind it, so a forecast can be checked against what buyers actually did. We have not published a measured forecast-accuracy result.",
     thesis:
-      "A CRM is a mirror of what reps type. Sales Intelligence is a window onto what's actually happening in the deal.",
+      "A CRM is a mirror of what reps type. This is a window onto what's actually happening in the deal.",
     stack: ["Python", "Claude API", "Gong API", "Salesforce API", "ClickHouse"],
     metrics: [
       { value: "Read-only", label: "Your CRM never changed" },

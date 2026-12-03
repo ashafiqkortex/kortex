@@ -7,6 +7,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+// Service blocks for v1 pages. Not imported anywhere as of 3 Dec 2026 (kept, not
+// deleted, per housekeeping rule). Copy aligned to MESSAGING_BRIEF.md: custom
+// AI + Automation platforms the client owns, no absolutes, no unverified claims.
 export type Service = {
   slug: string;
   name: string;
@@ -21,16 +24,16 @@ export const SERVICES: Service[] = [
   {
     slug: "operational-workflows",
     name: "Operational Workflows",
-    tagline: "From customer call to paid invoice. Automatic.",
+    tagline: "From customer call to paid invoice, typed once.",
     short: [
       "Quoting. Dispatching. Scheduling. Invoicing.",
-      "The operational work that slows businesses down becomes connected systems that run automatically — reducing coordination overhead across the business.",
+      "The admin that eats evenings becomes connected automation that runs on its own, built where your people already work.",
     ],
-    deep: "Most automation is duct tape. Zapier rules that break silently. Nobody knows where. We build the real thing: custom systems that handle work end-to-end, tell you when something's wrong, and keep working without babysitting. Your operations run on code, not crossed fingers.",
+    deep: "Most automation is duct tape. Zapier rules that break silently. Nobody knows where. We build the real thing: custom AI + Automation that handles work end to end, tells you when something's wrong, and is checked daily. Plain automation where it works, AI only where it earns its place.",
     deliverables: [
       "End-to-end billing pipelines (quote to cash)",
       "Smart dispatch and routing systems",
-      "Custom ticketing that replaces 3+ SaaS tools",
+      "Custom ticketing built around your process",
       "Real-time ops dashboards",
       "Queue-based job orchestration",
       "Multi-system state machines",
@@ -45,7 +48,7 @@ export const SERVICES: Service[] = [
       "AI systems that answer customers, schedule jobs, manage follow-up, and execute operational tasks inside your business.",
       "Built around your workflows. Connected to your systems. Designed for production — not demos.",
     ],
-    deep: "Making AI think is the easy part. Making it act safely inside your business? That's the job. We build agents with real tool access, memory that persists, and guardrails that stop them from doing damage at scale. Support agents. Sales agents. Research agents. Running in your stack. Not on a demo site.",
+    deep: "Making AI think is the easy part. Making it act safely inside your business? That's the job. We build agents with real tool access, memory that persists, approvals for what matters, and a log of every action. Support agents. Sales agents. Research agents. Running in your stack, tested on your own data. Not on a demo site.",
     deliverables: [
       "Production-ready agents with safety guardrails",
       "Multi-agent coordination systems",
@@ -61,9 +64,9 @@ export const SERVICES: Service[] = [
     tagline: "AI that knows your customers, your pricing, your business.",
     short: [
       "Your documents, customer history, operational knowledge, and internal processes become searchable operational intelligence your team can actually use.",
-      "Answers grounded in your business — not generic AI output.",
+      "Answers grounded in your business, each one showing its source, so checking it doesn't eat the saving.",
     ],
-    deep: "Building an AI demo takes a weekend. Running it in production — with accuracy checks, cost controls, speed requirements, and a way to improve it — takes engineering. We build the full system: how it finds information, how it generates answers, how it knows when it's wrong. Your data never leaves your environment.",
+    deep: "Building an AI demo takes a weekend. Running it in production — with accuracy checks, cost controls, speed requirements, and a way to improve it — takes engineering. We build the full system: how it finds information, how it generates answers, how it says so when it can't back an answer. Your rules decide where your data lives.",
     deliverables: [
       "Custom knowledge systems on your data",
       "Accuracy testing and quality pipelines",
@@ -81,12 +84,12 @@ export const SERVICES: Service[] = [
       "Operational AI requires monitoring.",
       "We build the systems layer that tracks performance, detects drift, and maintains operational reliability as your AI systems evolve.",
     ],
-    deep: "Governance that lives in a PDF is governance that doesn't exist. Real oversight is continuous: watching what your AI actually outputs, catching drift the moment it happens, flagging data leaks before they become incidents. When your business changes, your governance updates automatically.",
+    deep: "Governance that lives in a PDF is governance that doesn't exist. Real oversight is continuous: watching what your AI actually outputs, catching drift early, flagging data exposure for review. When your business changes, the rules are updated with it.",
     deliverables: [
       "Real-time output monitoring",
       "Drift and policy violation detection",
       "Data leak and PII exposure alerts",
-      "Compliance mapping (SOC2, GDPR, HIPAA)",
+      "Permissions, approvals and an action log",
       "Automated agent behavior review",
     ],
     icon: ShieldCheck,
@@ -94,12 +97,12 @@ export const SERVICES: Service[] = [
   {
     slug: "connected-operations",
     name: "Connected Operations",
-    tagline: "Make your seven tools act like one system.",
+    tagline: "Make your tools act like one system.",
     short: [
-      "Most SMBs operate through disconnected systems.",
+      "Most businesses run on tools that don't talk to each other, and people are the glue.",
       "We build the infrastructure layer that synchronizes customer data, workflows, financial systems, communication, and field operations into one connected operational flow.",
     ],
-    deep: "Every growing company has the same silent problem: systems that don't talk to each other. Customer data in five places, none of them matching. Orders that exist in the CRM but not in billing. We build integrations that reconcile everything — and stay working when schemas change.",
+    deep: "Many growing companies have the same silent problem: systems that don't talk to each other. Customer data in five places, none of them matching. Orders that exist in the CRM but not in billing. We build integrations that reconcile the records, with daily checks so a change on one side gets caught.",
     deliverables: [
       "QuickBooks, Salesforce, HubSpot, DocuSign sync",
       "Custom API orchestration",

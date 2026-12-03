@@ -14,25 +14,19 @@ import "./servicetitan.css";
 //    path and feasibility are confirmed.
 //  - The proof section is DELIBERATELY ABSENT: no client is verified to have
 //    evaluated ServiceTitan. Add it only with a real, client-approved story.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
+//  - Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is not a competing SaaS
+//    product. It builds custom AI + Automation platforms the client owns; the
+//    comparison is "rent a platform" vs "own one built around you".
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
   title: "ServiceTitan Alternative for Contractors | ServiceTitan vs Kortex",
   description:
-    "Compare ServiceTitan with a custom Kortex operations system. See which approach fits your workflows, team, integrations, ownership needs and long-term cost.",
+    "Compare ServiceTitan with a custom AI + Automation platform built around your company and owned by you. See which approach fits your workflows, team, integrations, ownership needs and long-term cost.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/servicetitan-alternative` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 const MATRIX: [string, string, string][] = [
   ["Starting point", "A mature platform with prebuilt trade workflows.", "Your company's existing operation and the first workflow worth improving."],
@@ -41,7 +35,7 @@ const MATRIX: [string, string, string][] = [
   ["Integrations", "Prebuilt integrations and APIs, subject to product, plan and approved-access requirements.", "Custom connections where technically and commercially feasible."],
   ["Product updates", "Ongoing vendor releases and improvements.", "Changes are planned and built around your company's priorities."],
   ["Commercial model", "Vendor pricing based on package and technician count; request a current quote.", "Custom build, hosting and support costs based on agreed scope."],
-  ["Ownership", "ServiceTitan is the software platform; ServiceTitan states customers retain control of their data.", "Intended as a company-owned system; exact code, account, hosting and support terms must be agreed."],
+  ["Ownership", "ServiceTitan is the software platform; ServiceTitan states customers retain control of their data.", "Built to be owned by your company: code and data are yours; exact account, hosting and support terms are agreed in writing."],
   ["Best fit", "Contractors whose needs align well with a broad trade platform.", "Contractors whose important workflows are too specific or valuable to force into a standard process."],
 ];
 
@@ -106,14 +100,14 @@ const REVIEW_COMPARES = [
 const OUTCOMES: [string, string][] = [
   ["ServiceTitan fits as standard", "The platform already handles the workflow well. Buy it and move on."],
   ["Configure or integrate ServiceTitan", "The fit is close. Configuration or an available integration closes the gap."],
-  ["Keep ServiceTitan, add a Kortex layer", "The platform stays. One missing workflow gets built around it."],
-  ["Build a Kortex operations system", "The workflow is too specific or valuable to force into a standard process."],
+  ["Keep ServiceTitan, add a layer you own", "The platform stays. One missing workflow gets built around it with custom AI + Automation."],
+  ["Build a platform you own", "The workflow is too specific or valuable to force into a standard process."],
 ];
 
 const FAQS: { q: string; a: React.ReactNode }[] = [
   {
     q: "Is Kortex a field-service software product like ServiceTitan?",
-    a: "No. ServiceTitan is a broad software platform. Kortex studies your operation and builds a custom system or workflow around the parts your company decides are worth owning.",
+    a: "No. ServiceTitan is a broad software platform you subscribe to. Kortex is not a software product: we build custom AI + Automation platforms around the parts of your operation worth owning. Plain automation where it works, AI only where it earns its place, and the system is yours.",
   },
   {
     q: "When is ServiceTitan the better answer?",
@@ -136,8 +130,8 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     a: "Not unless the business case supports it. If the platform handles most of the operation well, the better answer may be to keep it and address only the gap.",
   },
   {
-    q: "Who owns a Kortex system?",
-    a: ph("A Kortex build is intended as a company-owned system. The exact code, account, data, hosting, third-party service, maintenance and termination terms are agreed in the engagement. [CONFIRM AND PUBLISH THE VERIFIED OWNERSHIP TERMS BEFORE LAUNCH.]"),
+    q: "Who owns what Kortex builds?",
+    a: "Your company does. The code and data are yours, in writing, and we run the system only if you want us to. The exact account, hosting, third-party service, maintenance and termination terms are agreed in the engagement.",
   },
 ];
 
@@ -152,9 +146,10 @@ export default function ServiceTitanAlternativePage() {
             <p className="eyebrow"><span /> SERVICETITAN ALTERNATIVE FOR ESTABLISHED CONTRACTORS</p>
             <h1>ServiceTitan is built for the trades. Kortex is built around the way <em>your company</em> works.</h1>
             <p className="st-lede">
-              ServiceTitan offers a broad, established platform for contractors. Kortex builds a
-              custom operations system around your specific workflows. Compare the fit before you
-              commit your team, data and operating process to either approach.
+              ServiceTitan offers a broad, established platform for contractors. Kortex is not
+              another platform: we build custom AI + Automation around your specific workflows, as a
+              system your company owns. Compare the fit before you commit your team, data and
+              operating process to either approach.
             </p>
             <div className="actions">
               <a className="button" href="#fit-review">Book a Straight Talk call <Arrow /></a>
@@ -220,9 +215,9 @@ export default function ServiceTitanAlternativePage() {
           </div>
           <div className="st-decision-col">
             <p>
-              Kortex starts from the other direction. We study how your operation creates value,
-              then build the missing system around your roles, approvals, exceptions and existing
-              software.
+              Kortex starts from the other direction. We measure how your operation runs first,
+              then build the missing AI + Automation around your roles, approvals, exceptions and
+              existing software, and hand you the system to own.
             </p>
             <div className="st-decision-verdict">
               <p>
@@ -242,13 +237,13 @@ export default function ServiceTitanAlternativePage() {
         </div>
         <div className="st-matrix">
           <div className="st-matrix-head" aria-hidden="true">
-            <span>DECISION</span><span>SERVICETITAN</span><span>KORTEX OPERATIONS SYSTEM</span>
+            <span>DECISION</span><span>SERVICETITAN</span><span>KORTEX: A PLATFORM YOU OWN</span>
           </div>
           {MATRIX.map(([label, st, kx]) => (
             <div className="st-row" key={label}>
               <h3>{label}</h3>
               <div><span className="st-cell-label">SERVICETITAN</span><p>{st}</p></div>
-              <div><span className="st-cell-label">KORTEX OPERATIONS SYSTEM</span><p>{kx}</p></div>
+              <div><span className="st-cell-label">KORTEX: A PLATFORM YOU OWN</span><p>{kx}</p></div>
             </div>
           ))}
         </div>
@@ -299,7 +294,7 @@ export default function ServiceTitanAlternativePage() {
         <div className="grid-overlay" />
         <div className="st-head" style={{ position: "relative", zIndex: 2 }}>
           <p className="section-index amber">04 / THE ANSWER MAY BE BOTH</p>
-          <h2>Keep the platform. Build only the missing operational layer.</h2>
+          <h2>Keep the platform. Build only the missing layer.</h2>
           <p>
             If your company already uses ServiceTitan successfully, a specific workflow gap may not
             justify a complete replacement. Depending on available APIs, permissions and the
@@ -316,7 +311,7 @@ export default function ServiceTitanAlternativePage() {
           <i />
           <div className="st-both-node mid">
             <span>WHAT GETS BUILT</span>
-            <strong>Kortex custom workflow</strong>
+            <strong>Custom AI + Automation, yours to own</strong>
             <p>One controlled process for the part of the operation that still is not working.</p>
           </div>
           <i />
@@ -351,7 +346,7 @@ export default function ServiceTitanAlternativePage() {
             <ul>{ST_COSTS.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
           <div className="st-cost-col">
-            <span>FOR A KORTEX SYSTEM, INCLUDE</span>
+            <span>FOR A PLATFORM YOU OWN, INCLUDE</span>
             <ul>{KX_COSTS.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
         </div>
@@ -370,7 +365,7 @@ export default function ServiceTitanAlternativePage() {
         </p>
       </section>
 
-      {/* 07 — fit review centerpiece: one workflow, four possible recommendations */}
+      {/* 07 — Straight Talk call centerpiece: one workflow, four possible recommendations */}
       <section className="st-review st-dark section-pad" id="fit-review">
         <div className="st-head">
           <p className="section-index amber">06 / START WITH ONE WORKFLOW</p>
@@ -391,7 +386,7 @@ export default function ServiceTitanAlternativePage() {
               <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
               <span className="st-reassure">ONE WORKFLOW · FAIR COMPARISON · NO OBLIGATION</span>
             </div>
-            <p className="st-support">{ph("[CONFIRM CALL ATTENDEES AND DELIVERABLE.]")}</p>
+            <p className="st-support">On a free 30-minute Straight Talk call with the person who would build it, you leave with the one fix worth doing first, whether or not you hire us.</p>
           </div>
           <div className="st-outcomes">
             <span>FOUR POSSIBLE RECOMMENDATIONS — WE WILL MAKE ANY OF THEM</span>
@@ -440,6 +435,9 @@ export default function ServiceTitanAlternativePage() {
               knowing which of the four recommendations fits, and why.
             </p>
             <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
+            <p>
+              Not ready to talk? <a className="inline-link" href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check <Arrow /></a>
+            </p>
           </div>
           <div className="st-form-wrap" id="fit-review-form">
             <FitReviewForm />

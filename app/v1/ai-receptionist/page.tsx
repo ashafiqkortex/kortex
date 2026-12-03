@@ -4,22 +4,21 @@ import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./receptionist.css";
 
+// Messaging canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md (3 Dec
+// 2026). The receptionist is one part of a custom AI + Automation platform
+// the client owns; contractors are the worked example, not the whole
+// audience. Two offers only: the Straight Talk call (#review-form, then
+// /v1/contact) and the AI + Automation Fit Check (/v1/fit-check). The old
+// "Missed-Call Review" offer name is retired.
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "AI Receptionist for Contractors | Answer and Book Calls 24/7",
+  title: "AI Receptionist | Answer and Book Calls 24/7 | Kortex",
   description:
-    "Stop sending ready-to-book customers to voicemail. Kortex's AI receptionist answers calls, qualifies the customer and books jobs into your calendar.",
+    "Stop sending ready-to-book customers to voicemail. An AI receptionist built into an AI + Automation platform you own: it answers, qualifies and books by your rules, and hands the rest to a person.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-receptionist` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 const MOMENTS = [
   "Calls that arrive while the office is already on the phone",
@@ -31,7 +30,7 @@ const MOMENTS = [
 ];
 
 const TRANSCRIPT: [string, string][] = [
-  ["Receptionist", "Thank you for calling [COMPANY]. How can I help you today?"],
+  ["Receptionist", "Thank you for calling. How can I help you today?"],
   ["Caller", "Our rooftop unit stopped working and the building is getting hot."],
   ["Receptionist", "I can help with that. Is the unit serving the entire building, and is there any smoke, burning smell or electrical hazard?"],
   ["Caller", "No hazard. It is just not cooling."],
@@ -75,12 +74,12 @@ const COVERAGE = [
 ];
 
 const LEAVE = [
-  "An estimate of how many new opportunities may be going unanswered",
-  "The approximate revenue connected to those calls",
+  "A rough view of how many new opportunities may be going unanswered",
   "The call types an AI receptionist could handle safely",
-  "The calls that should always reach a human",
-  "A recommendation to start with after-hours, overflow or full coverage",
-  "A clear view of whether the service is likely to pay for itself",
+  "The calls that should reach a person",
+  "Whether to start with after-hours, overflow or full coverage",
+  "The baseline to measure it against, so you can tell whether it is worth it",
+  "The one fix worth doing first, whether or not you hire us",
 ];
 
 const FAQS = [
@@ -94,7 +93,7 @@ const FAQS = [
   },
   {
     q: "Do I need to change my phone number?",
-    a: "[CONFIRM FINAL TELEPHONY SETUP.] In the intended setup, the receptionist works with the number customers already call rather than forcing the company to advertise a new number.",
+    a: "We confirm the phone setup with you in writing before anything goes live. In the intended setup, the receptionist works with the number customers already call rather than forcing the company to advertise a new number.",
   },
   {
     q: "Will it work with our calendar or scheduling software?",
@@ -102,15 +101,15 @@ const FAQS = [
   },
   {
     q: "Can we listen to the calls?",
-    a: "[CONFIRM RECORDING, TRANSCRIPT, CONSENT AND RETENTION POLICY.] The intended service provides call records for review so the company can see what happened and improve the instructions.",
+    a: "We confirm the recording, transcript, consent and retention rules with you in writing before anything goes live. The intended service provides call records for review so the company can see what happened and improve the instructions.",
   },
   {
     q: "How quickly can we start?",
-    a: "[INSERT VERIFIED TIMELINE. THE CURRENT PAGE SAYS A COUPLE OF WEEKS; PUBLISH ONLY IF KORTEX CAN CONSISTENTLY HONOR IT.]",
+    a: "It depends on the setup. The timeline is set out in the proposal and agreed with you before any work starts.",
   },
   {
     q: "What does it cost?",
-    a: "Pricing depends on call volume and what the receptionist needs to do. The free Missed-Call Review helps determine whether the likely recovered opportunity justifies the cost before Kortex recommends a setup.",
+    a: "It depends on call volume and what the receptionist needs to do. Kortex quotes a per-project fee after design, with the expected monthly running cost shown. The free Straight Talk call is where we check whether the likely recovered opportunity justifies the cost before recommending a setup.",
   },
 ];
 
@@ -118,10 +117,10 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "AI Receptionist for Contractors",
+    name: "AI Receptionist",
     serviceType: "AI call answering and appointment booking",
     description:
-      "Stop sending ready-to-book customers to voicemail. Kortex's AI receptionist answers calls, qualifies the customer and books jobs into your calendar.",
+      "Stop sending ready-to-book customers to voicemail. An AI receptionist built into an AI + Automation platform you own: it answers, qualifies and books by your rules, and hands the rest to a person.",
     url: `${SITE}/ai-receptionist`,
     provider: {
       "@type": "Organization",
@@ -152,20 +151,21 @@ export default function V1AiReceptionistPage() {
         <div className="grid-overlay" />
         <div className="rcp-hero-grid">
           <div>
-            <p className="eyebrow"><span /> 24/7 CALL ANSWERING FOR CONTRACTORS</p>
+            <p className="eyebrow"><span /> 24/7 CALL ANSWERING &middot; PART OF A PLATFORM YOU OWN</p>
             <h1>When your team cannot pick up, <em>your next customer still needs an answer.</em></h1>
             <p className="rcp-lede">
-              The Kortex AI receptionist answers the call, finds out what the customer needs and
-              books the right job into your calendar&mdash;even after hours or while your team is
-              already busy.
+              Kortex builds the AI receptionist into a custom AI + Automation platform you own. It
+              answers the call, finds out what the customer needs and books the right job by your
+              rules&mdash;even after hours or while your team is already busy. Anything outside
+              those rules goes to a person.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Get my free missed-call review <Arrow /></a>
-              <a className="inline-link" href="#hear-a-call">Hear it handle a real call <Arrow /></a>
+              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="inline-link" href="#hear-a-call">Read a sample call <Arrow /></a>
             </div>
             <p className="rcp-support">
-              We will help you estimate how many opportunities are being lost and show you which
-              calls an AI receptionist could safely handle.
+              Automation where it works. AI where it earns its place. You where it matters. We
+              will help you see which calls an AI receptionist could safely handle.
             </p>
             <ul className="rcp-trust">
               <li><Check /> KEEP YOUR NUMBER</li>
@@ -177,7 +177,7 @@ export default function V1AiReceptionistPage() {
             <div className="rcp-callcard-top"><span>SAMPLE CALL</span><i /><i /><i /></div>
             <ol className="rcp-flow">
               <li><span>INCOMING CALL</span><p>Commercial HVAC enquiry &middot; 8:42 PM</p></li>
-              <li><span>ANSWERED</span><p>{ph("First response in [VERIFIED TIME OR OMIT]")}</p></li>
+              <li><span>ANSWERED</span><p>Answered by the virtual receptionist</p></li>
               <li><span>QUALIFIED</span><p>No safety hazard &middot; Existing rooftop unit &middot; Service area confirmed</p></li>
               <li><span>BOOKED</span><p>Tomorrow &middot; 8:00-10:00 AM</p></li>
               <li><span>CONFIRMED</span><p>Appointment details sent by text</p></li>
@@ -195,7 +195,7 @@ export default function V1AiReceptionistPage() {
             <div className="rcp-problem-copy">
               <p>The office is helping another customer. Your technician is on a job. The call comes after hours. Or three people call at once.</p>
               <p>The caller does not know why nobody answered. They only know they need help now.</p>
-              <p>Voicemail asks them to wait. Most new customers keep calling until someone picks up.</p>
+              <p>Voicemail asks them to wait. Many new customers keep calling until someone picks up.</p>
             </div>
             <p className="rcp-moments-label">COMMON MOMENTS WHEN WORK GETS LOST</p>
             <ul className="rcp-moments">
@@ -207,10 +207,10 @@ export default function V1AiReceptionistPage() {
             </p>
           </div>
           <figure className="rcp-scene">
-            <div className="rcp-photo-slot">
-              <span>PHOTO SLOT</span>
-              <p>{ph("[ONE AUTHENTIC CONTRACTOR OFFICE OR JOBSITE PHOTOGRAPH — DISPATCHER ON ANOTHER CALL, TECHNICIAN WITH HANDS OCCUPIED, OR EMPTY OFFICE AFTER HOURS]")}</p>
-            </div>
+            {/* Neutral panel until one authentic contractor office or jobsite
+                photograph is supplied (dispatcher on another call, technician
+                with hands occupied, or empty office after hours). */}
+            <div className="rcp-photo-slot" aria-hidden="true" />
             <div className="rcp-missed-card" aria-label="Missed call example">
               <span>New customer &middot; 7:18 PM</span>
               <strong>No answer</strong>
@@ -224,20 +224,18 @@ export default function V1AiReceptionistPage() {
       <section id="hear-a-call" className="rcp-hear rcp-dark section-pad">
         <p className="section-index amber">NOT VOICEMAIL. NOT A MESSAGE FOR TOMORROW.</p>
         <h2>The caller gets an answer <em>before they hang up.</em></h2>
-        <div className="rcp-audio" role="group" aria-label="Sample call audio player slot">
-          <span className="rcp-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+        <div className="rcp-audio" role="group" aria-label="Sample call">
           <div className="rcp-audio-meta">
-            <strong>Play the sample call</strong>
-            <span>AUDIO PLAYER SLOT &middot; &ndash;:&ndash; / &ndash;:&ndash; &middot; NO RECORDING ATTACHED YET</span>
+            <strong>Read a sample call</strong>
+            <span>SAMPLE CALL &middot; TRANSCRIPT BELOW</span>
           </div>
         </div>
-        <p className="rcp-note">{ph("[REPLACE THE SCRIPT AND AUDIO WITH A REAL, APPROVED KORTEX DEMO. DO NOT CLAIM A SPECIFIC BOOKING OR INTEGRATION BEHAVIOR UNTIL IT IS CONFIGURED.]")}</p>
         <div className="rcp-transcript">
           <p className="rcp-transcript-label">SAMPLE CALL &middot; TRANSCRIPT</p>
           {TRANSCRIPT.map(([who, line], i) => (
             <div className={who === "Receptionist" ? "rcp-line rcp-line-r" : "rcp-line"} key={i}>
               <span>{who.toUpperCase()}</span>
-              <p>{ph(line)}</p>
+              <p>{line}</p>
             </div>
           ))}
         </div>
@@ -264,7 +262,6 @@ export default function V1AiReceptionistPage() {
           The customer gets an answer. Your team gets a useful record. The opportunity does not
           sit in voicemail waiting for tomorrow.
         </p>
-        <p className="rcp-note">{ph("[CONFIRM EXACT BOOKING, TRANSFER, SMS AND MULTI-CALL CAPABILITIES BEFORE PUBLISHING.]")}</p>
         {/* Quiet cross-link — the customer-service page owns its own argument. */}
         <p className="rcp-outcome">
           Requests keep coming after the call? <a className="inline-link" href={v1("/ai-customer-service")}>SEE AI CUSTOMER SERVICE <Arrow /></a>
@@ -299,22 +296,22 @@ export default function V1AiReceptionistPage() {
             <h2>See what unanswered calls may be <em>costing your business.</em></h2>
             <p className="rcp-calc-link"><Link href="/v1/tools/missed-calls">Or run your own numbers first — the missed-call calculator <Arrow /></Link></p>
             <p className="rcp-review-lede">
-              In a short review, Kortex looks at your current call volume, missed calls,
-              after-hours demand and average job value.
+              On a free 30-minute Straight Talk call with the person who would build it, we look at
+              your current call volume, missed calls, after-hours demand and average job value.
             </p>
-            <p className="rcp-leave-label">YOU WILL LEAVE WITH:</p>
+            <p className="rcp-leave-label">ON THE CALL, WE WILL LOOK AT:</p>
             <ul className="rcp-leave">
               {LEAVE.map((t) => <li key={t}><Check /> {t}</li>)}
             </ul>
             <p className="rcp-honest">If the numbers do not support it, we will tell you.</p>
             <div className="actions">
-              <a className="button" href="#review-form">Get my free missed-call review <Arrow /></a>
+              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></a>
             </div>
-            <p className="rcp-reassure">FREE REVIEW &middot; PLAIN-ENGLISH FINDINGS &middot; NO OBLIGATION</p>
-            <p className="rcp-note">{ph("[DEFINE THE DATA REQUIRED, WHO COMPLETES THE REVIEW, THE DELIVERY FORMAT AND TURNAROUND TIME.]")}</p>
+            <p className="rcp-reassure">FREE &middot; 30 MINUTES &middot; NO OBLIGATION</p>
           </div>
           <aside className="rcp-calc">
-            <span className="rcp-calc-tag">EXAMPLE ONLY &mdash; FILLED IN DURING YOUR REVIEW</span>
+            <span className="rcp-calc-tag">EXAMPLE ONLY &mdash; FILLED IN ON YOUR CALL</span>
             <div className="rcp-calc-rows">
               <div><span>Missed calls per month</span><strong>&mdash;</strong></div>
               <i>&times;</i>
@@ -328,24 +325,8 @@ export default function V1AiReceptionistPage() {
         </div>
       </section>
 
-      {/* 07 — proof (hidden until real evidence exists) */}
-      <section className="rcp-proof rcp-dark section-pad">
-        <p className="rcp-hidden-note">{ph("[HIDE THIS SECTION UNTIL REAL EVIDENCE IS AVAILABLE. DO NOT USE GENERATED PEOPLE OR INVENTED RESULTS.]")}</p>
-        <p className="section-index amber">CLIENT RESULT</p>
-        <h2>From unanswered calls to booked work.</h2>
-        <div className="rcp-proof-grid">
-          <div className="rcp-proof-facts">
-            <div><span>BEFORE</span><p>{ph("[CONTRACTOR] was missing [VERIFIED NUMBER OR PERCENTAGE] of calls during [AFTER HOURS / CALL SPIKES / OFFICE HOURS].")}</p></div>
-            <div><span>WHAT CHANGED</span><p>{ph("Kortex introduced [AFTER-HOURS / OVERFLOW / FULL] coverage, trained the receptionist on the company's call rules and connected the approved booking or handoff process.")}</p></div>
-            <div><span>VERIFIED RESULT</span><p>{ph("[INSERT ANSWER RATE, QUALIFIED CALLS, BOOKINGS, RESPONSE TIME OR RECOVERED REVENUE OVER A DEFINED PERIOD.]")}</p></div>
-          </div>
-          <figure className="rcp-proof-person">
-            <div className="rcp-portrait-slot">{ph("[REAL CLIENT PHOTO]")}</div>
-            <blockquote>{ph("“[INSERT A SPECIFIC CLIENT QUOTE ABOUT THE PREVIOUS CALL PROBLEM, THE CUSTOMER EXPERIENCE AND THE BUSINESS RESULT.]”")}</blockquote>
-            <figcaption>{ph("[FULL NAME]")}<br />{ph("[ROLE], [COMPANY]")}</figcaption>
-          </figure>
-        </div>
-      </section>
+      {/* 07 — proof: not rendered until a real, approved client result exists
+          (placeholder block removed from the live page 3 Dec 2026). */}
 
       {/* 08 — faq */}
       <section className="rcp-faq faq section-pad" id="faq">
@@ -354,7 +335,7 @@ export default function V1AiReceptionistPage() {
           {FAQS.map((f, i) => (
             <details key={f.q} name="rcp-faq">
               <summary><span>0{i + 1}</span>{f.q}<i /></summary>
-              <p>{ph(f.a)}</p>
+              <p>{f.a}</p>
             </details>
           ))}
         </div>
@@ -367,14 +348,14 @@ export default function V1AiReceptionistPage() {
         <div className="rcp-final-grid">
           <div className="rcp-final-copy">
             <p className="eyebrow"><span /> START WITH THE CALLS YOU ARE LOSING TODAY</p>
-            <h2>Find out whether an AI receptionist would pay for itself.</h2>
+            <h2>Find out whether an AI receptionist is worth it for you.</h2>
             <p>
               We will look at the calls your team cannot answer, what one booked job is worth and
               which call types could be handled without changing the rest of your operation.
             </p>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
-          <form className="rcp-form" aria-label="Free Missed-Call Review request">
+          <form className="rcp-form" aria-label="Straight Talk call request">
             <p className="rcp-form-heading">Where are calls being missed?</p>
             <fieldset>
               <legend>STEP 1 &mdash; YOUR CALL PROBLEM</legend>
@@ -410,10 +391,9 @@ export default function V1AiReceptionistPage() {
                 <label>Phone<input type="tel" name="phone" autoComplete="tel" /></label>
               </div>
             </fieldset>
-            <button className="button" type="submit">Get my free missed-call review <Arrow /></button>
+            <button className="button" type="submit">Book a Straight Talk call <Arrow /></button>
             <p className="rcp-form-note">
-              <span>CONFIRMATION SHOWN AFTER SUBMIT</span>
-              {ph("Thank you. We will review the information and contact you within [ONE BUSINESS DAY] to arrange your free Missed-Call Review.")}
+              We read what you send and reply within one business day to arrange your free 30-minute Straight Talk call.
             </p>
           </form>
         </div>

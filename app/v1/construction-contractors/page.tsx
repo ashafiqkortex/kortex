@@ -3,10 +3,15 @@ import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import "./construction.css";
 
+// Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is presented as a custom AI +
+// Automation platform the client owns, not an operations system product. CTAs
+// are the two public offers only. Hot & Cold proof limited to the brief: office
+// run on spreadsheets, each job typed once, 5-6 hrs/week only as the BEFORE
+// burden, verbatim quotes only. No construction client exists; said plainly.
 export const metadata: Metadata = {
-  title: "Operations Systems for Construction Contractors | Kortex",
+  title: "AI + Automation for Construction Contractors, Built as a Platform You Own | Kortex",
   description:
-    "Connect field records, change work, approvals, cost exposure and billing in one operations system built around the way your construction company works.",
+    "Kortex builds custom AI + Automation platforms you own. For a construction contractor, that means field records, change work, approvals, cost exposure and billing connected and recorded once, built around the way you work.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/construction-contractors" },
 };
@@ -14,10 +19,10 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Operations Systems for Construction Contractors",
-  serviceType: "Custom operations software and workflow systems",
+  name: "AI + Automation Platforms for Construction Contractors",
+  serviceType: "Custom AI + Automation platforms for construction contractors",
   description:
-    "Connect field records, change work, approvals, cost exposure and billing in one operations system built around the way your construction company works.",
+    "Kortex builds custom AI + Automation platforms you own. For a construction contractor, that means field records, change work, approvals, cost exposure and billing connected and recorded once, built around the way you work.",
   url: "https://kortexconsulting.com/construction-contractors",
   provider: {
     "@type": "ProfessionalService",
@@ -100,7 +105,7 @@ const questions = [
   "Which roles touch it?",
   "Where does information usually go missing or arrive late?",
   "What business outcome does that affect?",
-  "Which PM, superintendent or operations leader should join the session?",
+  "Which PM, superintendent or operations leader should join the call?",
 ];
 
 export default function ConstructionContractorsPage() {
@@ -110,13 +115,13 @@ export default function ConstructionContractorsPage() {
     <section className="conx-hero">
       <div className="grid-overlay" />
       <div className="conx-hero-copy">
-        <p className="eyebrow"><span /> OPERATIONAL SYSTEMS FOR CONSTRUCTION CONTRACTORS</p>
+        <p className="eyebrow"><span /> AI + AUTOMATION FOR CONSTRUCTION CONTRACTORS</p>
         <h1>See margin problems while there is <em>still time to act.</em></h1>
-        <p className="conx-lede">Connect field records, change work, approvals, cost exposure and billing in one dependable project workflow.</p>
-        <div className="actions"><a className="button" href={v1("/contact")}>Map one project workflow <Arrow /></a></div>
-        <p className="conx-cta-note">Start where information arrives too late to protect the outcome.</p>
+        <p className="conx-lede">Backup typed twice, approvals stuck in inboxes, tools that don&rsquo;t talk to each other. Kortex builds custom AI + Automation platforms you own. For a contractor, that means field records, change work, approvals, cost exposure and billing connected in one dependable project workflow.</p>
+        <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+        <p className="conx-cta-note">Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
       </div>
-      <div className="conx-trust"><span>BUILT AROUND YOUR OPERATION</span><i>·</i><span className="ph">TESTED WITH REAL CREWS</span><i>·</i><span>OWNED BY YOUR COMPANY</span></div>
+      <div className="conx-trust"><span>BUILT AROUND YOUR OPERATION</span><i>·</i><span>TESTED ON YOUR OWN DATA</span><i>·</i><span>OWNED BY YOUR COMPANY</span></div>
     </section>
 
     <section className="conx-leak section-pad">
@@ -145,13 +150,13 @@ export default function ConstructionContractorsPage() {
     <section className="conx-modules section-pad">
       <div className="split-heading">
         <div><p className="section-index">BUILD THE MISSING WORKFLOW BETWEEN YOUR EXISTING SYSTEMS</p><h2>Fix the handoff where the information loses its value.</h2></div>
-        <p>Kortex does not ask the company to start over. We follow the work, identify where a project signal stops becoming a business action, and build the first module around that gap.</p>
+        <p>Kortex does not ask the company to start over. We measure how the work moves first, find where a project signal stops becoming a business action, decide whether that gap needs plain automation, AI or a person, and build the first piece around it.</p>
       </div>
       <div className="conx-module-list">{modules.map(([t, c, e], i) => <article key={t}>
         <div className="conx-module-head"><span>0{i + 1}</span><h3>{t}</h3></div>
         <div><p>{c}</p><p className="conx-effect"><strong>BUSINESS EFFECT</strong>{e}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Find your first module <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
     </section>
 
     <section className="conx-stack section-pad">
@@ -160,12 +165,11 @@ export default function ConstructionContractorsPage() {
           <p className="section-index amber">THIS IS NOT A RIP-AND-REPLACE PROJECT</p>
           <h2>Keep Procore, QuickBooks and the tools that already do their job.</h2>
           <p>Most established contractors already have systems of record. The breakdown usually happens between them — what the field captures, what the PM tracks separately, what accounting needs and what leadership sees too late.</p>
-          <p>Kortex builds the operational layer across those gaps. That may be an integration, a controlled handoff or a custom workflow for the part standard software does not fit.</p>
+          <p>Kortex builds the AI + Automation layer across those gaps. That may be an integration, a controlled handoff or a custom workflow for the part standard software does not fit.</p>
           <p>If an existing platform already solves the problem cleanly, we will say so. Custom work only makes sense when the workflow is too important or too specific to force into another workaround.</p>
         </div>
         <div>
           <ul className="conx-keeps">{keeps.map((k) => <li key={k}><Check />{k}</li>)}</ul>
-          <p className="conx-verify"><span className="ph">[VERIFY NAMED INTEGRATIONS AND THE EXACT OWNERSHIP, HOSTING, SOURCE-CODE AND SUPPORT TERMS.]</span></p>
         </div>
       </div>
     </section>
@@ -181,7 +185,7 @@ export default function ConstructionContractorsPage() {
         <aside className="conx-roles">
           <strong>WHO SEES WHAT</strong>
           <ul>{roles.map((r) => <li key={r}><Check />{r}</li>)}</ul>
-          <a className="button" href={v1("/contact")}>Bring a PM or superintendent <Arrow /></a>
+          <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
         </aside>
       </div>
     </section>
@@ -189,18 +193,17 @@ export default function ConstructionContractorsPage() {
     <section className="conx-case section-pad">
       <div className="conx-case-label"><span>CLIENT WORK</span><span>HOT &amp; COLD · COMMERCIAL MECHANICAL CONTRACTOR</span></div>
       <h2>From scattered project signals to one accountable workflow.</h2>
-      <p className="conx-honest"><span className="ph">We haven&rsquo;t built for a construction contractor yet, and we&rsquo;ll say so on the first call. The build below is Hot &amp; Cold, a commercial mechanical contractor. The job runs the same way it did there. The pieces a builder needs on top of it don&rsquo;t exist yet.</span></p>
+      <p className="conx-honest">We haven&rsquo;t built for a construction contractor yet, and we&rsquo;ll say so on the first call. The build below is Hot &amp; Cold, a commercial mechanical contractor. The pieces a builder needs on top of it don&rsquo;t exist yet.</p>
       <div className="conx-case-grid">
         <div className="conx-case-facts">
-          <div><span>CONTEXT</span><p><span className="ph">Hot &amp; Cold, a commercial mechanical contractor,</span> was managing <span className="ph">a multimillion-dollar operation run on spreadsheets</span>. Important field information, approval status and commercial follow-up were split between <span className="ph">spreadsheets, calls and the knowledge of a few experienced people</span>.</p></div>
-          <div><span>WHAT KORTEX CHANGED</span><p>Kortex followed the workflow from the site event through review and business action, then built a system that made missing information and the next responsibility visible.</p></div>
-          <div><span>RESULT</span><p><span className="ph">[INSERT ONE VERIFIED RESULT: MORE CHANGE WORK CAPTURED, SHORTER REVIEW TIME, FEWER BILLING DELAYS, MORE COMPLETE RECORDS OR EARLIER RISK VISIBILITY.]</span></p></div>
+          <div><span>CONTEXT</span><p>Hot &amp; Cold, a thirty-person commercial mechanical contractor in Maryland, ran its office on spreadsheets. Field information and approval status were split between spreadsheets, calls and the knowledge of a few experienced people.</p></div>
+          <div><span>WHAT KORTEX CHANGED</span><p>Kortex followed the job from the field through approval to the invoice, then built one record for it: tickets and hours entered at the job, approvals on the record, invoices built without retyping, QuickBooks in both directions.</p></div>
+          <div><span>RESULT</span><p>Each job is now typed once. Before the build, timesheets and tickets took the office 5&ndash;6 hours a week, the client&rsquo;s own count.</p></div>
         </div>
         <div className="conx-case-voice">
-          <blockquote><span className="ph">&ldquo;[INSERT A SPECIFIC QUOTE ABOUT THE PREVIOUS BREAKDOWN, THE WORKFLOW CHANGE AND ITS BUSINESS EFFECT.]&rdquo;</span></blockquote>
+          <blockquote>&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;</blockquote>
           <div className="conx-person">
-            <div className="conx-portrait"><span className="ph">[REAL CLIENT PHOTO]</span></div>
-            <div><strong><span className="ph">[FULL NAME]</span></strong><p><span className="ph">[ROLE], [COMPANY]</span></p></div>
+            <div><p>COO, Hot &amp; Cold Corporation</p></div>
           </div>
           <a className="inline-link" href={v1("/case-studies/hot-and-cold")}>See how the workflow changed <Arrow /></a>
         </div>
@@ -221,9 +224,10 @@ export default function ConstructionContractorsPage() {
         <div>
           <p className="eyebrow"><span /> DO NOT START WITH THE WHOLE COMPANY</p>
           <h2>Let&rsquo;s improve one project workflow first.</h2>
-          <p>Bring us the process where information arrives too late, responsibilities become unclear or margin is exposed. We will map how it moves today, find the first useful improvement and show you what a working system could look like.</p>
+          <p>Bring us the process where information arrives too late, responsibilities become unclear or margin is exposed. On a free 30-minute Straight Talk call with the person who would build it, leave with the one fix worth doing first, whether or not you hire us.</p>
           <div className="conx-contact-actions">
-            <a className="button" href={v1("/contact")}>Map one project workflow <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+            <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
           </div>
         </div>

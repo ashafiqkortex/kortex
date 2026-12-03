@@ -7,9 +7,9 @@ import "./home-v2.css";
 // rendered; kept restorable until 1 Jan 2027, then removed if nothing uses it.
 // Still out of the index while /v1 is a preview — robots.ts disallows it too.
 export const metadata: Metadata = {
-  title: "Kortex | AI where it pays, plain software where it doesn't",
+  title: "Kortex | Custom AI + Automation platforms you own",
   description:
-    "Most of your business doesn't need AI. The part that does needs it built right. Kortex decides what AI may do, what software must check and what stays your call, then builds it into the tools you use.",
+    "Kortex builds custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, risky steps wait for your approval, and the code and data are yours.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com" },
 };

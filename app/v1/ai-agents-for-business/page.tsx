@@ -8,12 +8,15 @@ import "./afb.css";
 // (kortex-ai-agents-for-business-page-copy-and-design.md, Aug 2026).
 // Standing rules from it, do not undo:
 //  - Plain-language educational companion to /ai-agent-development, NOT a
-//    peer offer. It stays OUT of the primary navigation; the Operations
-//    System remains the lead offer. Link it from the footer, /ai-consulting,
+//    peer offer. It stays OUT of the primary navigation; the home page and
+//    its two offers lead. Link it from the footer, /ai-consulting,
 //    /ai-agent-development and relevant articles only.
-//  - The Straight Talk call is the only dominant offer; every
-//    primary CTA scrolls to the same form (#review-form). Secondary action
-//    is the phone.
+//  - Messaging canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md (3 Dec
+//    2026). Agents are one part of a custom AI + Automation platform the
+//    client owns; contractor workflows are examples, not the whole audience.
+//  - Two offers only: the Straight Talk call (primary CTAs scroll to the
+//    form at #review-form) and the AI + Automation Fit Check (/v1/fit-check).
+//    Secondary action is the phone.
 //  - The proof section is NOT rendered: no real production agent, named
 //    client and verified result have been approved. Do not use a demo,
 //    generated person, anonymous quote or estimated result as proof. When
@@ -36,25 +39,16 @@ import "./afb.css";
 //    capacity, ROI or payback claim. "Measurable within a quarter" and
 //    "where it would pay for itself" were removed deliberately — do not
 //    reintroduce them.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "AI Agents for Business | Practical Guide for Contractors | Kortex",
+  title: "AI Agents for Business | A Practical Guide | Kortex",
   description:
-    "See where an AI agent can help a contractor's operation, where people should stay in control and when simple automation is the better answer.",
+    "Where an AI agent helps a business, where people stay in control and when simple automation is the better answer. Automation where it works, AI where it earns its place.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-agents-for-business` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 /* Hero visual: one ordinary workflow moving until a consequential decision
    appears. Explanatory concept in HTML/CSS — not a fake AI dashboard. The
@@ -144,7 +138,7 @@ const REVIEW_IDENTIFIES = [
   "Where the work actually slows down",
   "Whether the answer is standard software, simple automation, an agent or process improvement",
   "The smallest useful first scope",
-  "The result that would tell you whether it helped",
+  "The baseline that would tell you whether it helped, including time spent checking the AI's work",
 ];
 
 /* Straight Talk call centerpiece visual: one workflow entering four honest
@@ -168,16 +162,18 @@ const FAQS: [string, string][] = [
   ["How do we choose the first workflow?",
    "Look for work that happens often, consumes attention, has a recognizable correct outcome and can stop for a person before a costly decision."],
   ["How much does a business AI agent cost?",
-   "It depends on the job, systems, information, permitted actions and support required. Kortex should review the workflow before recommending a scope or price."],
+   "It depends on the job, systems, information, permitted actions and support required. Kortex reviews the workflow first, then quotes a per-project fee with the expected monthly AI cost shown. No retainer and no per-seat pricing; ongoing support is optional."],
+  ["Will we spend all our time checking what it does?",
+   "That is the most common way AI loses its saving, so we design against it. Answers link to the source they came from, the agent is tested on your own files and edge cases rather than clean samples, and risky actions wait for an approval. Time spent checking is counted in the baseline and the monthly report."],
 ];
 
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "AI Agents for Business | Practical Guide for Contractors",
+    name: "AI Agents for Business | A Practical Guide",
     description:
-      "See where an AI agent can help a contractor's operation, where people should stay in control and when simple automation is the better answer.",
+      "Where an AI agent helps a business, where people stay in control and when simple automation is the better answer. Automation where it works, AI where it earns its place.",
     url: `${SITE}/ai-agents-for-business`,
     publisher: {
       "@type": "Organization",
@@ -208,18 +204,19 @@ export default function V1AiAgentsForBusinessPage() {
         <div className="grid-overlay" />
         <div className="afb-hero-grid">
           <div>
-            <p className="eyebrow"><span /> AI AGENTS FOR ESTABLISHED CONTRACTORS</p>
+            <p className="eyebrow"><span /> AI AGENTS FOR BUSINESS &middot; A PLAIN GUIDE</p>
             <h1>Let AI move the routine work forward. <em>Keep people in control</em> of the decisions.</h1>
             <p className="afb-lede">
               An AI agent can gather approved information, complete permitted steps and bring
-              exceptions to the right person. Kortex helps you choose one workflow worth
-              improving&mdash;and tells you when a simpler answer is better.
+              exceptions to the right person. Kortex builds agents as one part of a custom
+              AI + Automation platform you own, with the source shown behind each answer. We help
+              you choose one workflow worth improving, and tell you when a simpler answer is better.
             </p>
             <div className="actions">
               <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
-            <p className="afb-support">Tell us about one repetitive process. No AI knowledge required.</p>
+            <p className="afb-support">Automation where it works. AI where it earns its place. You where it matters. No AI knowledge required.</p>
             <p className="afb-trust">ONE WORKFLOW <i>&middot;</i> CLEAR LIMITS <i>&middot;</i> A PERSON REMAINS RESPONSIBLE</p>
           </div>
           {/* One ordinary workflow moving until a consequential decision
@@ -258,7 +255,7 @@ export default function V1AiAgentsForBusinessPage() {
           ))}
         </div>
         <p className="afb-closing">
-          Most contractor workflows need a combination of these&mdash;not an agent replacing
+          Most business workflows need a combination of these&mdash;not an agent replacing
           everyone involved.
         </p>
       </section>
@@ -281,8 +278,9 @@ export default function V1AiAgentsForBusinessPage() {
           ))}
         </div>
         <p className="afb-qualify">
-          These are examples, not packages. The right first responsibility depends on your
-          workflow, your records and the cost of a mistake.
+          These examples come from contractor offices; the same pattern fits finance, legal, sales
+          and service teams. They are examples, not packages. The right first responsibility
+          depends on your workflow, your records and the cost of a mistake.
         </p>
         {/* Quiet links only — the receptionist and development pages own their
             own sales arguments. */}
@@ -381,17 +379,20 @@ export default function V1AiAgentsForBusinessPage() {
                 On a free 30-minute Straight Talk call, tell us about a process that repeatedly requires
                 someone to gather information, decide the next step and chase the work forward.
               </p>
-              <p className="afb-review-label">On a free 30-minute Straight Talk call, Kortex will help identify:</p>
+              <p className="afb-review-label">On the call, Kortex will help identify:</p>
               <ul className="afb-review-list">
                 {REVIEW_IDENTIFIES.map((r) => <li key={r}><Check /> {r}</li>)}
               </ul>
               <p className="afb-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
                 <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
-                <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
+                <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
               </div>
               <p className="afb-reassure">30 MINUTES <i>&middot;</i> ONE WORKFLOW <i>&middot;</i> HONEST GO / NO-GO VIEW</p>
-              <p className="afb-note">{ph("[CONFIRM THAT THE STRAIGHT TALK CALL IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
+              <p className="afb-note">
+                Free. You talk with the person who would build it and leave with the one fix worth
+                doing first, whether or not you hire us.
+              </p>
             </div>
             <div className="afb-outcomes" aria-label="Four possible recommendations">
               <div className="afb-outcomes-in"><span>YOUR WORKFLOW</span><p>One process. Talked through in 30 minutes.</p></div>

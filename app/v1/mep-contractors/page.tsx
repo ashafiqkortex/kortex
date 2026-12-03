@@ -3,10 +3,15 @@ import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import "./mep.css";
 
+// Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is presented as a custom AI +
+// Automation platform the client owns, not an operations system product. Hot &
+// Cold proof limited to the brief: each job typed once, 5-6 hrs/week only as the
+// BEFORE burden, verbatim quotes only. The client's 10 -> 20-30 capacity estimate
+// was removed here (not in the brief's approved proof).
 export const metadata: Metadata = {
-  title: "Operations Systems for MEP Contractors | Kortex",
+  title: "AI + Automation for MEP Contractors, Built as a Platform You Own | Kortex",
   description:
-    "Connect dispatch, technicians, job records, payroll and billing in one operations system built around the way your MEP company already works.",
+    "Kortex builds custom AI + Automation platforms you own. For an MEP contractor, that means dispatch, technicians, job records, payroll and billing connected and recorded once, built around the way you already work.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/mep-contractors" },
 };
@@ -14,8 +19,8 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Operations Systems for MEP Contractors",
-  serviceType: "Custom operations systems for mechanical, electrical and plumbing contractors",
+  name: "AI + Automation Platforms for MEP Contractors",
+  serviceType: "Custom AI + Automation platforms for mechanical, electrical and plumbing contractors",
   url: "https://kortexconsulting.com/mep-contractors",
   provider: {
     "@type": "ProfessionalService",
@@ -79,11 +84,11 @@ export default function MepContractorsPage() {
 
     <section className="mepx-hero">
       <div className="grid-overlay" />
-      <p className="eyebrow"><span /> OPERATIONAL SYSTEMS FOR MEP CONTRACTORS</p>
+      <p className="eyebrow"><span /> AI + AUTOMATION FOR MEP CONTRACTORS</p>
       <h1>Add more field capacity. <em>Not more office chaos.</em></h1>
-      <p className="mepx-lede">Connect dispatch, technicians, job records, payroll and billing in one system built around the way your company already works.</p>
+      <p className="mepx-lede">Admin in the evenings, every job typed twice, tools that don&rsquo;t talk to each other. Kortex builds custom AI + Automation platforms you own. For an MEP contractor, that means dispatch, technicians, job records, payroll and billing connected and recorded once, built around the way your company already works.</p>
       <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
-      <p className="mepx-cta-note">A free 30-minute Straight Talk call about the process creating the most chasing, correction or delay.</p>
+      <p className="mepx-cta-note">A free 30-minute Straight Talk call about the process creating the most chasing, correction or delay. Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
       <div className="mepx-trust"><span>BUILT AROUND YOUR OPERATION · TESTED WITH YOUR CREW · OWNED BY YOUR COMPANY</span></div>
     </section>
 
@@ -114,8 +119,8 @@ export default function MepContractorsPage() {
 
     <section className="mepx-modules section-pad">
       <div className="split-heading">
-        <div><p className="section-index">START WITH THE BREAKDOWN THAT COSTS THE MOST</p><h2>Build the missing operational layer between your field and office.</h2></div>
-        <p>Kortex does not begin with a fixed package of software features. We follow how work moves through your company, find where information or time is being lost, and build the first working module around that problem.</p>
+        <div><p className="section-index">START WITH THE BREAKDOWN THAT COSTS THE MOST</p><h2>Build the missing layer between your field and office.</h2></div>
+        <p>Kortex does not begin with a fixed package of software features. We measure how work moves through your company first, decide piece by piece between plain automation, AI or a person, and build the first working piece around the problem costing the most. Where AI answers a question, the answer shows its source, so nobody re-checks it blind.</p>
       </div>
       <div className="mepx-module-grid">{modules.map(([tag, t, c, fx]) => <article key={tag}>
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
@@ -133,13 +138,12 @@ export default function MepContractorsPage() {
         <p>Kortex helps turn the knowledge held by a few experienced people into a repeatable workflow — so the company can grow without making those people the permanent connection between every department.</p>
       </div>
       <aside className="mepx-proof">
-        <span className="mepx-proof-label">CLIENT ESTIMATE — NOT YET MEASURED</span>
+        <span className="mepx-proof-label">HOT &amp; COLD &middot; BEFORE THE BUILD, AND NOW</span>
         <div className="mepx-proof-figures">
-          <div><strong>10</strong><small>TECHNICIANS TODAY,<br />NEAR CAPACITY</small></div><i />
-          <div><strong>20&ndash;30</strong><small>THE SAME OFFICE TEAM<br />COULD SUPPORT</small></div>
+          <div><strong>5&ndash;6 hrs</strong><small>A WEEK ON TIMESHEETS<br />AND TICKETS, BEFORE</small></div><i />
+          <div><strong>Once</strong><small>EACH JOB IS<br />TYPED, NOW</small></div>
         </div>
-        <p>One mechanical contractor operating near capacity at 10 technicians estimated that the redesigned workflow could allow the same office team to support 20&ndash;30.</p>
-        <p><span className="ph">[CLIENT NAME, ROLE AND APPROVAL REQUIRED. LABEL THIS AS A CLIENT ESTIMATE UNTIL MEASURED.]</span></p>
+        <p>A thirty-person commercial mechanical contractor ran its office on spreadsheets. The hours are the burden the client counted before the build, not a saving we claim.</p>
       </aside>
     </section>
 
@@ -160,15 +164,15 @@ export default function MepContractorsPage() {
       <div className="mepx-case-label"><span>CLIENT WORK</span><span>MECHANICAL CONTRACTOR</span></div>
       <div className="mepx-case-grid">
         <div className="mepx-case-media">
-          <div className="mepx-case-photo"><span className="ph">[REAL CLIENT PHOTO]</span></div>
-          <div className="mepx-case-person"><span className="ph">[FULL NAME]</span><small><span className="ph">[ROLE]</span>, <span className="ph">[COMPANY]</span></small></div>
+          <div className="mepx-case-photo" aria-hidden="true" />
+          <div className="mepx-case-person"><small>COO, Hot &amp; Cold Corporation</small></div>
         </div>
         <div>
           <h2>From an owner-held process to a repeatable service operation.</h2>
-          <div className="mepx-case-block"><span>CONTEXT</span><p><span className="ph">[MECHANICAL CONTRACTOR]</span> had reached the point where adding field capacity also increased the coordination burden on the office. Critical job information moved through calls, messages and the knowledge of a few experienced people.</p></div>
+          <div className="mepx-case-block"><span>CONTEXT</span><p>Hot &amp; Cold, a thirty-person commercial mechanical contractor in Maryland, ran its office on spreadsheets. Critical job information moved through calls, messages and the knowledge of a few experienced people.</p></div>
           <div className="mepx-case-block"><span>WHAT KORTEX CHANGED</span><p>Kortex mapped the service workflow, found where information failed to return from the field, and built a connected process from job assignment through documentation and office review.</p></div>
-          <div className="mepx-case-block"><span>RESULT</span><p><span className="ph">[INSERT ONE VERIFIED RESULT: FASTER BILLING, LOWER ADMIN TIME, FEWER INCOMPLETE JOB RECORDS OR A CLEARLY LABELED CAPACITY ESTIMATE.]</span></p></div>
-          <blockquote>&ldquo;<span className="ph">[INSERT A SPECIFIC QUOTE ABOUT THE PREVIOUS OPERATION, WHAT CHANGED AND WHAT THE COMPANY CAN NOW DO.]</span>&rdquo;</blockquote>
+          <div className="mepx-case-block"><span>RESULT</span><p>Each job is now typed once, from the ticket to the QuickBooks invoice. Before the build, timesheets and tickets took the office 5&ndash;6 hours a week.</p></div>
+          <blockquote>&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;</blockquote>
           <a className="mepx-case-link" href={v1("/case-studies/hot-and-cold")}>See how the workflow changed <Arrow /></a>
         </div>
       </div>
@@ -181,6 +185,7 @@ export default function MepContractorsPage() {
       <p>On a free 30-minute Straight Talk call, tell us about the process creating the most chasing, correction or delay. We will tell you the one fix worth doing first, and whether it needs AI, automation or neither.</p>
       <div className="contact-actions">
         <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+        <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>
       <div className="mepx-questions">

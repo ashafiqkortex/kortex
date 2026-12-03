@@ -125,9 +125,12 @@ export default async function V1PostPage({ params }: { params: Promise<{ slug: s
 
         <section className="post-cta">
           <div className="grid-overlay" />
-          <h2>Where does it stop in your company?</h2>
-          <p>A free 30-minute Straight Talk call. Tell us your toughest challenge and leave with the one fix worth doing first, whether or not you hire us.</p>
-          <Link className="button" href="/v1/contact">Book a Straight Talk call <Arrow /></Link>
+          <h2>Two free ways to get a straight answer.</h2>
+          <p>Take the AI + Automation Fit Check: eight questions, two minutes, and you see which parts of your business need AI, which need automation, and which to leave alone. Or book a 30-minute Straight Talk call with the person who would build it, and leave with the one fix worth doing first, whether or not you hire us.</p>
+          <div className="post-cta-actions">
+            <Link className="button" href="/v1/contact">Book a Straight Talk call <Arrow /></Link>
+            <Link className="button ghost" href="/v1/fit-check">Take the Fit Check <Arrow /></Link>
+          </div>
         </section>
 
         <section className="post-more section-pad">

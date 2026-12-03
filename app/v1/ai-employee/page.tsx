@@ -7,7 +7,10 @@ import "./employee.css";
 // (kortex-ai-employee-page-copy-and-design.md, Aug 2026).
 // Standing rules from it, do not undo:
 //  - Legacy search doorway. It stays OUT of the primary navigation; the
-//    Operations System remains the lead offer. Footer/resource links only.
+//    home page and its two offers lead. Footer/resource links only.
+//  - Messaging canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md (3 Dec
+//    2026). The "AI employee" is one responsibility inside a custom
+//    AI + Automation platform the client owns.
 //  - Owner-outcome page: it sells mental freedom, visibility, efficiency and
 //    room to scale — not "more AI". Kortex does not sell a fictional
 //    replacement person; software carries defined work, a person owns the
@@ -15,11 +18,9 @@ import "./employee.css";
 //  - Banned vocabulary: "digital worker", "digital workforce", "AI workforce",
 //    "always-on worker", autonomy, orchestration, model, reasoning,
 //    staff-replacement or equivalent-headcount cost claims.
-//  - The Straight Talk call is the only dominant offer; every
-//    primary CTA scrolls to the same form (#review-form). Secondary action is
-//    the phone. Internal note: use this offer only if Kortex can provide the
-//    stated diagnostic — otherwise switch to the standard Free Workflow
-//    Review with the same owner-centered copy.
+//  - Two offers only: the Straight Talk call (primary CTAs scroll to the
+//    form at #review-form) and the AI + Automation Fit Check (/v1/fit-check).
+//    Secondary action is the phone. No other offer names.
 //  - The proof section is NOT rendered: no real client, production system,
 //    approved quote, image and measured result exist yet. When approved,
 //    place one compact band immediately after the owner outcomes showing the
@@ -31,27 +32,18 @@ import "./employee.css";
 //  - Amber is reserved for human decisions, stop conditions and the one CTA
 //    per screenful. The after-state must not imply zero owner involvement.
 //  - Contractor examples must not duplicate the Receptionist, Customer
-//    Service or SDR pages; broader owner-dependence routes to the Operations
-//    System.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
+//    Service or SDR pages; broader owner-dependence routes to the wider
+//    AI + Automation platform (via the Straight Talk call or Fit Check).
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
   title: "AI Employee for Business | What It Can Safely Handle | Kortex",
   description:
-    "See how one defined business responsibility can move without living in the owner’s head—while people remain responsible for decisions and exceptions.",
+    "What an “AI employee” can safely handle: one defined responsibility inside an AI + Automation platform you own, with sources on answers and people responsible for decisions.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-employee` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 /* Hero before/after responsibility map — design-spec strings. All five
    before-lines point at the owner; only one after-line does. */
@@ -155,7 +147,9 @@ const FAQS: [string, string][] = [
   ["Can it make decisions on its own?",
    "Only within limits approved for that workflow. Financial, contractual, safety, employment and uncertain decisions should stop for an authorized person unless a narrower rule has been explicitly approved and tested."],
   ["How much could this save?",
-   "That depends on the current workload, error cost, systems involved and ongoing oversight required. Kortex should review the real process before estimating time or cost savings."],
+   "That depends on the current workload, error cost, systems involved and ongoing oversight required. Kortex measures how the work runs today first, including time spent checking answers, and agrees that baseline with you. A monthly report then compares today against it."],
+  ["Will my team end up checking everything it does?",
+   "That is where many AI projects lose their saving, so we design against it. Answers link to the source they came from, the system is tested on your own files and edge cases rather than clean samples, and risky steps wait for an approval."],
 ];
 
 const jsonLd = [
@@ -164,7 +158,7 @@ const jsonLd = [
     "@type": "WebPage",
     name: "AI Employee for Business | What It Can Safely Handle",
     description:
-      "See how one defined business responsibility can move without living in the owner’s head—while people remain responsible for decisions and exceptions.",
+      "What an “AI employee” can safely handle: one defined responsibility inside an AI + Automation platform you own, with sources on answers and people responsible for decisions.",
     url: `${SITE}/ai-employee`,
     publisher: {
       "@type": "Organization",
@@ -198,17 +192,18 @@ export default function V1AiEmployeePage() {
             <p className="eyebrow"><span /> WHAT AN &ldquo;AI EMPLOYEE&rdquo; CAN ACTUALLY DO</p>
             <h1>Stop being the person who has to remember what happens next.</h1>
             <p className="aie-lede">
-              The useful version of an AI employee is not a digital person. It is a system
-              responsible for one repeatable part of the operation&mdash;checking what happened,
-              moving approved next steps forward and bringing only the real decisions to your team.
+              The useful version of an AI employee is not a digital person. It is one responsibility
+              inside a custom AI + Automation platform you own&mdash;checking what happened, showing
+              where each answer came from, moving approved next steps forward and bringing only the
+              real decisions to your team.
             </p>
             <div className="actions">
               <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="aie-support">
-              Tell us what keeps coming back to you. We&rsquo;ll show you what could be documented,
-              automated or built into the operation&mdash;and what still needs your judgment.
+              Automation where it works. AI where it earns its place. You where it matters. Tell us
+              what keeps coming back to you, and we&rsquo;ll show you which is which.
             </p>
             <ul className="aie-trust">
               <li><Check /> ONE DEFINED RESPONSIBILITY</li>
@@ -336,7 +331,7 @@ export default function V1AiEmployeePage() {
         <p className="aie-outcomes-closing">
           The business becomes easier to see and less dependent on what one person remembers.
         </p>
-        <p className="aie-note">{ph("[THESE ARE INTENDED OPERATIONAL OUTCOMES, NOT GUARANTEED RESULTS. ADD MEASURED CLAIMS ONLY AFTER CLIENT PROOF EXISTS.]")}</p>
+        <p className="aie-note">These are the outcomes we design for, not guaranteed results.</p>
       </section>
 
       {/* Proof section intentionally not rendered: no real client, production
@@ -392,11 +387,11 @@ export default function V1AiEmployeePage() {
                 {SEPARATES.map((s, i) => <li key={s}><span>0{i + 1}</span>{s}</li>)}
               </ol>
               <p className="aie-review-deliverable">
-                You will know which recurring responsibility is worth examining
-                first&mdash;and whether technology is necessary.
+                You talk with the person who would build it, and leave with the one fix worth doing
+                first, whether or not you hire us and whether or not technology is needed.
               </p>
-              <p className="aie-note">{ph("[CONFIRM THE EXACT DELIVERABLE BEFORE PUBLISHING.]")}</p>
               <div className="actions">
+                <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
                 <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
               </div>
               <p className="aie-reassure">
@@ -438,12 +433,12 @@ export default function V1AiEmployeePage() {
           <h2>Let&rsquo;s find the first responsibility that can stop coming back to you.</h2>
           <p>
             Tell us what your team keeps waiting for. Kortex will help determine whether the answer
-            is a clearer process, simple automation, a bounded agent or part of a larger Operations
-            System.
+            is a clearer process, simple automation, a bounded agent or part of a larger
+            AI + Automation platform you own.
           </p>
           <div className="actions aie-final-actions">
             <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
-            <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
+            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           </div>
         </div>
       </section>

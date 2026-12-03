@@ -23,15 +23,16 @@ import "./bgc.css";
 //    people, no fictional executive dashboard presented as proof.
 //  - The Straight Talk call is the only dominant offer; every primary CTA
 //    scrolls to the same form (#workflow-form). Secondary action is the phone.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
+//  - Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is presented as a custom
+//    AI + Automation platform the client owns, not an operations system
+//    product. The AI + Automation Fit Check is the only secondary offer.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "Operations Systems for Builders and General Contractors | Kortex",
+  title: "AI + Automation for Builders and General Contractors, Built as a Platform You Own | Kortex",
   description:
-    "Connect subcontractor readiness, project decisions, change exposure and pay applications in one operations system built for your company.",
+    "Kortex builds custom AI + Automation platforms you own. For a builder or GC, that means subcontractor readiness, project decisions, change exposure and pay applications connected in one place, built around your company.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/builders-and-general-contractors` },
 };
@@ -39,10 +40,10 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Operations Systems for Builders and General Contractors",
-  serviceType: "Custom operations software and workflow systems",
+  name: "AI + Automation Platforms for Builders and General Contractors",
+  serviceType: "Custom AI + Automation platforms for builders and general contractors",
   description:
-    "Connect subcontractor readiness, project decisions, change exposure and pay applications in one operations system built for your company.",
+    "Kortex builds custom AI + Automation platforms you own. For a builder or GC, that means subcontractor readiness, project decisions, change exposure and pay applications connected in one place, built around your company.",
   url: `${SITE}/builders-and-general-contractors`,
   provider: {
     "@type": "ProfessionalService",
@@ -52,13 +53,6 @@ const jsonLd = {
   },
   audience: { "@type": "BusinessAudience", name: "Builders and general contractors" },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 /* Hero: three project cards, each with one open exception, feeding one quiet
    company-standard panel. Explanatory interface concept — not a screenshot. */
@@ -181,11 +175,11 @@ export default function BuildersAndGeneralContractorsPage() {
       <div className="grid-overlay" />
       <div className="bgc-hero-grid">
         <div className="bgc-hero-copy">
-          <p className="eyebrow"><span /> OPERATIONS SYSTEMS FOR BUILDERS AND GENERAL CONTRACTORS</p>
+          <p className="eyebrow"><span /> AI + AUTOMATION FOR BUILDERS AND GENERAL CONTRACTORS</p>
           <h1>Know which projects need attention <em>before the monthly report</em> tells you.</h1>
-          <p className="bgc-lede">Kortex connects subcontractor readiness, open decisions, change exposure and pay-application gaps across the company&mdash;without replacing the systems your teams already use.</p>
+          <p className="bgc-lede">Pay-app backup rebuilt by hand, the same status typed into three trackers, tools that don&rsquo;t talk to each other. Kortex builds custom AI + Automation platforms you own. For a builder or GC, that means subcontractor readiness, open decisions, change exposure and pay-application gaps connected across the company, without replacing the systems your teams already use.</p>
           <div className="actions"><a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a></div>
-          <p className="bgc-cta-note">A free 30-minute Straight Talk call about one handoff affecting margin, cash or payment.</p>
+          <p className="bgc-cta-note">A free 30-minute Straight Talk call about one handoff affecting margin, cash or payment. Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
         </div>
         <div className="bgc-hero-visual" aria-hidden="true">
           {/* Three active projects feeding one company-standard view. */}
@@ -261,7 +255,7 @@ export default function BuildersAndGeneralContractorsPage() {
     <section className="bgc-starts section-pad">
       <div className="split-heading">
         <div><p className="section-index">03 / THE HANDOFF STANDARD SOFTWARE LEAVES MANUAL</p><h2>Put the most expensive manual handoff under control first.</h2></div>
-        <p>Kortex follows one important project process, finds where the handoff fails and builds the smallest useful system around that problem.</p>
+        <p>Kortex measures one important project process first, finds where the handoff fails, decides whether it needs plain automation, AI or a person, and builds the smallest useful piece around that problem.</p>
       </div>
       <div className="bgc-starts-grid">
         <article className="bgc-featured">
@@ -300,7 +294,6 @@ export default function BuildersAndGeneralContractorsPage() {
           <p>Procore and other project platforms can remain the home for drawings, RFIs, submittals and core project records. Financial records can remain in the accounting system.</p>
           <p>Kortex is for the coordination those systems do not fit cleanly: the office checks, approval paths, exceptions and company-specific handoffs people still carry manually.</p>
           <p>The goal is not another place to enter data. It is a clearer handoff between the people and systems already involved.</p>
-          <p className="bgc-verify">{ph("[VERIFY EVERY NAMED INTEGRATION BEFORE SAYING DATA MOVES AUTOMATICALLY BETWEEN SYSTEMS.]")}</p>
         </div>
         <div className="bgc-keepfix">
           <div>
@@ -357,6 +350,7 @@ export default function BuildersAndGeneralContractorsPage() {
           <p>On a free 30-minute Straight Talk call, tell us about a process held together by spreadsheets, email or individual follow-up. We will tell you the one fix worth doing first, and whether it needs AI, automation or neither.</p>
           <p>Common starting points: subcontractor readiness before mobilization, change exposure that never reaches a priced decision, approval routing, and the backup a pay app or closeout package depends on.</p>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
+          <p className="bgc-related">Not ready to talk? <a className="inline-link" href={v1("/fit-check")}>Take the AI + Automation Fit Check <Arrow /></a></p>
           <p className="bgc-related">Self-performing or project-based contractor instead? See <a className="inline-link" href={v1("/construction-contractors")}>construction contractors <Arrow /></a> or <a className="inline-link" href={v1("/mep-contractors")}>MEP contractors <Arrow /></a>.</p>
         </div>
         <div className="bgc-form-wrap" id="workflow-form">

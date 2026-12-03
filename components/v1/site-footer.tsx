@@ -4,43 +4,39 @@ import { PHONE, PHONE_HREF, EMAIL } from "./nav-data";
 
 const COLUMNS = [
   { title: "WHAT WE BUILD", links: [
-    ["/operations-system", "Operations System"],
-    ["/operations-system/what-it-costs", "What it costs"],
-    ["/ai-receptionist", "AI Receptionist"],
-    ["/answer-engine-optimization", "AI Search Visibility"],
+    ["/how-we-work", "How we work"],
+    ["/case-studies/hot-and-cold", "Our work"],
+    ["/ai-agents-for-business", "AI agents"],
+    ["/ai-customer-service", "Customer service"],
+    ["/ai-receptionist", "Calls and bookings"],
+    ["/ai-sdr", "Sales follow-up"],
+    ["/answer-engine-optimization", "AI search visibility"],
   ]},
-  { title: "BY TRADE", links: [
+  { title: "CONTRACTORS", links: [
     ["/mep-contractors", "MEP contractors"],
     ["/hvac-operations-software", "HVAC"],
     ["/electrical-contractor-software", "Electrical"],
     ["/plumbing-software", "Plumbing"],
     ["/construction-contractors", "Self-performing trades"],
     ["/builders-and-general-contractors", "Builders and GCs"],
-  ]},
-  { title: "COMPARE", links: [
-    ["/servicetitan-alternative", "vs ServiceTitan"],
-    ["/procore-alternative", "vs Procore"],
-    ["/field-service-software-quickbooks", "Works with QuickBooks"],
-  ]},
-  { title: "RESOURCES", links: [
+    ["/servicetitan-alternative", "Compared with ServiceTitan"],
+    ["/procore-alternative", "Compared with Procore"],
     ["/certified-payroll", "Certified payroll"],
-    ["/tools/rent-vs-own", "Rent vs own calculator"],
-    ["/case-studies/hot-and-cold", "Our work"],
-    // Legacy local-search doorway — footer only, never a primary nav service.
-    ["/ai-consultant-washington-dc", "Washington DC AI consulting"],
-    // Legacy search doorway — footer only, never a primary nav service.
-    ["/ai-agent-development", "AI agent development"],
-    // Plain-language companion to the above — footer only, never primary nav.
-    ["/ai-agents-for-business", "AI agents for business"],
-    // Legacy search doorway — footer only, never a primary nav service.
-    ["/ai-customer-service", "AI customer service"],
-    // Legacy search doorway — footer only, never a primary nav service.
-    ["/ai-employee", "AI employee"],
-    // Legacy search doorway — footer only, never a primary nav service.
-    ["/ai-sdr", "AI SDR"],
+  ]},
+  { title: "FREE", links: [
+    ["/fit-check", "AI + Automation Fit Check"],
+    ["/contact", "Straight Talk call"],
+    ["/tools", "Free calculators"],
+    ["/blog", "Blog"],
+  ]},
+  { title: "COMPANY", links: [
     ["/about", "About"],
     ["/contact", "Contact"],
-    ["/blog", "Blog"],
+    // Search doorways, footer only, never primary nav.
+    ["/ai-consultant-washington-dc", "Washington DC AI consulting"],
+    ["/ai-agent-development", "AI agent development"],
+    ["/ai-employee", "AI employee"],
+    ["/best-answering-service", "Choosing an answering service"],
   ]},
 ] as const;
 
@@ -52,7 +48,7 @@ export function SiteFooter() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/kortex-lockup-horizontal-field.svg" alt="Kortex" width={151} height={36} />
         </Link>
-        <p>Operational systems for commercial contractors.</p>
+        <p>Custom AI + Automation platforms, built around your business and owned by you.</p>
       </div>
 
       {COLUMNS.map((col) => (

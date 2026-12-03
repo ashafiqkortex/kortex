@@ -5,7 +5,7 @@ import { Arrow, Check } from "@/components/v1/icons";
 
 type Phase = "idle" | "sending" | "sent" | "error";
 
-// Two-step Missed-Call Review request. Submits to the existing /api/contact
+// Two-step Straight Talk call request (formerly the Missed-Call Review). Submits to the existing /api/contact
 // route: the structured answers are composed into its `message` field so no
 // shared code changes. CAREFUL: that route treats a non-empty `website` field
 // as its bot honeypot — the real website URL is therefore named `site` here,
@@ -40,7 +40,7 @@ export function MissedCallReviewForm() {
     setError("");
     const d = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     const message = [
-      "MISSED-CALL REVIEW REQUEST — /best-answering-service",
+      "STRAIGHT TALK CALL REQUEST — /best-answering-service",
       "",
       `Website:                 ${d.site || "—"}`,
       `Contractor type:         ${d.contractorType || "—"}`,
@@ -81,8 +81,8 @@ export function MissedCallReviewForm() {
         <span className="form-sent-mark"><Check /></span>
         <h3>That&apos;s with us.</h3>
         <p>
-          Thank you. We will contact you within <span className="ph">[ONE BUSINESS DAY]</span> to
-          arrange the Missed-Call Review and confirm what information to bring. If it&apos;s
+          Thank you. We will contact you within one business day to
+          arrange the 30-minute Straight Talk call and confirm what information to bring. If it&apos;s
           urgent, call <a href="tel:+13018898546">(301) 889-8546</a>.
         </p>
       </div>
@@ -152,7 +152,7 @@ export function MissedCallReviewForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Get my free Missed-Call Review"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
         </button>
       </div>
 

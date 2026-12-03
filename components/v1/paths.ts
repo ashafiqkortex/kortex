@@ -10,7 +10,10 @@ export const BUILT = new Set(["/", "/contact", "/blog", "/case-studies/hot-and-c
   "/ai-customer-service",
   "/ai-employee",
   "/ai-sdr",
-  "/about"]);
+  "/about",
+  "/fit-check",
+  "/how-we-work",
+  "/tools/missed-calls"]);
 
 export const PLANNED: Record<string, string> = {
   "/operations-system": "The flagship offer page",

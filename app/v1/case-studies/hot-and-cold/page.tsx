@@ -5,15 +5,17 @@ import "./case-study.css";
 // Everything on this page is governed by the proof-honesty rules in the brain
 // at consulting/kortex/proof-block.md and the production notes at the foot of
 // copy-home.md. In short:
-//   Publishable as results — 5-6 hrs/week on timesheets and tickets, an hour
-//   every Monday, thirty tickets on the desk, thirty people, and every Hot &
-//   Cold quotation (permission confirmed 24 Aug 2026).
+//   Publishable as facts — 5-6 hrs/week on timesheets and tickets and an hour
+//   every Monday (both the BEFORE burden, counted by the client before the
+//   build; never presented as a measured saving, MESSAGING_BRIEF.md section 5,
+//   3 Dec 2026), thirty tickets on the desk, thirty people, and every Hot &
+//   Cold quotation verbatim (permission confirmed 24 Aug 2026).
 //   Expectation, never result — a third of the office manager's role, 10 to
 //   20-30 service contracts, 15-20% manpower efficiency.
 // Nothing that is an expectation may be presented as a measured outcome, and
 // the not-yet-measured block below must never be quietly dropped.
 export const metadata: Metadata = {
-  title: "Hot & Cold — the first build | Kortex",
+  title: "Hot & Cold case study: from spreadsheets to each job typed once | Kortex",
   description:
     "A thirty-person commercial mechanical contractor in Maryland ran its whole office on one editable spreadsheet. What we built, what it replaced, and what the client's own numbers say.",
   robots: { index: false, follow: false },
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
 // Items still waiting on the client: the go-live date, the name and photo, and
 // every elapsed-time figure for the build. Flip to false only when the page has
 // none of them left outstanding — see the placeholder register in copy-home.md.
-const DRAFT_NOTES = true;
+const DRAFT_NOTES = false;
 
 const SITE = "https://kortexconsulting.com";
 
@@ -229,19 +231,19 @@ export default function HotAndColdCaseStudy() {
       <section className="cs-measured section-pad">
         <div className="cs-head">
           <p className="section-index amber">03 / WHAT IS MEASURED</p>
-          <h2>The hours we can stand behind.</h2>
+          <h2>What the old way cost, in the client&apos;s own numbers.</h2>
           <p>
-            Two of these were counted in the business before the build — the client&apos;s own
-            numbers, not ours. They are gone because the paper that consumed them is gone. The
-            third is simply a fact about the office. Everything else this system is expected to
-            do is in the block underneath, labelled as what it is.
+            The first two were counted in the business before the build. They are what the paper
+            cost every week, not a saving we are claiming. The third is simply a fact about the
+            office today. Everything else this system is expected to do is in the block
+            underneath, labelled as what it is.
           </p>
         </div>
 
         <div className="cs-metrics">
-          <span className="metrics-label">MEASURED, AND RUNNING NOW</span>
-          <div><strong>5–6 hrs</strong><span>A WEEK ON TIMESHEETS<br />AND TICKETS — GONE</span></div><i />
-          <div><strong>1 hr</strong><span>EVERY MONDAY TYPING<br />LAST WEEK OFF PAPER — GONE</span></div><i />
+          <span className="metrics-label">COUNTED BY THE CLIENT, BEFORE THE BUILD</span>
+          <div><strong>5–6 hrs</strong><span>A WEEK ON TIMESHEETS<br />AND TICKETS, BEFORE</span></div><i />
+          <div><strong>1 hr</strong><span>EVERY MONDAY TYPING<br />LAST WEEK OFF PAPER, BEFORE</span></div><i />
           <div><strong>0</strong><span>SPREADSHEETS RUNNING<br />THE OFFICE</span></div>
         </div>
 
@@ -322,8 +324,10 @@ export default function HotAndColdCaseStudy() {
           <p className="section-index amber">05 / DOES THIS READ ACROSS</p>
           <h2>Where this applies, and where it doesn&apos;t.</h2>
           <p>
-            One client, named, with the numbers we have and the numbers we don&apos;t. Here is
-            the honest test of whether the same build would do anything for your company.
+            Kortex builds custom AI + Automation platforms for businesses of many sizes, and
+            contractors were first. This is one client, named, with the numbers we have and the
+            numbers we don&apos;t. Here is the honest test of whether the same approach would do
+            anything for your company.
           </p>
         </div>
 
@@ -345,11 +349,13 @@ export default function HotAndColdCaseStudy() {
         <p className="eyebrow"><span /> START WITH A STRAIGHT TALK CALL</p>
         <h2>Tell us your toughest challenge.</h2>
         <p>
-          On a free 30-minute call, we&apos;ll tell you the one fix worth doing first, and plainly
-          whether it is something you should build or buy off the shelf.
+          On a free 30-minute call with the person who would build it, you leave with the one fix
+          worth doing first, and plainly whether you should build it, buy it off the shelf or
+          leave it alone, whether or not you hire us.
         </p>
         <div className="contact-actions">
           <a className="button" href="/v1/contact">Book a Straight Talk call <Arrow /></a>
+          <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
         </div>
       </section>

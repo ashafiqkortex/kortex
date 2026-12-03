@@ -7,16 +7,18 @@ import "./customer-service.css";
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-ai-customer-service-page-copy-and-design.md, Aug 2026).
 // Standing rules from it, do not undo:
-//  - Specialist doorway into the Operations System, not a peer flagship
-//    offer. It stays OUT of the primary navigation: footer, the AI
-//    Receptionist page and contextual internal links only.
+//  - Search doorway into Kortex's custom AI + Automation platforms
+//    (canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md, 3 Dec 2026),
+//    not a peer flagship offer. It stays OUT of the primary navigation:
+//    footer, the AI Receptionist page and contextual internal links only.
 //  - Page distinction stays visible: AI Receptionist answers NEW inbound
 //    calls; AI Customer Service helps EXISTING customers after the request
-//    or job is in the operation; AI SDR is pre-sale follow-up; the
-//    Operations System is the larger field-to-office workflow.
-//  - The Straight Talk call is the only dominant offer; every
-//    primary CTA scrolls to the same form (#audit-form). Secondary action
-//    is the phone. No formulaic badge ("20 minutes · one workflow · ...").
+//    or job is in the operation; AI SDR is pre-sale follow-up; the wider
+//    platform connects the systems behind all of them.
+//  - Two offers only: the Straight Talk call (primary CTAs scroll to the
+//    form at #audit-form) and the AI + Automation Fit Check (/v1/fit-check).
+//    Secondary action is the phone. No formulaic badge ("20 minutes · one
+//    workflow · ...").
 //  - The proof section is NOT rendered and leaves no placeholder space:
 //    no real client, production system, approved quote, image or measured
 //    result exists yet. Do not use generated people, demos or estimated
@@ -34,25 +36,16 @@ import "./customer-service.css";
 //    field: /api/contact accepts JSON only, and the doc requires the
 //    upload receive/minimize/store/delete procedure to be defined before
 //    customer data is accepted. Revisit when that procedure exists.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "AI Customer Service for Contractors | Kortex",
+  title: "AI Customer Service | Custom AI + Automation You Own | Kortex",
   description:
-    "Handle routine customer questions from approved job and account information, while unusual or sensitive situations still reach the right person.",
+    "AI customer service that answers routine questions from your own approved records, shows where each answer came from, and brings unusual or sensitive cases to the right person.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-customer-service` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 /* Hero visual: one routine request handled from the job record, one
    contrasting request routed to a person. Explanatory workflow concept —
@@ -84,7 +77,7 @@ const WORKFLOW: { t: string; p: string; human?: boolean }[] = [
   { t: "Understand the request",
     p: "Identify what the customer is asking and which job or account it concerns." },
   { t: "Check approved information",
-    p: "Read only the status, schedule, document or account details it is allowed to use." },
+    p: "Read only the status, schedule, document or account details it is allowed to use, and keep the source with the answer." },
   { t: "Answer or complete a permitted step",
     p: "Provide the approved response, resend an approved document or make a low-risk update." },
   { t: "Bring the rest to a person",
@@ -122,7 +115,7 @@ const CHOOSER: { t: string; p: string; label: string; fit: string; href?: string
     label: "Possible fit:", fit: "AI Customer Service", here: true },
   { t: "Customers are waiting because your internal systems do not connect",
     p: "The answer exists, but employees have to move between several tools or ask other departments to find it.",
-    label: "Possible fit:", fit: "Operations System or integration", href: "/operations-system" },
+    label: "Possible fit:", fit: "An AI + Automation platform that connects them", href: "/v1/fit-check" },
   { t: "Nobody agrees what the correct answer or process is",
     p: "Different employees handle the same situation differently.",
     label: "Better first step:", fit: "Define the process before automating it" },
@@ -142,13 +135,15 @@ const FAQS: [string, string][] = [
   ["Is this just a chatbot?",
    "It should not be. A chatbot that only repeats general answers will still send customers back to the office. Useful customer-service automation needs approved access to the information required for the specific answer and a clear path to a person."],
   ["Will customers know they are dealing with automation?",
-   "[INSERT KORTEX’S APPROVED DISCLOSURE POLICY FOR PHONE, TEXT, EMAIL AND WEB INTERACTIONS. DO NOT IMPLY HUMAN IDENTITY OR HIDE MATERIAL AUTOMATION.]"],
+   "The automation should not pretend to be a person. How it identifies itself on phone, text, email and web is agreed with you in writing before anything goes live."],
   ["What happens when the customer is upset?",
    "The system should stop trying to resolve the request and bring it to an authorized person with the conversation and relevant context attached. The exact escalation triggers should be agreed and tested before launch."],
   ["Can it use information from our current software?",
    "Possibly. It depends on the software, access, permissions, data quality and security requirements. Kortex should verify every connection before promising it."],
   ["How much customer-service work can be automated?",
    "That cannot be answered responsibly without reviewing real requests. The useful number is not how many conversations can be blocked; it is how many can be completed correctly without creating another call or complaint."],
+  ["Who can see our customer data?",
+   "Your rules decide what the system may read and say, who approves what, and each step is logged. Where your data lives, and whether any model may learn from it, is agreed in writing before we start. The code and data are yours."],
   ["Does this replace our office team?",
    "Start with repeated tasks, not a promise to replace people. The office should remain responsible for exceptions, relationships and decisions that require judgment."],
 ];
@@ -157,10 +152,10 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "AI Customer Service for Contractors",
-    serviceType: "AI customer service systems for contractors",
+    name: "AI Customer Service",
+    serviceType: "Custom AI + Automation for customer service",
     description:
-      "Handle routine customer questions from approved job and account information, while unusual or sensitive situations still reach the right person.",
+      "AI customer service that answers routine questions from your own approved records, shows where each answer came from, and brings unusual or sensitive cases to the right person.",
     url: `${SITE}/ai-customer-service`,
     provider: {
       "@type": "Organization",
@@ -191,20 +186,21 @@ export default function V1AiCustomerServicePage() {
         <div className="grid-overlay" />
         <div className="acs-hero-grid">
           <div>
-            <p className="eyebrow"><span /> AI CUSTOMER SERVICE FOR ESTABLISHED CONTRACTORS</p>
+            <p className="eyebrow"><span /> AI CUSTOMER SERVICE &middot; BUILT AROUND YOUR RECORDS</p>
             <h1>Stop making your office answer <em>the same customer questions</em> all day.</h1>
             <p className="acs-lede">
-              Kortex builds customer-service systems that can answer routine questions from
-              approved job, appointment and account information&mdash;then bring anything unusual
-              to the right person.
+              Kortex builds customer service into a custom AI + Automation platform you own. It
+              answers routine questions from your approved job, appointment and account records,
+              shows where each answer came from, works in the channels your team already uses, and
+              brings anything unusual to the right person.
             </p>
             <div className="actions">
               <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="acs-support">
-              No presentation needed. A free 30-minute Straight Talk call: simply talk us through
-              the questions your office keeps answering.
+              Automation where it works. AI where it earns its place. You where it matters. No
+              presentation needed: talk us through the questions your office keeps answering.
             </p>
             <ul className="acs-trust">
               <li><Check /> APPROVED ANSWERS</li>
@@ -349,7 +345,7 @@ export default function V1AiCustomerServicePage() {
                 {AUDIT_IDENTIFIES.map((t) => <li key={t}><Check /> {t}</li>)}
               </ul>
               <p className="acs-note">
-                {ph("Where the sample is sufficient, Kortex can estimate the staff time tied up in the current process and the portion that may be recoverable. [CONFIRM THAT THIS ESTIMATE IS INCLUDED IN THE STRAIGHT TALK CALL AND DEFINE THE METHOD USED.]")}
+                If the sample is enough to estimate the staff time tied up in the current process, we will say so on the call and explain how any estimate is made.
               </p>
               <div className="actions">
                 <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
@@ -377,7 +373,7 @@ export default function V1AiCustomerServicePage() {
             {FAQS.map(([q, a], i) => (
               <details key={q} {...(i === 0 ? { open: true } : {})}>
                 <summary><span>0{i + 1}</span>{q}<i /></summary>
-                <p>{ph(a)}</p>
+                <p>{a}</p>
               </details>
             ))}
           </div>
@@ -397,7 +393,7 @@ export default function V1AiCustomerServicePage() {
           </p>
           <div className="actions">
             <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
-            <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
+            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           </div>
         </div>
       </section>

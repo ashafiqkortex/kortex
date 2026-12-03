@@ -8,7 +8,7 @@ import "../tools.css";
 export const metadata: Metadata = {
   title: "Rent vs Own Calculator — What Per-Seat Software Really Costs | Kortex",
   description:
-    "Put your own numbers in — users, per-seat price, the annual increase — and see what renting field service software costs over five years against owning a system outright.",
+    "Put your own numbers in — users, per-seat price, the annual increase — and see what renting software costs over five years against owning a system outright.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/tools/rent-vs-own" },
 };
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const FACTS = [
   ["The bill scales with headcount", "Per-seat pricing means hiring a technician raises your software cost. A system you own doesn't charge you for growing."],
   ["The price rises without asking", "Annual increases are standard in SaaS contracts. The calculator lets you set your own estimate — even a modest one compounds."],
-  ["The exit is never free", "Your job history, customers and records live inside the subscription. Leaving means migrating; staying means paying. That is the position the pricing depends on."],
+  ["The exit is rarely free", "Your job history, customers and records live inside the subscription. Leaving means migrating; staying means paying. That is the position the pricing depends on."],
 ];
 
 export default function RentVsOwnPage() {
@@ -62,7 +62,8 @@ export default function RentVsOwnPage() {
         <p>
           On a free 30-minute call, tell us your toughest challenge and we&apos;ll weigh it
           against the number you just calculated. If renting is still the cheaper path at your
-          size, we&apos;ll say so.
+          size, we&apos;ll say so. Not ready to talk?{" "}
+          <Link href="/v1/fit-check">Take the AI + Automation Fit Check</Link>.
         </p>
         <div className="tools-close-actions">
           <Link className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></Link>

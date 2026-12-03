@@ -178,7 +178,7 @@ export const POSTS: Post[] = [
     takeaways: [
       "ServiceTitan runs about $20,000/year — but the real cost is the labor you still pay to work around it.",
       "Generic platforms can't encode how you price, route, and close, so your team becomes the integration layer.",
-      "Over five years, a custom system you own usually costs less than half the SaaS path — and you keep the code.",
+      "Over five years, a custom system you own can cost less than the SaaS path, and you keep the code.",
     ],
     faqs: [
       {
@@ -191,7 +191,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "Is custom software cheaper than ServiceTitan over time?",
-        a: "Often, yes. A custom system is a one-time build (typically $40,000–$80,000) instead of a forever subscription. By year three most contractors have paid less than the SaaS path, and they own the code and data instead of renting access.",
+        a: "Often, yes. A custom system is a one-time build, priced per project once the design is done, instead of a forever subscription. Over a few years that can cost less than the SaaS path, and you own the code and data instead of renting access.",
       },
     ],
     body: [
@@ -228,12 +228,12 @@ export const POSTS: Post[] = [
       {
         type: "quote",
         text: "We bought ServiceTitan to stop drowning. We pay twenty-five grand a year for it. And I'm still doing quotes at 10pm on a Sunday.",
-        cite: "Contractor, pulled from review threads",
+        cite: "Paraphrased from contractor review threads",
       },
       { type: "h2", text: "Now run the five-year math" },
       {
         type: "p",
-        text: "Stay put and you'll pay roughly $20K a year. Call it $100,000 over five years. At the end of it you own nothing, and you're still quoting on Sundays. A custom system flips that. It's a one-time build, usually $40K to $80K depending on what you need, trained on your data and running in your environment. By year three you've typically spent less than half what the subscription would've cost. By year five you've saved enough to put another truck on the road. And the code is yours.",
+        text: "Stay put and you'll pay roughly $20K a year. Call it $100,000 over five years. At the end of it you own nothing, and you're still quoting on Sundays. A custom system flips that. It's a one-time build, priced once the design is done, built on your data and running in your environment. You see the cost against the subscription before you commit. And the code is yours.",
       },
       {
         type: "image",
@@ -247,7 +247,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "If that second number is bigger than your subscription, you've outgrown off-the-shelf. The fix isn't shopping for another platform. It's [a system built around how you already work](/ai-consulting), instead of the other way around.",
+        text: "If that second number is bigger than your subscription, you've outgrown off-the-shelf. The fix isn't shopping for another platform. It's [a system built around how you already work](/), instead of the other way around.",
       },
     ],
   },
@@ -369,7 +369,7 @@ export const POSTS: Post[] = [
     takeaways: [
       "With a ~32% skilled-trades labor shortage, hiring your way to growth is mostly off the table.",
       "Automate the coordination work — calls, follow-ups, invoicing — not the trade work your techs do.",
-      "Done right, the same crew can roughly double output with zero new hires.",
+      "Done right, the same crew can take on more work before you need another hire.",
     ],
     faqs: [
       {
@@ -382,7 +382,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "How much more can a team handle with automation?",
-        a: "It varies, but contractors commonly see the same crew handle roughly double the throughput. One 12-truck Texas plumbing company cut quote-to-close from four days to same-day and grew revenue 23% the next quarter without adding a single hire.",
+        a: "It varies by business, which is why the first step is measuring where the hours go today. Take the re-keying, chasing and checking off your people, and the same crew can handle more jobs before you need another hire.",
       },
     ],
     body: [
@@ -403,8 +403,7 @@ export const POSTS: Post[] = [
         type: "stat",
         items: [
           { value: "~32%", label: "Skilled-trades shortage" },
-          { value: "2x", label: "Output, same crew" },
-          { value: "0", label: "New hires needed" },
+          { value: "Same", label: "Crew, more work handled" },
         ],
       },
       { type: "h2", text: "Automate the coordination, not the craft" },
@@ -436,7 +435,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "A twelve-truck plumbing outfit in Texas did exactly this. Quote-to-close went from four days to same-day, and the next quarter revenue was up 23 percent. Same crew. The growth didn't come from more bodies. It came from pulling the friction out from between the bodies they already had.",
+        text: "That is where the growth hides. Not in more bodies, but in pulling the friction out from between the people you already have.",
       },
     ],
   },
@@ -534,7 +533,7 @@ export const POSTS: Post[] = [
     readingTime: "8 min read",
     author: "Asim, Kortex",
     metaDescription:
-      "Build vs. buy for contractors: when off-the-shelf field service software is fine, when you've outgrown it, and what a custom system really costs ($40K-$80K).",
+      "Build vs. buy for contractors: when off-the-shelf field service software is fine, when you've outgrown it, and how a custom system is priced.",
     keywords: [
       "custom software for contractors",
       "build vs buy field service software",
@@ -548,7 +547,7 @@ export const POSTS: Post[] = [
     takeaways: [
       "Off-the-shelf is right when you're small; you shouldn't build custom to run five trucks.",
       "You've outgrown it when the labor to work around the platform costs more than the platform.",
-      "Custom is a one-time $40K-$80K asset you own — code, data, and all — not a forever subscription.",
+      "Custom is a one-time, per-project asset you own, code, data and all, not a forever subscription.",
     ],
     faqs: [
       {
@@ -557,7 +556,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "How much does custom field service software cost?",
-        a: "A custom operating system is typically a one-time build of $40,000 to $80,000 depending on scope — not the six-month, six-figure project people fear. You should see a working prototype on your data within the first week.",
+        a: "A custom AI + Automation platform is a one-time, per-project fee, quoted after the design phase once the scope is clear. You see what it costs and what it should return before anything is built.",
       },
       {
         q: "What's the advantage of custom software over a subscription?",
@@ -605,20 +604,20 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What custom actually costs, and how it gets built" },
       {
         type: "p",
-        text: "A custom operating system usually runs a one-time $40K to $80K depending on scope. Not the six-month, six-figure horror story you're bracing for. The way you take the risk out of it is the process itself:",
+        text: "A custom AI + Automation platform is a one-time fee, quoted after the design phase, with the cost and the expected return on the table before anything is built. The way you take the risk out of it is the process itself:",
       },
       {
         type: "ul",
         items: [
-          "Audit, one week — map every tool, every handoff, every spot where data gets entered twice.",
-          "Blueprint, one week — see exactly what gets automated, what stays human, and how it all connects.",
+          "Find, one week — map every tool, every handoff, every spot where data gets entered twice, and measure where the time goes today.",
+          "Decide, one week — see exactly what gets plain automation, what earns AI, what stays with a person, and how it all connects.",
           "Build, four to six weeks — a working prototype on your real data by the end of week one, not month six.",
-          "Optimize, ongoing — the system changes as the business does.",
+          "Run and evolve, ongoing if you want us to — measured against where you started, and changed as the business does.",
         ],
       },
       {
         type: "p",
-        text: "The gut check is simple. If [whoever you're talking to](/ai-consulting) can't put something running on your data in front of you fast, they shouldn't be building it. Off-the-shelf got you this far, and that's worth something. But if it's the thing slowing you down now, the next move isn't another platform. It's a system built for exactly how you run.",
+        text: "The gut check is simple. If [whoever you're talking to](/contact) can't put something running on your data in front of you fast, they shouldn't be building it. Off-the-shelf got you this far, and that's worth something. But if it's the thing slowing you down now, the next move isn't another platform. It's a system built for exactly how you run.",
       },
     ],
   },
@@ -859,7 +858,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "This is the structural advantage automated services have, and it is worth being clear-eyed about the trade. Software handles unlimited simultaneous calls without a rota; it is worse than a good human at genuine complexity and at reading distress. Which of those matters more depends entirely on what your callers ring about.",
+        text: "This is the structural advantage automated services have, and it is worth being clear-eyed about the trade. Software takes simultaneous calls without a rota; it is worse than a good human at genuine complexity and at reading distress. Which of those matters more depends entirely on what your callers ring about.",
       },
       { type: "h2", text: "What should you ask any provider?" },
       {
@@ -938,7 +937,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "How much does an AI implementation cost for an accounting firm?",
-        a: "Scope decides it, but the structure matters more than the number. A small, paid, buildable first piece — one workflow, running on your real data — tells you more than a long discovery phase and caps the downside if the fit is wrong. Be wary of anyone who cannot price a first small step.",
+        a: "Scope decides it, but the structure matters more than the number. A small, buildable first piece — one workflow, running on your real data — tells you more than a long discovery phase and caps the downside if the fit is wrong. Be wary of anyone who cannot price a first small step.",
       },
     ],
     body: [
@@ -1116,7 +1115,7 @@ export const POSTS: Post[] = [
           "**Client intake.** Capturing the enquiry, running conflicts, collecting what is needed to open a matter. Repetitive, and slow intake loses instructions to whoever responded faster.",
           "**Document handling.** Sorting, extracting, and cross-checking against what is already on file — as opposed to drafting the substance.",
           "**Matter administration.** Deadlines, status updates, the chasing that fills a day without appearing on any bill.",
-          "**The phone.** Enquiries arriving outside hours go to whoever answers. [An answering system that books rather than takes messages](/ai-receptionist/after-hours) is unglamorous and measurable.",
+          "**The phone.** Enquiries arriving outside hours go to whoever answers. [An answering system that books rather than takes messages](/ai-receptionist) is unglamorous and measurable.",
         ],
       },
       {
@@ -1180,7 +1179,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "What is an AI receptionist?",
-        a: "An AI receptionist is a voice agent that answers your business phone and completes an outcome rather than taking a message. It is the same underlying technology as any AI agent, scoped to one job: handling inbound calls. It runs 24 hours a day and handles unlimited simultaneous calls.",
+        a: "An AI receptionist is a voice agent that answers your business phone and completes an outcome rather than taking a message. It is the same underlying technology as any AI agent, scoped to one job: handling inbound calls. It runs 24 hours a day and can take several calls at once.",
       },
       {
         q: "Do I have to change my phone number?",
@@ -1212,7 +1211,7 @@ export const POSTS: Post[] = [
       {
         type: "ul",
         items: [
-          "**It answers.** Under a second, every time, including when three people call at once. No hold music, no queue position.",
+          "**It answers.** Straight away, including when three people call at once. No hold music, no queue position.",
           "**It works out what they want.** Spoken conversation rather than a phone menu — the caller describes the problem in their own words.",
           "**It qualifies.** The questions your intake form asks: what is wrong, where, how urgent, existing customer or new.",
           "**It checks availability.** Against your actual scheduling system, not a generic slot list.",
@@ -1265,12 +1264,12 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "If you would rather compare against a traditional provider first, we published [the published per-minute rates side by side](/best-answering-service), and [what to ask any provider](/blog/choosing-an-answering-service) before signing.",
+        text: "If you would rather compare against a traditional provider first, we put [the published per-minute rates side by side](/best-answering-service), and [what to ask any provider](/blog/choosing-an-answering-service) before signing.",
       },
       { type: "h2", text: "Where does it fit with everything else?" },
       {
         type: "p",
-        text: "This is one agent doing one job. If you want the product rather than the explanation, that is [the AI receptionist we build](/ai-receptionist) — and the same approach applies to support volume, document handling, and follow-up. See [what AI agents do inside a business](/ai-agents-for-business) for the broader version, or [how we build them](/ai-agent-development) for the engineering underneath.",
+        text: "This is one agent doing one job. If you want one built around your own calendar and rules, that is [the AI receptionist we build](/ai-receptionist) — and the same approach applies to support volume, document handling, and follow-up. See [what AI agents do inside a business](/ai-agents-for-business) for the broader version, or [how we build them](/ai-agent-development) for the engineering underneath.",
       },
       {
         type: "p",

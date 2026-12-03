@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow, Check } from "@/components/v1/icons";
-import { v1 } from "@/components/v1/paths";
 import { FollowUpAuditForm } from "./follow-up-audit-form";
 import "./sdr.css";
 
@@ -9,17 +8,20 @@ import "./sdr.css";
 // (kortex-ai-sdr-page-copy-and-design.md, Aug 2026).
 // Standing rules from it, do not undo:
 //  - Legacy search doorway. /ai-sdr stays OUT of the primary navigation; the
-//    Operations System remains the lead offer. Footer/resource links only.
-//  - The Straight Talk call is the only dominant offer; every primary CTA
-//    opens or scrolls to the same form (#audit-form). Secondary action is the
-//    phone. One mid-page CTA after the revenue-leak section — same offer,
-//    not a second one.
+//    home page and its two offers lead. Footer/resource links only.
+//  - Messaging canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md (3 Dec
+//    2026). Follow-up is one part of a custom AI + Automation platform the
+//    client owns; contractor estimates are the worked example.
+//  - Two offers only: the Straight Talk call (primary CTAs scroll to the
+//    form at #audit-form) and the AI + Automation Fit Check (/v1/fit-check).
+//    Secondary action is the phone. One mid-page CTA after the revenue-leak
+//    section — same offer, not a second one.
 //  - This page is follow-up after an inquiry or estimate, NOT cold-email
 //    software. Do not present mass cold outreach as the primary use and do
 //    not promote a staff-replacement program.
-//  - The $500,000+ figure is company-wide operational-efficiency proof ONLY.
-//    It must keep its visible qualifier and must never be presented as AI
-//    SDR, follow-up or sales-revenue proof.
+//  - The $500,000+ figure is company-wide operational-efficiency proof ONLY
+//    (Asim approved 2 Dec 2026, with the "across Kortex engagements" qualifier). The proof strip shows the Hot & Cold case only,
+//    labelled as operations proof, never as AI SDR or sales-revenue proof.
 //  - The AI-SDR-specific proof section is NOT rendered: no real client,
 //    production system, approved quote, image and measured result exist yet.
 //    No generated people, anonymous quotes or fictional results as proof.
@@ -30,25 +32,16 @@ import "./sdr.css";
 //    Do not animate mass-email sending or an AI salesperson.
 //  - Amber is reserved for the human-handoff branch, stop conditions and the
 //    one CTA per screenful.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "AI SDR for Contractors | Quote and Lead Follow-Up | Kortex",
+  title: "AI SDR | Quote and Lead Follow-Up You Own | Kortex",
   description:
-    "Keep contractor inquiries, estimates and service opportunities moving with approved follow-up—and bring real buying conversations to your team.",
+    "AI SDR follow-up built into an AI + Automation platform you own: inquiries, quotes and proposals keep moving with approved messages, and real buying conversations reach your team.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-sdr` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 /* The usual pattern after an estimate goes out. The final three steps fade —
    the follow-up trails off exactly where the sequence does. */
@@ -143,16 +136,18 @@ const FAQS: [string, string][] = [
    "Possibly. It depends on the software, access, permissions, data quality and security requirements. Kortex should verify each connection before promising it."],
   ["How much revenue are we losing from poor follow-up?",
    "Open pipeline without a next step is not automatically lost revenue. Kortex can show the value currently receiving no documented follow-up; closed revenue impact requires measured results over time."],
+  ["How do we know it is working?",
+   "Before anything is built, we measure how follow-up runs today and agree that baseline with you. After launch, a monthly report compares today against it, and each message the system sent is logged with the record it came from."],
 ];
 
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "AI SDR for Contractors",
+    name: "AI SDR",
     serviceType: "AI sales follow-up systems",
     description:
-      "Keep contractor inquiries, estimates and service opportunities moving with approved follow-up—and bring real buying conversations to your team.",
+      "AI SDR follow-up built into an AI + Automation platform you own: inquiries, quotes and proposals keep moving with approved messages, and real buying conversations reach your team.",
     url: `${SITE}/ai-sdr`,
     provider: {
       "@type": "Organization",
@@ -184,12 +179,12 @@ export default function V1AiSdrPage() {
         <div className="grid-overlay" />
         <div className="sdr-hero-grid">
           <div>
-            <p className="eyebrow"><span /> AI SALES FOLLOW-UP FOR ESTABLISHED CONTRACTORS</p>
-            <h1>Stop losing good work after the estimate goes out.</h1>
+            <p className="eyebrow"><span /> AI SALES FOLLOW-UP &middot; PART OF A PLATFORM YOU OWN</p>
+            <h1>Stop losing good work after the quote goes out.</h1>
             <p className="sdr-lede">
-              Kortex builds follow-up systems that keep approved inquiries, quotes and
-              service-agreement opportunities moving&mdash;then bring genuine buying conversations
-              to your sales team.
+              Kortex builds follow-up into a custom AI + Automation platform you own. It keeps
+              approved inquiries, quotes and renewal opportunities moving from inside the tools your
+              team already uses&mdash;then brings genuine buying conversations to your sales team.
             </p>
             <div className="actions">
               <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
@@ -311,7 +306,7 @@ export default function V1AiSdrPage() {
       </section>
 
       {/* 05 — buy versus build: two equal cards, Buy first, custom not
-          visually preferred. Quiet link into the Operations System. */}
+          visually preferred. Quiet link to the Fit Check. */}
       <section className="sdr-versus sdr-dark section-pad">
         <p className="eyebrow"><span /> CUSTOM IS NOT AUTOMATICALLY BETTER</p>
         <h2>Buy the standard product when standard follow-up is all you need.</h2>
@@ -329,27 +324,30 @@ export default function V1AiSdrPage() {
         </div>
         <p className="sdr-versus-note">
           If a standard product fits, buy it. If the real problem is the way your systems and
-          handoffs connect, the answer may belong inside the Operations System.
+          handoffs connect, the answer may belong inside a wider AI + Automation platform you own.
         </p>
-        <Link className="inline-link" href={v1("/operations-system")}>SEE THE OPERATIONS SYSTEM <Arrow /></Link>
+        <Link className="inline-link" href="/v1/fit-check">TAKE THE AI + AUTOMATION FIT CHECK <Arrow /></Link>
       </section>
 
-      {/* 06 — firm-level proof: compact high-contrast strip. Company-wide
-          result only, qualifier immediately beneath the number. No animated
-          number, no fake client logos. */}
+      {/* 06 — firm-level proof: compact high-contrast strip. The Hot & Cold
+          case only (brief section 5), labelled as operations proof. No
+          animated number, no fake client logos. */}
       <section className="sdr-proof section-pad">
         <div className="sdr-proof-strip">
-          <p className="eyebrow"><span /> ACROSS KORTEX ENGAGEMENTS</p>
+          <p className="eyebrow"><span /> LIVE TODAY &middot; UNION MECHANICAL CONTRACTOR</p>
           <p className="sdr-proof-headline">
-            More than <strong>$500,000</strong> saved for companies through operational-efficiency
-            improvements.
+            Hot &amp; Cold ran the office on spreadsheets. Now <strong>each job is typed once.</strong>
           </p>
           <p className="sdr-proof-qualifier">
-            Kortex focuses on reducing avoidable work, disconnected handoffs and operational
-            waste. This is a company-wide result&mdash;not a claim about AI SDR performance or
+            One system for field tickets, union payroll and the books, built around how their crews
+            already work. This is operations proof&mdash;not a claim about AI SDR performance or
             additional sales revenue.
           </p>
-          <p className="sdr-note">{ph("[KEEP THE SCOPE AND QUALIFIER VISIBLE. ADD THE MEASUREMENT PERIOD AND SUPPORTING METHODOLOGY WHEN AVAILABLE.]")}</p>
+          <p className="sdr-proof-qualifier">
+            Separately, across all Kortex engagements: more than $500,000 saved for companies through
+            operational-efficiency improvements. A company-wide figure, not a result of this case or of AI sales follow-up.
+          </p>
+          <Link className="inline-link" href="/v1/case-studies/hot-and-cold">READ THE HOT &amp; COLD STORY <Arrow /></Link>
         </div>
       </section>
 
@@ -373,8 +371,7 @@ export default function V1AiSdrPage() {
               <p className="sdr-audit-value">
                 Where the data is sufficient, Kortex can total the current pipeline value
                 sitting without a documented next step. That is not the same as lost revenue, but
-                it shows what deserves attention.{" "}
-                {ph("[CONFIRM THIS CALCULATION IS INCLUDED IN THE STRAIGHT TALK CALL.]")}
+                it shows what deserves attention.
               </p>
               <p className="sdr-reassure">
                 No polished report needed. Start with a simple list of open leads or
@@ -396,8 +393,8 @@ export default function V1AiSdrPage() {
           before, the previous follow-up gap, the approved messages and
           actions, the human takeover conditions, one measured sales-process
           result over a defined period, and a real name, role, company, logo
-          and photograph. Never use the $500,000+ company-wide savings number
-          in that module. */}
+          and photograph. Never use a company-wide savings number in that
+          module. */}
 
       {/* 08 — faq */}
       <section className="sdr-faq faq section-pad" id="faq">
@@ -429,7 +426,7 @@ export default function V1AiSdrPage() {
           </p>
           <div className="contact-actions">
             <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
-            <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
+            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ import "./tools.css";
 export const metadata: Metadata = {
   title: "Tools — Kortex",
   description:
-    "Free tools for contractors weighing software decisions. Start with the rent vs own calculator.",
+    "Free calculators for owners weighing software and AI + Automation decisions. Run your own numbers before you talk to anyone, including us.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/tools" },
 };
@@ -45,9 +45,10 @@ export default function ToolsIndexPage() {
           </p>
           <span className="tools-card-cta">Open the calculator <Arrow /></span>
         </Link>
-        <p className="tools-more">More tools as we build them. If there&apos;s a number you wish
-          you could work out about your own operation, <Link href={v1("/contact")}>tell us</Link> —
-          the good ones come from owners.</p>
+        <p className="tools-more">Want to know where AI + Automation fits before you run any
+          numbers? <Link href="/v1/fit-check">Take the AI + Automation Fit Check</Link>. If
+          there&apos;s a number you wish you could work out about your own business,{" "}
+          <Link href={v1("/contact")}>tell us</Link>. The good ones come from owners.</p>
       </section>
     </>
   );

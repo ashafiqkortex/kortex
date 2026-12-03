@@ -7,6 +7,11 @@ import "./answering.css";
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-best-answering-service-page-copy-and-design.md, Aug 2026).
 // Standing rules from it, do not undo:
+//  - Messaging canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md (3 Dec
+//    2026). Two offers only: the Straight Talk call (form at #review-form)
+//    and the AI + Automation Fit Check (/v1/fit-check). The old "Missed-Call
+//    Review" offer name is retired. Kortex's receptionist is one part of a
+//    custom AI + Automation platform the client owns; per-project fee.
 //  - Openly disclosed comparison: Kortex competes with the providers on this
 //    page, and the disclosure stays prominent in the hero.
 //  - Live, AI and hybrid coverage get equal visual weight — no green-check /
@@ -18,30 +23,21 @@ import "./answering.css";
 //    consistent plan table.
 //  - No provider logos, no imitation of their sites, no stock or generated
 //    people. Visuals are HTML/CSS only.
-//  - The proof section stays placeholder-only (all .ph) until a real,
+//  - The proof section is NOT rendered until a real,
 //    client-approved call-coverage story exists.
 //  - The interactive cost calculator is a launch decision still open in the
 //    doc ("Decide whether the cost calculator is available at launch") — this
 //    build ships the formulas and checklist, not a live calculator.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "Best Answering Service for Contractors in 2026 | Honest Comparison",
+  title: "Best Answering Service in 2026 | Live, AI and Hybrid Compared | Kortex",
   description:
-    "Compare live, AI and hybrid answering services for contractors. See provider pricing, strengths, tradeoffs and whether each service books the job or only takes a message.",
+    "Compare live, AI and hybrid answering services for contractors and other service businesses. See provider pricing, strengths, tradeoffs and whether each service books the job or only takes a message.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/best-answering-service` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 /* Five what-best-means cards. Plain phone / workflow icons, no call-center
    stock imagery. */
@@ -134,11 +130,11 @@ const PROVIDERS: { name: string; type: string; fit: string; priceLabel: string; 
     tag: "VERIFIED AUGUST 2026",
   },
   {
-    name: "Kortex AI Receptionist",
-    type: "Custom AI receptionist",
+    name: "Kortex",
+    type: "Custom AI receptionist, part of a platform you own",
     fit: "Call volume, long coverage hours or repeated qualification and booking steps make a defined automated workflow valuable.",
     priceLabel: "PRICING",
-    pricing: ph("[INSERT VERIFIED KORTEX COMMERCIAL MODEL. DO NOT CLAIM A PRICE UNTIL STANDARDIZED.]"),
+    pricing: "A per-project fee to build it, quoted after design, with the expected monthly running cost shown. No retainer and no per-seat pricing. Phone-line and AI running costs are shown in the proposal before you commit.",
     question: "Which calls can safely follow approved rules, and what must always transfer to a person?",
     tag: "REQUEST CURRENT QUOTE",
   },
@@ -172,12 +168,12 @@ const REVIEW_RECS: [string, string][] = [
 ];
 
 const LEAVE = [
-  "An estimate of the opportunity connected to unanswered calls",
+  "A rough view of the opportunity connected to unanswered calls",
   "The calls that can follow a defined process",
   "The calls that still need human judgment",
   "Whether live, AI or hybrid coverage appears to fit better",
   "The normal and exception calls to test before signing",
-  "Whether a Kortex AI receptionist is likely to justify its cost",
+  "The one fix worth doing first, whether or not you hire us",
 ];
 
 const FAQS: { q: string; a: string }[] = [
@@ -201,6 +197,10 @@ const FAQS: { q: string; a: string }[] = [
     q: "What should we test before signing?",
     a: "Test normal calls, exceptions, emergencies, service-area rules, unavailable schedules, transfers, messages and the records your team receives afterward.",
   },
+  {
+    q: "How is a Kortex AI receptionist different?",
+    a: "It is built into a custom AI + Automation platform you own, around your call rules, scheduling and records. It is tested on your real call types before launch, unusual or sensitive calls go to a person, and we measure a baseline first so you can see whether it was worth it.",
+  },
 ];
 
 const jsonLd = {
@@ -223,7 +223,7 @@ export default function BestAnsweringServicePage() {
         <div className="grid-overlay" />
         <div className="bas-hero-grid">
           <div>
-            <p className="eyebrow"><span /> ANSWERING SERVICES FOR CONTRACTORS &mdash; COMPARED</p>
+            <p className="eyebrow"><span /> ANSWERING SERVICES &mdash; COMPARED</p>
             <h1>The best answering service does not just pick up. It completes the <em>next step</em>.</h1>
             <p className="bas-lede">
               Some services take a message. Others qualify the caller, book the job or transfer an
@@ -234,18 +234,18 @@ export default function BestAnsweringServicePage() {
               accomplish&mdash;not only the monthly price.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Get my free Missed-Call Review <Arrow /></a>
-              <a className="inline-link" href={v1("/ai-receptionist") + "#hear-a-call"}>Hear an AI receptionist handle a call <Arrow /></a>
+              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="inline-link" href={v1("/ai-receptionist") + "#hear-a-call"}>Read a sample AI receptionist call <Arrow /></a>
             </div>
             <p className="bas-support">
-              We will help you estimate what unanswered calls may be costing and which type of
-              coverage fits your operation.
+              On a free 30-minute call, we will help you see what unanswered calls may be costing
+              and which type of coverage fits your operation.
             </p>
             <div className="bas-disclosure">
               <span>DISCLOSURE</span>
               <p>
-                Kortex builds AI receptionists, so we compete with providers discussed on this
-                page. Where a live-human service is the better answer, we say so. Provider
+                Kortex builds custom AI + Automation platforms, including AI receptionists, so we
+                compete with providers discussed on this page. Where a live-human service is the better answer, we say so. Provider
                 information was checked against published sources in August 2026 and should be
                 verified before purchase.
               </p>
@@ -254,7 +254,7 @@ export default function BestAnsweringServicePage() {
 
           <div className="bas-branch" role="img" aria-label="One incoming contractor call with three possible endings: a message taken, a human resolving the issue, or a qualified booking confirmed. The question is what the caller needs completed.">
             <div className="bas-branch-top">
-              <span>INCOMING CONTRACTOR CALL</span>
+              <span>INCOMING SERVICE CALL</span>
               <p>&ldquo;Our AC quit and I need someone out this week.&rdquo;</p>
             </div>
             <div className="bas-branch-paths">
@@ -282,7 +282,7 @@ export default function BestAnsweringServicePage() {
           <p className="section-index">01 / START WITH THE CALLER &mdash; NOT THE PROVIDER</p>
           <h2>What needs to happen before the caller hangs up?</h2>
           <p>
-            A contractor does not need the &ldquo;best answering service&rdquo; in the abstract.
+            A business does not need the &ldquo;best answering service&rdquo; in the abstract.
             The right service depends on the calls coming in and what your business needs done
             with them.
           </p>
@@ -324,7 +324,7 @@ export default function BestAnsweringServicePage() {
         </div>
         <div className="bas-verdict">
           <p>
-            Many contractors should not choose one type for every call. After-hours AI, daytime
+            Many businesses should not choose one type for every call. After-hours AI, daytime
             office staff and human escalation may be the better operating model.
           </p>
         </div>
@@ -412,18 +412,18 @@ export default function BestAnsweringServicePage() {
         </p>
       </section>
 
-      {/* 05 — free missed-call review centerpiece */}
+      {/* 05 — Straight Talk call centerpiece */}
       <section className="bas-review section-pad">
         <div className="bas-head">
           <p className="section-index">05 / COMPARE USING YOUR CALLS</p>
           <h2>Find the right coverage before choosing the provider.</h2>
           <p>
-            Kortex will look at when calls are being missed, what one booked job is worth and what
-            each call type needs to accomplish.
+            On a free 30-minute Straight Talk call, Kortex will look at when calls are being
+            missed, what one booked job is worth and what each call type needs to accomplish.
           </p>
         </div>
         <div className="bas-review-grid">
-          <div className="bas-review-model" aria-label="The review takes your call inputs and returns one of four coverage recommendations">
+          <div className="bas-review-model" aria-label="The check takes your call details and returns one of four coverage recommendations">
             <div className="bas-review-inputs">
               <span>WHAT WE LOOK AT</span>
               <ul>
@@ -441,44 +441,28 @@ export default function BestAnsweringServicePage() {
             </div>
           </div>
           <div className="bas-review-copy">
-            <p className="bas-leave-label">YOU WILL LEAVE WITH:</p>
+            <p className="bas-leave-label">ON THE CALL, WE WILL LOOK AT:</p>
             <ul className="bas-leave">
               {LEAVE.map((t) => <li key={t}><Check /> {t}</li>)}
             </ul>
             <p className="bas-honest">If a live service is the better answer, we will tell you.</p>
             <div className="bas-review-cta">
-              <a className="button" href="#review-form">Get my free Missed-Call Review <Arrow /></a>
-              <span className="bas-reassure">YOUR CALL PATTERNS &middot; FAIR RECOMMENDATION &middot; NO OBLIGATION</span>
+              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <span className="bas-reassure">FREE &middot; 30 MINUTES &middot; FAIR RECOMMENDATION &middot; NO OBLIGATION</span>
             </div>
-            <p className="bas-note">{ph("[CONFIRM SESSION LENGTH, DATA REQUIRED, DELIVERY FORMAT AND WHETHER IT IS FREE.]")}</p>
+            <p className="bas-note">With the person who would build it.</p>
           </div>
         </div>
       </section>
 
-      {/* 06 — proof. Placeholder-only until a real, approved story exists. */}
-      <section className="bas-proof bas-dark section-pad">
-        <p className="bas-hidden-note">{ph("[HIDE THIS SECTION UNTIL REAL EVIDENCE IS AVAILABLE. DO NOT USE GENERATED PEOPLE OR INVENTED RESULTS.]")}</p>
-        <p className="section-index amber">06 / CLIENT RESULT</p>
-        <h2>From unanswered calls to completed next steps.</h2>
-        <div className="bas-proof-grid">
-          <div className="bas-proof-facts">
-            <div><span>BEFORE</span><p>{ph("[CONTRACTOR] was missing [VERIFIED NUMBER OR PERCENTAGE] of calls during [VERIFIED PERIOD OR CONDITION].")}</p></div>
-            <div><span>WHAT CHANGED</span><p>{ph("[DESCRIBE THE LIVE, AI OR HYBRID COVERAGE AND THE CALL TYPES IT HANDLED.]")}</p></div>
-            <div><span>VERIFIED RESULT</span><p>{ph("[INSERT ANSWER RATE, QUALIFIED CALLS, BOOKINGS, TRANSFERS, RESPONSE TIME OR RECOVERED OPPORTUNITY OVER A DEFINED PERIOD.]")}</p></div>
-          </div>
-          <figure className="bas-proof-person">
-            <div className="bas-portrait-slot">{ph("[REAL CLIENT PHOTO]")}</div>
-            <blockquote>{ph("“[INSERT A SPECIFIC CLIENT QUOTE ABOUT CALL QUALITY, CUSTOMER EXPERIENCE AND THE BUSINESS EFFECT.]”")}</blockquote>
-            <figcaption>{ph("[FULL NAME]")}<br />{ph("[ROLE], [COMPANY]")}</figcaption>
-          </figure>
-        </div>
-      </section>
+      {/* 06 — proof: not rendered until a real, approved client result exists
+          (placeholder block removed from the live page 3 Dec 2026). */}
 
       {/* 07 — FAQ */}
       <section className="bas-faq faq section-pad">
         <div className="bas-faq-grid">
           <div>
-            <p className="section-index">07 / FREQUENTLY ASKED QUESTIONS</p>
+            <p className="section-index">06 / FREQUENTLY ASKED QUESTIONS</p>
             <h2>What owners ask before signing.</h2>
           </div>
           <div className="faq-grid">
@@ -496,7 +480,7 @@ export default function BestAnsweringServicePage() {
       <section className="bas-final bas-dark section-pad">
         <div className="grid-overlay" />
         <div className="bas-head" style={{ position: "relative", zIndex: 2 }}>
-          <p className="section-index amber">08 / THE PROVIDER COMES AFTER THE CALL REQUIREMENT</p>
+          <p className="section-index amber">07 / THE PROVIDER COMES AFTER THE CALL REQUIREMENT</p>
           <h2>Find the right answering model for your business.</h2>
         </div>
         <div className="bas-final-grid" style={{ position: "relative", zIndex: 2 }}>
@@ -507,9 +491,10 @@ export default function BestAnsweringServicePage() {
               complete.
             </p>
             <p>
-              The review is a comparison of coverage models, not a sales demo &mdash; and
+              The call is a comparison of coverage models, not a sales demo &mdash; and
               &ldquo;keep your current setup&rdquo; is one of the recommendations we make.
             </p>
+            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
             <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
           </div>
           <div className="bas-form-wrap" id="review-form">

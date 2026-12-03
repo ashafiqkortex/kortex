@@ -9,6 +9,9 @@ import "./cp.css";
 // Standing rules, do not undo:
 //  - This is an educational guide, not a sales page. The Kortex pitch lives in
 //    ONE bridge section at the end and nowhere else.
+//  - Brief (MESSAGING_BRIEF.md, 3 Dec 2026): the bridge presents Kortex as a
+//    builder of custom AI + Automation platforms the client owns (no
+//    "Operations System" product) and routes to the two public offers only.
 //  - No certified-payroll capability is attributed to the Hot & Cold build.
 //    Product mentions stay general ("a system can..."), never client proof.
 //  - No legal advice framing. Facts about WH-347 / Davis-Bacon are stated
@@ -17,9 +20,8 @@ import "./cp.css";
 //  - No invented statistics. The section-05 office walkthrough is explicitly
 //    framed as hypothetical.
 //  - The cluster plan (seo-cluster-map-construction.md, Cluster I) requires an
-//    attorney read on compliance pages before they go live — flagged via ph().
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// item that still needs sign-off before publishing.
+//    attorney read on compliance pages before they go live (still outstanding;
+//    the on-page reviewer note was removed 3 Dec 2026).
 
 const SITE = "https://kortexconsulting.com";
 
@@ -30,13 +32,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/certified-payroll` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 const TOC: [string, string][] = [
   ["What certified payroll is", "#what-it-is"],
@@ -319,7 +314,6 @@ export default function CertifiedPayrollPage() {
 
       {/* 01 — what it is: the rule (prevailing wage) and the proof (the report) */}
       <section className="cp-basics section-pad" id="what-it-is">
-        <p className="cp-hidden-note">{ph("[ATTORNEY REVIEW BEFORE PUBLISHING — the cluster plan requires a legal read on compliance pages before they go live.]")}</p>
         <p className="section-index">01 / WHAT CERTIFIED PAYROLL IS</p>
         <h2>One rule about pay. One report that proves it.</h2>
         <div className="cp-prose">
@@ -554,13 +548,15 @@ export default function CertifiedPayrollPage() {
             a reconstruction.
           </p>
           <p>
-            Kortex builds that kind of system for contractors: one build, shaped around how your
-            office already works, from the ticket to the invoice. If certified payroll eats your
-            week, that is an office-workflow problem before it is a compliance problem &mdash;
-            and office workflow is what we build for.
+            Kortex builds custom AI + Automation platforms that companies own, and contractors are
+            where we started: one build, shaped around how your office already works, from the
+            ticket to the invoice. If certified payroll eats your evenings, that is an
+            office-workflow problem before it is a compliance problem, and office workflow is
+            what we build for. Plain automation where it works, AI only where it earns its place.
           </p>
           <div className="actions">
-            <a className="button" href={v1("/operations-system")}>See the Operations System <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+            <a className="inline-link" href={v1("/fit-check")}>Take the AI + Automation Fit Check <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
           </div>
           <div className="cp-bridge-links">

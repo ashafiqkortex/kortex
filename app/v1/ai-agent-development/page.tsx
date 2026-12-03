@@ -7,17 +7,22 @@ import "./agent.css";
 // (kortex-ai-agent-development-page-copy-and-design.md, Aug 2026).
 // Standing rules from it, do not undo:
 //  - Legacy search doorway. It stays OUT of the primary navigation; the
-//    Operations System remains the lead offer. Footer/resource links only.
-//  - The Straight Talk call is the only dominant offer; every
-//    primary CTA scrolls to the same form (#review-form). Secondary action
-//    is the phone.
+//    home page and its two offers lead. Footer/resource links only.
+//  - Messaging canon: strategy/2026-12-reposition/MESSAGING_BRIEF.md (3 Dec
+//    2026). Agents are one part of a custom AI + Automation platform the
+//    client owns; contractor workflows are examples, not the whole audience.
+//  - Two offers only: the Straight Talk call (primary CTAs scroll to the
+//    form at #review-form) and the AI + Automation Fit Check (/v1/fit-check).
+//    Secondary action is the phone.
 //  - The proof section is NOT rendered: no real production agent with a
 //    verified result has been approved. Do not use a demo, generated person
 //    or anonymous quote as proof. Add the section only when evidence exists
 //    (defined job, information sources, actions, stop condition, volume,
 //    result over a defined period, real name/role/company/photo).
-//  - No timelines, ownership promises or integration claims until delivery
-//    and commercial terms are verified — they stay bracketed.
+//  - No timelines or integration claims until delivery and commercial terms
+//    are verified — they stay bracketed. Ownership of code and data is
+//    settled canon; finer terms (accounts, hosting, termination) stay
+//    bracketed.
 //  - No robots, humanoid assistants, glowing brains, autonomous-fleet
 //    imagery, code rain or futuristic command centers. No fake chat UI —
 //    the agent is part of the workflow, not a character in a bubble.
@@ -25,25 +30,16 @@ import "./agent.css";
 //    agent. Amber is reserved for stop conditions and escalation.
 //  - Link to /ai-agents-for-business as the plain-language companion only
 //    once that page is rebuilt.
-// Bracketed copy renders highlighted via ph() so reviewers can spot every
-// claim that still needs sign-off before publishing.
 
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = {
-  title: "AI Agent Development for Contractors | Kortex",
+  title: "AI Agent Development | Custom AI + Automation You Own | Kortex",
   description:
-    "Build a custom AI agent around one defined contractor workflow. Set what it may do, when a person takes over and the business result worth testing.",
+    "Custom AI agent development for one defined workflow, inside an AI + Automation platform you own. Tested on your real files, sources on every answer, approvals where it matters.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-agent-development` },
 };
-
-/* Bracketed values in the copy are unconfirmed. They render highlighted so a
-   reviewer can spot every claim that still needs sign-off before publishing. */
-const ph = (s: string) =>
-  s.split(/(\[[^\]]*\])/).map((part, i) =>
-    part.startsWith("[") ? <span className="ph" key={i}>{part}</span> : part
-  );
 
 /* The four things written down before an agent begins. */
 const WRITTEN_DOWN: [string, string][] = [
@@ -128,7 +124,7 @@ const REVIEW_IDENTIFIES = [
   "Whether the process needs an agent, simple automation or a standard product",
   "The one job a first agent could safely own",
   "Which actions require a person",
-  "The business result worth testing",
+  "The baseline to measure it against, including time spent checking its work",
 ];
 
 /* One workflow in, four honest recommendations out. The design must show
@@ -149,22 +145,26 @@ const FAQS: [string, string][] = [
    "Automation follows a path defined in advance. An agent is useful when the path changes according to the information received. Predictable work is usually better handled with rules because rules are cheaper and easier to control."],
   ["Can an agent make a damaging mistake?",
    "Any system allowed to act can make a mistake. That is why the first version needs limited permissions, clear stop conditions, human approval for consequential actions and a record of what it did. The acceptable boundary depends on the workflow."],
+  ["Will we have to check everything it does?",
+   "Checking the AI's work can eat the whole saving, so we design against it. Answers link to the source they came from, the agent is built and tested on your own files and edge cases rather than clean samples, and anything risky waits for an approval. The time your team still spends checking is counted in the baseline and the monthly report."],
+  ["How do we know it is worth it?",
+   "Before we build, we measure how the work runs today and agree that baseline with you. The proposal shows the cost per piece of work, including the monthly AI cost. After launch, a monthly report compares today against the baseline."],
   ["Can an agent connect to our current software?",
    "Possibly. It depends on the systems, available access, permissions, data quality and security requirements. Kortex should verify every connection before promising it."],
   ["How long does custom AI agent development take?",
    "It depends on the job, the systems involved, the quality of the available records and how quickly access can be provided. Kortex should define the first working scope and delivery commitment after the workflow has been reviewed."],
   ["Who owns the agent?",
-   "[INSERT VERIFIED TERMS FOR CODE, PROMPTS, ACCOUNTS, DATA, HOSTING, THIRD-PARTY SERVICES, MAINTENANCE AND TERMINATION.]"],
+   "You do. The code and data are yours, and we keep it running only if you want us to. Detailed terms for prompts, accounts, hosting, third-party services, maintenance and termination are agreed with you in writing before the engagement starts."],
 ];
 
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "AI Agent Development for Contractors",
+    name: "AI Agent Development",
     serviceType: "Custom AI agent development",
     description:
-      "Build a custom AI agent around one defined contractor workflow. Set what it may do, when a person takes over and the business result worth testing.",
+      "Custom AI agent development for one defined workflow, inside an AI + Automation platform you own. Tested on your real files, sources on every answer, approvals where it matters.",
     url: `${SITE}/ai-agent-development`,
     provider: {
       "@type": "Organization",
@@ -195,20 +195,22 @@ export default function V1AiAgentDevelopmentPage() {
         <div className="grid-overlay" />
         <div className="agd-hero-grid">
           <div>
-            <p className="eyebrow"><span /> AI AGENT DEVELOPMENT FOR ESTABLISHED CONTRACTORS</p>
+            <p className="eyebrow"><span /> AI AGENT DEVELOPMENT &middot; PART OF A PLATFORM YOU OWN</p>
             <h1>Build an AI agent for one job&mdash;not a vague promise to run the business.</h1>
             <p className="agd-lede">
-              Kortex develops custom AI agents that gather information, take approved actions and
-              bring exceptions to the right person. Start with one workflow and prove the value
-              before expanding.
+              Kortex builds AI agents as one part of a custom AI + Automation platform around your
+              documents, systems and teams. Each agent shows the source behind its answers, works
+              inside the tools your people already use and brings exceptions to the right person.
+              Start with one workflow, measure it against today, then expand.
             </p>
             <div className="actions">
               <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="agd-support">
-              Bring one repetitive, exception-heavy process. If a simple rule or standard product
-              is the better answer, we will tell you.
+              Automation where it works. AI where it earns its place. You where it matters. Bring
+              one repetitive, exception-heavy process. If a simple rule or standard product is the
+              better answer, we will tell you.
             </p>
             <ul className="agd-trust">
               <li><Check /> ONE DEFINED JOB</li>
@@ -328,7 +330,7 @@ export default function V1AiAgentDevelopmentPage() {
 
       {/* 05 — three contractor examples: Today → Agent's Job → Human Takes Over */}
       <section className="agd-examples agd-dark section-pad">
-        <p className="eyebrow"><span /> START WITH ONE CONTRACTOR WORKFLOW</p>
+        <p className="eyebrow"><span /> START WITH ONE WORKFLOW &middot; CONTRACTOR EXAMPLES</p>
         <h2>Choose work with enough repetition to matter and enough exceptions to need judgment.</h2>
         <div className="agd-example-grid">
           {EXAMPLES.map((x) => (
@@ -341,8 +343,9 @@ export default function V1AiAgentDevelopmentPage() {
           ))}
         </div>
         <p className="agd-example-note">
-          These are examples, not packages. The right first agent depends on the work, the systems
-          involved and the consequence of a mistake.
+          These examples come from contractor offices; the same pattern applies to finance, legal,
+          sales and service work. They are examples, not packages. The right first agent depends on
+          the work, the systems involved and the consequence of a mistake.
         </p>
       </section>
 
@@ -365,9 +368,13 @@ export default function V1AiAgentDevelopmentPage() {
               <p className="agd-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
                 <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+                <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
               </div>
               <p className="agd-reassure">30 MINUTES &middot; ONE WORKFLOW &middot; HONEST GO / NO-GO VIEW</p>
-              <p className="agd-note">{ph("[CONFIRM THAT THE STRAIGHT TALK CALL IS FREE, WHO LEADS IT AND WHETHER THE VISITOR RECEIVES A WRITTEN SUMMARY.]")}</p>
+              <p className="agd-note">
+                Free. You talk with the person who would build it and leave with the one fix worth
+                doing first, whether or not you hire us.
+              </p>
             </div>
             {/* One workflow entering four possible recommendations. Kortex is
                 willing to recommend any of the four. */}
@@ -400,7 +407,7 @@ export default function V1AiAgentDevelopmentPage() {
             {FAQS.map(([q, a], i) => (
               <details key={q} {...(i === 0 ? { open: true } : {})}>
                 <summary><span>0{i + 1}</span>{q}<i /></summary>
-                <p>{ph(a)}</p>
+                <p>{a}</p>
               </details>
             ))}
           </div>
