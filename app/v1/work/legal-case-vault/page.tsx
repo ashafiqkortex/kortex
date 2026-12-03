@@ -103,10 +103,10 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
   ],
   status:
-    "Built and in use on a real legal matter. Names and data withheld. Being added now: AI on a model inside our own infrastructure, so documents never leave it, and encryption of the evidence data itself. Until that switch, the AI steps use a hosted model; the counts and results come only from the sealed copies.",
+    "Built and in use on a real legal matter. Names and data withheld. Being added now: AI on a model inside our own infrastructure, so documents never leave it, and an encrypted vault. Until that switch, the AI steps use a hosted model; the counts and results come only from the sealed copies.",
   buildable: [
     "AI that runs on a model inside your own infrastructure, so documents never leave it",
-    "Encryption at rest for the evidence store, with keys you hold",
+    "An encrypted vault, with keys you hold",
     "Your own list of research sources, jurisdictions and languages",
     "Matter-by-matter access so a person sees only the cases they are on",
   ],

@@ -71,7 +71,7 @@ const DATA: SolutionAreaProps = {
   ],
   build: [
     ["AI that runs on your own servers", "A model hosted on your infrastructure, so case documents don't leave it."],
-    ["Encryption of stored files", "Evidence and documents encrypted where they are stored, with keys you hold."],
+    ["An encrypted vault", "Evidence and documents kept in an encrypted vault, with keys you hold."],
     ["Contract obligations with the clause", "Deadlines, renewals and obligations pulled from contracts, each with its source clause and a confidence."],
     ["Your client inside the matter room", "A client or co-counsel invited into a room with their own limited assistant."],
   ],

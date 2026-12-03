@@ -78,7 +78,7 @@ const DATA: IndustryPageProps = {
     },
   ],
   build:
-    "AI that runs on your own servers, so documents are not sent to an outside model, and encryption of the stored evidence. Where your data lives, and whether any model may learn from it, is agreed in writing before we start.",
+    "AI that runs on your own servers, so documents are not sent to an outside model, and an encrypted vault for the evidence. Where your data lives, and whether any model may learn from it, is agreed in writing before we start.",
 };
 
 export default function LegalPage() {
