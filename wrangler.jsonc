@@ -3,6 +3,10 @@
 	"main": ".open-next/worker.js",
 	"name": "kortex",
 	"compatibility_date": "2026-05-24",
+	// Branch previews (feat-v2-kortex.<sub>.workers.dev) stay on; the plain workers.dev route stays off.
+	// Declared here because every deploy resets them to the defaults otherwise (seen 2 Dec 2026).
+	"workers_dev": false,
+	"preview_urls": true,
 	// Custom domains. Declared here (not added via UI) so they're version-
 	// controlled and reproducible. wrangler is idempotent — re-deploys
 	// reconcile state without disrupting existing mappings.
