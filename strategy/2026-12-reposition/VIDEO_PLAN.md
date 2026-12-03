@@ -43,5 +43,20 @@ Hotel: no demo site exists; enterprise scenario uses an animated mock (shared li
   needs his one-time recording + consent in ElevenLabs; else a stock voice) -> whisper captions burned in (most feeds
   play muted) -> Remotion renders every channel cut from the same source: 16:9 YouTube/Google (60-120 s),
   9:16 Shorts/Reels/TikTok (15-45 s, hook in first 2 s), 4:5 Meta feed (15-30 s). Platform AI-content labels ticked
-  wherever a platform requires them for a synthetic voice. The marketing partner runs the channels; we make the assets.
+  wherever a platform requires them for a synthetic voice. SUPERSEDED same day (Asim): we run it end to end, see below.
   Website keeps silent loops/stills; videos there are optional.
+
+## Asim 3 Dec 2026: we run the whole line end to end
+His idea -> code from his apps or a demo-stage build -> research and ideas become blog posts -> products become
+work pages -> video campaigns on YouTube, Meta, Google, TikTok -> the walk at the end is the proof. Nobody hands off
+to an outside party.
+
+## Tools for the "billion-dollar AI company" look (researched 3 Dec, recommendation)
+- The look comes from REAL product screens with precise motion and type (camera moves over the UI, the node motif,
+  brand amber on charcoal), built in Remotion from the site's own design tokens. Free for teams of up to 3.
+- Generative video (Veo, Kling, Runway, Seedance; open-source Wan 2.2 under Apache 2.0) is used ONLY for brand
+  atmosphere and b-roll (abstract, materials, environments). Never for product screens, never for people presented
+  as clients or staff, never for anything a viewer would read as proof.
+- Seedance: strong multi-reference control, but official API access outside China and its commercial terms are
+  unclear (resellers only, conflicting prices). Not used until terms are confirmed from ByteDance/BytePlus.
+- Next: a bake-off of 3 brand shots across Wan (self-hosted needs a 24-48 GB GPU), Veo, Kling, judged side by side.
