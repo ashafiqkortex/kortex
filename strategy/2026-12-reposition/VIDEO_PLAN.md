@@ -38,3 +38,10 @@ Hotel: no demo site exists; enterprise scenario uses an animated mock (shared li
   works in its product -> runs on the demo stage with sample data -> scripted walk makes stills + clip -> work page
   updated -> claims check (label per MESSAGING_BRIEF: client work / built in our own software / built on sample data,
   not yet in use) -> preview -> live on his yes. Features built only on the demo stage are labelled as such, never as live.
+- Asim 3 Dec: videos are mainly for campaigns (YouTube, Meta, Google, TikTok), so voice-over is standard.
+  One walk -> one script (claims-checked against MESSAGING_BRIEF) -> ElevenLabs voice (his own cloned voice preferred,
+  needs his one-time recording + consent in ElevenLabs; else a stock voice) -> whisper captions burned in (most feeds
+  play muted) -> Remotion renders every channel cut from the same source: 16:9 YouTube/Google (60-120 s),
+  9:16 Shorts/Reels/TikTok (15-45 s, hook in first 2 s), 4:5 Meta feed (15-30 s). Platform AI-content labels ticked
+  wherever a platform requires them for a synthetic voice. The marketing partner runs the channels; we make the assets.
+  Website keeps silent loops/stills; videos there are optional.
