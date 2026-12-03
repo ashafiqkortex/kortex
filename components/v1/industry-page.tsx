@@ -15,8 +15,8 @@ export type IndustryPageProps = {
   /** Who the pains come from: "What we hear from {audience}". */
   audience: string;
   pains: [string, string][];
-  /** Optional forum quote under the pains; the curly quotes are added here. */
-  quote?: { text: string; cite: string };
+  /** Optional forum quotes under the pains (VERIFIED only); the curly quotes are added here. */
+  quotes?: { text: string; cite: string }[];
   /** What the reader calls their organisation: business, firm or practice. */
   unit: string;
   areas: [string, string, string, string][];
@@ -31,7 +31,7 @@ export type IndustryPageProps = {
   trades?: [string, string][];
 };
 
-export function IndustryPage({ industry, title, lede, audience, pains, quote, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades }: IndustryPageProps) {
+export function IndustryPage({ industry, title, lede, audience, pains, quotes, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades }: IndustryPageProps) {
   return (
     <div className="kx2 kxv1">
       <div className="wrap sec ind-top">
@@ -53,12 +53,12 @@ export function IndustryPage({ industry, title, lede, audience, pains, quote, un
               <div className="ind-pain" key={h}><h3>{h}</h3><p>{p}</p></div>
             ))}
           </div>
-          {quote && (
-            <blockquote className="ind-quote">
-              &ldquo;{quote.text}&rdquo;
-              <cite>{quote.cite}</cite>
+          {quotes?.map((q) => (
+            <blockquote className="ind-quote" key={q.text}>
+              &ldquo;{q.text}&rdquo;
+              <cite>{q.cite}</cite>
             </blockquote>
-          )}
+          ))}
         </div>
       </section>
 

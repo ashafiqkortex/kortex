@@ -63,11 +63,14 @@ const DATA: SolutionAreaProps = {
     "Built and tested in our own software: tested on copies with sample companies. Not client results.",
     "Built and run in our own software: used for our own work. Not client results.",
   ],
+  // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
     ["Quotes drafted from the record", "The quote starts from the deal or job record, so nothing is typed twice and the owner gets the evening back."],
     ["One lead, every role knows where it stands", "From website enquiry to quote, delivery, invoice and payment, without a hand-off dropping the lead or its source."],
     ["Outreach from inside your system", "Prospecting and calling with consent records and a receipt for each send."],
     ["A Monday view of what changed", "One short digest of the deals that moved, slipped or went quiet last week."],
+    ["Commissions you can check", "Each closed deal tied to the plan in force and the payout, with any gap shown with its evidence."],
+    ["Contact data you can sell from", "Duplicate and outdated records found, and the feeds still filling them, merged or retired once a person confirms."],
   ],
   work: [
     ["/v1/work/deal-truth", "Deal truth", "Pipeline read from email, follow-ups, quote approvals."],

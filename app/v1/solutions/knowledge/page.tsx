@@ -72,9 +72,13 @@ const DATA: SolutionAreaProps = {
     "Built and tested in our own software: tested on copies with sample companies. Not client results.",
     "Built and run in our own software: used for our own work. Not client results.",
   ],
+  // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
     ["Cite or say unknown, on your own files", "Answers over your documents that cite the file or record, or say they don't know."],
     ["A Monday view of what changed", "One short digest of what moved across the business last week."],
+    ["Security questionnaires from approved answers", "Answers drafted from your approved library, each with its source, owner and the date it was last checked, routed to security or legal to sign off."],
+    ["Procedures people can find and follow", "Your SOPs in one searchable place, each answer pointing to the step it came from."],
+    ["The question kept with the answer", "A site question or RFI kept with its drawings, revisions and the answer, so nobody answers a reworded version."],
     ["Partners and clients in the room", "An outside partner or client invited in, with their own limited assistant."],
   ],
   work: [

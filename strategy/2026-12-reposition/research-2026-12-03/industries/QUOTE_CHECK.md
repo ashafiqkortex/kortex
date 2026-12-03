@@ -1,0 +1,42 @@
+**16 of 20 quotes matched exactly; four sources were unreachable.** Communities matched for all 16 accessible sources. Exact dates remain **unconfirmed**: the retrieved pages exposed relative timestamps rather than independently verifiable calendar dates.
+
+I selected the first four rows in each ranked list, preserving ties. **VERIFIED refers to wording only.** Dates below are the research files’ cited dates, not validated dates.
+
+| File | Rank | Quote | URL | Verdict | Exact original if different | Note |
+|---|---|---|---|---|---|---|
+| contractors.md | 1= | “It glitches, forms need to be re entered as they dissalear etc.” | [Source](https://www.reddit.com/r/HVAC/comments/1o3n5uf/service_titan_new_customer/) | **VERIFIED** | — | Found in a comment, including “dissalear.” r/HVAC confirmed; cited thread date **2025-10-11** unconfirmed. |
+| contractors.md | 1= | “The license fees are crazy high, and you'll need to add at least 1-2 back end staff to handle all the extra work ST throws at you to make an accurate financial statement.” | [Source](https://www.reddit.com/r/ProHVACR/comments/1obihrk/anyone_using_servicefusion_sick_tired_want_to/) | **VERIFIED** | — | Found in a comment. r/ProHVACR confirmed; cited thread date **2025-10-20** unconfirmed. |
+| contractors.md | 3= | “Signing in and out of different customers/clients tracking systems, be it a computer program, phoning in and out, inputting all the notes and prompts.” | [Source](https://www.reddit.com/r/Plumbing/comments/1kj1p1s/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/Plumbing, 2025-05-10** unverified. |
+| contractors.md | 3= | “I currently have two unpaid bills from the last year. One for $16k, one for $2k.” | [Source](https://www.reddit.com/r/Carpentry/comments/1pg1rln/self_employed_guys_how_often_are_you_unpaid/) | **VERIFIED** | — | Found in the original post. r/Carpentry confirmed; cited **2025-12-06** unconfirmed. |
+| legal.md | 1 | “I am so overloaded that I'm in a freeze state even with major deadlines approaching.” | [Source](https://www.reddit.com/r/paralegal/comments/1wblggm/vent_overloaded/) | **VERIFIED** | — | Found in the original post. r/paralegal confirmed; cited **2026-09-09** unconfirmed. |
+| legal.md | 2 | “every task takes forever because I have to figure out what I’m even doing.” | [Source](https://www.reddit.com/r/paralegal/comments/1vr82pi/cant_keep_up_with_this_job/) | **VERIFIED** | — | Exact wording found. r/paralegal confirmed; cited **2026-08-17** unconfirmed. |
+| legal.md | 3 | “i have been obsessively going line by line to make sure we arent missing some vital due date.” | [Source](https://www.reddit.com/r/paralegal/comments/1yb6hgl/how_do_yall_do_it/) | **VERIFIED** | — | Exact contiguous excerpt within a longer sentence. r/paralegal confirmed; cited **2026-12-02** unconfirmed. |
+| legal.md | 4 | “Records are always missing, either entirely because i can’t stay consistent with follow ups or we received incomplete records.” | [Source](https://www.reddit.com/r/paralegal/comments/1vbyw80/im_terrible_at_subpoenasmedical_records/) | **VERIFIED** | — | Found in the original post. r/paralegal confirmed; cited **2026-07-31** unconfirmed. |
+| accounting.md | 1 | “There are no receipts for anything and the client is really struggling to recall much of what they purchased last year” | [Source](https://www.reddit.com/r/Bookkeeping/comments/1sf93ar/what_are_your_realistic_expectations_for_clients/) | **VERIFIED** | — | Exact excerpt; source sentence continues after “year.” r/Bookkeeping confirmed; cited **2026-04-07** unconfirmed. |
+| accounting.md | 2= | “When you manage bank feed, it is very easy to add these transactions to the books and cause duplicates.” | [Source](https://www.reddit.com/r/Bookkeeping/comments/1xsvxtw/reconciliation_headache_with_messy_books/) | **VERIFIED** | — | Found in the original post. r/Bookkeeping confirmed; cited **2026-11-10** unconfirmed. |
+| accounting.md | 2= | “A year later and it still flags a ton of false positives, can’t read checkboxes, and takes more time to review its answers than our managers just doing it manually.” | [Source](https://www.reddit.com/r/taxpros/comments/1vhihjv/i_am_done_with_taxgpt_forever/) | **VERIFIED** | — | Found in the original post. r/taxpros confirmed; cited **2026-08-06** unconfirmed. |
+| accounting.md | 2= | “Now the project stalls, your team keeps revisiting the same file, and the margin on the cleanup starts disappearing because of the constant follow-up and rework.” | [Source](https://www.reddit.com/r/Accounting/comments/1t9c972/catch_up_bookkeeping_scope_creep/) | **VERIFIED** | — | Found in the original post. r/Accounting confirmed; cited **2026-05-10** unconfirmed. |
+| sales.md | 1= | “Fast forward to this year… 5 months in, and I’ve just now received my official target: $2.75M margin.” | [Source](https://www.reddit.com/r/sales/comments/1kuotsk/) | **VERIFIED** | — | Found in the original post. r/sales confirmed; cited **2025-05-24** unconfirmed. |
+| sales.md | 1= | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” | [Source](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/salesdevelopment, 2025-11-07** unverified. |
+| sales.md | 3= | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” | [Source](https://www.reddit.com/r/techsales/comments/1ridx9t/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/techsales, 2026-03-02** unverified. |
+| sales.md | 3= | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” | [Source](https://www.reddit.com/r/sales/comments/1lau48h/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/sales, 2025-06-14** unverified. |
+| operations.md | 1 | “Currently, we have a separate system for everything; payroll, scheduling, 401k, insurances, etc.” | [Source](https://www.reddit.com/r/Payroll/comments/1mibnh2/payrollhris_suggestions/) | **VERIFIED** | — | Found in the original post. r/Payroll confirmed; cited **2025-08-05** unconfirmed. |
+| operations.md | 2 | “I am not sure what to do because I am the only admin in my small office. I do OM/EA responsibilities and whatever else.” | [Source](https://www.reddit.com/r/ExecutiveAssistants/comments/1qr5brz/overwhelmed_with_workload/) | **VERIFIED** | — | Found in the original post. r/ExecutiveAssistants confirmed; cited **2026-01-30** unconfirmed. |
+| operations.md | 3 | “But the software that my clients book the jobs on doesnt actually roster my staff on.” | [Source](https://www.reddit.com/r/smallbusiness/comments/1jxmzkp/struggling_to_schedule_more_than_20_cleaning_jobs/) | **VERIFIED** | — | Found in an OP comment, including “doesnt.” r/smallbusiness confirmed; cited thread date **2025-04-12** unconfirmed; comment date also unconfirmed. |
+| operations.md | 4 | “the info is now wrong in both systems and I need to go manually fix both” | [Source](https://www.reddit.com/r/smallbusiness/comments/1py1w3n/best_payroll_software/) | **VERIFIED** | — | Exact excerpt within a longer sentence. r/smallbusiness confirmed; cited **2025-12-28** unconfirmed. |
+
+Wording pass rates, counting unreachable sources in the denominator:
+
+- **contractors.md:** 3/4 — **75%**; one unreachable.
+- **legal.md:** 4/4 — **100%**.
+- **accounting.md:** 4/4 — **100%**.
+- **sales.md:** 1/4 — **25%**; three unreachable.
+- **operations.md:** 4/4 — **100%**.
+
+Patterns and limitations:
+
+- **No paraphrases presented as verbatim quotations were demonstrated** among the 16 accessible sources. No community mismatches were found.
+- **Date verification remains incomplete for all 20.** Relative timestamps, particularly on cached pages, do not substantiate the files’ exact calendar dates. This does not establish that those dates are wrong.
+- Several quotations are **exact sentence fragments** rather than complete sentences. Preserve that distinction when preparing website copy.
+- Some quotations come from **comments while the citation supplies a thread date**. That date should not be presented as the quotation’s publication date without checking the comment timestamp.
+- The four unreachable sources remain **unverified**, rather than evidence of fabricated or missing quotations.

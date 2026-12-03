@@ -7,7 +7,9 @@ import "../industries.css";
 // Sales organisations industry page (site v3, 3 Dec 2026). Quote is VERIFIED in
 // research-2026-12-03/QUOTE_CHECK.md (#6). Scenarios use LIVE capabilities only
 // (MAUJI_FOR_CUSTOMERS.md §3). Self-filling deal records are shown as built and tested (deal-truth),
-// not under "what we can build for you".
+// not under "what we can build for you". Pains from research-2026-12-03/industries/SYNTHESIS.md; the
+// CRM-admin pain is paraphrased (the forum quote was UNREACHABLE in the check), so no quote marks.
+// Commission checks, contact cleanup and security questionnaires are NEW: "what we can build" only.
 export const metadata: Metadata = {
   title: "AI + Automation for Sales Organisations | Kortex",
   description:
@@ -23,17 +25,19 @@ const DATA: IndustryPageProps = {
     "We build AI + Automation platforms that read the deal from the evidence: emails, calls and documents. Follow-ups are drafted for a person to send, approvals carry their history, and the account’s story stays when the rep moves on.",
   audience: "sales teams",
   pains: [
-    ["Reps update the same deal in several places.", "The real selling happens in email, phone and spreadsheets. The systems get updated afterwards, if at all."],
-    ["The CRM is empty or wrong.", "Leaders forecast from records that reps didn't have time to fill in."],
-    ["Big deals go quiet and we hear at quarter end.", "A follow-up slips, then another, and nobody above the rep sees it until it's too late."],
+    ["Reps update the same deal in several places.", "Every call means a note, a field and a stage to update by hand. The real selling happens in email and phone, and the systems get updated afterwards, if at all."],
+    ["The CRM is full of old and duplicate records.", "Contacts from a past market, duplicates and dead numbers, still being fed by workflows nobody switched off."],
+    ["Deals look solid until the last week of the quarter.", "A follow-up slips, a buyer blocker never makes it into the record, and nobody above the rep sees it until it's too late."],
+    ["Nobody is sure the commission is right.", "Closed deals go missing between the CRM and finance, plans change mid-year, and reps check their own payouts by hand."],
+    ["A stack of tools per rep, and forecasting is still a guess.", "Every new seat adds a login and a bill, and the number leadership needs still comes from a spreadsheet."],
+    ["The tools watch reps instead of helping them.", "Activity tracking turns into a scoreboard, and the time goes into looking busy rather than selling."],
+    ["A security questionnaire holds up the deal.", "Long questionnaires, answered again from scratch, waiting on someone in security or legal."],
     ["Discount approvals live in email threads.", "The approver can't see the history, and nobody can prove later what they approved."],
     ["When a rep leaves, the account history leaves too.", "Why a price was agreed, who the real buyer is, what was promised: gone with the inbox."],
-    ["Leadership wants an AI win every week.", "The ask is a magic agent. The need is less admin and fewer deals falling through the cracks."],
   ],
-  quote: {
-    text: "It just became 4 different CRMs or CRM adjacent files.",
-    cite: "POSTED IN A SALES FORUM ON REDDIT",
-  },
+  quotes: [
+    { text: "It just became 4 different CRMs or CRM adjacent files.", cite: "Posted in r/sales on Reddit" },
+  ],
   unit: "business",
   areas: [
     ["/v1/solutions/revenue", "Revenue & deals", "Each deal's real state, from the evidence", "The buyer's own words with the source email, and a prepared next move, instead of a field a rep forgot to update."],
@@ -80,7 +84,7 @@ const DATA: IndustryPageProps = {
     },
   ],
   build:
-    "quotes drafted from the deal record, so nothing is typed twice, and one short Monday digest of the deals that moved, slipped or went quiet last week.",
+    "quotes drafted from the deal record, so nothing is typed twice; one short Monday digest of the deals that moved, slipped or went quiet last week; commission checks that tie each closed deal to the plan in force and the payout, with any gap shown with its evidence; duplicate and outdated records found, and the feeds still filling them, merged or retired once a person confirms; and security questionnaires drafted from your approved answers and routed to security or legal to sign off, each with its source, its owner and the date it was last checked.",
 };
 
 export default function SalesPage() {

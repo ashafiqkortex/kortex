@@ -9,15 +9,19 @@ import { Journey } from "./journey";
 //  - $500K+ is approved by Hot & Cold (Asim, 2 Dec 2026) and keeps its company-wide qualifier.
 //  - Photo slots stay marked until real, permitted photos arrive. No stock, no AI images.
 
+// Unquoted cards: cross-industry frictions from research-2026-12-03/industries/SYNTHESIS.md §2 (plain statements).
 const PROBLEMS: [string, string, string][] = [
   ["Operations", "“Every job gets typed three times.”", "/v1/solutions/operations"],
   ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", "/v1/solutions/operations"],
   ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", "/v1/solutions/operations"],
   ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", "/v1/solutions/finance"],
   ["Finance", "“We don’t trust our own receivables number.”", "/v1/solutions/finance"],
+  ["Finance", "Finished work doesn’t always get billed, or paid.", "/v1/solutions/finance"],
   ["Sales", "“It just became four different CRMs, and I’m the one updating them.”", "/v1/solutions/revenue"],
   ["Legal", "“Nobody can find what we agreed to in that contract.”", "/v1/solutions/legal"],
   ["Legal", "“Our evidence is spread across mailboxes and drives.”", "/v1/solutions/legal"],
+  ["Operations", "Work stalls on a missing document, and nobody owns the chase.", "/v1/solutions/operations"],
+  ["Office", "Every request lands on one overloaded person, and small promises slip.", "/v1/solutions/operations"],
   ["Leadership", "“Projects slip, and we find out when it’s too late.”", "/v1/solutions/operations"],
   ["Leadership", "“When our ops manager leaves, the know-how walks out.”", "/v1/solutions/knowledge"],
   ["Customer service", "“Customers ask the same five questions all day.”", "/v1/solutions/support"],

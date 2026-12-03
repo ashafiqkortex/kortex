@@ -5,7 +5,9 @@ import "../../home-v2.css";
 import "../industries.css";
 
 // Accounting firms industry page (site v3, 3 Dec 2026). Pains from research-2026-12-03
-// (MID_MARKET.md T1-T3, SMB.md; paraphrased, no quotes). Scenarios use LIVE capabilities only
+// (MID_MARKET.md T1-T3, SMB.md, industries/SYNTHESIS.md). Quotes VERIFIED in industries/QUOTE_CHECK.md
+// (the r/Bookkeeping one is a fragment, kept without a full stop). Close checks, adjustment log, cleanup
+// scope and payroll-to-ledger checks are NEW: "what we can build for you" only. Scenarios use LIVE capabilities only
 // (MAUJI_FOR_CUSTOMERS.md §3). The ledger-and-documents gap check is outside the current
 // release (WORK_INVENTORY.md §4), so it appears only under "what we can build for you".
 export const metadata: Metadata = {
@@ -23,12 +25,18 @@ const DATA: IndustryPageProps = {
     "We build AI + Automation platforms around your clients, documents and review steps. Each answer shows the records it used, each client stays separate, and anything that leaves the firm waits for a person’s approval.",
   audience: "accounting firms",
   pains: [
-    ["Tax season is spent chasing documents.", "Staff write the same “we're still missing…” email to client after client, and track the replies by hand."],
-    ["The AI looked fine in the demo and fell apart on real files.", "Workpapers too basic to use, or answers that are wrong just often enough that nobody trusts them."],
+    ["The work keeps circling because something is missing.", "Receipts, statements and answers rarely arrive in one go. Staff write the same “we're still missing…” email to client after client, and track the replies by hand."],
+    ["Reconciled doesn't always mean right.", "Bank feeds add the same transaction twice, inherited books hide balances in an opening entry, and the cleanup gets done again."],
+    ["Reviewing the tool's answers takes longer than doing the work.", "False flags and misread forms mean a manager checks every line, and the saving is gone."],
+    ["Fixed-fee cleanup grows, and the margin disappears.", "The project stalls on follow-ups, the same file gets reopened, and nobody tracks effort against the fee."],
+    ["The workflow board stops matching the work.", "Clients from last season still show as open, and nobody can tell which are waiting on the client and which on the firm."],
+    ["Someone changes the books, and the reason is lost.", "An adjustment appears with no note, and the next person has to guess why."],
     ["One client's information must never touch another's.", "Every AI tool raises the same question: what else did it read when it wrote this answer?"],
     ["Approvals happen in email.", "Nobody can prove later what the approver actually looked at when they said yes."],
-    ["Nobody can say what the firm's AI use costs.", "Licences and usage pile up with no cost per task and no sense of whether it paid for itself."],
-    ["Leadership expects AI to do the judgement work.", "The expectation runs ahead of what the tools can safely do, and staff carry the gap."],
+  ],
+  quotes: [
+    { text: "There are no receipts for anything and the client is really struggling to recall much of what they purchased last year", cite: "Posted in r/Bookkeeping on Reddit" },
+    { text: "A year later and it still flags a ton of false positives, can’t read checkboxes, and takes more time to review its answers than our managers just doing it manually.", cite: "Posted in r/taxpros on Reddit" },
   ],
   unit: "firm",
   areas: [
@@ -77,7 +85,7 @@ const DATA: IndustryPageProps = {
     },
   ],
   build:
-    "a read-only view over your clients’ books and documents that ties invoices and contracts to ledger rows and flags what is missing, with each figure computed by the system rather than written by the AI.",
+    "a read-only view over your clients’ books and documents that ties invoices and contracts to ledger rows and flags what is missing, with each figure computed by the system rather than written by the AI; checks before the close for duplicate imports, missing periods and unexplained opening balances, with a reviewer's sign-off; a change log that keeps the reason and the evidence with each adjustment; a scope baseline for cleanup work that shows effort against the fee and pauses for approval before extra work; and a check that payroll and the ledger agree.",
 };
 
 export default function AccountingPage() {

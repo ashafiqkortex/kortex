@@ -8,6 +8,9 @@ import "../industries.css";
 // client; scenarios are SCENARIOS with sample data, built only from capabilities that run today
 // in our own systems (research-2026-12-03/MAUJI_FOR_CUSTOMERS.md §3, LIVE items only). Portal
 // automation is built but not live, so it appears only under "what we can build for you".
+// Pains from research-2026-12-03/industries/SYNTHESIS.md; quotes VERIFIED in industries/QUOTE_CHECK.md
+// (r/Carpentry) and research-2026-12-03/QUOTE_CHECK.md #1. Estimate handoff, crew readiness, stock checks
+// and billing-packet checks are NEW, so they appear only under "what we can build for you".
 export const metadata: Metadata = {
   title: "AI + Automation for Contractors | Kortex",
   description:
@@ -23,17 +26,20 @@ const DATA: IndustryPageProps = {
     "We build AI + Automation platforms around how your company already works: field tickets, payroll, quotes and the books, connected so each job is typed once. Contractors are where our first client work lives.",
   audience: "contractors",
   pains: [
-    ["Every job gets typed three times.", "The field ticket, the payroll sheet and the invoice each get the same job entered again, by hand, by a different person."],
+    ["Every job gets typed again and again.", "The field ticket, the timesheet, the client's portal and the invoice each get the same job entered again, by hand, by a different person."],
+    ["The field app drops a form, and someone types it again.", "Lag and lost forms on site turn into re-entry in the office, and an invoice that can't be finished."],
+    ["Finished work sits unbilled, or unpaid.", "A missing waiver or billing document holds the invoice past the cutoff, and the job waits for its money."],
+    ["The software keeps costing more, and the office still does the work.", "Licence fees climb while someone in the back office still reworks the numbers to get an accurate financial statement."],
+    ["Techs can't see their day.", "Dispatch lives in calls, texts and memory. Changes happen in a phone call, and whoever took it is the only one who knows."],
+    ["The estimate doesn't follow the job.", "Quantities, assumptions and pricing get copied from the takeoff to a spreadsheet to the job system, and something drops on the way."],
+    ["The answer to a site question gets lost.", "An RFI gets reworded on its way up, the answer comes back to a different question, and nobody can find the original."],
     ["Payroll and compliance problems show up at the deadline.", "Wage classes, overtime and fringe benefits are fixed at payroll time, so the exceptions surface when there is no time left to fix them."],
-    ["Dispatch lives in calls, texts and memory.", "Changes to the day happen in a phone call. Whoever took the call is the only one who knows."],
     ["Quotes go quiet and nobody chases them.", "Open quotes sit without a follow-up because the office is busy with today's jobs."],
-    ["The owner does the admin after hours.", "Quoting, invoicing and approvals pile up for evenings and weekends."],
-    ["Checking the AI takes longer than the work.", "Generic AI tools give confident answers about your jobs that someone then has to check line by line."],
   ],
-  quote: {
-    text: "Everything else i spend more time checking the AIs work than it would take me to actually do it myself.",
-    cite: "POSTED IN A CONSTRUCTION MANAGERS’ FORUM ON REDDIT",
-  },
+  quotes: [
+    { text: "I currently have two unpaid bills from the last year. One for $16k, one for $2k.", cite: "Posted in r/Carpentry on Reddit" },
+    { text: "Everything else i spend more time checking the AIs work than it would take me to actually do it myself.", cite: "Posted in r/ConstructionManagers on Reddit" },
+  ],
   unit: "business",
   areas: [
     ["/v1/solutions/operations", "Field & operations", "Each job typed once, used everywhere", "Field tickets that work offline, flow into payroll and the books, and give the office one place to see each job."],
@@ -76,7 +82,7 @@ const DATA: IndustryPageProps = {
     },
   ],
   build:
-    "checks of supplier and permit portals run automatically, limited to the sites you allow, with screenshots kept as proof and a clear next step when a check fails.",
+    "every site question and its answer kept on the job record, word for word, so the original is never lost; the estimate carried into the job, so scope, quantities and pricing are not retyped; a readiness check before a crew is sent, showing what still blocks the site; a stock check before a purchase order, so the same material isn't ordered twice; a billing packet checked for missing documents before the cutoff; and checks of supplier and permit portals run automatically, limited to the sites you allow, with screenshots kept as proof and a clear next step when a check fails.",
   trades: [
     ["/v1/mep-contractors", "MEP contractors"],
     ["/v1/hvac-operations-software", "HVAC"],

@@ -8,6 +8,9 @@ import "../industries.css";
 // services businesses. Quote is VERIFIED (research-2026-12-03/QUOTE_CHECK.md #4). Scenarios use
 // LIVE capabilities only (MAUJI_FOR_CUSTOMERS.md §3). Read-only discovery that proposes
 // automations is built but not live, so it appears under "what we can build for you".
+// Pains from research-2026-12-03/industries/SYNTHESIS.md; the r/Payroll and r/ExecutiveAssistants
+// quotes are VERIFIED in industries/QUOTE_CHECK.md. Scheduling, joiner/leaver, billed-and-paid checks and
+// stock across locations are NEW: "what we can build for you" only.
 export const metadata: Metadata = {
   title: "AI + Automation for Business Operations | Kortex",
   description:
@@ -23,17 +26,20 @@ const DATA: IndustryPageProps = {
     "We build AI + Automation platforms for services businesses that run across sites and teams. Work waiting on a person is in one place, know-how stays when people leave, and changes can be checked, approved and undone.",
   audience: "operations leaders",
   pains: [
+    ["A separate system for everything, and someone keys it into each.", "Payroll, scheduling, benefits and the books each need the same facts, typed again and fixed by hand when they disagree."],
+    ["The office admin has become the catch-all.", "Every request lands on one person, promises live in memory and sticky notes, and small things start slipping."],
     ["“Where is this job?” takes three phone calls.", "Status lives in inboxes and heads, so managers chase people instead of running the work."],
+    ["Scheduling is done by hand, every week.", "The booking system takes the job but doesn't roster the staff, so someone matches availability, travel and hours themselves."],
+    ["Jobs get done, but not every one gets billed.", "There is no reliable check that each finished job was invoiced and each invoice was paid."],
     ["When the ops manager leaves, the know-how walks out.", "How things are really done, and why, was never written down anywhere a successor can find."],
     ["Work stops when one person is away.", "An approval waits on someone on leave, and nobody knows who else may sign."],
     ["Every location does it a little differently.", "What works at one site never quite makes it to the next."],
-    ["A change goes live and something breaks, with no undo.", "Nobody can say who changed the workflow, or put back the version that worked."],
-    ["Staff use their own AI accounts and nobody knows what's in them.", "Company and customer data goes into tools nobody approved, and the answers can't be checked."],
   ],
-  quote: {
-    text: "The things that stuck are the ones that run on their own without me opening anything.",
-    cite: "POSTED IN A SMALL-BUSINESS FORUM ON REDDIT",
-  },
+  quotes: [
+    { text: "Currently, we have a separate system for everything; payroll, scheduling, 401k, insurances, etc.", cite: "Posted in r/Payroll on Reddit" },
+    { text: "I am not sure what to do because I am the only admin in my small office. I do OM/EA responsibilities and whatever else.", cite: "Posted in r/ExecutiveAssistants on Reddit" },
+    { text: "The things that stuck are the ones that run on their own without me opening anything.", cite: "Posted in r/smallbusiness on Reddit" },
+  ],
   unit: "business",
   areas: [
     ["/v1/solutions/operations", "Field & operations", "One place for everything waiting on a person", "Requests, approvals and stuck work in one list, each with its next step and who can take it."],
@@ -85,7 +91,7 @@ const DATA: IndustryPageProps = {
     },
   ],
   build:
-    "a read-only look across your existing systems that reports what it read, what it skipped and why, then proposes automations as cards you approve, change or reject.",
+    "a read-only look across your existing systems that reports what it read, what it skipped and why, then proposes automations as cards you approve, change or reject; scheduling that checks staff availability, travel and hours before a job is booked; a new hire entered once and passed to payroll and the other systems, with each leaver flagged to whoever removes their access; a check that every finished job was invoiced and every invoice paid; and stock tracked across locations, with partial deliveries matched to the purchase order.",
 };
 
 export default function OperationsPage() {

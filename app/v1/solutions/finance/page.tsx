@@ -74,10 +74,15 @@ const DATA: SolutionAreaProps = {
     "Built and run in our own software: used for our own work. Not client results.",
     "Built and tested in our own software: tested on copies with sample companies. Not client results.",
   ],
+  // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
     ["Receivables you can act on", "Late invoices ranked by what is holding up cash, with reminders drafted for a person to send."],
     ["Approval rules you can rehearse", "Try a new approval policy on past requests before switching it on, and run approvals in parallel where your policy allows."],
     ["Signed scope to invoice", "Signed scope, customer acceptance and invoice eligibility joined up, so billable work is billed."],
+    ["Every finished job billed and paid", "A check that each finished job has its billing documents before the cutoff, was invoiced, and was paid, with the gaps listed for a person to chase."],
+    ["Books you can trust after a cleanup", "Duplicate bank-feed imports, missing periods and unexplained opening balances flagged before the close, with a reviewer's sign-off."],
+    ["The reason kept with each adjustment", "Every change to the books carries its before and after, the reason and the document behind it."],
+    ["Payroll and the ledger in agreement", "Each pay run compared with the books, with mismatches in one list instead of a manual check of every run."],
   ],
   work: [
     ["/v1/work/finance-approvals", "Financial view and approvals", "Documents behind the numbers, packets an approver can trust."],

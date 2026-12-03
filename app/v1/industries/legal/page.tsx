@@ -8,6 +8,8 @@ import "../industries.css";
 // access log, counts from the evidence copies not the AI. NOT claimed: a local model or
 // encryption at rest; both appear only under "what we can build for you". No client, country or
 // language that could identify the matter. Scenarios use LIVE capabilities only (MAUJI_FOR_CUSTOMERS.md §3).
+// Pains from research-2026-12-03/industries/SYNTHESIS.md; quotes VERIFIED in industries/QUOTE_CHECK.md.
+// Deadline capture, records follow-up and status updates are NEW: "what we can build for you" only.
 export const metadata: Metadata = {
   title: "AI + Automation for Law Firms and Legal Teams | Kortex",
   description:
@@ -23,15 +25,23 @@ const DATA: IndustryPageProps = {
     "We build platforms around your matters, documents and confidentiality rules. Answers point to the document they came from, client material stays where your rules say, and anything that reaches a client waits for a lawyer’s approval.",
   audience: "legal teams",
   pains: [
+    ["Everything is urgent, and the priorities keep moving.", "New work lands on top of old, a matter waits days for a lawyer's review, and nobody can see the whole pile at once."],
+    ["Deadlines get checked line by line, by hand.", "Due dates are copied from documents into a spreadsheet or calendar, then checked again because nobody trusts the copy."],
+    ["Records requests go out and come back incomplete.", "Follow-ups slip, pages are missing, and nobody can say at a glance what is still outstanding."],
+    ["Clients call all day for an update.", "Each call stops real work to look up where the matter stands."],
+    ["When someone leaves, the file is a mess.", "The next person inherits missing agreements and decisions that live in memory and email, and has to work out what they are even doing."],
     ["The evidence is spread across mailboxes and drives.", "Someone asks for “that email” and it takes a morning to find it, prove it hasn't changed and say who has seen it."],
     ["Staff are pasting client material into personal AI accounts.", "Nobody chose the tool, nobody agreed the terms, and nobody can say what left the firm."],
     ["Verifying the AI takes longer than doing the work.", "Drafts arrive with citations and figures that each need checking before anyone can rely on them."],
     ["Nobody can find what we agreed to in that contract.", "The clause exists somewhere in a signed PDF, an email chain or an earlier draft."],
-    ["It worked on the vendor's examples, not on our files.", "Tools that looked accurate in the demo stumble on the firm's own documents and formats."],
-    ["When a partner retires, the reasons leave with them.", "Decisions on long-running matters live in memory and email, not in one place a successor can read."],
+  ],
+  quotes: [
+    { text: "i have been obsessively going line by line to make sure we arent missing some vital due date.", cite: "Posted in r/paralegal on Reddit" },
+    { text: "Records are always missing, either entirely because i can’t stay consistent with follow ups or we received incomplete records.", cite: "Posted in r/paralegal on Reddit" },
   ],
   unit: "practice",
   areas: [
+    ["/v1/solutions/operations", "Operations", "One list for everything waiting on a person", "Requests, reviews and stuck work in one place, each with its owner and next step, so the pile is visible."],
     ["/v1/solutions/legal", "Legal & documents", "Evidence and contracts you can search and prove", "Read-only copies of your documents, searchable in plain language, with each result pointing back to the original."],
     ["/v1/solutions/knowledge", "Team knowledge", "Decisions and their reasons, kept", "What was decided on a matter, by whom and why, so the next person starts from the record."],
     ["/v1/solutions/finance", "Finance & approvals", "Billing and payment approvals on the record", "The approver sees the documents behind a request, and the record keeps exactly what they approved."],
@@ -78,7 +88,7 @@ const DATA: IndustryPageProps = {
     },
   ],
   build:
-    "AI that runs on your own servers, so documents are not sent to an outside model, and an encrypted vault for the evidence. Where your data lives, and whether any model may learn from it, is agreed in writing before we start.",
+    "deadlines taken from the source document to a confirmed calendar entry, each with a named owner and a backup; records requests tracked for what came back and what is still missing, with follow-ups drafted for a person to send; matter status updates drafted from the work actually done, sent only after a person approves them; AI that runs on your own servers, so documents are not sent to an outside model; and an encrypted vault for the evidence. Where your data lives, and whether any model may learn from it, is agreed in writing before we start.",
 };
 
 export default function LegalPage() {

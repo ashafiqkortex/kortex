@@ -75,8 +75,13 @@ const DATA: SolutionAreaProps = {
     "In use at a client: Hot & Cold, a union mechanical contractor.",
     "Built and tested in our own software: tested on copies with sample companies. Not client results.",
   ],
+  // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
-    ["Scheduling and dispatch", "On the same job record as the ticket and the invoice."],
+    ["Scheduling and dispatch", "On the same job record as the ticket and the invoice, checking availability, travel and hours before a job is booked."],
+    ["The estimate carried into the job", "Scope, quantities, assumptions and pricing passed from the accepted estimate to the job, not retyped."],
+    ["Ready before the crew rolls", "A readiness check before a crew is sent, showing what still blocks the site and who owns it."],
+    ["Stock before a new order", "Stock tracked across locations and jobs, a check for the same material before a purchase order, and partial deliveries matched to it."],
+    ["New hires and leavers entered once", "A new hire passed to payroll and the other systems from one entry, and each leaver flagged to whoever removes access."],
     ["Certified payroll reports", "Prevailing-wage reports drawn from the hours already logged at the job."],
     ["Calls answered and booked", "Service calls answered and booked into the schedule, with the details on the ticket."],
     ["Signed scope to invoice", "Signed scope, customer acceptance and invoice eligibility joined up."],

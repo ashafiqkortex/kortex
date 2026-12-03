@@ -69,10 +69,14 @@ const DATA: SolutionAreaProps = {
     "Built and tested in our own software: tested on copies with sample companies. Not client results.",
     "Built and run in our own software: used for our own work. Not client results.",
   ],
+  // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
     ["AI that runs on your own servers", "A model hosted on your infrastructure, so case documents don't leave it."],
     ["An encrypted vault", "Evidence and documents kept in an encrypted vault, with keys you hold."],
     ["Contract obligations with the clause", "Deadlines, renewals and obligations pulled from contracts, each with its source clause and a confidence."],
+    ["Deadlines from the document to the calendar", "Due dates taken from the source document, confirmed by a lawyer, with a named owner and a backup."],
+    ["Records requests tracked to complete", "What was requested, what came back and what is still missing, with follow-ups drafted for a person to send."],
+    ["Matter updates, approved before they go", "Status updates drafted from the work actually done on the matter, sent only after a person approves them."],
     ["Your client inside the matter room", "A client or co-counsel invited into a room with their own limited assistant."],
   ],
   work: [

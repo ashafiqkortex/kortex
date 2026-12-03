@@ -1,0 +1,587 @@
+work session 97186488-19c6-41f7-9fd5-12445fc925a8 published
+Reading additional input from stdin...
+OpenAI Codex v0.162.0
+--------
+workdir: /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23a12-fd90-7332-9286-5f82b5de73bd
+--------
+user
+You are an independent fact-checker with web search. In this folder are five research files (contractors.md, legal.md,
+accounting.md, sales.md, operations.md) written by another session. From EACH file pick the 4 quotes most likely to be
+used on a website (the top-ranked frictions), i.e. 20 quotes in total. For each: open the cited URL (for Reddit you may
+use the thread's .json), find the exact sentence, and mark VERIFIED (exact words found), CLOSE (meaning right, words
+differ: give the exact original), NOT FOUND, or UNREACHABLE. Also check the cited date and community. Do not trust the
+research files; check the source.
+Output markdown: a table (file, rank, quote, URL, verdict, exact original if different, note) and a one-line pass rate
+per file. Then list any pattern of error you saw (e.g. paraphrases presented as quotes, wrong dates).
+
+Files:
+===== contractors.md
+**Contractors and trades — research for the 3 December 2026 brief**
+
+The strongest opportunities are specific: getting crews to ready sites, connecting estimates to execution, preventing material shortages, preserving technical questions, and clearing the paperwork that blocks payment. Generic promises about automating paperwork will meet resistance: several buyers say their existing tools already do that well.
+
+**1. Top 15 frictions, ranked by distinct thread count**
+
+These are **frequencies within this research sample**, not estimates of industry-wide prevalence. One thread counts once per friction; it can support multiple frictions. Ties share a rank. Reviews are supplementary and do **not** increase thread counts.
+
+All quotations are verbatim. Linked source keys resolve to the community and date below. **Dates identify the thread unless expressly labelled as a comment date; individual comment dates were not consistently exposed.** Roles and sizes are not inferred from subreddit membership.
+
+| Rank | Operational friction | Threads counted | Best verbatim evidence | Role, size and stated work/cost |
+|---|---|---|---|---|
+| 1= | **Software fails during ordinary field work:** lag, outages, disappearing forms | **4:** C, D, E, F | “It glitches, forms need to be re entered as they dissalear etc.” — F | Role and size unstated. Re-entry explicitly reported. C separately reports being unable to finish one invoice. |
+| 1= | **Software costs exceed the useful functionality; administration grows with it** | **4:** D, E, L, M | “The license fees are crazy high, and you'll need to add at least 1-2 back end staff to handle all the extra work ST throws at you to make an accurate financial statement.” — D | Former administrator at a **$40 million HVAC company**. Additional staffing is the commenter’s claim, not a measured industry requirement. |
+| 3= | **Repeated job administration across reports, timesheets and client portals** | **3:** F, I, P | “Signing in and out of different customers/clients tracking systems, be it a computer program, phoning in and out, inputting all the notes and prompts.” — I | Role and size unstated. Another participant in I calls reports and timesheets repetitive and time-consuming; no hours supplied. |
+| 3= | **Completed work does not become cash:** missing billing documents, delayed invoices or nonpayment | **3:** G, J, S | “I currently have two unpaid bills from the last year. One for $16k, one for $2k.” — J | Self-employed carpenter, British Columbia; size unstated. G reports missing an entire monthly billing deadline over one waiver. S’s $1,500 dispute was subsequently resolved. |
+| 5= | **Dispatch hides the day or rearranges work badly** | **2:** A, B | “I can’t plan my day around not knowing how many or where my calls are going to be.” — A | Field worker describing their calls; formal title and size unstated. B separately reports dispatchers repairing schedules for ten technicians daily. |
+| 5= | **Estimating is disconnected from the system used to run jobs** | **2:** M, N | “For one, it doesn't have an estimating function which is a big part of my business.” — M | Person running a team of electricians; title and headcount unstated. N describes Bluebeam → Excel → custom-software transfers. |
+| 5= | **Technical questions lose their meaning or answers cannot be found** | **2:** H, T | “So I got an answer that had nothing to do with my RFI.” — H | Explicit subcontractor; size unstated. Describes a GC PM rewriting the original question before submission. T reports extensive searching and repeated requests for help. |
+| 8= | **Migration and setup become an additional job** | **1:** F | “They had to manually transfer each customer one by one.” — F | Company employee; title and size unstated. Same account reports roughly **six months** before price-book upload. |
+| 8= | **AI takeoff does not reliably improve on established tools** | **1:** N | “2 years now searching for a good Tkff software for AI. All junk...” — N | Takeoff practitioner; formal role and size unstated. Two-year search reported, not quantified labour loss. |
+| 8= | **Crews arrive before prerequisite work is ready** | **1:** K | “My guys show up on site and nothing is close to ready for us.” — K | Person directing a crew; formal title and size unstated. Explicitly reports wasted time and money, without amounts. |
+| 8= | **Stockouts and duplicate purchasing delay projects** | **1:** U | “We're losing time on delayed projects due to stockouts and duplicate orders.” — U | HVAC business operator in an India-focused community; title and size unstated. |
+| 8= | **Subcontractor qualification delays mobilisation** | **1:** G | “Very tedious and takes weeks, even months, to get the new guys on site.” — G | Role and size unstated; explicitly says there is no department handling prequalification. |
+| 8= | **Generic payroll software does not fit construction work** | **1:** O | “Currently on Paylocity and it is just not equipped for construction.” — O | Explicit subcontractor; headcount unstated. No quantified error or loss supplied. |
+| 8= | **Licensing, local requirements and permit costs complicate operating costs** | **1:** P | “In the state we live you also must factor in licensing to the state, and to each individual jurisdiction.” — P | Explicit plumbing-business co-owner; business owned with spouse, employee count unstated. Also names permit fees and continuing education. |
+| 8= | **Documentation requirements become unnecessary field work** | **1:** E | “Pictures of things that dont matter. The same 60 item checklist every call. Let me just fix the problem.” — E | Field-app user; formal title and size unstated. Reports phone-battery drain from CompanyCam. |
+
+**Source register — URLs, communities and dates**
+
+| Key | Community / platform | Date | Discussion |
+|---|---|---|---|
+| A | r/HVAC | 2025-03-22 | [Dispatch and hidden schedules](https://www.reddit.com/r/HVAC/comments/1jhet3z/dispatch_can_go_fuck_themselves/) |
+| B | r/HVAC | 2025-04-01 | [ServiceTitan AI dispatching](https://www.reddit.com/r/HVAC/comments/1jp97gv/service_titan_with_ai_dispatching/) |
+| C | r/HVAC | 2025-10-05 | [New ServiceTitan app](https://www.reddit.com/r/HVAC/comments/1nyv5j1/new_servicetitan_app_is_a_downgrade/) |
+| D | r/ProHVACR | 2025-10-20 | [Service Fusion complaints and switching costs](https://www.reddit.com/r/ProHVACR/comments/1obihrk/anyone_using_servicefusion_sick_tired_want_to/) |
+| E | r/HVAC | **2026-10-30** | [ServiceTitan, field documentation and cost](https://www.reddit.com/r/HVAC/comments/1xjbyyw/fuck_service_titan/) |
+| F | r/HVAC | 2025-10-11 | [ServiceTitan onboarding and migration](https://www.reddit.com/r/HVAC/comments/1o3n5uf/service_titan_new_customer/) |
+| G | r/ConstructionManagers | 2025-06-12 | [Billing documents and subcontractor qualification](https://www.reddit.com/r/ConstructionManagers/comments/1l9vuz4/workflow_problems/) |
+| H | r/ConstructionManagers | 2025-04-21 | [RFI questions and responses](https://www.reddit.com/r/ConstructionManagers/comments/1k4cqja/if_i_could_realtalk_an_architect_about_rfis/) |
+| I | r/Plumbing | 2025-05-10 | [Plumbing administration discussion](https://www.reddit.com/r/Plumbing/comments/1kj1p1s/) |
+| J | r/Carpentry | 2025-12-06 | [Self-employed contractors and unpaid work](https://www.reddit.com/r/Carpentry/comments/1pg1rln/self_employed_guys_how_often_are_you_unpaid/) |
+| K | r/ConstructionManagers | 2025-07-04 | [Site delays and prerequisite work](https://www.reddit.com/r/ConstructionManagers/comments/1lri0dc/anyone_else_think_half_the_delays_on_site_arent/) |
+| L | r/electricians | 2026-04-14 | [Electrical estimating tools and licence cost](https://www.reddit.com/r/electricians/comments/1sl3yd3/curious_what_everyones_using_for_estimates_these/) |
+| M | r/Businessowners | 2026-07-27 | [Electrical management software missing estimating](https://www.reddit.com/r/Businessowners/comments/1v807ea/construction_management_software_with_estimating/) |
+| N | r/estimators | 2025-08-10 | [AI takeoff dissatisfaction and existing workflows](https://www.reddit.com/r/estimators/comments/1mmne7u/ai_take_off_i_am_giving_up/) |
+| O | r/ConstructionTech | 2025-10-14 | [Construction payroll discussion](https://www.reddit.com/r/ConstructionTech/comments/1o629ti/) |
+| P | r/Plumbing | 2025-04-29 | [Running a plumbing business](https://www.reddit.com/r/Plumbing/comments/1kaf3lb/) |
+| Q | r/passive_income | 2026-04-26 | [Tradespeople responding to an automation seller](https://www.reddit.com/r/passive_income/comments/1svr9vu/built_something_for_plumbers_theyre_harder_to/) |
+| S | r/Construction | 2025-04-11 | [Payment dispute; later resolved](https://www.reddit.com/r/Construction/comments/1jwt6ns/customer_wont_pay_me_for_work_she_hired_me_for/) |
+| T | r/Construction | **Comment: 2024-12-21** | [Procore document-submission difficulties](https://www.reddit.com/r/Construction/comments/1507jcu/what_does_procore_suck_at_doing/) — older OP excluded |
+| U | r/IndiaBusiness | 2025-11-27 | [HVAC inventory and purchasing requirements](https://www.reddit.com/r/IndiaBusiness/comments/1p7y0et/looking_for_enterprise_inventory_indent/) |
+| V | r/AskElectricians | 2025-06-20 | [Estimates, invoices and Joist](https://www.reddit.com/r/AskElectricians/comments/1lft5yc/) |
+
+**2. Covered versus NEW — strict mapping**
+
+“Covered” means the stated Kortex capability addresses the core workflow. It does not mean an implementation has been demonstrated.
+
+| Finding | Assessment against the six current areas |
+|---|---|
+===== legal.md
+**Legal research brief — prepared for 3 December 2026**
+
+**The clearest opportunity is managing the work around legal judgment:** deadlines, records collection, incoming requests, attorney review, and billing handoffs. Kortex’s existing evidence vault and shared knowledge address part of the problem; they do not yet describe these workflows.
+
+I reviewed **29 distinct Reddit threads and two Capterra review pages**, including positive and contradictory accounts. Communities used: **r/paralegal, r/Lawyertalk, r/LawFirm, r/legaltech, and r/ediscovery**.
+
+The ranking below measures **distinct threads in this research sample**, not prevalence across the legal industry. A thread can support multiple frictions; comments and votes do not increase its count. Dates are indexed **thread dates unless a review or comment date is specified**. Roles are self-reported; unstated roles and firm sizes remain unknown.
+
+**1. Top 15 operational frictions**
+
+| Rank | Friction | Distinct threads; evidence IDs¹ | Best verbatim evidence and attribution | Stated scale or cost |
+|---|---|---|---|---|
+| 1 | **Too much simultaneous work; priorities constantly displaced** | **10:** 01, 02, 03, 04, 05, 06, 09, 14, 28, 29 | “I am so overloaded that I'm in a freeze state even with major deadlines approaching.” — paralegal, r/paralegal, 9 Sep 2026. [E01](https://www.reddit.com/r/paralegal/comments/1wblggm/vent_overloaded/) | Lead colleague had left; no quantified financial loss. |
+| 2 | **Inadequate onboarding, instructions, and access to experienced colleagues** | **6:** 02, 03, 05, 14, 15, 24 | “every task takes forever because I have to figure out what I’m even doing.” — role unstated, r/paralegal, 17 Aug 2026. [E02](https://www.reddit.com/r/paralegal/comments/1vr82pi/cant_keep_up_with_this_job/) | Another participant handles paralegal and assistant work for **four litigation attorneys**; total firm size unknown. |
+| 3 | **Deadline capture and calendar reliability** | **5:** 01, 02, 04, 07, 27 | “i have been obsessively going line by line to make sure we arent missing some vital due date.” — immigration paralegal, r/paralegal, 2 Dec 2026. [E04](https://www.reddit.com/r/paralegal/comments/1yb6hgl/how_do_yall_do_it/) | Approximately **70 cases** tracked in a spreadsheet; overtime described. |
+| 4 | **Chasing medical records and obtaining complete responses** | **4:** 17, 27, 28, 29 | “Records are always missing, either entirely because i can’t stay consistent with follow ups or we received incomplete records.” — insurance-defense worker; exact role unstated, r/paralegal, 31 Jul 2026. [E29](https://www.reddit.com/r/paralegal/comments/1vbyw80/im_terrible_at_subpoenasmedical_records/) | Also responsible for scheduling. Separate practice reports **120 active cases, two attorneys and one staff member** [E28]. |
+| 5= | **Disorganized files, missing agreements, and absent institutional knowledge** | **3:** 03, 14, 15 | “I came into this role after someone left, and the files are a mess.” — probate paralegal, r/paralegal, 21 Apr 2026. [E03](https://www.reddit.com/r/paralegal/comments/1srrv6z/new_probate_paralegal_and_completely_overwhelmed/) | Third paralegal serving those clients; backlog and dissatisfied clients described. |
+| 5= | **Work waits for attorney review or release** | **3:** 01, 09, 14 | “I had to wait 2 weeks for him to review a provision in one of the contracts I needed help with.” — in-house counsel, r/Lawyertalk, 3 Dec 2025. [E14](https://www.reddit.com/r/Lawyertalk/comments/1pd9m6r/struggling_as_inhouse_counsel_what_should_i_do/) | **Two-week wait** for one provision. |
+| 5= | **Business teams send contracts without commercial facts or clear questions** | **3:** 11, 13, 14 | “The business team usually does not answer my questions, because I honestly don't think they know.” — in-house counsel, r/Lawyertalk, 3 Dec 2025. [E14](https://www.reddit.com/r/Lawyertalk/comments/1pd9m6r/struggling_as_inhouse_counsel_what_should_i_do/) | Repeated clarification; no quantified cost. |
+| 5= | **Status enquiries interrupt substantive work** | **3:** 06, 09, 11 | “you have a dozen clients call you each day wanting an update” — immigration paralegal, r/paralegal, 4 Sep 2026. [E06](https://www.reddit.com/r/paralegal/comments/1w6p0tt/struggling/) | Approximately **a dozen calls daily**, self-reported; worker already behind. |
+| 5= | **Billing and trust-account administration require many manual steps** | **3:** 09, 12, 18 | “Billing and trust accounting take one to two weeks due to extensive manual steps, attorney limitations, and Clio issues.” — paralegal, r/paralegal, 15 Dec 2025. [E09](https://www.reddit.com/r/paralegal/comments/1pmj01p/the_fine_art_of_kicking_work_down_the_road_until/) | **One attorney and one paralegal**; elapsed billing cycle, not one to two weeks of exclusive labor. |
+| 10= | **Incoming work lacks useful routing and visible ownership** | **2:** 05, 25 | “My team is in desperate need of something that will automate/flag/assign requests we receive to our team email.” — in-house attorney, r/legaltech, 15 Oct 2025. [E25](https://www.reddit.com/r/legaltech/comments/1o7aurv/in_house_intake_legaltech/) | **Three legal subdepartments; around 500 emails/day**. Author estimates under 5% relevant to any individual. |
+| 10= | **Integrations and migrations lose information or create double entry** | **2:** 12, 18 | “It only transfers the amount and maybe the description, but not the payee. So you essentially enter the info twice anyway.” — firm software user; role unstated, r/legaltech, **26 Aug 2026 comment**. [E18](https://www.reddit.com/r/legaltech/comments/1v9d2tq/does_anyone_like_clio/) | Duplicate expense entry; migration complaints elsewhere in both threads. |
+| 10= | **Contract negotiations create avoidable redline and version rework** | **2:** 11, 23 | “I work in-house and I am so tired of reviewing legal documents with nonsensical comments and redlines from non-attorneys.” — in-house counsel, r/Lawyertalk, 14 Aug 2026. [E11](https://www.reddit.com/r/Lawyertalk/comments/1vnscqx/unpopular_opinion_only_attorneys_should_be/) | Multiple competing versions described in comments; no measured hours. |
+| 10= | **Nonbillable administration squeezes billable work and time off** | **2:** 08, 09 | “I even worry about taking time off or I won't meet my billable goal.” — paralegal, r/paralegal, 21 Nov 2025. [E08](https://www.reddit.com/r/paralegal/comments/1p2lc8e/billable_time/) | Billable-goal pressure; no verified monetary loss. |
+| 14= | **Confidentiality uncertainty blocks useful email and calendar assistance** | **1:** 20 | “read my email and give me calendar updates, remind me about upcoming deadlines, flag things for me that I've missed” — lawyer moving to a smaller firm, r/Lawyertalk, 16 Oct 2026. [E20](https://www.reddit.com/r/Lawyertalk/comments/1x789rl/ai_confidentiality_best_practices/) | Desired workflow; uncertainty about granting broad access. Not evidence of an actual breach. |
+| 14= | **Local filing requirements and rejection handling create rework** | **1:** 26 | “I followed a very detailed YouTube video that was on the clerk’s website once step by step and it got rejected so I called.” — role unstated, r/paralegal, thread 9 May 2025. [E26](https://www.reddit.com/r/paralegal/comments/1kilnmo/what_efiling_feels_like/) | Another account describes **three days** spent resolving a broken filing-menu option. Original post is satire; counted evidence comes from experiential comments. |
+
+¹ **Supporting-thread index**, completing the count audit beyond the linked examples:
+
+| ID | Thread, community and date | Role / explicitly stated scale |
+|---|---|---|
+| E05 | [New legal assistant feeling overwhelmed](https://www.reddit.com/r/paralegal/comments/1x1catb/new_legal_assistant_feeling_overwhelmed/), r/paralegal, 9 Oct 2026 | New legal assistant; solo attorney; small firm. |
+| E07 | [Deadline terror](https://www.reddit.com/r/paralegal/comments/1s1rshv/deadline_terror_help/), r/paralegal, 23 Mar 2026 | Legal assistant promoted to paralegal. |
+| E12 | [Clio document management question](https://www.reddit.com/r/LawFirm/comments/1p7hdyy/clio_document_management_system_question/), r/LawFirm, 26 Nov 2025 | Admin/billing commenter, 28 Nov; separate accounting commenter reports **16 lawyers**, Aug 2026. |
+| E13 | [In-house negotiations with business](https://www.reddit.com/r/Lawyertalk/comments/1wg7o3h/inhouse_counsel_negotiations_with_business_or/), r/Lawyertalk, 14 Sep 2026 | In-house counsel commenters. |
+| E15 | [Nonexistent in-house training](https://www.reddit.com/r/Lawyertalk/comments/1qqnvmd/advice_for_new_in_house_counsel_nonexistent/), r/Lawyertalk, 29 Jan 2026 | Corporate counsel; small legal team in **4,000-plus-employee company**. |
+| E17 | [Records requests](https://www.reddit.com/r/paralegal/comments/1v1jui0/records_requests/), r/paralegal, 20 Jul 2026 | OP role unstated; former PI paralegal also comments. |
+| E23 | [Customer template versus company template](https://www.reddit.com/r/Lawyertalk/comments/1i1ybqy/inhouse_legal_counsel_customers_template_vs/), r/Lawyertalk, 15 Jan 2025 | In-house counsel; self-described midsize US SaaS company. |
+| E24 | [Solo in-house as a first-year attorney](https://www.reddit.com/r/Lawyertalk/comments/1qouwyu/solo_inhouse_as_a_firstyear_attorney/), r/Lawyertalk, 27 Jan 2026 | Sole lawyer; startup with **50-plus employees**. |
+| E27 | [Medical record drama](https://www.reddit.com/r/paralegal/comments/1wnsozq/medical_record_drama/), r/paralegal, 23 Sep 2026 | Litigation paralegal; inherited matter and uncalendared discovery deadline. |
+| E28 | [Making medical-record requests more efficient](https://www.reddit.com/r/paralegal/comments/1scmzpc/how_to_make_requesting_medical_records_more/), r/paralegal, 4 Apr 2026 | PI staff member; **three people, 120 active cases**. |
+
+**2. Covered versus NEW**
+
+**None of the 15 frictions is fully answered by the six area descriptions as currently written.** Some underlying capabilities fit; the operational workflow remains additional scope.
+
+| Frictions | Existing coverage | Strict gap |
+|---|---|---|
+| Files and institutional knowledge | **Legal/documents + team knowledge** cover evidence and shared facts. | Handover completeness, executed-agreement identification, and maintained negotiation playbooks. |
+| Client status interruptions | **Customer support** can prepare an answer for approval. | Legal matter status, outstanding dependencies, and permission-safe client updates. |
+| Billing administration | **Finance/approvals** covers supporting documents and approval records. | Legal time capture, invoice correction, billing codes, trust-account workflow and reconciliation. |
+| Review delays | Recorded approvals are an adjacent capability. | **NEW:** legal review queues, aging, backup reviewers and capacity management. |
+| Integration failures | **Field/operations** establishes the principle of entering work once. | **NEW:** legal matter identity, accounting-field reconciliation, migration validation and exception handling. |
+| Onboarding | **Team knowledge** covers access to facts. | **NEW:** role-specific training and supervised practice. A repository cannot supply missing mentorship. |
+| Confidentiality | **Legal/documents** covers sealed evidence and passkey sign-in. | **NEW controls:** matter permissions, restricted connectors, retention, vendor processing terms and review of external transmissions. |
+| Capacity, deadlines, records acquisition, request routing, commercial intake, contract rework, billable-capacity tradeoffs, filing validation | No existing area explicitly promises these workflows. | **NEW.** Do not count generic automation or a case vault as coverage. |
+
+**3. Questions they want answered in seconds**
+
+===== accounting.md
+**The strongest opportunity is helping firms finish work reliably:** know what is missing, detect unreliable books, control review changes, and protect engagement margins. These needs extend beyond Kortex’s current six areas.
+
+This is a **ranked qualitative sample, not a population estimate**. I coded **29 distinct discussions**, reading thread bodies and selected comments, plus **three 1–3-star Capterra reviews**. Counts below mean distinct discussions containing a friction; one discussion can support several frictions. Cross-posts count once.
+
+Cutoff: **2 December 2026**. Quotations are verbatim; descriptions, mappings, questions proposed for Kortex, and recommendations are my analysis. **NS = not stated. † = publication month available, exact day not verified.**
+
+**1. Top 15 operational frictions**
+
+Ties share the same evidential weight. The discussion IDs make the counts auditable against the source register below.
+
+| Rank | Friction | Distinct discussions | Best verbatim evidence; speaker, date and stated impact |
+|---|---|---:|---|
+| 1 | **Chasing missing or unusable information** | **7** — A,D,G,S,X,AC,AD | “There are no receipts for anything and the client is really struggling to recall much of what they purchased last year” — staff doing cleanup, firm size NS; **7 Apr 2026**, r/Bookkeeping. Same poster: “We’ve already spent 10+ hours on this project and are maybe only halfway done with last year.” [D] |
+| 2= | **Duplicate feeds, misleading matches and repeated entries** | **6** — H,J,K,O,Q,R | “When you manage bank feed, it is very easy to add these transactions to the books and cause duplicates.” — practitioner handling client books, size NS; **10 Nov 2026**, r/Bookkeeping. [R] |
+| 2= | **Review and verification consuming the supposed savings** | **6** — B,E,F,O,T,AC | “A year later and it still flags a ton of false positives, can’t read checkboxes, and takes more time to review its answers than our managers just doing it manually.” — firm customer, individual title and size NS; **6 Aug 2026**, r/taxpros. Firm reports roughly **$10,000** spent on seats and credits. [F] |
+| 2= | **Scope creep, fee disputes and cleanup margin erosion** | **6** — C,S,T,U,X,AD | “Now the project stalls, your team keeps revisiting the same file, and the margin on the cleanup starts disappearing because of the constant follow-up and rework.” — cleanup service provider, title/size NS; **10 May 2026**, r/Accounting. [S] |
+| 2= | **Software regressions, awkward interfaces and manual workarounds** | **6** — H,I,K,Q,Y,Z | “You can’t add more categories, you can’t make JEs, you can’t produce other reports, etc etc.” — practitioner discussing a client’s QuickBooks Self-Employed file, title/size NS; **2 Dec 2026**, r/Bookkeeping. [I] |
+| 6= | **Inherited books that appear finished but cannot be trusted** | **5** — D,H,O,P,R | “The first 3 months revenue and expenses were masked by QBO plugging the balance with an entry to opening balance equity.” — cleanup bookkeeper, size NS; **21 May 2026**, r/Bookkeeping. Poster undid and repeated the reconciliations. [O] |
+| 6= | **Seasonal capacity, staffing and owner bottlenecks** | **5** — C,E,T,AB,AC | “I need to hire an Admin, and a tax preparer. Plain and simple.” — practice owner, employee count NS; **Apr 2026†**, r/taxpros. Reports **328 returns, 85 on extension**, and two client notices following a mistake. [AC] |
+| 8= | **Unreliable work status and prioritization** | **4** — A,G,M,AC | “Where I am struggling with taxdome is maintaining the workflows so I dont end the season with over 200 clients still open in my workflow like right now lol.” — sole practitioner reporting **400 clients**; **Oct 2026†**, r/taxpros. [M] |
+| 8= | **Migration and digitization becoming another cleanup project** | **4** — I,J,K,N | “When we moved him to QBO it took three weeks just to rebuild everything from scratch because there was no proper chart of accounts, no way to export clean data, and half his transactions were miscategorized under defaults he never changed.” — client-serving practitioner, title/size NS; **2 Dec 2026**, r/Bookkeeping. [I] |
+| 10= | **Accountant–bookkeeper–manager handoffs losing context** | **3** — A,B,D | “I've had tax pros make entries in the books and then refuse to communicate with me about them when there is no documentation.” — CPA owning a bookkeeping firm, size NS; **18 Apr 2026**, r/Bookkeeping. [B] |
+| 10= | **Personal and business transactions mixed together** | **3** — A,B,H | “Mortgage, groceries, random personal charges, car expenses, all run through the business account or credit card.” — owner of a **small remote bookkeeping business**, headcount NS; **19 Mar 2026**, r/Bookkeeping_Business. [A] |
+| 10= | **Access or purchasing failures blocking client delivery** | **3** — J,L,AA | “So I can’t generate the return for my client because of this glitch.” — ProConnect customer serving a client, title/size NS; **27 Sep 2026**, Intuit Accountants Community. [AA] |
+| 13= | **Collecting fees and keeping payment channels usable** | **2** — J,U | “Because he had to try and knock something off pretty much every invoice we ever sent him.” — client-serving practitioner, title/size NS; **2 Oct 2025**, r/taxpros. Monetary loss NS. [U] |
+| 13= | **Knowing how to protect taxpayer information and use outside services safely** | **2** — F,W | “Are there common requirements related to passwords, access controls, data storage, or staff handling of client information that firms usually follow to stay aligned with IRS expectations?” — member of a **small tax preparation team**, headcount NS; **29 Jan 2026**, r/taxhelp. [W] |
+| 13= | **Payroll integration and payment errors reaching the books** | **2** — A,J | “We use Gusto for some clients and QuickBooks Online for the books, and way too often something is off, a journal entry does not sync right, the date is weird, or the balances do not match cleanly.” — small remote bookkeeping business owner; **19 Mar 2026**, r/Bookkeeping_Business. [A] |
+
+A further friction appeared once: **IRS administrative backlog and inability to reach someone**. It belongs in the compliance/service workflow discussion, but did not outrank the fifteen above. [AB]
+
+**2. Covered versus NEW**
+
+**Strict finding: none of the fifteen is fully answered by the six descriptions supplied.** Several have covered components; that is different from having the accounting workflow.
+
+| Frictions | Existing coverage | What is NEW |
+|---|---|---|
+| Missing information; work status | Team knowledge can hold shared facts; finance can connect documents to numbers. | Per-client/per-period completeness, dependency tracking, requests, reminders, readiness and escalation. Sales follow-up is not tax-document collection. |
+| Duplicate transactions; unreliable historical books; mixed personal spending; payroll discrepancies | Finance supplies useful evidence infrastructure; field operations includes payroll. | Reconciliation controls, missing-period detection, classification review and payroll-to-ledger exception handling. |
+| Tax review and verification | Human decision-making resembles the support pattern. | Tax-specific checks, source references, reviewer queues, confidence limits and regression testing. |
+| Scope, margins and collections | Revenue handles deals; field operations includes invoicing. | Signed service boundaries, cleanup allowances, change orders, actual effort versus fee, installment balances and collection exceptions. |
+| Seasonal capacity | Shared knowledge helps coordination. | Return/close scheduling, reviewer capacity, deadline exposure and owner dependency. |
+| Handoffs and unexplained adjustments | **Covered components:** shared facts, documentary evidence and approval records. | Adjustment-specific change history, explanation, acknowledgement and downstream effects. |
+| Software problems, migration and access failures | No explicit coverage. | Integration monitoring, verified migration, exports, recovery and fallback procedures. These cannot guarantee a vendor’s availability. |
+| Confidentiality and security | **Covered components:** passkeys and sealed evidence in legal/documents. | Practice-wide access policies, service-provider controls, retention, incident procedures and WISP support. Passkeys alone do not supply these. |
+
+**3. Questions they want answered**
+
+The evidence contains more descriptions of missing answers than explicit requests for conversational systems.
+
+**Actual questions, verbatim:**
+
+- “How did you handle it efficiently on the Bank Feed screen of QuickBooks?” — practitioner cleaning client books, size NS; **10 Nov 2026**, r/Bookkeeping. [R]
+- “Require documents up front before starting?” — cleanup provider, title/size NS; **10 May 2026**, r/Accounting. [S]
+- “Bill hourly once delays start?” — same speaker/date/community. [S]
+
+**Candidate system questions inferred from the complaints—not buyer quotations:**
+
+| Proposed question | Evidence |
+|---|---|
+| Which closes and returns are blocked, by what, and who owes the next action? | A,D,G,M |
+===== sales.md
+**Sales organisations — research for the 3 December 2026 brief**
+
+The clearest additions to Kortex’s current coverage are **commission reconciliation, outbound deliverability, contact-data quality, security questionnaires, and RevOps workload management**. Pipeline truth and follow-up already answer several recurring complaints. The evidence also challenges the premise that every problem needs a custom platform: some buyers prefer their CRM or spreadsheet and describe expensive failures from rebuilding working software.
+
+**1. Top 15 operational frictions**
+
+Counts below are **distinct discussions within the inspected sample**, not estimates of industry-wide prevalence. Each discussion counts once per friction; a discussion can support multiple frictions. Ties share the same weight.
+
+Unless stated otherwise, the quoted participant’s exact role, firm size and financial impact were **not stated**. Team size is identified separately from company size.
+
+| Rank | Operational friction | Threads | Best verbatim evidence and stated impact |
+|---|---|---:|---|
+| 1= | **Targets, commission rates and territories change underneath the seller** | **6** | “Fast forward to this year… 5 months in, and I’ve just now received my official target: $2.75M margin.” Seller; title unstated. Previous target $1.95M; reported new target 40% higher, without additional accounts or territory. **r/sales, 24 May 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1kuotsk/). Other counted discussions: [rate changed after closing](https://www.reddit.com/r/sales/comments/1jvvvq2/), [quota and internal workload](https://www.reddit.com/r/sales/comments/1pywl2m/), [late plan](https://www.reddit.com/r/sales/comments/1jxn3dx/), [territory and compensation cuts](https://www.reddit.com/r/sales/comments/1pvvwqf/), [moving goalposts](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+| 1= | **CRM administration consumes selling time** | **6** | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” HubSpot user; title unstated. No measured hours supplied. **r/salesdevelopment, 7 November 2025.** [Quote/thread](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/). Others: [multiple forecasting tools](https://www.reddit.com/r/sales/comments/1jmoza9/), [Salesloft administration](https://www.reddit.com/r/sales/comments/1jszax0/), [tools and clicks](https://www.reddit.com/r/sales/comments/1oub9zf/), [manual prospect loading](https://www.reddit.com/r/sales/comments/1nr167u/), [CRM burden](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+| 3= | **Outbound messages fail to reach buyers** | **5** | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” Outbound practitioner supporting an **eight-person sales team**, Series A fintech; company headcount unstated. Self-reported figures. **r/techsales, 2 March 2026.** [Quote/thread](https://www.reddit.com/r/techsales/comments/1ridx9t/). Others: [Salesloft delivery](https://www.reddit.com/r/sales/comments/1jmoza9/), [spam and pickup rates](https://www.reddit.com/r/sales/comments/1m6fv8u/), [cold-email struggles](https://www.reddit.com/r/sales/comments/1rp267a/), [spam-labelled numbers and delivery](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+| 3= | **Activity tracking becomes surveillance and encourages bad behaviour** | **5** | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” Exact title unstated. **r/sales, 14 June 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1lau48h/). Others: [activity tracker and distorted pipeline](https://www.reddit.com/r/sales/comments/1jmoza9/), [recording and micromanagement](https://www.reddit.com/r/sales/comments/1j5vhhj/), [activity-driven blasting](https://www.reddit.com/r/sales/comments/1kx3vkm/), [gaming metrics](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+| 5= | **Too many tools, too little incremental value, expensive seats** | **4** | “Every rep has 10+ tools: Salesforce, Outreach, Gong, the list goes on... Yet somehow, forecasting is still a nightmare.” Role and firm size unstated. **r/SalesOperations, 6 March 2025.** [Quote/thread](https://www.reddit.com/r/SalesOperations/comments/1j4yhl6/). Others: [four forecasting tools](https://www.reddit.com/r/sales/comments/1jmoza9/), [stack review and pricing](https://www.reddit.com/r/sales/comments/1m6fv8u/), [replacement disappointment](https://www.reddit.com/r/sales/comments/1oub9zf/). |
+| 5= | **Bad contact data, duplicates and obsolete CRM records** | **4** | “95% of the data in our CRM is crap from before a big company direction pivot, and is still being fed with workflows for that legacy open-source-like product.” **RevOps practitioner, Series A company**; headcount unstated. Percentage is the author’s estimate. **r/revops, 24 November 2026.** [Quote/thread](https://www.reddit.com/r/revops/comments/1y4r0bq/). Others: [contaminated CRM data](https://www.reddit.com/r/sales/comments/1jmoza9/), [bad contact numbers](https://www.reddit.com/r/sales/comments/1m6fv8u/), [mistakes and duplicates](https://www.reddit.com/r/sales/comments/1lau48h/). |
+| 7= | **Forecasts miss buyer blockers; apparently healthy deals stall** | **3** | “Half the pipeline looks solid until the last week of the quarter, then deals quietly slip, and we’re scrambling to explain why.” Role and size unstated. **r/SalesOperations, 6 March 2025.** [Quote/thread](https://www.reddit.com/r/SalesOperations/comments/1j4yhl6/). Others: [unreliable activity-based pipeline](https://www.reddit.com/r/sales/comments/1jmoza9/), [industrial deals stalling](https://www.reddit.com/r/sales/comments/1wbxgn3/). |
+| 7= | **Commissions require reconciliation; deals or payouts are missing** | **3** | “Edit: turns out it was bad record keeping and mostly not unpaid commissions. Went from $28k to only $2k unpaid. Still an amazing reminder to always check my commissions.” Seller; exact title unstated. **Use the corrected $2,000 figure. r/sales, 8 August 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1ml6qd0/). Others: [finance migration and missing deals](https://www.reddit.com/r/salesengineers/comments/1u9lrwp/), [complex commission plans in Excel](https://www.reddit.com/r/SalesOperations/comments/1v3gwi4/). |
+| 7= | **RevOps becomes a reactive request desk; ownership is unclear** | **3** | “I feel stuck in reactive mode instead of being a strategic partner to the org.” Systems-focused RevOps practitioner; **“mid-sized SaaS company”**, no numerical headcount. **r/revops, 4 April 2026.** [Quote/thread](https://www.reddit.com/r/revops/comments/1scatvj/). Others: [routing ownership](https://www.reddit.com/r/revops/comments/1jwtghd/), [unfinished work and changing requests](https://www.reddit.com/r/revops/comments/1y4r0bq/). |
+| 10= | **Wrong accounts and weak targeting masquerade as an outreach problem** | **2** | “For me it was always #3 pretending to be #1. I spent months tweaking subject lines and warming up domains thinking it was a deliverability thing, when really I was just emailing people who had no reason to care.” Buyer-side commenter; title unstated. Months spent on the wrong diagnosis. **r/sales, 9 March 2026.** [Quote/thread](https://www.reddit.com/r/sales/comments/1rp267a/). Other: [manual sourcing because CRM leads are poor](https://www.reddit.com/r/sales/comments/1wa0l1f/). |
+| 10= | **Permissions and central control prevent useful work** | **2** | “I feel like outreach should be a helpful tool, but our org doesn’t allow us to create our own sequences.” Seller; title unstated. **r/sales, 21 July 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1m5i70q/). Other: [blocked bulk import](https://www.reddit.com/r/sales/comments/1nr167u/), where a healthcare-staffing BD practitioner reported roughly **2,500 practices** and estimated **two weeks** of manual loading. |
+| 10= | **Security questionnaires delay enterprise selling** | **2** | “Some are 800 plus question SIGs.” Participant responsible for risk assessment/due-diligence questionnaires for nine years; exact title unstated. **r/Sales_Professionals, 23 December 2025.** [Quote/thread](https://www.reddit.com/r/Sales_Professionals/comments/1ptyv9j/). Other: [questionnaire volume and customer portals](https://www.reddit.com/r/grc/comments/1u1rlmi/); exact publication day unavailable. |
+| 10= | **Call capture loses speakers, next steps or technical detail** | **2** | “SL AI recording transcription is supremely dogshit, it thinks I’m the prospect 90% of the time and never captures next steps the way Gong would.” Role unstated; percentage is an informal user estimate. **r/sales, 6 April 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1jszax0/). Other: [SE loses technical nuance when relying on AE notes](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+| 10= | **CRM, order and finance systems disagree or require re-entry** | **2** | “Even with all of this, a lot of my deals from Jan til now are missing and not accounted for.” **Sales engineer**, describing a finance-platform migration; approximately **20 SEs**, not company headcount. **r/salesengineers, 18 June 2026.** [Quote/thread](https://www.reddit.com/r/salesengineers/comments/1u9lrwp/). Other: [RevOps account of removing order-to-finance re-keying](https://www.reddit.com/r/SalesOperations/comments/1xh0wwv/); retrospective success, exact publication day unavailable. |
+| 10= | **Custom builds and unfinished automation create another maintenance burden** | **2** | “I'm struggling to actually get anything shipped.” **RevOps practitioner, Series A company**; headcount unstated. **r/revops, 24 November 2026.** [Quote/thread](https://www.reddit.com/r/revops/comments/1y4r0bq/). Other: [building replacements and integration maintenance](https://www.reddit.com/r/revops/comments/1sar2uk/), including a first-person account of spending most of a month building a CRM–Jira sync. |
+
+**2. Covered versus NEW**
+
+“Could fit under a broad heading” does not count as already covered. These judgements use the capabilities in the brief.
+
+| Friction | Strict assessment |
+|---|---|
+| Forecast accuracy, stalled deals, missing next steps | **Covered:** revenue & deals. Show buyer evidence and blockers, rather than another confidence score. |
+| CRM administration | **Partly covered:** follow-up falls under revenue & deals. General activity capture, bulk loading and eliminating duplicate entry are **new capabilities**. |
+| Bad CRM and contact data | Shared facts supports team knowledge, but verification, deduplication, enrichment and retiring obsolete feeds are **NEW**. |
+| Commissions and changing plans | Finance & approvals supports evidence and approval history. Commission calculation, effective-dated rules, payout reconciliation and disputes are **NEW**. Software cannot remedy an unfair management decision. |
+| Deliverability and spam-labelled calling | **NEW:** neither pipeline truth nor follow-up establishes inbox placement or calling reputation. |
+| ICP and account selection | **NEW:** target-fit analysis is different from following up existing opportunities. |
+| Security questionnaires | Team knowledge and legal & documents provide foundations. Answer provenance, freshness, customer-portal completion and specialist approval are **NEW**. |
+| Deal-to-cash reconciliation | **NEW integration work**, adjacent to revenue and finance. Document-backed numbers alone do not reconcile systems. |
+| RevOps intake, priorities and routing ownership | **NEW:** an internal work queue, capacity decisions and accountable ownership. Customer support’s prepared-fix workflow is not equivalent. |
+| Call-note accuracy | Team knowledge benefits from the result; capture, speaker attribution, technical-detail validation and recording restrictions are **NEW**. |
+| Permissions, surveillance, stack sprawl and maintainability | **Delivery/design requirements**, not answered by an existing area. They should constrain every proposed build. |
+
+**3. Questions they want answered in seconds**
+
+The clearest explicit questions came from the systems-focused RevOps practitioner:
+
+- “How are you prioritizing incoming requests?”
+- “Has anything actually helped you shift from reactive to strategic?”
+- “Anyone using AI to help manage any of this, or does it just feel like one more thing to figure out?”
+
+**r/revops, 4 April 2026; mid-sized SaaS company.** [Source](https://www.reddit.com/r/revops/comments/1scatvj/)
+
+The following are **proposed system questions inferred from the complaints**, not participant quotations:
+
+| Proposed question | Evidence |
+|---|---|
+===== operations.md
+The clearest gaps beyond Kortex’s current six areas are **staff scheduling, employee access changes, purchasing and receiving, and collections**. Buyers also complain about workload and management problems that software alone cannot solve.
+
+**Research cutoff: 2 December 2026**, for the 3 December brief. I opened **20 Reddit threads and two software-review pages**; 18 threads supplied relevant firsthand evidence. Counts below describe this sample, not industry-wide prevalence.
+
+## 1. Top 15 operational frictions
+
+Each count represents distinct threads, regardless of how many comments repeated the complaint. Categories overlap. Source IDs link to the evidence register below, which supplies community, date, role and stated size.
+
+| Rank | Friction | Threads | Best verbatim quote | Reported work or consequence |
+|---|---|---:|---|---|
+| 1 | Disconnected systems create manual entry and reconciliation | **6**: T3, T5, T8–T10, T12 | “Currently, we have a separate system for everything; payroll, scheduling, 401k, insurances, etc.” — [T8](https://www.reddit.com/r/Payroll/comments/1mibnh2/payrollhris_suggestions/) | Restaurant group with 450 employees seeks less manual processing. Other examples include entering employee information twice and maintaining parallel systems. |
+| 2 | The office/admin role becomes the catch-all, without enough capacity | **4**: T1, T2, T16, T17 | “I am not sure what to do because I am the only admin in my small office. I do OM/EA responsibilities and whatever else.” — [T17](https://www.reddit.com/r/ExecutiveAssistants/comments/1qr5brz/overwhelmed_with_workload/) | Another administrative coordinator reports working **50–60 hours/week** to meet basic expectations; that is an individual account, not an industry average. |
+| 3 | Scheduling still requires someone to resolve availability, travel and hours manually | **4**: T5, T8, T9, T18 | “But the software that my clients book the jobs on doesnt actually roster my staff on.” — [T5](https://www.reddit.com/r/smallbusiness/comments/1jxmzkp/struggling_to_schedule_more_than_20_cleaning_jobs/) | Cleaning owner coordinating **20+ jobs/day** considers travel, access windows, urgency and contracted hours; wants the task below **1–2 hours/day**. |
+| 4 | Employee onboarding involves repeated entry and errors across systems | **2**: T10, T12 | “the info is now wrong in both systems and I need to go manually fix both” — [T10](https://www.reddit.com/r/smallbusiness/comments/1py1w3n/best_payroll_software/) | Five-employee business; incorrect new-hire information propagated across benefits and payroll. Law-firm IT separately describes manual account creation. |
+| 5 | Payroll automation requires manual checking because errors are consequential | **2**: T9, T10 | “I’m now manually reconciling every pay run because I simply can’t trust the software to do it right.” — [T9](https://www.reddit.com/r/Payroll/comments/1qj6rd2/do_yall_have_any_good_quickbooks_payroll/) | Fifteen-employee business reports discrepancies, confusing entries and a state notice; another reports incorrect withholding. |
+| 6 | Software support makes the customer perform the troubleshooting | **2**: T9, T10 | “I’ve also spent hours on hold teaching agents their own product, only to be told to "clear my cache" for serious issues.” — [T9](https://www.reddit.com/r/Payroll/comments/1qj6rd2/do_yall_have_any_good_quickbooks_payroll/) | Hours on hold. Separately corroborated by the one-star Connecteam review in §4. |
+| 7 | Requests and promises disappear into memory, messages and repeated reminders | **2**: T1, T15 | “i was doing everything by memory and sticky notes and things started slipping, deadlines, replies, small promises.” — [T15](https://www.reddit.com/r/smallbusiness/comments/1xlwbes/my_best_month_nearly_broke_me_because_i_had_no/) | Missed deadlines, replies and commitments; no quantified loss. |
+| 8 | SOPs take substantial effort to create, organize and make searchable | **2**: T13, T14 | “The order of creating SOPs can be daunting. And getting them in one searchable space is the next piece to be sorted out.” — [T14](https://www.reddit.com/r/smallbusiness/comments/1u37zpl/what_tools_do_you_use_to_scale_your_business/) | Another operator schedules **several weeks** for documentation before hiring. |
+| 9 | Managing locations means managing people through incomplete, secondhand information | **2**: T6, T7 | “A lot of the people issues are handled through managers, calls, texts, and secondhand information.” — [T7](https://www.reddit.com/r/smallbusiness/comments/1tiv49a/business_is_growing_but_managing_people_is/) | Owner reports 100 employees normally, 350 seasonally. Another operator describes a location manager quitting after excessive remote monitoring. |
+| 10 | Completed work is not reliably turned into invoices and collected cash | **2**: T15, T16 | “Jobs were getting completed, but there wasn't a reliable system for checking that every job had been billed and every invoice eventually paid.” — [T16](https://www.reddit.com/r/Invoice/comments/1xqxv6m/is_outsourcing_invoice_collection_worth_it_for_a/) | Cleaning/property-upkeep owner reports hundreds of visits and some customers taking **30–60 days** to process payments. |
+| 11 | Stock and purchasing across locations outgrow spreadsheets | **1**: T4 | “right now we're juggling inventory between a warehouse and the back room of our physical shop and tracking everything on sheets is literally killing me.” — [T4](https://www.reddit.com/r/smallbusinessUS/comments/1xxy0by/every_erp_quote_i_got_is_massive_overkill_how_do/) | Two stock locations; staff count unstated. This is adjacent retail evidence. |
+| 12 | Split deliveries make purchase-order and receipt matching laborious | **1**: T4 | “my bookkeeper already wastes hours every single month just trying to match those partials by hand on our sheet :(” — [T4](https://www.reddit.com/r/smallbusinessUS/comments/1xxy0by/every_erp_quote_i_got_is_massive_overkill_how_do/) | Suppliers reportedly split almost every PO into two or three deliveries. |
+| 13 | Nobody clearly owns notifying IT when field staff leave | **1**: T11 | “IT can remove an account. IT can’t know someone has left if nobody tells us.” — [T11](https://www.reddit.com/r/Entrepreneurs/comments/1wqlcpl/offboarding_in_a_communication_tool_for_office/) | Office/field workforce, personal devices and a constrained licensing budget; staff count unstated. |
+| 14 | Managers keep the old process alive after introducing a new system | **1**: T3 | “As a result, we now have to do everything twice — manually filing work in the old system and uploading it into the new one for reporting purposes.” — [T3](https://www.reddit.com/r/corporate/comments/1ta02az/how_to_deal_with_inefficient_management_giving/) | Legal-team employee describes doubled administrative work, without quantified hours. |
+| 15 | Admins are asked to act or sign without clear delegated authority | **1**: T1 | “My issue is specifically with signing someone else's name. That's about authorization, not being "above" anything.” — [T1](https://www.reddit.com/r/AdminAssistant/comments/1xjxtam/am_i_the_only_one_annoyed_by_people_sending_me/) | Research administrator raises accountability and federal-grant document concerns. |
+
+**Evidence register.** Dates are indexed publication dates where available. **†** means the exact calendar date could not be verified; the retrieved page showed only the relative date recorded below. Those sources remain in the counts but receive no extra recency weight. **NS** = not stated.
+
+| ID | Community and linked thread | Date | Role and stated size/context |
+|---|---|---|---|
+| T1 | [r/AdminAssistant — small delegated tasks](https://www.reddit.com/r/AdminAssistant/comments/1xjxtam/am_i_the_only_one_annoyed_by_people_sending_me/) | † Page: “25d ago”; individual comments vary | OP: research-administration coordinator, multi-site responsibilities. Quoted workload commenter: administrative coordinator; organization’s total size NS. |
+| T2 | [r/ExecutiveAssistants — catch-all office manager](https://www.reddit.com/r/ExecutiveAssistants/comments/1q8kd6a/office_managercatchall_adminlonely_much/) | † Page: “9mo ago” | Office manager, small manufacturing business serving interior design; numeric size NS. **Adjacent industry.** |
+| T3 | [r/corporate — duplicate old/new processes](https://www.reddit.com/r/corporate/comments/1ta02az/how_to_deal_with_inefficient_management_giving/) | † Page: “5mo ago” | Legal-team employee; exact title and size NS. |
+| T4 | [r/smallbusinessUS — ERP overkill](https://www.reddit.com/r/smallbusinessUS/comments/1xxy0by/every_erp_quote_i_got_is_massive_overkill_how_do/) | † Conflicting relative/cache dates | Operator, home/kitchen brand; warehouse plus shop. **Adjacent retail evidence.** |
+| T5 | [r/smallbusiness — cleaning scheduling](https://www.reddit.com/r/smallbusiness/comments/1jxmzkp/struggling_to_schedule_more_than_20_cleaning_jobs/) | 12 Apr 2025 | Residential-cleaning owner, Australia; 20+ jobs/day, employee count NS. |
+| T6 | [r/smallbusiness — managing multiple locations](https://www.reddit.com/r/smallbusiness/comments/1qt1n8o/whats_the_hardest_part_of_managing_multiple/) | 1 Feb 2026 | **Buyer comments only**: multi-location operators. OP is a research-style solicitation and excluded as buyer evidence. |
+| T7 | [r/smallbusiness — managing people during growth](https://www.reddit.com/r/smallbusiness/comments/1tiv49a/business_is_growing_but_managing_people_is/) | 20 May 2026 | Owner reports three companies/locations across states; 100 employees, 350 seasonally. |
+| T8 | [r/Payroll — HRIS suggestions](https://www.reddit.com/r/Payroll/comments/1mibnh2/payrollhris_suggestions/) | 5 Aug 2025 | OP represents NYC restaurant group, 450 employees; title NS. Paycom commenter reports ten years’ use; own size/title NS. |
+| T9 | [r/Payroll — QuickBooks payroll](https://www.reddit.com/r/Payroll/comments/1qj6rd2/do_yall_have_any_good_quickbooks_payroll/) | 21 Jan 2026; café comment 22 Jan | OP: owner, 15 employees. Separate commenter: café operations manager. |
+| T10 | [r/smallbusiness — payroll software](https://www.reddit.com/r/smallbusiness/comments/1py1w3n/best_payroll_software/) | 28 Dec 2025 | Owner, five employees, eight months into business; industry NS. |
+| T11 | [r/Entrepreneurs — field/office offboarding](https://www.reddit.com/r/Entrepreneurs/comments/1wqlcpl/offboarding_in_a_communication_tool_for_office/) | **26 Sep 2026** | IT-side contributor; office and hourly field workforce; size NS. |
+| T12 | [r/sysadmin — onboarding/offboarding](https://www.reddit.com/r/sysadmin/comments/1r1xsyn/automating_onboarding_and_off_boarding/) | 11 Feb 2026 | Law-firm IT; offices across provinces; size NS. |
+| T13 | [r/smallbusiness — creating SOPs](https://www.reddit.com/r/smallbusiness/comments/1qw6yhp/working_on_my_standard_operating_procedures_do/) | 5 Feb 2026 | Operator preparing to open and hire two people; this is a **plan**, not current headcount. |
+| T14 | [r/smallbusiness — scaling tools/SOPs](https://www.reddit.com/r/smallbusiness/comments/1u37zpl/what_tools_do_you_use_to_scale_your_business/) | 11 Jun 2026 | Business operator; precise title, industry and size NS. |
+| T15 | [r/smallbusiness — growth exposes missing systems](https://www.reddit.com/r/smallbusiness/comments/1xlwbes/my_best_month_nearly_broke_me_because_i_had_no/) | **2 Nov 2026** | OP describes own client business; size/industry NS. Separate commenter describes working from a truck; exact trade NS. |
+| T16 | [r/Invoice — outsourcing collections](https://www.reddit.com/r/Invoice/comments/1xqxv6m/is_outsourcing_invoice_collection_worth_it_for_a/) | **8 Nov 2026** | Commercial-cleaning/property-upkeep owner; hundreds of visits, employee count NS. |
+| T17 | [r/ExecutiveAssistants — overwhelming workload](https://www.reddit.com/r/ExecutiveAssistants/comments/1qr5brz/overwhelmed_with_workload/) | 30 Jan 2026 | Sole admin in own office, OM/EA responsibilities; another location has three or four people doing comparable work. Total firm size NS. |
+| T18 | [r/restaurantowners — scheduling software](https://www.reddit.com/r/restaurantowners/comments/1qsm9my/need_your_expertise_opinion_7shiftsscheduling/) | 1 Feb 2026 | Pizza-business owner, 45 staff; Square POS and ADP. |
+
+## 2. Covered versus NEW
+
+This mapping uses only the six promises supplied in the brief. An adjacent capability does not count as coverage.
+
+| Frictions | Existing answer | Strict gap |
+|---|---|---|
+| 1, 5: re-entry and payroll checking | **Field & operations** covers job-to-payroll/invoice entry. | **NEW:** HR/benefits/identity synchronization and reconciliation. Statutory payroll filing is not an existing promise. |
+| 2: overloaded admins | Individual tasks may fit several areas. | **NEW:** request ownership, workload limits and prioritization. Staffing and role boundaries require management decisions. |
+| 3: scheduling | No explicit existing answer. | **NEW:** availability, travel, site access windows, shift changes and contracted-hours constraints. |
+| 4, 13: employee lifecycle | Passkey sign-in does not cover lifecycle management. | **NEW:** joiner/mover/leaver workflows, roster ownership and access revocation. |
+| 6: poor vendor support | Client-facing **customer support** does not answer support for Kortex’s own systems. | **NEW delivery commitment:** maintenance ownership, escalation and integration monitoring. |
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll check the first four ranked quotes in each file against the linked sources, including the thread date and community. I’ll distinguish wording errors from sources I can’t reach.
+exec
+/bin/zsh -lc pwd in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+ succeeded in 0ms:
+/Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+
+exec
+/bin/zsh -lc "rg -n '"'^'"\\| [DRFS] |"'^'"\\| [1243]|Source register|\\[D\\]|\\[R\\]|\\[F\\]|\\[S\\]' accounting.md" in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+ succeeded in 7ms:
+13:| 1 | **Chasing missing or unusable information** | **7** — A,D,G,S,X,AC,AD | “There are no receipts for anything and the client is really struggling to recall much of what they purchased last year” — staff doing cleanup, firm size NS; **7 Apr 2026**, r/Bookkeeping. Same poster: “We’ve already spent 10+ hours on this project and are maybe only halfway done with last year.” [D] |
+14:| 2= | **Duplicate feeds, misleading matches and repeated entries** | **6** — H,J,K,O,Q,R | “When you manage bank feed, it is very easy to add these transactions to the books and cause duplicates.” — practitioner handling client books, size NS; **10 Nov 2026**, r/Bookkeeping. [R] |
+15:| 2= | **Review and verification consuming the supposed savings** | **6** — B,E,F,O,T,AC | “A year later and it still flags a ton of false positives, can’t read checkboxes, and takes more time to review its answers than our managers just doing it manually.” — firm customer, individual title and size NS; **6 Aug 2026**, r/taxpros. Firm reports roughly **$10,000** spent on seats and credits. [F] |
+16:| 2= | **Scope creep, fee disputes and cleanup margin erosion** | **6** — C,S,T,U,X,AD | “Now the project stalls, your team keeps revisiting the same file, and the margin on the cleanup starts disappearing because of the constant follow-up and rework.” — cleanup service provider, title/size NS; **10 May 2026**, r/Accounting. [S] |
+17:| 2= | **Software regressions, awkward interfaces and manual workarounds** | **6** — H,I,K,Q,Y,Z | “You can’t add more categories, you can’t make JEs, you can’t produce other reports, etc etc.” — practitioner discussing a client’s QuickBooks Self-Employed file, title/size NS; **2 Dec 2026**, r/Bookkeeping. [I] |
+22:| 10= | **Accountant–bookkeeper–manager handoffs losing context** | **3** — A,B,D | “I've had tax pros make entries in the books and then refuse to communicate with me about them when there is no documentation.” — CPA owning a bookkeeping firm, size NS; **18 Apr 2026**, r/Bookkeeping. [B] |
+23:| 10= | **Personal and business transactions mixed together** | **3** — A,B,H | “Mortgage, groceries, random personal charges, car expenses, all run through the business account or credit card.” — owner of a **small remote bookkeeping business**, headcount NS; **19 Mar 2026**, r/Bookkeeping_Business. [A] |
+24:| 10= | **Access or purchasing failures blocking client delivery** | **3** — J,L,AA | “So I can’t generate the return for my client because of this glitch.” — ProConnect customer serving a client, title/size NS; **27 Sep 2026**, Intuit Accountants Community. [AA] |
+25:| 13= | **Collecting fees and keeping payment channels usable** | **2** — J,U | “Because he had to try and knock something off pretty much every invoice we ever sent him.” — client-serving practitioner, title/size NS; **2 Oct 2025**, r/taxpros. Monetary loss NS. [U] |
+26:| 13= | **Knowing how to protect taxpayer information and use outside services safely** | **2** — F,W | “Are there common requirements related to passwords, access controls, data storage, or staff handling of client information that firms usually follow to stay aligned with IRS expectations?” — member of a **small tax preparation team**, headcount NS; **29 Jan 2026**, r/taxhelp. [W] |
+27:| 13= | **Payroll integration and payment errors reaching the books** | **2** — A,J | “We use Gusto for some clients and QuickBooks Online for the books, and way too often something is off, a journal entry does not sync right, the date is weird, or the balances do not match cleanly.” — small remote bookkeeping business owner; **19 Mar 2026**, r/Bookkeeping_Business. [A] |
+52:- “How did you handle it efficiently on the Bank Feed screen of QuickBooks?” — practitioner cleaning client books, size NS; **10 Nov 2026**, r/Bookkeeping. [R]
+53:- “Require documents up front before starting?” — cleanup provider, title/size NS; **10 May 2026**, r/Accounting. [S]
+54:- “Bill hourly once delays start?” — same speaker/date/community. [S]
+78:| **TaxGPT / ProConnect workflow** | False positives, checkbox-reading failures and review overhead; buyer also alleges double charging. Desired outcome: demonstrable accuracy and measurable net savings. [F] |
+141:**9. Source register and limits**
+150:| [D] | Expectations for cleanup clients — r/Bookkeeping | 7 Apr 2026 |
+152:| [F] | TaxGPT experience — r/taxpros | 6 Aug 2026 |
+164:| [R] | Messy-book reconciliation — r/Bookkeeping | 10 Nov 2026 |
+165:| [S] | Cleanup scope creep — r/Accounting | 10 May 2026 |
+192:[D]: https://www.reddit.com/r/Bookkeeping/comments/1sf93ar/what_are_your_realistic_expectations_for_clients/
+194:[F]: https://www.reddit.com/r/taxpros/comments/1vhihjv/i_am_done_with_taxgpt_forever/
+206:[R]: https://www.reddit.com/r/Bookkeeping/comments/1xsvxtw/reconciliation_headache_with_messy_books/
+207:[S]: https://www.reddit.com/r/Accounting/comments/1t9c972/catch_up_bookkeeping_scope_creep/
+
+web search: 
+web search: https://www.reddit.com/r/HVAC/comments/1o3n5uf/service_titan_new_customer/
+web search: 
+web search: https://www.reddit.com/r/paralegal/comments/1wblggm/vent_overloaded/
+web search: 
+web search: https://www.reddit.com/r/sales/comments/1kuotsk/
+exec
+/bin/zsh -lc "python -c 'import urllib.request,json; u=\"https://www.reddit.com/r/HVAC/comments/1o3n5uf.json?limit=500\"; r=urllib.request.urlopen(u,timeout=20); d=json.load(r); p=d[0][\"data\"][\"children\"][0][\"data\"]; print({k:p[k] for k in [\"subreddit\",\"created_utc\",\"title\"]})'" in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+ exited 127 in 902ms:
+zsh:1: command not found: python
+
+web search: 
+web search: https://www.reddit.com/r/Plumbing/comments/1kj1p1s/.json
+codex
+The source pages checked so far contain the quoted wording, including the typos and sentence fragments. Four links failed to open in both page and JSON form; I’m trying alternate retrievals and checking timestamps, since Reddit’s relative dates don’t establish an exact day.
+exec
+/bin/zsh -lc "python3 -c 'import urllib.request,json; u=\"https://www.reddit.com/r/HVAC/comments/1o3n5uf.json?limit=500\"; r=urllib.request.urlopen(u,timeout=15); d=json.load(r); p=d[0][\"data\"][\"children\"][0][\"data\"]; print({k:p[k] for k in [\"subreddit\",\"created_utc\",\"title\"]})'" in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+ exited 1 in 893ms:
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 1321, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1501, in connect
+    super().connect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py", line 850, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py", line 987, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import urllib.request,json; u="https://www.reddit.com/r/HVAC/comments/1o3n5uf.json?limit=500"; r=urllib.request.urlopen(u,timeout=15); d=json.load(r); p=d[0]["data"]["children"][0]["data"]; print({k:p[k] for k in ["subreddit","created_utc","title"]})
+                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 1369, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 1324, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+
+web search: 
+web search: reddit "1kj1p1s" ...
+web search: 
+web search: https://www.reddit.com/r/HVAC/comments/1o3n5uf.json?limit=500
+web search: 
+web search: site:reddit.com/r/Plumbing "Signing in and out of different" ...
+exec
+/bin/zsh -lc "rg -n 'mauji|"'^'"\\| [1234]|\\[D\\]:' contractors.md legal.md sales.md operations.md" in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+ succeeded in 1278ms:
+legal.md:13:| 1 | **Too much simultaneous work; priorities constantly displaced** | **10:** 01, 02, 03, 04, 05, 06, 09, 14, 28, 29 | “I am so overloaded that I'm in a freeze state even with major deadlines approaching.” — paralegal, r/paralegal, 9 Sep 2026. [E01](https://www.reddit.com/r/paralegal/comments/1wblggm/vent_overloaded/) | Lead colleague had left; no quantified financial loss. |
+legal.md:14:| 2 | **Inadequate onboarding, instructions, and access to experienced colleagues** | **6:** 02, 03, 05, 14, 15, 24 | “every task takes forever because I have to figure out what I’m even doing.” — role unstated, r/paralegal, 17 Aug 2026. [E02](https://www.reddit.com/r/paralegal/comments/1vr82pi/cant_keep_up_with_this_job/) | Another participant handles paralegal and assistant work for **four litigation attorneys**; total firm size unknown. |
+legal.md:15:| 3 | **Deadline capture and calendar reliability** | **5:** 01, 02, 04, 07, 27 | “i have been obsessively going line by line to make sure we arent missing some vital due date.” — immigration paralegal, r/paralegal, 2 Dec 2026. [E04](https://www.reddit.com/r/paralegal/comments/1yb6hgl/how_do_yall_do_it/) | Approximately **70 cases** tracked in a spreadsheet; overtime described. |
+legal.md:16:| 4 | **Chasing medical records and obtaining complete responses** | **4:** 17, 27, 28, 29 | “Records are always missing, either entirely because i can’t stay consistent with follow ups or we received incomplete records.” — insurance-defense worker; exact role unstated, r/paralegal, 31 Jul 2026. [E29](https://www.reddit.com/r/paralegal/comments/1vbyw80/im_terrible_at_subpoenasmedical_records/) | Also responsible for scheduling. Separate practice reports **120 active cases, two attorneys and one staff member** [E28]. |
+legal.md:22:| 10= | **Incoming work lacks useful routing and visible ownership** | **2:** 05, 25 | “My team is in desperate need of something that will automate/flag/assign requests we receive to our team email.” — in-house attorney, r/legaltech, 15 Oct 2025. [E25](https://www.reddit.com/r/legaltech/comments/1o7aurv/in_house_intake_legaltech/) | **Three legal subdepartments; around 500 emails/day**. Author estimates under 5% relevant to any individual. |
+legal.md:23:| 10= | **Integrations and migrations lose information or create double entry** | **2:** 12, 18 | “It only transfers the amount and maybe the description, but not the payee. So you essentially enter the info twice anyway.” — firm software user; role unstated, r/legaltech, **26 Aug 2026 comment**. [E18](https://www.reddit.com/r/legaltech/comments/1v9d2tq/does_anyone_like_clio/) | Duplicate expense entry; migration complaints elsewhere in both threads. |
+legal.md:24:| 10= | **Contract negotiations create avoidable redline and version rework** | **2:** 11, 23 | “I work in-house and I am so tired of reviewing legal documents with nonsensical comments and redlines from non-attorneys.” — in-house counsel, r/Lawyertalk, 14 Aug 2026. [E11](https://www.reddit.com/r/Lawyertalk/comments/1vnscqx/unpopular_opinion_only_attorneys_should_be/) | Multiple competing versions described in comments; no measured hours. |
+legal.md:25:| 10= | **Nonbillable administration squeezes billable work and time off** | **2:** 08, 09 | “I even worry about taking time off or I won't meet my billable goal.” — paralegal, r/paralegal, 21 Nov 2025. [E08](https://www.reddit.com/r/paralegal/comments/1p2lc8e/billable_time/) | Billable-goal pressure; no verified monetary loss. |
+legal.md:26:| 14= | **Confidentiality uncertainty blocks useful email and calendar assistance** | **1:** 20 | “read my email and give me calendar updates, remind me about upcoming deadlines, flag things for me that I've missed” — lawyer moving to a smaller firm, r/Lawyertalk, 16 Oct 2026. [E20](https://www.reddit.com/r/Lawyertalk/comments/1x789rl/ai_confidentiality_best_practices/) | Desired workflow; uncertainty about granting broad access. Not evidence of an actual breach. |
+legal.md:27:| 14= | **Local filing requirements and rejection handling create rework** | **1:** 26 | “I followed a very detailed YouTube video that was on the clerk’s website once step by step and it got rejected so I called.” — role unstated, r/paralegal, thread 9 May 2025. [E26](https://www.reddit.com/r/paralegal/comments/1kilnmo/what_efiling_feels_like/) | Another account describes **three days** spent resolving a broken filing-menu option. Original post is satire; counted evidence comes from experiential comments. |
+legal.md:123:| 1 | **Deadline ownership from source document to confirmed calendar entry** | Deadline-checking and missed capture: E04, E07, E27 | Source-linked candidate deadline, attorney confirmation, named owner, backup and acknowledgment. Measure capture failures and unresolved exceptions. |
+legal.md:124:| 2 | **Records collection with visible completeness and follow-up** | Missing records: E29; acquisition workload: E28 | Provider contact history, authorization, requested date range, receipt, missing components and escalations. Measure staff touches and collection time. |
+legal.md:125:| 3 | **Legal requests routed from the inbox people already use** | Explicit routing request and resistance to ticketing: E25 | Matter association, proposed owner, acknowledgment, duplicates and unanswered dependencies. Measure unassigned requests and assignment time. |
+legal.md:126:| 4 | **Attorney review queues that expose stalled work** | Two-week provision review: E14; repeated prompts: E01 | Ready-for-review items, missing inputs, age, reviewer and backup. Measure waiting time separately from drafting time. |
+contractors.md:13:| 1= | **Software fails during ordinary field work:** lag, outages, disappearing forms | **4:** C, D, E, F | “It glitches, forms need to be re entered as they dissalear etc.” — F | Role and size unstated. Re-entry explicitly reported. C separately reports being unable to finish one invoice. |
+contractors.md:14:| 1= | **Software costs exceed the useful functionality; administration grows with it** | **4:** D, E, L, M | “The license fees are crazy high, and you'll need to add at least 1-2 back end staff to handle all the extra work ST throws at you to make an accurate financial statement.” — D | Former administrator at a **$40 million HVAC company**. Additional staffing is the commenter’s claim, not a measured industry requirement. |
+contractors.md:15:| 3= | **Repeated job administration across reports, timesheets and client portals** | **3:** F, I, P | “Signing in and out of different customers/clients tracking systems, be it a computer program, phoning in and out, inputting all the notes and prompts.” — I | Role and size unstated. Another participant in I calls reports and timesheets repetitive and time-consuming; no hours supplied. |
+contractors.md:16:| 3= | **Completed work does not become cash:** missing billing documents, delayed invoices or nonpayment | **3:** G, J, S | “I currently have two unpaid bills from the last year. One for $16k, one for $2k.” — J | Self-employed carpenter, British Columbia; size unstated. G reports missing an entire monthly billing deadline over one waiver. S’s $1,500 dispute was subsequently resolved. |
+operations.md:11:| 1 | Disconnected systems create manual entry and reconciliation | **6**: T3, T5, T8–T10, T12 | “Currently, we have a separate system for everything; payroll, scheduling, 401k, insurances, etc.” — [T8](https://www.reddit.com/r/Payroll/comments/1mibnh2/payrollhris_suggestions/) | Restaurant group with 450 employees seeks less manual processing. Other examples include entering employee information twice and maintaining parallel systems. |
+operations.md:12:| 2 | The office/admin role becomes the catch-all, without enough capacity | **4**: T1, T2, T16, T17 | “I am not sure what to do because I am the only admin in my small office. I do OM/EA responsibilities and whatever else.” — [T17](https://www.reddit.com/r/ExecutiveAssistants/comments/1qr5brz/overwhelmed_with_workload/) | Another administrative coordinator reports working **50–60 hours/week** to meet basic expectations; that is an individual account, not an industry average. |
+operations.md:13:| 3 | Scheduling still requires someone to resolve availability, travel and hours manually | **4**: T5, T8, T9, T18 | “But the software that my clients book the jobs on doesnt actually roster my staff on.” — [T5](https://www.reddit.com/r/smallbusiness/comments/1jxmzkp/struggling_to_schedule_more_than_20_cleaning_jobs/) | Cleaning owner coordinating **20+ jobs/day** considers travel, access windows, urgency and contracted hours; wants the task below **1–2 hours/day**. |
+operations.md:14:| 4 | Employee onboarding involves repeated entry and errors across systems | **2**: T10, T12 | “the info is now wrong in both systems and I need to go manually fix both” — [T10](https://www.reddit.com/r/smallbusiness/comments/1py1w3n/best_payroll_software/) | Five-employee business; incorrect new-hire information propagated across benefits and payroll. Law-firm IT separately describes manual account creation. |
+operations.md:20:| 10 | Completed work is not reliably turned into invoices and collected cash | **2**: T15, T16 | “Jobs were getting completed, but there wasn't a reliable system for checking that every job had been billed and every invoice eventually paid.” — [T16](https://www.reddit.com/r/Invoice/comments/1xqxv6m/is_outsourcing_invoice_collection_worth_it_for_a/) | Cleaning/property-upkeep owner reports hundreds of visits and some customers taking **30–60 days** to process payments. |
+operations.md:21:| 11 | Stock and purchasing across locations outgrow spreadsheets | **1**: T4 | “right now we're juggling inventory between a warehouse and the back room of our physical shop and tracking everything on sheets is literally killing me.” — [T4](https://www.reddit.com/r/smallbusinessUS/comments/1xxy0by/every_erp_quote_i_got_is_massive_overkill_how_do/) | Two stock locations; staff count unstated. This is adjacent retail evidence. |
+operations.md:22:| 12 | Split deliveries make purchase-order and receipt matching laborious | **1**: T4 | “my bookkeeper already wastes hours every single month just trying to match those partials by hand on our sheet :(” — [T4](https://www.reddit.com/r/smallbusinessUS/comments/1xxy0by/every_erp_quote_i_got_is_massive_overkill_how_do/) | Suppliers reportedly split almost every PO into two or three deliveries. |
+operations.md:23:| 13 | Nobody clearly owns notifying IT when field staff leave | **1**: T11 | “IT can remove an account. IT can’t know someone has left if nobody tells us.” — [T11](https://www.reddit.com/r/Entrepreneurs/comments/1wqlcpl/offboarding_in_a_communication_tool_for_office/) | Office/field workforce, personal devices and a constrained licensing budget; staff count unstated. |
+operations.md:24:| 14 | Managers keep the old process alive after introducing a new system | **1**: T3 | “As a result, we now have to do everything twice — manually filing work in the old system and uploading it into the new one for reporting purposes.” — [T3](https://www.reddit.com/r/corporate/comments/1ta02az/how_to_deal_with_inefficient_management_giving/) | Legal-team employee describes doubled administrative work, without quantified hours. |
+operations.md:25:| 15 | Admins are asked to act or sign without clear delegated authority | **1**: T1 | “My issue is specifically with signing someone else's name. That's about authorization, not being "above" anything.” — [T1](https://www.reddit.com/r/AdminAssistant/comments/1xjxtam/am_i_the_only_one_annoyed_by_people_sending_me/) | Research administrator raises accountability and federal-grant document concerns. |
+operations.md:56:| 1, 5: re-entry and payroll checking | **Field & operations** covers job-to-payroll/invoice entry. | **NEW:** HR/benefits/identity synchronization and reconciliation. Statutory payroll filing is not an existing promise. |
+operations.md:57:| 2: overloaded admins | Individual tasks may fit several areas. | **NEW:** request ownership, workload limits and prioritization. Staffing and role boundaries require management decisions. |
+operations.md:58:| 3: scheduling | No explicit existing answer. | **NEW:** availability, travel, site access windows, shift changes and contracted-hours constraints. |
+operations.md:59:| 4, 13: employee lifecycle | Passkey sign-in does not cover lifecycle management. | **NEW:** joiner/mover/leaver workflows, roster ownership and access revocation. |
+operations.md:64:| 10: work-to-cash gaps | **Field & operations** covers invoicing. | **NEW:** invoice-completeness checks, receivables follow-up and collection ownership. |
+operations.md:65:| 11, 12: purchasing, stock, partial receipts | Finance provides supporting documents and approval records. | **NEW:** inventory movements, purchasing and matching split receipts to POs/invoices. |
+operations.md:66:| 14: parallel old/new processes | None explicitly. | **NEW delivery commitment:** adoption, process retirement and cutover acceptance. |
+operations.md:67:| 15: delegated signatures | **Legal & documents** provides evidence; finance records approvals. | **NEW:** explicit delegation scope and authority to act/sign. Evidence storage alone is insufficient. |
+sales.md:13:| 1= | **Targets, commission rates and territories change underneath the seller** | **6** | “Fast forward to this year… 5 months in, and I’ve just now received my official target: $2.75M margin.” Seller; title unstated. Previous target $1.95M; reported new target 40% higher, without additional accounts or territory. **r/sales, 24 May 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1kuotsk/). Other counted discussions: [rate changed after closing](https://www.reddit.com/r/sales/comments/1jvvvq2/), [quota and internal workload](https://www.reddit.com/r/sales/comments/1pywl2m/), [late plan](https://www.reddit.com/r/sales/comments/1jxn3dx/), [territory and compensation cuts](https://www.reddit.com/r/sales/comments/1pvvwqf/), [moving goalposts](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+sales.md:14:| 1= | **CRM administration consumes selling time** | **6** | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” HubSpot user; title unstated. No measured hours supplied. **r/salesdevelopment, 7 November 2025.** [Quote/thread](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/). Others: [multiple forecasting tools](https://www.reddit.com/r/sales/comments/1jmoza9/), [Salesloft administration](https://www.reddit.com/r/sales/comments/1jszax0/), [tools and clicks](https://www.reddit.com/r/sales/comments/1oub9zf/), [manual prospect loading](https://www.reddit.com/r/sales/comments/1nr167u/), [CRM burden](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+sales.md:15:| 3= | **Outbound messages fail to reach buyers** | **5** | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” Outbound practitioner supporting an **eight-person sales team**, Series A fintech; company headcount unstated. Self-reported figures. **r/techsales, 2 March 2026.** [Quote/thread](https://www.reddit.com/r/techsales/comments/1ridx9t/). Others: [Salesloft delivery](https://www.reddit.com/r/sales/comments/1jmoza9/), [spam and pickup rates](https://www.reddit.com/r/sales/comments/1m6fv8u/), [cold-email struggles](https://www.reddit.com/r/sales/comments/1rp267a/), [spam-labelled numbers and delivery](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+sales.md:16:| 3= | **Activity tracking becomes surveillance and encourages bad behaviour** | **5** | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” Exact title unstated. **r/sales, 14 June 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1lau48h/). Others: [activity tracker and distorted pipeline](https://www.reddit.com/r/sales/comments/1jmoza9/), [recording and micromanagement](https://www.reddit.com/r/sales/comments/1j5vhhj/), [activity-driven blasting](https://www.reddit.com/r/sales/comments/1kx3vkm/), [gaming metrics](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+sales.md:22:| 10= | **Wrong accounts and weak targeting masquerade as an outreach problem** | **2** | “For me it was always #3 pretending to be #1. I spent months tweaking subject lines and warming up domains thinking it was a deliverability thing, when really I was just emailing people who had no reason to care.” Buyer-side commenter; title unstated. Months spent on the wrong diagnosis. **r/sales, 9 March 2026.** [Quote/thread](https://www.reddit.com/r/sales/comments/1rp267a/). Other: [manual sourcing because CRM leads are poor](https://www.reddit.com/r/sales/comments/1wa0l1f/). |
+sales.md:23:| 10= | **Permissions and central control prevent useful work** | **2** | “I feel like outreach should be a helpful tool, but our org doesn’t allow us to create our own sequences.” Seller; title unstated. **r/sales, 21 July 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1m5i70q/). Other: [blocked bulk import](https://www.reddit.com/r/sales/comments/1nr167u/), where a healthcare-staffing BD practitioner reported roughly **2,500 practices** and estimated **two weeks** of manual loading. |
+sales.md:24:| 10= | **Security questionnaires delay enterprise selling** | **2** | “Some are 800 plus question SIGs.” Participant responsible for risk assessment/due-diligence questionnaires for nine years; exact title unstated. **r/Sales_Professionals, 23 December 2025.** [Quote/thread](https://www.reddit.com/r/Sales_Professionals/comments/1ptyv9j/). Other: [questionnaire volume and customer portals](https://www.reddit.com/r/grc/comments/1u1rlmi/); exact publication day unavailable. |
+sales.md:25:| 10= | **Call capture loses speakers, next steps or technical detail** | **2** | “SL AI recording transcription is supremely dogshit, it thinks I’m the prospect 90% of the time and never captures next steps the way Gong would.” Role unstated; percentage is an informal user estimate. **r/sales, 6 April 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1jszax0/). Other: [SE loses technical nuance when relying on AE notes](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+sales.md:26:| 10= | **CRM, order and finance systems disagree or require re-entry** | **2** | “Even with all of this, a lot of my deals from Jan til now are missing and not accounted for.” **Sales engineer**, describing a finance-platform migration; approximately **20 SEs**, not company headcount. **r/salesengineers, 18 June 2026.** [Quote/thread](https://www.reddit.com/r/salesengineers/comments/1u9lrwp/). Other: [RevOps account of removing order-to-finance re-keying](https://www.reddit.com/r/SalesOperations/comments/1xh0wwv/); retrospective success, exact publication day unavailable. |
+sales.md:27:| 10= | **Custom builds and unfinished automation create another maintenance burden** | **2** | “I'm struggling to actually get anything shipped.” **RevOps practitioner, Series A company**; headcount unstated. **r/revops, 24 November 2026.** [Quote/thread](https://www.reddit.com/r/revops/comments/1y4r0bq/). Other: [building replacements and integration maintenance](https://www.reddit.com/r/revops/comments/1sar2uk/), including a first-person account of spending most of a month building a CRM–Jira sync. |
+
+mcp: cua_repl/js started
+mcp: cua_repl/js (failed)
+web search: 
+web search: "Service Titan New Customer" "Oct" "2025" ...
+exec
+/bin/zsh -lc "rg -n '1kj1p1s|1oqrtmc|1ridx9t|1lau48h' ." in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202/strategy/2026-12-reposition/research-2026-12-03/industries
+ succeeded in 1ms:
+./QUOTE_CHECK.err:66:| I | r/Plumbing | 2025-05-10 | [Plumbing administration discussion](https://www.reddit.com/r/Plumbing/comments/1kj1p1s/) |
+./QUOTE_CHECK.err:222:| 1= | **CRM administration consumes selling time** | **6** | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” HubSpot user; title unstated. No measured hours supplied. **r/salesdevelopment, 7 November 2025.** [Quote/thread](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/). Others: [multiple forecasting tools](https://www.reddit.com/r/sales/comments/1jmoza9/), [Salesloft administration](https://www.reddit.com/r/sales/comments/1jszax0/), [tools and clicks](https://www.reddit.com/r/sales/comments/1oub9zf/), [manual prospect loading](https://www.reddit.com/r/sales/comments/1nr167u/), [CRM burden](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./QUOTE_CHECK.err:223:| 3= | **Outbound messages fail to reach buyers** | **5** | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” Outbound practitioner supporting an **eight-person sales team**, Series A fintech; company headcount unstated. Self-reported figures. **r/techsales, 2 March 2026.** [Quote/thread](https://www.reddit.com/r/techsales/comments/1ridx9t/). Others: [Salesloft delivery](https://www.reddit.com/r/sales/comments/1jmoza9/), [spam and pickup rates](https://www.reddit.com/r/sales/comments/1m6fv8u/), [cold-email struggles](https://www.reddit.com/r/sales/comments/1rp267a/), [spam-labelled numbers and delivery](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+./QUOTE_CHECK.err:224:| 3= | **Activity tracking becomes surveillance and encourages bad behaviour** | **5** | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” Exact title unstated. **r/sales, 14 June 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1lau48h/). Others: [activity tracker and distorted pipeline](https://www.reddit.com/r/sales/comments/1jmoza9/), [recording and micromanagement](https://www.reddit.com/r/sales/comments/1j5vhhj/), [activity-driven blasting](https://www.reddit.com/r/sales/comments/1kx3vkm/), [gaming metrics](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./QUOTE_CHECK.err:226:| 5= | **Bad contact data, duplicates and obsolete CRM records** | **4** | “95% of the data in our CRM is crap from before a big company direction pivot, and is still being fed with workflows for that legacy open-source-like product.” **RevOps practitioner, Series A company**; headcount unstated. Percentage is the author’s estimate. **r/revops, 24 November 2026.** [Quote/thread](https://www.reddit.com/r/revops/comments/1y4r0bq/). Others: [contaminated CRM data](https://www.reddit.com/r/sales/comments/1jmoza9/), [bad contact numbers](https://www.reddit.com/r/sales/comments/1m6fv8u/), [mistakes and duplicates](https://www.reddit.com/r/sales/comments/1lau48h/). |
+./QUOTE_CHECK.err:381:web search: https://www.reddit.com/r/Plumbing/comments/1kj1p1s/.json
+./QUOTE_CHECK.err:450:web search: reddit "1kj1p1s" ...
+./QUOTE_CHECK.err:495:sales.md:14:| 1= | **CRM administration consumes selling time** | **6** | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” HubSpot user; title unstated. No measured hours supplied. **r/salesdevelopment, 7 November 2025.** [Quote/thread](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/). Others: [multiple forecasting tools](https://www.reddit.com/r/sales/comments/1jmoza9/), [Salesloft administration](https://www.reddit.com/r/sales/comments/1jszax0/), [tools and clicks](https://www.reddit.com/r/sales/comments/1oub9zf/), [manual prospect loading](https://www.reddit.com/r/sales/comments/1nr167u/), [CRM burden](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./QUOTE_CHECK.err:496:sales.md:15:| 3= | **Outbound messages fail to reach buyers** | **5** | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” Outbound practitioner supporting an **eight-person sales team**, Series A fintech; company headcount unstated. Self-reported figures. **r/techsales, 2 March 2026.** [Quote/thread](https://www.reddit.com/r/techsales/comments/1ridx9t/). Others: [Salesloft delivery](https://www.reddit.com/r/sales/comments/1jmoza9/), [spam and pickup rates](https://www.reddit.com/r/sales/comments/1m6fv8u/), [cold-email struggles](https://www.reddit.com/r/sales/comments/1rp267a/), [spam-labelled numbers and delivery](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+./QUOTE_CHECK.err:497:sales.md:16:| 3= | **Activity tracking becomes surveillance and encourages bad behaviour** | **5** | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” Exact title unstated. **r/sales, 14 June 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1lau48h/). Others: [activity tracker and distorted pipeline](https://www.reddit.com/r/sales/comments/1jmoza9/), [recording and micromanagement](https://www.reddit.com/r/sales/comments/1j5vhhj/), [activity-driven blasting](https://www.reddit.com/r/sales/comments/1kx3vkm/), [gaming metrics](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./sales.md:14:| 1= | **CRM administration consumes selling time** | **6** | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” HubSpot user; title unstated. No measured hours supplied. **r/salesdevelopment, 7 November 2025.** [Quote/thread](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/). Others: [multiple forecasting tools](https://www.reddit.com/r/sales/comments/1jmoza9/), [Salesloft administration](https://www.reddit.com/r/sales/comments/1jszax0/), [tools and clicks](https://www.reddit.com/r/sales/comments/1oub9zf/), [manual prospect loading](https://www.reddit.com/r/sales/comments/1nr167u/), [CRM burden](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./sales.md:15:| 3= | **Outbound messages fail to reach buyers** | **5** | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” Outbound practitioner supporting an **eight-person sales team**, Series A fintech; company headcount unstated. Self-reported figures. **r/techsales, 2 March 2026.** [Quote/thread](https://www.reddit.com/r/techsales/comments/1ridx9t/). Others: [Salesloft delivery](https://www.reddit.com/r/sales/comments/1jmoza9/), [spam and pickup rates](https://www.reddit.com/r/sales/comments/1m6fv8u/), [cold-email struggles](https://www.reddit.com/r/sales/comments/1rp267a/), [spam-labelled numbers and delivery](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+./sales.md:16:| 3= | **Activity tracking becomes surveillance and encourages bad behaviour** | **5** | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” Exact title unstated. **r/sales, 14 June 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1lau48h/). Others: [activity tracker and distorted pipeline](https://www.reddit.com/r/sales/comments/1jmoza9/), [recording and micromanagement](https://www.reddit.com/r/sales/comments/1j5vhhj/), [activity-driven blasting](https://www.reddit.com/r/sales/comments/1kx3vkm/), [gaming metrics](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./sales.md:18:| 5= | **Bad contact data, duplicates and obsolete CRM records** | **4** | “95% of the data in our CRM is crap from before a big company direction pivot, and is still being fed with workflows for that legacy open-source-like product.” **RevOps practitioner, Series A company**; headcount unstated. Percentage is the author’s estimate. **r/revops, 24 November 2026.** [Quote/thread](https://www.reddit.com/r/revops/comments/1y4r0bq/). Others: [contaminated CRM data](https://www.reddit.com/r/sales/comments/1jmoza9/), [bad contact numbers](https://www.reddit.com/r/sales/comments/1m6fv8u/), [mistakes and duplicates](https://www.reddit.com/r/sales/comments/1lau48h/). |
+./sales.md:77:| **HubSpot** | “I’ve been using HubSpot lately, and some days it feels like I spend more time feeding it than actually selling.” Role unstated. **r/salesdevelopment, 7 November 2025.** [Source](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/) | Capture activity once; reduce required updates. |
+./sales.md:116:| **CRM as an essential personal working tool** | “Sometimes I have 200 active opportunities with varying timeliness. This is impossible to manage with a spreadsheet.” Seller; exact title and size unstated. **r/sales, 15 June 2025.** [Source](https://www.reddit.com/r/sales/comments/1lau48h/) |
+./contractors.md:41:| I | r/Plumbing | 2025-05-10 | [Plumbing administration discussion](https://www.reddit.com/r/Plumbing/comments/1kj1p1s/) |
+./sales.err:188:| 1= | **CRM administration consumes selling time** | **6** | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” HubSpot user; title unstated. No measured hours supplied. **r/salesdevelopment, 7 November 2025.** [Quote/thread](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/). Others: [multiple forecasting tools](https://www.reddit.com/r/sales/comments/1jmoza9/), [Salesloft administration](https://www.reddit.com/r/sales/comments/1jszax0/), [tools and clicks](https://www.reddit.com/r/sales/comments/1oub9zf/), [manual prospect loading](https://www.reddit.com/r/sales/comments/1nr167u/), [CRM burden](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./sales.err:189:| 3= | **Outbound messages fail to reach buyers** | **5** | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” Outbound practitioner supporting an **eight-person sales team**, Series A fintech; company headcount unstated. Self-reported figures. **r/techsales, 2 March 2026.** [Quote/thread](https://www.reddit.com/r/techsales/comments/1ridx9t/). Others: [Salesloft delivery](https://www.reddit.com/r/sales/comments/1jmoza9/), [spam and pickup rates](https://www.reddit.com/r/sales/comments/1m6fv8u/), [cold-email struggles](https://www.reddit.com/r/sales/comments/1rp267a/), [spam-labelled numbers and delivery](https://www.reddit.com/r/sales/comments/1kx3vkm/). |
+./sales.err:190:| 3= | **Activity tracking becomes surveillance and encourages bad behaviour** | **5** | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” Exact title unstated. **r/sales, 14 June 2025.** [Quote/thread](https://www.reddit.com/r/sales/comments/1lau48h/). Others: [activity tracker and distorted pipeline](https://www.reddit.com/r/sales/comments/1jmoza9/), [recording and micromanagement](https://www.reddit.com/r/sales/comments/1j5vhhj/), [activity-driven blasting](https://www.reddit.com/r/sales/comments/1kx3vkm/), [gaming metrics](https://www.reddit.com/r/sales/comments/1rgis2v/). |
+./sales.err:192:| 5= | **Bad contact data, duplicates and obsolete CRM records** | **4** | “95% of the data in our CRM is crap from before a big company direction pivot, and is still being fed with workflows for that legacy open-source-like product.” **RevOps practitioner, Series A company**; headcount unstated. Percentage is the author’s estimate. **r/revops, 24 November 2026.** [Quote/thread](https://www.reddit.com/r/revops/comments/1y4r0bq/). Others: [contaminated CRM data](https://www.reddit.com/r/sales/comments/1jmoza9/), [bad contact numbers](https://www.reddit.com/r/sales/comments/1m6fv8u/), [mistakes and duplicates](https://www.reddit.com/r/sales/comments/1lau48h/). |
+./sales.err:251:| **HubSpot** | “I’ve been using HubSpot lately, and some days it feels like I spend more time feeding it than actually selling.” Role unstated. **r/salesdevelopment, 7 November 2025.** [Source](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/) | Capture activity once; reduce required updates. |
+./sales.err:290:| **CRM as an essential personal working tool** | “Sometimes I have 200 active opportunities with varying timeliness. This is impossible to manage with a spreadsheet.” Seller; exact title and size unstated. **r/sales, 15 June 2025.** [Source](https://www.reddit.com/r/sales/comments/1lau48h/) |
+./contractors.err:102:web search: https://www.reddit.com/r/Plumbing/comments/1kj1p1s
+./contractors.err:195:| I | r/Plumbing | 2025-05-10 | [Plumbing administration discussion](https://www.reddit.com/r/Plumbing/comments/1kj1p1s/) |
+
+web search: 
+web search: https://old.reddit.com/r/Plumbing/comments/1kj1p1s/
+context compacted
+hook: SessionStart
+hook: SessionStart Completed
+codex
+**16 of 20 quotes matched exactly; four sources were unreachable.** Communities matched for all 16 accessible sources. Exact dates remain **unconfirmed**: the retrieved pages exposed relative timestamps rather than independently verifiable calendar dates.
+
+I selected the first four rows in each ranked list, preserving ties. **VERIFIED refers to wording only.** Dates below are the research files’ cited dates, not validated dates.
+
+| File | Rank | Quote | URL | Verdict | Exact original if different | Note |
+|---|---|---|---|---|---|---|
+| contractors.md | 1= | “It glitches, forms need to be re entered as they dissalear etc.” | [Source](https://www.reddit.com/r/HVAC/comments/1o3n5uf/service_titan_new_customer/) | **VERIFIED** | — | Found in a comment, including “dissalear.” r/HVAC confirmed; cited thread date **2025-10-11** unconfirmed. |
+| contractors.md | 1= | “The license fees are crazy high, and you'll need to add at least 1-2 back end staff to handle all the extra work ST throws at you to make an accurate financial statement.” | [Source](https://www.reddit.com/r/ProHVACR/comments/1obihrk/anyone_using_servicefusion_sick_tired_want_to/) | **VERIFIED** | — | Found in a comment. r/ProHVACR confirmed; cited thread date **2025-10-20** unconfirmed. |
+| contractors.md | 3= | “Signing in and out of different customers/clients tracking systems, be it a computer program, phoning in and out, inputting all the notes and prompts.” | [Source](https://www.reddit.com/r/Plumbing/comments/1kj1p1s/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/Plumbing, 2025-05-10** unverified. |
+| contractors.md | 3= | “I currently have two unpaid bills from the last year. One for $16k, one for $2k.” | [Source](https://www.reddit.com/r/Carpentry/comments/1pg1rln/self_employed_guys_how_often_are_you_unpaid/) | **VERIFIED** | — | Found in the original post. r/Carpentry confirmed; cited **2025-12-06** unconfirmed. |
+| legal.md | 1 | “I am so overloaded that I'm in a freeze state even with major deadlines approaching.” | [Source](https://www.reddit.com/r/paralegal/comments/1wblggm/vent_overloaded/) | **VERIFIED** | — | Found in the original post. r/paralegal confirmed; cited **2026-09-09** unconfirmed. |
+| legal.md | 2 | “every task takes forever because I have to figure out what I’m even doing.” | [Source](https://www.reddit.com/r/paralegal/comments/1vr82pi/cant_keep_up_with_this_job/) | **VERIFIED** | — | Exact wording found. r/paralegal confirmed; cited **2026-08-17** unconfirmed. |
+| legal.md | 3 | “i have been obsessively going line by line to make sure we arent missing some vital due date.” | [Source](https://www.reddit.com/r/paralegal/comments/1yb6hgl/how_do_yall_do_it/) | **VERIFIED** | — | Exact contiguous excerpt within a longer sentence. r/paralegal confirmed; cited **2026-12-02** unconfirmed. |
+| legal.md | 4 | “Records are always missing, either entirely because i can’t stay consistent with follow ups or we received incomplete records.” | [Source](https://www.reddit.com/r/paralegal/comments/1vbyw80/im_terrible_at_subpoenasmedical_records/) | **VERIFIED** | — | Found in the original post. r/paralegal confirmed; cited **2026-07-31** unconfirmed. |
+| accounting.md | 1 | “There are no receipts for anything and the client is really struggling to recall much of what they purchased last year” | [Source](https://www.reddit.com/r/Bookkeeping/comments/1sf93ar/what_are_your_realistic_expectations_for_clients/) | **VERIFIED** | — | Exact excerpt; source sentence continues after “year.” r/Bookkeeping confirmed; cited **2026-04-07** unconfirmed. |
+| accounting.md | 2= | “When you manage bank feed, it is very easy to add these transactions to the books and cause duplicates.” | [Source](https://www.reddit.com/r/Bookkeeping/comments/1xsvxtw/reconciliation_headache_with_messy_books/) | **VERIFIED** | — | Found in the original post. r/Bookkeeping confirmed; cited **2026-11-10** unconfirmed. |
+| accounting.md | 2= | “A year later and it still flags a ton of false positives, can’t read checkboxes, and takes more time to review its answers than our managers just doing it manually.” | [Source](https://www.reddit.com/r/taxpros/comments/1vhihjv/i_am_done_with_taxgpt_forever/) | **VERIFIED** | — | Found in the original post. r/taxpros confirmed; cited **2026-08-06** unconfirmed. |
+| accounting.md | 2= | “Now the project stalls, your team keeps revisiting the same file, and the margin on the cleanup starts disappearing because of the constant follow-up and rework.” | [Source](https://www.reddit.com/r/Accounting/comments/1t9c972/catch_up_bookkeeping_scope_creep/) | **VERIFIED** | — | Found in the original post. r/Accounting confirmed; cited **2026-05-10** unconfirmed. |
+| sales.md | 1= | “Fast forward to this year… 5 months in, and I’ve just now received my official target: $2.75M margin.” | [Source](https://www.reddit.com/r/sales/comments/1kuotsk/) | **VERIFIED** | — | Found in the original post. r/sales confirmed; cited **2025-05-24** unconfirmed. |
+| sales.md | 1= | “Log the call. Update the deal. Add a note. Move the stage. Copy-paste the follow-up.” | [Source](https://www.reddit.com/r/salesdevelopment/comments/1oqrtmc/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/salesdevelopment, 2025-11-07** unverified. |
+| sales.md | 3= | “What this means in practice: if i send 200 emails a day, only about 70-80 actually reach the primary inbox and the rest go to spam or promotions.” | [Source](https://www.reddit.com/r/techsales/comments/1ridx9t/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/techsales, 2026-03-02** unverified. |
+| sales.md | 3= | “It’s supposed to be for the rep. I left my last company when it started becoming a way to micromanage the sales force.” | [Source](https://www.reddit.com/r/sales/comments/1lau48h/) | **UNREACHABLE** | — | HTML, JSON and alternate Reddit retrievals failed. Cited **r/sales, 2025-06-14** unverified. |
+| operations.md | 1 | “Currently, we have a separate system for everything; payroll, scheduling, 401k, insurances, etc.” | [Source](https://www.reddit.com/r/Payroll/comments/1mibnh2/payrollhris_suggestions/) | **VERIFIED** | — | Found in the original post. r/Payroll confirmed; cited **2025-08-05** unconfirmed. |
+| operations.md | 2 | “I am not sure what to do because I am the only admin in my small office. I do OM/EA responsibilities and whatever else.” | [Source](https://www.reddit.com/r/ExecutiveAssistants/comments/1qr5brz/overwhelmed_with_workload/) | **VERIFIED** | — | Found in the original post. r/ExecutiveAssistants confirmed; cited **2026-01-30** unconfirmed. |
+| operations.md | 3 | “But the software that my clients book the jobs on doesnt actually roster my staff on.” | [Source](https://www.reddit.com/r/smallbusiness/comments/1jxmzkp/struggling_to_schedule_more_than_20_cleaning_jobs/) | **VERIFIED** | — | Found in an OP comment, including “doesnt.” r/smallbusiness confirmed; cited thread date **2025-04-12** unconfirmed; comment date also unconfirmed. |
+| operations.md | 4 | “the info is now wrong in both systems and I need to go manually fix both” | [Source](https://www.reddit.com/r/smallbusiness/comments/1py1w3n/best_payroll_software/) | **VERIFIED** | — | Exact excerpt within a longer sentence. r/smallbusiness confirmed; cited **2025-12-28** unconfirmed. |
+
+Wording pass rates, counting unreachable sources in the denominator:
+
+- **contractors.md:** 3/4 — **75%**; one unreachable.
+- **legal.md:** 4/4 — **100%**.
+- **accounting.md:** 4/4 — **100%**.
+- **sales.md:** 1/4 — **25%**; three unreachable.
+- **operations.md:** 4/4 — **100%**.
+
+Patterns and limitations:
+
+- **No paraphrases presented as verbatim quotations were demonstrated** among the 16 accessible sources. No community mismatches were found.
+- **Date verification remains incomplete for all 20.** Relative timestamps, particularly on cached pages, do not substantiate the files’ exact calendar dates. This does not establish that those dates are wrong.
+- Several quotations are **exact sentence fragments** rather than complete sentences. Preserve that distinction when preparing website copy.
+- Some quotations come from **comments while the citation supplies a thread date**. That date should not be presented as the quotation’s publication date without checking the comment timestamp.
+- The four unreachable sources remain **unverified**, rather than evidence of fabricated or missing quotations.
+tokens used
+91,661
