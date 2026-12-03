@@ -188,6 +188,7 @@ export function WorkPage({ d }: { d: WorkData }) {
             <div className="wk-shots">
               {d.shots.map((x) => (
                 <figure key={x.src}>
+                  <div className="wk-shot-bar" aria-hidden="true"><i /><i /><i /><span>Real screen · sample data</span></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={x.src} alt={x.alt} loading="lazy" />
                   <figcaption>{x.caption}</figcaption>
