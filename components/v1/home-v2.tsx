@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HOME as V2, CtaBand } from "./home-v2-links";
 import { HeroAsk } from "./hero-ask";
+import { HeroMotion } from "./hero-motion";
 import { Journey } from "./journey";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
@@ -44,40 +45,40 @@ const PROOF: [string, string, string][] = [
 export default function KortexHomeV2() {
   return (
     <div className="kx2 kxv1">
-      <div className="wrap">
-        <section className="kx-hero" id="top">
-          <svg className="mesh" viewBox="0 0 1280 620" preserveAspectRatio="none" aria-hidden="true">
-            <g stroke="#F0A020" strokeWidth="1" fill="none" opacity=".35">
-              <path d="M640 90 L820 40 L1010 120 L1240 60" /><path d="M820 40 L900 260 L1010 120" />
-              <path d="M900 260 L1180 330 L1240 60" /><path d="M640 560 L900 260" />
-            </g>
-            <g fill="#F0A020"><circle cx="820" cy="40" r="3" /><circle cx="1010" cy="120" r="3" /><circle cx="900" cy="260" r="4" /><circle cx="1180" cy="330" r="3" /><circle cx="1240" cy="60" r="2.5" /></g>
-          </svg>
-          <div style={{ position: "relative" }}>
-            <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
-            <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so nobody re-checks the AI. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
-            <div className="ctas">
-              <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
-              <Link className="btn" href={V2.book}>Book a Straight Talk call</Link>
-            </div>
-            <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
+      <HeroMotion>
+        <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
+        <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so nobody re-checks the AI. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
+        <div className="ctas">
+          <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
+          <Link className="btn" href={V2.book}>Book a Straight Talk call</Link>
+        </div>
+        <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
+        <p className="hm-behind">Behind this text: real screens from systems we built, filled with sample data.</p>
+      </HeroMotion>
+
+      <section className="sec hm-try" id="try">
+        <div className="wrap hm-try-grid">
+          <div>
+            <p className="kx-eyebrow">Try a sample answer</p>
+            <h2>Ask it like your team would.</h2>
+            <p className="lede">Pick a role. Each answer shows the documents behind it and who signs off on the next step. Sample data.</p>
           </div>
           <figure style={{ margin: 0, position: "relative" }}>
             <span className="tag">SAMPLE DATA · ONE PLATFORM, A VIEW PER ROLE</span>
             <HeroAsk />
           </figure>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <section className="client sec" id="work">
         <div className="wrap cgrid">
           <figure className="photo" style={{ margin: 0, minHeight: 600 }}>
             <div className="phone" role="img" aria-label="Job ticket screen from the app we built for Hot and Cold">
               <div className="grab" />
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15 }}>Ticket 24-018</b><span className="pill">● Signed 2:14 pm</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15 }}>Ticket 24-018</b><span className="pill">● Sent to office 2:14 pm</span></div>
               <div style={{ fontSize: 12, color: "var(--paper-ink2)" }}>Work performed: spoken in Spanish, written in English.</div>
               <div className="prow"><span>Pipefitter, journeyman</span><span>6.5 h</span></div>
-              <div className="prow"><span>Overtime</span><span>1.0 h</span></div>
+              <div className="prow"><span>Night shift</span><span>1.0 h</span></div>
               <div className="prow"><span>Wage class</span><span>Set at entry</span></div>
               <div className="prow" style={{ border: 0 }}><span>Parts photos</span><span>2 attached</span></div>
             </div>

@@ -1,0 +1,128 @@
+work session 630e63d0-19f5-4364-aef5-20bb0efa7eb4 published
+Reading additional input from stdin...
+OpenAI Codex v0.162.0
+--------
+workdir: /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a24364-dce8-7be3-abce-921d26e49b7c
+--------
+user
+Read strategy/2026-12-reposition/hero-loop/BRIEF.md (the owner's question) and strategy/2026-12-reposition/hero-loop/plan_claude.md (another planner's plan). Read-only. Critique plan_claude.md as a hard reviewer reading it as the owner and as a buyer: what is wrong, risky, untrue to the brief's rules, or missing; what is strong and should survive. Note especially the owner explicitly asked for full-screen motion behind the messaging. Return a numbered critique, max ~400 words.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll read both documents and assess the plan against the brief, especially the requirement for full-screen motion behind the messaging.
+exec
+/bin/zsh -lc 'cat strategy/2026-12-reposition/hero-loop/BRIEF.md strategy/2026-12-reposition/hero-loop/plan_claude.md' in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ succeeded in 0ms:
+# Hero motion: design question for an independent plan (4 Dec 2026)
+
+## The owner's words
+"1. can it be full screen like the animation is somehow in the back with our hero banner with our messaging?
+also should we show this zooming effect showing our work or things we do (context optimization, autonomy layers,
+cost optimization, multi-modeling, AI Watch Tower or something like that) we have plenty of those tools in [our
+internal platform]. I am just thinking because we already have the customer / our work with clickable links, may be
+those should be animated as well?"
+
+## What exists
+- Render v1 (working prototype): scratchpad copy at strategy/2026-12-reposition/hero-loop/render-v1.html (read the
+  <script> and <style>; ignore the base64 images). Right-side stage beside the headline: amber particle ring ("AI core")
+  with 8 technique labels orbiting; each scene the particles form a screen frame, a REAL screenshot fades in, the
+  camera zooms to the hotspot where the technique works, a caption says what it is and whether it is AI or plain
+  automation. 4 scenes: client field-ops rule (no AI), finance document check, legal local-model search, deal
+  behaviour signals. Reference the owner liked: a Dribbble AI landing page (black stage, site in a floating frame the
+  camera pushes into, particle torus with small orbiting numbers, huge thin type).
+- Live home: components/v1/home-v2.tsx (hero = headline + lede + 2 CTAs + a "HeroAsk" interactive sample panel;
+  then client section, problems, decide, proof, start). Work hub: app/v1/work/page.tsx (cards with real-screen
+  thumbnails, clickable to 6 work pages). Styles: app/v1/home-v2.css, app/v1/design-system.css, app/v1/work/work.css.
+- Real screenshots available now: public/work/** (client field ops x5, own-software finance x2, deal x3, legal vault x5,
+  support x2, team rooms x1). A sealed lab can shoot more real screens of our own systems on fictional data.
+
+## Hard rules (from the project contract and the owner)
+- Brand: charcoal #1C1D1F + amber #F0A020; real screens/photos only, no generated imagery shown as our work.
+- Never name the internal platforms (the sales platform or the internal build platform) publicly. Capabilities may be
+  described, never by product name. Never name competitors.
+- Every claim true today and labelled: client work vs our own software; AI vs plain automation; "sample data".
+- Thesis: "Most of your business doesn't need AI. The part that does needs it built right." Buyer: owners and
+  C-level of SMB to enterprise (first campaign: contractors). One offer: free 30-minute Straight Talk call + Fit Check.
+- Must hold up as a $1B-company site: legible headline over any motion, fast (Cloudflare Workers; client-side
+  canvas only), works on phones, honours reduced-motion, accessible.
+
+## Questions to answer, each with a recommendation and why
+1. Full-bleed background animation behind the headline, or keep a stage beside it? How is the headline kept legible
+   and the CTA still the first thing seen? What happens on phones?
+2. What should the zoom show: (a) our client / product work screens, (b) internal engineering capabilities
+   (context optimisation, autonomy levels with approvals, cost control, multi-model routing, an AI watch tower that
+   monitors AI in production), or (c) a mix? Judge it from the buyer's eye: what makes an owner book the call? Which
+   capabilities are buyer outcomes vs internal plumbing, and how would each be shown truthfully with a real screen?
+3. Should the work cards (hub and home) get the same zoom/animation language? What exactly, without hurting
+   speed or clarity?
+4. Sequencing: what ships first, what needs new lab screenshots, what is cut.
+5. Risks: what would make this look like every other AI site, or make it slower, or hurt conversion.
+Keep it to ~1 page. Name the 2-3 best real-world sites doing this well and what to take from each.
+# Plan A (independent Claude planner), 4 Dec 2026
+
+1. Full-bleed on desktop, locked layout. Canvas spans the whole hero; ring/particles pass behind the headline, but the
+real screen always lands in the right 55-60%. Left 45% gets a scrim (#1C1D1F at 0.92 -> transparent) so headline,
+lede, both CTAs sit on near-solid ground (AA contrast). Headline + Straight Talk button are static HTML and paint
+first; canvas fades in after 600 ms and only once the first screenshot decoded (never blocks LCP). Caption card bottom
+right over the screen (AI/AUTOMATION tag + client/own + sample data). Scene dots + pause bottom right (WCAG 2.2.2).
+HeroAsk moves directly below the hero. Phones (<900px): no full-bleed canvas; headline + CTAs first, then a 4:5 stage
+showing a pre-zoomed crop of each screen cross-fading every 6 s, caption under the crop; particles cut to ~25% or a
+still ring. Reduced motion: still, zoomed frame + caption, buttons step scenes.
+
+2. Mix, but every scene is a buyer OUTCOME; engineering capabilities appear only as the caption's "how". 5 scenes ~7 s:
+ 1) client field ops, no AI: "2 labour lines have no rate yet" - "A plain rule stops an invoice going out under-billed.
+    No AI needed." (first; carries the thesis)
+ 2) finance, AI: ledger 4,850 vs bill 4,120, 730 apart - "AI reads the bill against the books and flags the difference
+    for a person."
+ 3) approvals = autonomy as outcome: "Needs a human" list with Confirm/Dismiss - "Risky steps wait for your yes."
+ 4) legal, local model: answer with source - "Answers show where they came from. Runs on your own server."
+ 5) AI watch tower + cost control (NEW lab screen): monitoring on fictional data, cost per job, a flagged bad answer -
+    "We watch the AI after launch: what it costs, and when it's wrong."
+ Cut as scenes: context optimisation, multi-model routing (plumbing; keep as orbit labels and in a "How we build"
+ section). Rules: real screen, source line, AI vs AUTOMATION tag, no capability without a real screen.
+
+3. Work cards: same language, user-driven not looped. Thumbnail starts full; on hover/focus (desktop) or once on
+scroll-in (phone) a 600 ms CSS scale toward a per-card hotspot (--hx/--hy), thin amber outline, one-line outcome.
+Pure CSS. Click opens the work page, which ideally opens already zoomed on the same hotspot. Home shows 3 cards,
+hub 6, same component.
+
+4. Ship 1 now: full-bleed hero + scenes 1-4, phone crop stage, reduced motion, pause, AVIF/WebP <=1600px, lazy after
+first. Ship 2 (CSS only): card hover zoom. Ship 3 (lab): watch tower/cost screen, sharper legal answer crop, optional
+2x approvals close-up (zoomed 1440px crops go soft); then scene 5. Cut: separate context/routing/multi-model scenes,
+spinning fake numbers, any screen not ours.
+
+5. Risks: generic AI look (orb+particles alone is every AI site; the differentiator is the real screen + exact flagged
+line, so particles only form the frame in 2-3 s, time goes to the zoom); conversion (CTA static, high contrast, above
+fold at 1280x720 and 390px; A/B vs current hero 2 weeks on bookings); speed (DPR<=2, pause off-screen/hidden tab,
+LCP<2.5 s mid Android); legibility (zoom only to text >=14px after scaling); trust (missing labels or AI tag on a
+non-AI scene; check captions against the client approval record each build).
+References (from memory, not re-checked): Linear (product UI behind calm huge type; headline always wins), Stripe
+(real surfaces acting out one action; zoom to the one line), Ramp (real finance screens with outcome captions).
+
+codex
+1. **It answers the full-screen request on desktop—but only partly.** The canvas fills the hero, yet actual work stays in the right 55–60% and the headline sits behind a heavy scrim. That could still feel like the existing side-stage layout with decorative particles behind the copy. Specify how the screen, camera and background create one full-screen composition. Keep the legibility protection.
+
+2. **The phone treatment needs a clearer rationale.** It explicitly abandons full-screen motion for a separate stage. That may be sensible, but it is a departure from the owner’s request. Explain the tradeoff and consider a restrained background treatment on phones before ruling it out.
+
+3. **Several claims outrun the evidence supplied.** The brief does not establish the exact finance figures, the approvals screen, deployment “on your own server,” or an operational promise to detect wrong answers after launch. These require verification before public use. A real lab screenshot proves a screen exists; it does not establish production capability or client results.
+
+4. **The truth labels are incomplete in the actual scene plan.** Every scene needs an explicit client/own-software classification, AI/automation classification and sample-data disclosure. “Source line” is ambiguous. Checking captions against client approval records is strong, but does not validate technical or service claims.
+
+5. **The buyer-first approach should survive.** Leading with contractor field operations and “No AI needed” supports both the initial audience and the thesis. Showing one concrete problem and intervention is stronger than touring engineering capabilities. However, retaining context optimisation and routing as orbit labels reintroduces jargon and visual noise.
+
+6. **The sequence risks becoming a demonstration buyers never finish.** Five seven-second scenes take roughly 35 seconds. The first scene must communicate the value independently. Explain why approvals and legal deserve early slots, why deal signals disappear, and how each scene supports booking the single offer: Straight Talk plus Fit Check.
+
+7. **The interaction and performance guarantees are premature.** A 600 ms delay does not guarantee animation cannot affect LCP. Specify asset loading and measurable budgets. Automatic mobile card zoom contradicts “user-driven”; preserve readable thumbnails, reduced-motion behaviour and clear click targets. Opening work pages already zoomed could remove useful context.
+
+8. **Keep the accessibility foundation; strengthen validation.** Static HTML, pause controls and reduced motion are sound. Verify contrast across actual frames. Reference descriptions are explicitly unverified, and a two-week booking test needs sufficient traffic and attribution to mean anything.
+tokens used
+6,487

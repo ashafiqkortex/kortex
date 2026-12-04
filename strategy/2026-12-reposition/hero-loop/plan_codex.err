@@ -1,0 +1,2152 @@
+work session 1b037b9c-09ee-4e51-a743-35cc6507e259 published
+Reading additional input from stdin...
+OpenAI Codex v0.162.0
+--------
+workdir: /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a24363-c3df-79e3-bb8c-57dc57234098
+--------
+user
+You are an independent planner. Read strategy/2026-12-reposition/hero-loop/BRIEF.md and the files it names (read-only; do not edit anything). Write your plan as your final answer in markdown, about one page, answering questions 1-5 with recommendations. Do not name the internal platforms or competitors in the plan's site copy suggestions.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll read the brief and its referenced files, then write a read-only recommendation answering questions 1–5.
+exec
+/bin/zsh -lc 'cat strategy/2026-12-reposition/hero-loop/BRIEF.md' in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ succeeded in 0ms:
+# Hero motion: design question for an independent plan (4 Dec 2026)
+
+## The owner's words
+"1. can it be full screen like the animation is somehow in the back with our hero banner with our messaging?
+also should we show this zooming effect showing our work or things we do (context optimization, autonomy layers,
+cost optimization, multi-modeling, AI Watch Tower or something like that) we have plenty of those tools in [our
+internal platform]. I am just thinking because we already have the customer / our work with clickable links, may be
+those should be animated as well?"
+
+## What exists
+- Render v1 (working prototype): scratchpad copy at strategy/2026-12-reposition/hero-loop/render-v1.html (read the
+  <script> and <style>; ignore the base64 images). Right-side stage beside the headline: amber particle ring ("AI core")
+  with 8 technique labels orbiting; each scene the particles form a screen frame, a REAL screenshot fades in, the
+  camera zooms to the hotspot where the technique works, a caption says what it is and whether it is AI or plain
+  automation. 4 scenes: client field-ops rule (no AI), finance document check, legal local-model search, deal
+  behaviour signals. Reference the owner liked: a Dribbble AI landing page (black stage, site in a floating frame the
+  camera pushes into, particle torus with small orbiting numbers, huge thin type).
+- Live home: components/v1/home-v2.tsx (hero = headline + lede + 2 CTAs + a "HeroAsk" interactive sample panel;
+  then client section, problems, decide, proof, start). Work hub: app/v1/work/page.tsx (cards with real-screen
+  thumbnails, clickable to 6 work pages). Styles: app/v1/home-v2.css, app/v1/design-system.css, app/v1/work/work.css.
+- Real screenshots available now: public/work/** (client field ops x5, own-software finance x2, deal x3, legal vault x5,
+  support x2, team rooms x1). A sealed lab can shoot more real screens of our own systems on fictional data.
+
+## Hard rules (from the project contract and the owner)
+- Brand: charcoal #1C1D1F + amber #F0A020; real screens/photos only, no generated imagery shown as our work.
+- Never name the internal platforms (the sales platform or the internal build platform) publicly. Capabilities may be
+  described, never by product name. Never name competitors.
+- Every claim true today and labelled: client work vs our own software; AI vs plain automation; "sample data".
+- Thesis: "Most of your business doesn't need AI. The part that does needs it built right." Buyer: owners and
+  C-level of SMB to enterprise (first campaign: contractors). One offer: free 30-minute Straight Talk call + Fit Check.
+- Must hold up as a $1B-company site: legible headline over any motion, fast (Cloudflare Workers; client-side
+  canvas only), works on phones, honours reduced-motion, accessible.
+
+## Questions to answer, each with a recommendation and why
+1. Full-bleed background animation behind the headline, or keep a stage beside it? How is the headline kept legible
+   and the CTA still the first thing seen? What happens on phones?
+2. What should the zoom show: (a) our client / product work screens, (b) internal engineering capabilities
+   (context optimisation, autonomy levels with approvals, cost control, multi-model routing, an AI watch tower that
+   monitors AI in production), or (c) a mix? Judge it from the buyer's eye: what makes an owner book the call? Which
+   capabilities are buyer outcomes vs internal plumbing, and how would each be shown truthfully with a real screen?
+3. Should the work cards (hub and home) get the same zoom/animation language? What exactly, without hurting
+   speed or clarity?
+4. Sequencing: what ships first, what needs new lab screenshots, what is cut.
+5. Risks: what would make this look like every other AI site, or make it slower, or hurt conversion.
+Keep it to ~1 page. Name the 2-3 best real-world sites doing this well and what to take from each.
+
+exec
+/bin/zsh -lc 'cat components/v1/home-v2.tsx app/v1/work/page.tsx app/v1/home-v2.css app/v1/design-system.css app/v1/work/work.css' in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ succeeded in 0ms:
+import Link from "next/link";
+import { HOME as V2, CtaBand } from "./home-v2-links";
+import { HeroAsk } from "./hero-ask";
+import { Journey } from "./journey";
+
+// Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
+//  - No absolutes ("every", "always", "never") about what our systems do.
+//  - Own-system numbers carry their label: measured on systems we built and run, not client results.
+//  - $500K+ is approved by Hot & Cold (Asim, 2 Dec 2026) and keeps its company-wide qualifier.
+//  - Photo slots stay marked until real, permitted photos arrive. No stock, no AI images.
+
+// Unquoted cards: cross-industry frictions from research-2026-12-03/industries/SYNTHESIS.md §2 (plain statements).
+const PROBLEMS: [string, string, string][] = [
+  ["Operations", "“Every job gets typed three times.”", "/v1/solutions/operations"],
+  ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", "/v1/solutions/operations"],
+  ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", "/v1/solutions/operations"],
+  ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", "/v1/solutions/finance"],
+  ["Finance", "“We don’t trust our own receivables number.”", "/v1/solutions/finance"],
+  ["Finance", "Finished work doesn’t always get billed, or paid.", "/v1/solutions/finance"],
+  ["Sales", "“It just became four different CRMs, and I’m the one updating them.”", "/v1/solutions/revenue"],
+  ["Legal", "“Nobody can find what we agreed to in that contract.”", "/v1/solutions/legal"],
+  ["Legal", "“Our evidence is spread across mailboxes and drives.”", "/v1/solutions/legal"],
+  ["Operations", "Work stalls on a missing document, and nobody owns the chase.", "/v1/solutions/operations"],
+  ["Office", "Every request lands on one overloaded person, and small promises slip.", "/v1/solutions/operations"],
+  ["Leadership", "“Projects slip, and we find out when it’s too late.”", "/v1/solutions/operations"],
+  ["Leadership", "“When our ops manager leaves, the know-how walks out.”", "/v1/solutions/knowledge"],
+  ["Customer service", "“Customers ask the same five questions all day.”", "/v1/solutions/support"],
+  ["People", "“New hires take months to learn where everything is.”", "/v1/solutions/knowledge"],
+  ["Already tried AI", "“We spend more time checking the AI’s work than doing it ourselves.”", "#daytwo"],
+  ["Already tried AI", "“It was fine on the sample files. On our real files, it made numbers up.”", "#daytwo"],
+  ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
+];
+
+// Measured on systems we built and run ourselves (sources checked 2 Dec 2026). Never client results.
+const PROOF: [string, string, string][] = [
+  ["19,547", "financial figures, each one linked to the document it came from", "Every number your controller signs can be traced."],
+  ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
+  ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
+  ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],
+  ["529,396", "passages of company documents searchable, each answer citing its source", "Built to grow from one team to the whole company."],
+  ["149 s", "to restore a whole server from backup, in a timed drill", "If something breaks, you’re back in minutes."],
+];
+
+export default function KortexHomeV2() {
+  return (
+    <div className="kx2 kxv1">
+      <div className="wrap">
+        <section className="kx-hero" id="top">
+          <svg className="mesh" viewBox="0 0 1280 620" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="#F0A020" strokeWidth="1" fill="none" opacity=".35">
+              <path d="M640 90 L820 40 L1010 120 L1240 60" /><path d="M820 40 L900 260 L1010 120" />
+              <path d="M900 260 L1180 330 L1240 60" /><path d="M640 560 L900 260" />
+            </g>
+            <g fill="#F0A020"><circle cx="820" cy="40" r="3" /><circle cx="1010" cy="120" r="3" /><circle cx="900" cy="260" r="4" /><circle cx="1180" cy="330" r="3" /><circle cx="1240" cy="60" r="2.5" /></g>
+          </svg>
+          <div style={{ position: "relative" }}>
+            <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
+            <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so nobody re-checks the AI. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
+            <div className="ctas">
+              <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
+              <Link className="btn" href={V2.book}>Book a Straight Talk call</Link>
+            </div>
+            <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
+          </div>
+          <figure style={{ margin: 0, position: "relative" }}>
+            <span className="tag">SAMPLE DATA · ONE PLATFORM, A VIEW PER ROLE</span>
+            <HeroAsk />
+          </figure>
+        </section>
+      </div>
+
+      <section className="client sec" id="work">
+        <div className="wrap cgrid">
+          <figure className="photo" style={{ margin: 0, minHeight: 600 }}>
+            <div className="phone" role="img" aria-label="Job ticket screen from the app we built for Hot and Cold">
+              <div className="grab" />
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15 }}>Ticket 24-018</b><span className="pill">● Sent to office 2:14 pm</span></div>
+              <div style={{ fontSize: 12, color: "var(--paper-ink2)" }}>Work performed: spoken in Spanish, written in English.</div>
+              <div className="prow"><span>Pipefitter, journeyman</span><span>6.5 h</span></div>
+              <div className="prow"><span>Night shift</span><span>1.0 h</span></div>
+              <div className="prow"><span>Wage class</span><span>Set at entry</span></div>
+              <div className="prow" style={{ border: 0 }}><span>Parts photos</span><span>2 attached</span></div>
+            </div>
+          </figure>
+          <div>
+            <p className="mono" style={{ color: "var(--paper-teal)", letterSpacing: ".08em", margin: 0 }}>LIVE TODAY · UNION MECHANICAL CONTRACTOR</p>
+            <h2>Hot &amp; Cold ran the office on spreadsheets. Now each job is typed once.</h2>
+            <p className="sub">One system for field tickets, union payroll and the books, built around how their crews already work.</p>
+            <dl className="facts">
+              <div><dt>Payroll</dt><dd>Union wage class applied as hours go in, not fixed at payroll time.</dd></div>
+              <div><dt>Books</dt><dd>Fringe benefits reconciled to QuickBooks every month: built, rolling out.</dd></div>
+              <div><dt>Field</dt><dd>Technicians speak the description in their own language; the ticket is written in English.</dd></div>
+              <div><dt>Next</dt><dd>Fleet and fuel tracking: built, rolling out now.</dd></div>
+            </dl>
+            <blockquote className="q">&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;<span className="qby">COO, Hot &amp; Cold Corporation</span></blockquote>
+            <p className="sub" style={{ marginTop: 24, fontSize: 15 }}><b style={{ color: "var(--paper-ink)" }}>More than $500,000 saved</b> for companies across Kortex engagements, through operational-efficiency improvements.</p>
+            <Link className="more" href={V2.work}>Read the Hot &amp; Cold story →</Link>
+            <Link className="more" href="/v1/work" style={{ marginLeft: 24 }}>See all six pieces of our work →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="problems">
+        <div className="wrap">
+          <p className="kx-eyebrow">Start with the problem, not the technology</p>
+          <h2>Which one sounds like you?</h2>
+          <p className="sub">Pick the one that stings. We&rsquo;ll show you what it costs and what fixing it looks like.</p>
+          <div className="plist grid">
+            {PROBLEMS.map(([d, s, href]) => (
+              <Link className="prob" href={href} key={s}><span className="d">{d}</span><span className="s">{s}</span><span className="g">This is us →</span></Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="dark2 sec" id="daytwo">
+        <div className="wrap">
+          <div className="dgrid">
+            <div>
+              <p className="kx-eyebrow">If you already tried AI</p>
+              <h2>Your AI didn&rsquo;t fail. Nobody engineered day two.</h2>
+              <p className="sub" style={{ fontSize: 18 }}>The demo worked. Then it met real customers, real data and a real Monday morning. What was missing was the engineering around the AI.</p>
+              <p className="sub" style={{ fontSize: 18, color: "var(--ink)", marginTop: 14 }}><b>We build that part.</b> We build your AI to keep working on day 400, not just day one, and to grow with your business.</p>
+            </div>
+            <div>
+              <p className="mono" style={{ margin: "0 0 10px" }}>THE QUESTIONS NOBODY ASKED</p>
+              <div className="qs">
+                <p><b>Does it work on our real data?</b>The demo used clean examples. Your business doesn&rsquo;t.</p>
+                <p><b>What happens on day two?</b>When the data changes, or the person who built it moves on.</p>
+                <p><b>Where did that answer come from?</b>Without a source you can check, nobody trusts it.</p>
+                <p><b>What is it allowed to do?</b>Without rules, it does what it guesses you meant.</p>
+                <p><b>Who looks after it?</b>Someone has to watch it, fix it and improve it next month.</p>
+                <p><b>Is it worth what it costs?</b>Without a baseline, nobody can say what it saved.</p>
+              </div>
+            </div>
+          </div>
+          <div className="jr-head">
+            <h3>How we make sure it solves the right problem, is worth what it costs, and keeps working.</h3>
+            <p className="sub">No promises you can&rsquo;t check. Each step ends with something you can see.</p>
+          </div>
+          <Journey />
+          <p style={{ marginTop: 18 }}><Link className="more" href="/v1/process">Our process, step by step, with what you receive at each →</Link></p>
+        </div>
+      </section>
+
+      <section className="sec" id="decide">
+        <div className="wrap">
+          <p className="kx-eyebrow">Not everything needs AI</p>
+          <h2>Automation where it works. AI where it earns its place. You where it matters.</h2>
+          <div className="lanes">
+            <div className="lane"><div className="kk" style={{ color: "var(--ink2)" }}>Automation</div><h3>Rules, maths, moving data</h3><p>Cheaper, faster, and it gives the same answer twice. Most of your work lands here.</p><ul><li>Each job typed once, used everywhere</li><li>Invoices raised the moment work is signed off</li></ul></div>
+            <div className="lane"><div className="kk" style={{ color: "var(--teal)" }}>AI + Automation</div><h3>Your whole business, connected</h3><p>Contracts, emails, bills, messages and systems, read and linked, so you see how each one moves revenue, progress, productivity and cost. Every answer shows its source.</p><div className="outc"><span>Revenue</span><span>Progress</span><span>Productivity</span><span>Cost</span></div><ul><li>&ldquo;What did we agree to in contract 2207?&rdquo;</li><li>&ldquo;Which late invoices are holding up cash?&rdquo;</li></ul></div>
+            <div className="lane"><div className="kk" style={{ color: "var(--amber)" }}>You stay in control</div><h3>Your rules, your approvals</h3><p>AI and automation prepare the work. Your rules decide who signs off on money, prices, contracts and anything hard to undo. Every step is logged.</p><ul><li>Supplier payment over your limit: owner approves</li><li>Quote below your margin floor: sales lead approves</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="proof" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <p className="kx-eyebrow">Proof from systems we run ourselves</p>
+          <h2>Numbers we measured, not numbers we hope for.</h2>
+          <div className="pg pg6">
+            {PROOF.map(([n, what, why]) => (
+              <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p></div>
+            ))}
+          </div>
+          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run ourselves, May to November 2026. Not client results.</p>
+        </div>
+      </section>
+
+
+      <section className="dark2 sec" id="start">
+        <div className="wrap">
+          <p className="kx-eyebrow">Not ready for a project? Don&rsquo;t start one.</p>
+          <h2>Two free ways to get a straight answer.</h2>
+          <div className="offer">
+            <div className="o"><div className="p">Free · 2 minutes</div><h3>AI + Automation Fit Check</h3><p>Pick your company size and answer eight questions. See which parts of your business need AI, which need automation, and which to leave alone.</p><Link className="btn" href={V2.fitCheck}>Take the Fit Check</Link></div>
+            <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={V2.book}>Book a Straight Talk call</Link></div>
+          </div>
+          <p className="sub" style={{ marginTop: 24 }}><b style={{ color: "var(--ink)" }}>Then, if it&rsquo;s worth it:</b> we quote the build, hand you the system to own, and keep it running for you only if you want us to.</p>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap own">
+          <div>
+            <h2>Yours to own. Run by us if you want.</h2>
+            <p className="sub">Your code, your data, no per-seat rent. If you ever leave us, you keep everything.</p>
+            <p className="sub" style={{ marginTop: 14 }}>Small by design: the person who advises you is the person who builds it, and the person who answers when you call.</p>
+          </div>
+          <div>
+            <p className="mono" style={{ margin: "0 0 10px" }}>FOR YOUR IT AND LEGAL TEAM</p>
+            <ul className="check">
+              <li>Code, data and architecture are yours, in writing</li>
+              <li>AI answers show the source they came from</li>
+              <li>Approval steps on anything risky or hard to undo</li>
+              <li>Where your data lives, and whether any model may learn from it, is agreed in writing before we start</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </div>
+  );
+}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CtaBand } from "@/components/v1/home-v2-links";
+import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL } from "@/components/v1/labels";
+import "../home-v2.css";
+import "./work.css";
+
+// "Our work" hub (3 Dec 2026, SITE_V3_PLAN.md). Six pieces grouped by business area. Each card
+// carries its honest label: one client (Hot & Cold), one built for a real legal matter with
+// names withheld, four built and tested in our own software. Labels must match the work pages.
+export const metadata: Metadata = {
+  title: "Our work | Kortex",
+  description:
+    "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support. Each one labelled for what it is.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://kortexconsulting.com/work" },
+};
+
+const CLIENT = CLIENT_HOT_COLD_LABEL;
+const LEGAL = "Built and in use on a real legal matter. Names and data withheld.";
+const OWN = OWN_SOFTWARE_LABEL;
+
+// isQuote (default false): only a verbatim quote gets quote marks; paraphrased friction is a plain statement.
+const WORK: { area: string; title: string; friction: string; isQuote?: boolean; label: string; href: string; shot?: string }[] = [
+  { area: "Field & operations", title: "Each job typed once, from the ticket to the invoice", friction: "We were running a multimillion dollar business on spreadsheets, which is insane.", isQuote: true, label: CLIENT, href: "/v1/work/field-operations", shot: "/work/field-operations/01_service_calls.png" },
+  { area: "Legal & documents", title: "A secure evidence vault for a legal dispute", friction: "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.", label: LEGAL, href: "/v1/work/legal-case-vault", shot: "/work/legal-case-vault/02_overview.png" },
+  { area: "Team knowledge", title: "Everyone decides from the same facts", friction: "Sales, finance and delivery each have half the picture.", label: OWN, href: "/v1/work/team-rooms", shot: "/work/team-rooms/01_team_space.png" },
+  { area: "Revenue & deals", title: "What your pipeline really says", friction: "The CRM is either empty or wrong. Reps don't update it.", label: OWN, href: "/v1/work/deal-truth", shot: "/work/deal-truth/01_pipeline_verdict.png" },
+  { area: "Finance & approvals", title: "See the document behind the number", friction: "Approvals happen in email, so nobody can prove what the approver actually looked at.", label: OWN, href: "/v1/work/finance-approvals", shot: "/work/finance-approvals/02_approval_packet.png" },
+  { area: "Customer support", title: "The fix is prepared, a person decides", friction: "Support tickets wait for a person to reproduce the problem.", label: NOT_RELEASED_LABEL, href: "/v1/work/support-loop", shot: "/work/support-loop/01_permission_ask.png" },
+];
+
+export default function WorkHub() {
+  return (
+    <div className="kx2 kxv1">
+      <div className="wrap sec kx-top">
+        <p className="kx-eyebrow">Our work</p>
+        <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Friction we removed, across the business.</h1>
+        <p className="lede" style={{ maxWidth: "60ch" }}>
+          Six systems we have built, grouped by the part of the business they serve. Each one says plainly what it is:
+          client work, work built for a real matter with names withheld, or work built and tested in our own software.
+        </p>
+        <div className="wk-hub">
+          {WORK.map((w) => (
+            <Link className="wk-card" key={w.href} href={w.href}>
+              {w.shot && (
+                <span className="wk-thumb" aria-hidden="true">
+                  <span className="wk-shot-bar"><i /><i /><i /><span>Real screen · sample data</span></span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={w.shot} alt="" loading="lazy" />
+                </span>
+              )}
+              <span className="wk-area">{w.area}</span>
+              <h3>{w.title}</h3>
+              <p className="wk-f">{w.isQuote ? <>&ldquo;{w.friction}&rdquo;</> : w.friction}</p>
+              <span className="wk-cl">{w.label}</span>
+              <span className="g">See how it works →</span>
+            </Link>
+          ))}
+        </div>
+        <div className="ctas" style={{ marginTop: 32 }}>
+          <Link className="btn solid" href="/v1/contact">Book a Straight Talk call</Link>
+          <Link className="btn" href="/v1/fit-check">Take the AI + Automation Fit Check</Link>
+        </div>
+      </div>
+      <CtaBand />
+    </div>
+  );
+}
+/* Kortex v2 design system. Direction C ("show the work") from the 2 Dec 2026 canvas:
+   dark ground, v1 colours: charcoal ground, amber accent (Asim, 2 Dec 2026), Geist + Geist Mono.
+   Every rule is scoped to .kx2 so /v1 and the root site are untouched. */
+.kx2{--bg:#1C1D1F;--bg2:#202124;--panel:#232528;--panel2:#2A2C30;--line:#33353A;--ink:#E8E6E1;--ink2:#A8A7A3;
+  --teal:#F0A020;--tealdim:#4A3A1C;--amber:#7FC4E8;--paper:#E8E6E1;--paper-ink:#1C1D1F;--paper-ink2:#55544F;--paper-rule:#CFCBC2;--paper-teal:#8A5A00;
+  --sans:var(--font-geist-sans),system-ui,sans-serif;--mono:var(--font-geist-mono),ui-monospace,monospace;
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;color-scheme:dark;min-height:100vh}
+.kx2 *{box-sizing:border-box}
+.kx2 a{color:inherit}
+.kx2 a:focus-visible,.kx2 button:focus-visible,.kx2 input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.kx2 .wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+@media(min-width:1400px){.kx2 .wrap{padding-left:32px;padding-right:32px}}
+
+
+/* header */
+.kx2 .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;padding-block:20px;border-bottom:1px solid var(--line)}
+.kx2 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;margin-right:auto}
+.kx2 .navl{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px;color:var(--ink2)}
+.kx2 .navl a{text-decoration:none}.kx2 .navl a:hover{color:var(--ink)}
+.kx2 .menu{display:none}
+@media(max-width:820px){
+  .kx2 .navl,.kx2 .hdr>.btn{display:none}
+  .kx2 .menu{display:block}
+  .kx2 .menu summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .kx2 .menu summary::-webkit-details-marker{display:none}
+  .kx2 .menu[open] .panel{display:flex}
+  .kx2 .menu .panel{display:none;position:absolute;left:0;right:0;top:72px;z-index:20;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px max(16px,4vw) 20px}
+  .kx2 .menu .panel a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
+  .kx2 .hdr{position:relative}
+}
+
+/* type + buttons */
+.kx2 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.kx2 .btn.solid{background:var(--teal);border-color:var(--teal);color:#1C1D1F}
+.kx2 .btn:hover{border-color:var(--ink2)}
+.kx2 .btn.solid:hover{filter:brightness(1.06)}
+.kx2 .mono{font-family:var(--mono);font-size:12px;color:var(--ink2);letter-spacing:.04em}
+.kx2 .kx-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0}
+.kx2 h1{font-weight:600;font-size:clamp(40px,5vw,72px);line-height:1.03;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.kx2 h1 span{color:var(--teal)}
+.kx2 h2{font-weight:600;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.025em;line-height:1.06;margin:12px 0 14px;text-wrap:balance}
+.kx2 h3{letter-spacing:-.01em}
+.kx2 .lede{font-size:19px;color:var(--ink2);max-width:46ch;margin:22px 0 30px}
+.kx2 .sub{color:var(--ink2);max-width:58ch;margin:0}
+.kx2 .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.kx2 .note{font-size:14px;color:var(--ink2);margin-top:14px}
+.kx2 .sec{padding-block:clamp(64px,8vw,96px)}
+
+/* hero */
+.kx2 .kx-hero{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:56px;align-items:center;padding-block:clamp(56px,7vw,88px)}
+.kx2 .mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.kx2 .app{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(240,160,32,.35);overflow:hidden}
+.kx2 .apphd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.kx2 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kx2 .steps div{padding:12px 16px;font-size:13px;border-left:1px solid var(--line);min-width:0}
+.kx2 .steps div:first-child{border-left:0}
+.kx2 .steps b{display:block;font-size:11px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kx2 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px}
+.kx2 .box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.kx2 .big{font-family:var(--mono);font-size:clamp(20px,2.2vw,26px);font-variant-numeric:tabular-nums;margin-top:4px}
+.kx2 .diff{margin:0 18px;padding:12px 14px;border-radius:10px;background:rgba(127,196,232,.10);border:1px solid rgba(127,196,232,.35);font-size:14px}
+.kx2 .src{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--teal);border:1px solid var(--tealdim);background:rgba(240,160,32,.06);padding:3px 8px;border-radius:6px}
+.kx2 .act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:16px 18px}
+.kx2 .act span{font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line)}
+.kx2 .act .ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.kx2 .tag{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);text-align:right;margin-bottom:8px}
+@media(max-width:520px){.kx2 .steps,.kx2 .cmp{grid-template-columns:1fr}.kx2 .steps div{border-left:0;border-top:1px solid var(--line)}.kx2 .steps div:first-child{border-top:0}}
+
+/* light band: live client */
+.kx2 .client{background:var(--paper);color:var(--paper-ink)}
+.kx2 .client .sub{color:var(--paper-ink2)}
+.kx2 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:56px;align-items:center}
+.kx2 .photo{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(155deg,#3A3C41 0%,#27292C 60%,#1E1F22 100%);max-width:100%}
+.kx2 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kx2 .photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:32px;color:#B4B3AF;font-family:var(--mono);font-size:12px;letter-spacing:.04em;line-height:1.7}
+.kx2 .phone{position:absolute;right:24px;bottom:-1px;width:min(280px,64%);background:#FFFFFF;color:var(--paper-ink);border-radius:26px 26px 0 0;padding:16px 16px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.kx2 .phone .grab{width:44px;height:5px;border-radius:9px;background:#D3D0C8;margin:0 auto 12px}
+.kx2 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#FBE9C6;color:var(--paper-teal);white-space:nowrap}
+.kx2 .prow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #DDDAD3;font-size:14px}
+.kx2 .prow span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.kx2 .facts{margin:28px 0 0;border-top:1px solid var(--paper-rule)}
+.kx2 .facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--paper-rule);font-size:16px}
+.kx2 .facts dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper-teal);padding-top:3px}
+.kx2 .facts dd{margin:0}
+.kx2 .q{margin:28px 0 0;font-size:22px;line-height:1.35;letter-spacing:-.01em}
+.kx2 .q .qby{display:block;font-size:14px;color:var(--paper-ink2);margin-top:8px;letter-spacing:0}
+.kx2 .client .more{display:inline-block;margin-top:20px;font-weight:600;color:var(--paper-teal);text-decoration:none}
+
+/* problems */
+.kx2 .plist{margin-top:40px;border-top:1px solid var(--line)}
+.kx2 .prob{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.kx2 .prob .d{flex:0 0 170px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.kx2 .prob .s{flex:1 1 420px;min-width:0;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.015em;line-height:1.2}
+.kx2 .prob .g{font-size:15px;font-weight:600;color:var(--teal);white-space:nowrap}
+.kx2 .prob:hover .s{color:var(--teal)}
+
+/* day two */
+.kx2 .dark2{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kx2 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px 72px}
+.kx2 .qs{border-top:1px solid var(--line)}
+.kx2 .qs p{padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2);margin:0}
+.kx2 .qs b{color:var(--ink);font-weight:600;margin-right:6px}
+.kx2 .loop{margin-top:64px;overflow-x:auto}
+.kx2 .loop svg{display:block;width:100%;min-width:760px;height:auto}
+
+/* lanes + numbers */
+.kx2 .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin-top:36px}
+.kx2 .lane{border:1px solid var(--line);border-radius:12px;padding:26px;background:var(--panel)}
+.kx2 .lane .kk{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.kx2 .lane h3{font-size:22px;margin:10px 0 6px}
+.kx2 .lane p{margin:0;color:var(--ink2);font-size:15px}
+.kx2 .lane ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.kx2 .lane li{padding:8px 10px;border-radius:8px;background:var(--panel2)}
+.kx2 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));border-top:1px solid var(--line);margin-top:40px}
+.kx2 .pg>div{padding:28px 28px 26px 0;min-width:0}
+.kx2 .pg .n{font-family:var(--mono);font-size:clamp(30px,3vw,40px);letter-spacing:-.02em}
+.kx2 .pg p{margin:6px 0 0;color:var(--ink2);font-size:15px;max-width:30ch}
+
+/* field photos */
+.kx2 .field{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}
+
+/* offer */
+.kx2 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;margin-top:36px}
+.kx2 .o{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.kx2 .o.main{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.kx2 .o .p{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.kx2 .o h3{font-size:24px;margin:0}
+.kx2 .o p{margin:0;color:var(--ink2);font-size:15px}
+.kx2 .o .btn{margin-top:14px;align-self:flex-start}
+
+/* ownership */
+.kx2 .own{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px 72px}
+.kx2 .check{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.kx2 .check li{padding:14px 0 14px 30px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2);position:relative}
+.kx2 .check li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+/* cta + footer */
+.kx2 .cta{background:var(--teal);color:#1C1D1F}
+.kx2 .cta .wrap{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;padding-block:72px}
+.kx2 .cta h2{margin:0}
+.kx2 .cta p{margin:6px 0 0;font-size:19px}
+.kx2 .cta .btn{border-color:#1C1D1F;color:#1C1D1F}
+.kx2 .cta .btn.inv{background:#1C1D1F;color:var(--ink)}
+.kx2 .ftr{border-top:1px solid var(--line)}
+.kx2 .ftr .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:30px 44px;font-size:14px;color:var(--ink2)}
+.kx2 .ftr a{text-decoration:none}.kx2 .ftr a:hover{color:var(--ink)}
+
+/* fit check */
+.kx2 .fc{max-width:860px}
+.kx2 .fcq{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:22px 24px;margin:0 0 12px}
+.kx2 .fcq legend{float:left;width:100%;padding:0;font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+.kx2 .fcq .hint{clear:both;color:var(--ink2);font-size:14px;margin:0 0 14px}
+.kx2 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.kx2 .opts label{position:relative}
+.kx2 .opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.kx2 .opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.kx2 .opts input:checked+span{border-color:var(--teal);background:rgba(240,160,32,.10);color:var(--ink)}
+.kx2 .opts input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.kx2 .res{border:1px solid var(--teal);border-radius:14px;background:var(--panel);padding:26px;margin-top:28px}
+.kx2 .res3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:16px}
+.kx2 .res3>div{background:var(--panel2);border-radius:10px;padding:14px;min-width:0}
+.kx2 .res3 ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.kx2 .progress{font-family:var(--mono);font-size:12px;color:var(--ink2);margin:0 0 16px}
+@media(prefers-reduced-motion:reduce){.kx2 *{transition:none!important;animation:none!important}}
+
+/* phone fixes (2 Dec screenshot review): no lines across the headline, shorter photo, placeholder text clear of the phone card */
+@media(max-width:600px){
+  .kx2 .mesh{display:none}
+  .kx2 .client .photo{min-height:470px!important}
+  .kx2 .photo .ph{place-items:start center;padding-top:36px}
+}
+
+/* official lockup, same as /v1 */
+.kx2 .logo img{height:28px;width:auto;display:block}
+
+/* Inside the /v1 shell (merged 2 Dec 2026): v1's header is absolute (80px, 68px on phones),
+   and v1's global headings are Oswald caps — the new home keeps its own type. */
+.kxv1 h1,.kxv1 h2,.kxv1 h3{font-family:var(--sans);text-transform:none}
+.kxv1 .kx-hero{padding-top:calc(80px + clamp(48px,6vw,80px))}
+.kxv1 .kx-top{padding-top:calc(80px + 56px)}
+@media(max-width:600px){.kxv1 .kx-hero{padding-top:calc(68px + 40px)}.kxv1 .kx-top{padding-top:calc(68px + 40px)}}
+
+/* 2 Dec 2026 home finalisation: hero role card, day-two journey, outcomes chips, proof grid */
+.kx2 .ask{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.kx2 .ask-roles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.kx2 .ask-roles button{font:500 13px var(--sans);color:var(--ink2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.kx2 .ask-roles button.on{color:#1C1D1F;background:var(--teal);border-color:var(--teal)}
+.kx2 .ask-body{animation:kxIn .45s ease both;min-height:248px}
+.kx2 .ask-q{margin:0;font-size:19px;font-weight:600;line-height:1.3}
+.kx2 .ask-q .mono{display:block;margin-bottom:6px;color:var(--teal)}
+.kx2 .ask-a{margin:12px 0 0;color:var(--ink);font-size:15px;line-height:1.55;padding:12px 14px;background:var(--bg2);border-left:2px solid var(--teal);border-radius:0 8px 8px 0}
+.kx2 .ask-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kx2 .ask-src span{font-family:var(--mono);font-size:11.5px;color:var(--amber);background:rgba(127,196,232,.08);border:1px solid rgba(127,196,232,.25);border-radius:6px;padding:3px 8px}
+.kx2 .ask-act{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
+.kx2 .ask-act .ok{background:var(--teal);color:#1C1D1F;font-weight:600;border-radius:7px;padding:7px 12px}
+.kx2 .ask-act .who{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.kx2 .ask-bar{height:2px;background:var(--line);border-radius:2px;margin-top:14px;overflow:hidden}
+.kx2 .ask-bar span{display:block;height:100%;width:0;background:var(--teal)}
+.kx2 .ask-bar span.run{animation:kxBar 6.5s linear both}
+@keyframes kxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes kxBar{from{width:0}to{width:100%}}
+
+.kx2 .jr-head{margin-top:64px;max-width:760px}
+.kx2 .jr-head h3{font-size:clamp(22px,2.2vw,28px);line-height:1.25;margin:0}
+.kx2 .jr{margin-top:28px}
+.kx2 .jr-track{position:relative;padding-top:18px}
+.kx2 .jr-rail{position:absolute;left:calc(100%/14);right:calc(100%/14);top:18px;height:2px;background:var(--line)}
+.kx2 .jr-fill{position:absolute;left:0;top:0;bottom:0;background:var(--teal);transition:width .9s cubic-bezier(.6,0,.2,1)}
+.kx2 .jr-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(240,160,32,.18),0 0 24px rgba(240,160,32,.7);transition:left .9s cubic-bezier(.6,0,.2,1)}
+.kx2 .jr-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.kx2 .jr-stops button{width:100%;background:none;border:0;color:var(--ink2);font:600 15px var(--sans);padding:22px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.kx2 .jr-stops button.done{color:var(--ink)}
+.kx2 .jr-stops button.on{color:var(--teal)}
+.kx2 .jr-n{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink2)}
+.kx2 .jr-card{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:22px;animation:kxIn .5s ease both}
+.kx2 .jr-card>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0}
+.kx2 .jr-card h3{font-size:22px;margin:8px 0 6px}
+.kx2 .jr-card p{margin:0;color:var(--ink2);font-size:15.5px}
+.kx2 .jr-card .mono{color:var(--ink2)}
+.kx2 .jr-proof{border-color:rgba(240,160,32,.45)!important;background:linear-gradient(180deg,rgba(240,160,32,.08),transparent)!important}
+.kx2 .jr-proof .mono{color:var(--teal)!important}
+.kx2 .jr-proof p:last-child{color:var(--ink);font-size:17px;margin-top:8px}
+.kx2 .jr-loop{min-height:20px;margin:12px 0 0;color:var(--teal)}
+@media(max-width:760px){
+  .kx2 .jr-rail{display:none}
+  .kx2 .jr-stops{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .kx2 .jr-stops li{scroll-snap-align:start;flex:0 0 auto}
+  .kx2 .jr-stops button{flex-direction:row;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+  .kx2 .jr-stops button.on{border-color:var(--teal)}
+  .kx2 .jr-card{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.kx2 .jr-fill,.kx2 .jr-dot{transition:none}.kx2 .ask-body,.kx2 .jr-card{animation:none}}
+
+.kx2 .outc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kx2 .outc span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--teal);border:1px solid var(--tealdim);border-radius:6px;padding:3px 8px}
+.kx2 .pg6{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.kx2 .pg6>div{border-bottom:1px solid var(--line)}
+.kx2 .pg .why{color:var(--ink);font-size:14.5px;margin-top:10px}
+.kx2 .pg .why::before{content:"For you: ";font-family:var(--mono);font-size:11.5px;color:var(--teal);letter-spacing:.04em}
+
+/* AI + Automation Fit Check (2 Dec 2026): one question per screen, size picker with drawings */
+.kx2 .fc2{margin-top:36px;max-width:900px}
+.kx2 .fc2-prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.kx2 .fc2-prog span{display:block;height:100%;background:var(--teal);transition:width .4s ease}
+.kx2 .fc2-count{margin:10px 0 0}
+.kx2 .fc2-step{margin-top:26px;animation:kxIn .35s ease both}
+.kx2 .fc2-step h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:8px 0 0;max-width:30ch}
+.kx2 .fc2-hint{margin-top:10px}
+.kx2 .fc2-sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:26px}
+.kx2 .fc2-sizes button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
+.kx2 .fc2-sizes button svg{color:var(--teal);margin-bottom:8px}
+.kx2 .fc2-sizes button b{font-size:20px}
+.kx2 .fc2-sizes button span{color:var(--ink2);font-size:14.5px}
+.kx2 .fc2-sizes button:hover,.kx2 .fc2-sizes button.on{border-color:var(--teal);transform:translateY(-2px)}
+.kx2 .fc2-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.kx2 .fc2-chips button{font:500 16px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:12px 20px;cursor:pointer}
+.kx2 .fc2-chips button.on{background:var(--teal);border-color:var(--teal);color:#1C1D1F}
+.kx2 .fc2-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:620px}
+.kx2 .fc2-opts button{min-height:64px;font:600 17px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.kx2 .fc2-opts button:hover{border-color:var(--teal)}
+.kx2 .fc2-opts button.on{background:var(--teal);border-color:var(--teal);color:#1C1D1F}
+.kx2 .fc2-nav{display:flex;gap:10px;margin-top:26px}
+.kx2 .fc2 button.btn{cursor:pointer;background:transparent;color:var(--ink);font-family:var(--sans)}
+.kx2 .fc2 button.btn.solid{background:var(--teal);color:#1C1D1F}
+.kx2 .fc2-ex{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.kx2 .fc2-exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.kx2 .fc2-exg>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.kx2 .fc2-exg b{color:var(--teal)}
+.kx2 .fc2-exg ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px;color:var(--ink)}
+@media(max-width:520px){.kx2 .fc2-opts{grid-template-columns:1fr}}
+
+/* How we work (2 Dec 2026) */
+.kx2 .hw{margin-top:32px}
+.kx2 .hw-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.kx2 .hw-tabs button{font:600 15px var(--sans);color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
+.kx2 .hw-tabs button.on{color:#1C1D1F;background:var(--teal);border-color:var(--teal)}
+.kx2 .hw-body{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:26px;animation:kxIn .4s ease both}
+.kx2 .hw-main{min-width:0}
+.kx2 .hw-main h2{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:10px 0 12px}
+.kx2 .hw-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.kx2 .hw-steps li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink2)}
+.kx2 .hw-steps b{color:var(--teal);font-weight:600}
+.kx2 .hw-proof{margin:16px 0 0;padding:14px 16px;border:1px solid rgba(240,160,32,.45);border-radius:10px;background:linear-gradient(180deg,rgba(240,160,32,.08),transparent);font-size:15.5px}
+.kx2 .hw-proof .mono{display:block;color:var(--teal);margin-bottom:4px}
+.kx2 .hw .more{display:inline-block;margin-top:16px;color:var(--teal);text-decoration:none;font-weight:600}
+.kx2 .hw-video{margin:0;min-height:360px;border:1px dashed var(--line);border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.kx2 .hw-video .ph{font-family:var(--mono);font-size:13px;color:var(--ink2);line-height:1.7;max-width:36ch}
+@media(max-width:860px){.kx2 .hw-body{grid-template-columns:1fr}.kx2 .hw-video{min-height:220px}}
+
+/* 2 Dec 2026 review fixes: shorter hero lines; problems as a card grid instead of 15 long rows */
+.kxv1 .kx-hero{grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:48px}
+.kxv1 .kx-hero h1{font-size:clamp(38px,4vw,58px);line-height:1.04}
+.kx2 .plist.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;border-top:0}
+.kx2 .plist.grid .prob{flex-direction:column;align-items:flex-start;gap:10px;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .2s,transform .2s}
+.kx2 .plist.grid .prob .d{flex:none}
+.kx2 .plist.grid .prob .s{flex:1 1 auto;font-size:clamp(19px,1.6vw,22px)}
+.kx2 .plist.grid .prob .g{margin-top:auto}
+.kx2 .plist.grid .prob:hover{border-color:var(--teal);transform:translateY(-2px)}
+.kx2 .fc2{max-width:1000px}
+.kx2 .fc2-sizes button svg{width:160px!important;height:96px!important;max-width:100%;flex:none}
+.kx2 .fc2-sizes button{padding:26px 24px 24px}
+
+/* Hero evidence (2 Dec 2026): labelled evidence chips that open the source document */
+.kx2 .ask{position:relative}
+.kx2 .ask-src{align-items:center}
+.kx2 .ask-src .ev-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:none;border:0;padding:0 4px 0 0}
+.kx2 .ask-src button{font-family:var(--mono);font-size:11.5px;color:var(--amber);background:rgba(127,196,232,.08);border:1px solid rgba(127,196,232,.3);border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .2s,border-color .2s}
+.kx2 .ask-src button:hover{background:rgba(127,196,232,.18);border-color:var(--amber)}
+.kx2 .ev-sheet{position:absolute;inset:0;z-index:5;background:var(--panel);border-radius:14px;padding:16px 18px;overflow:auto;animation:kxIn .25s ease both;box-shadow:0 0 0 1px var(--amber)}
+.kx2 .ev-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kx2 .ev-hd .mono{color:var(--amber)}
+.kx2 .ev-hd button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.kx2 .ev-name{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin:8px 0 10px}
+.kx2 .ev-note{margin:10px 0 0;font-size:12.5px;color:var(--ink2)}
+/* the documents themselves: paper, like a real page or inbox */
+.kx2 .ev-pdf,.kx2 .ev-mail,.kx2 .ev-table{background:#F6F4EF;color:#1C1D1F;border-radius:6px;padding:16px 18px;font-size:13.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kx2 .ev-pdf{font-family:Georgia,"Times New Roman",serif}
+.kx2 .ev-pdf-hd{display:flex;flex-direction:column;border-bottom:1px solid #CFCBC2;padding-bottom:8px;margin-bottom:10px}
+.kx2 .ev-pdf-hd b{font-family:var(--sans);letter-spacing:.06em;font-size:14px}
+.kx2 .ev-pdf-hd span{font-size:12px;color:#55544F}
+.kx2 .ev-pdf p,.kx2 .ev-mail p{margin:0 0 8px;padding:2px 4px;border-radius:3px}
+.kx2 .ev-pdf p.hi,.kx2 .ev-mail p.hi,.kx2 .ev-table tr.hi td{background:rgba(240,160,32,.35);box-shadow:inset 3px 0 0 #F0A020}
+.kx2 .ev-mail{font-family:var(--sans)}
+.kx2 .ev-mail dl{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #CFCBC2;display:grid;gap:2px;font-size:12.5px}
+.kx2 .ev-mail dl div{display:grid;grid-template-columns:58px 1fr}
+.kx2 .ev-mail dt{color:#55544F}.kx2 .ev-mail dd{margin:0}
+.kx2 .ev-attach{display:inline-block;font-size:12px;border:1px solid #CFCBC2;border-radius:6px;padding:4px 8px;background:#fff}
+.kx2 .ev-table{font-family:var(--sans)}
+.kx2 .ev-t-title{font-weight:600;margin-bottom:8px}
+.kx2 .ev-table table{width:100%;border-collapse:collapse;font-size:12.5px}
+.kx2 .ev-table th{text-align:left;font-weight:600;color:#55544F;border-bottom:1px solid #CFCBC2;padding:4px 6px}
+.kx2 .ev-table td{padding:5px 6px;border-bottom:1px solid #E4E0D7}
+.kx2 .ev-foot{margin-top:8px;font-size:12px;color:#55544F;font-weight:600}
+/* evidence review fixes: one bar per highlighted row, a brighter label, documents fit the card without a scrollbar */
+.kx2 .ev-table tr.hi td{box-shadow:none}
+.kx2 .ev-table tr.hi td:first-child{box-shadow:inset 3px 0 0 #F0A020}
+.kx2 .ask-src .ev-label{color:var(--ink);font-weight:600}
+.kx2 .ev-sheet{padding:12px 16px;scrollbar-width:thin}
+.kx2 .ev-name{margin:4px 0 8px}
+.kx2 .ev-pdf,.kx2 .ev-mail,.kx2 .ev-table{padding:12px 16px;font-size:13px;line-height:1.45}
+.kx2 .ev-pdf p,.kx2 .ev-mail p{margin:0 0 6px}
+.kx2 .ev-pdf-hd{padding-bottom:6px;margin-bottom:8px}
+.kx2 .ev-note{margin-top:8px}
+/* Kortex — Field Industrial design system
+   Tokens, type, buttons, header, footer, section scaffolding.
+   Loaded by app/v1/layout.tsx. Every /v1 page inherits this; nothing here
+   is home-page specific. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600&display=swap");
+
+
+/* Kortex home page v10 — route-scoped to /v1.
+   Loaded only by app/v1/layout.tsx so it cannot affect any other page. */
+
+:root{--ground:#1c1d1f;--surface:#232528;--rules:#33353a;--text:#e8e6e1;--amber:#f0a020;--paper:#e8e6e1;--ink:#1c1d1f;--muted:#a8a7a3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--text);font-family:"Barlow",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{overflow:hidden}
+.site-header{height:80px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rules);position:absolute;width:100%;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font:600 19px "Oswald";letter-spacing:.16em}
+.brand-mark{width:28px;height:28px;display:inline-block;position:relative}
+.brand-mark i{position:absolute;background:var(--amber);width:7px;height:26px;top:1px;transform:skewY(-30deg)}
+.brand-mark i:nth-child(1){left:1px}
+.brand-mark i:nth-child(2){left:10px;height:18px;top:5px}
+.brand-mark i:nth-child(3){left:19px}
+.brand-mark.dark i{background:var(--ground)}
+.site-header nav{display:flex;gap:32px;font-size:13px;color:var(--muted)}
+.site-header nav a:hover{color:var(--amber)}
+.nav-cta,.inline-link,.industry-card>a{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.nav-cta{border-bottom:1px solid var(--amber);padding:9px 0}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(232,230,225,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(232,230,225,.035) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to right,transparent,black 38%,black)}
+.eyebrow,.section-index{font:500 11px "IBM Plex Mono";letter-spacing:.16em;margin:0 0 28px;display:flex;align-items:center;gap:10px}
+.eyebrow,.amber{color:var(--amber)}
+.eyebrow span{width:22px;height:1px;background:var(--amber)}
+h1,h2,h3{font-family:"Oswald",Arial,sans-serif;text-transform:uppercase}
+h1{font-size:clamp(58px,6.7vw,100px);line-height:.96;letter-spacing:-.025em;margin:0;max-width:900px}
+h1 em{font-style:normal;color:var(--amber)}
+h2{font-size:clamp(40px,4.6vw,67px);line-height:1.03;letter-spacing:-.02em;margin:0}
+.actions{display:flex;align-items:center;gap:28px;margin-top:35px}
+.button{display:inline-flex;align-items:center;gap:18px;background:var(--amber);color:var(--ground);padding:18px 22px;font-size:13px;font-weight:600;transition:.2s}
+.button:hover{transform:translateY(-2px)}
+.inline-link{border-bottom:1px solid #68696b;padding:8px 0;width:max-content}
+.n1{top:22%;left:26%}
+.n2{top:22%;right:26%}
+.n3{bottom:22%;left:26%}
+.n4{bottom:22%;right:26%}
+.section-pad{padding:115px 7vw}
+.section-index{color:#6d6e71}
+.statement-content p,.split-heading>p,.comparison>div>p:not(.section-index){font-size:16px;line-height:1.65;color:#5c5c5b;margin:0}
+.statement-content p+p{margin-top:23px}
+.section-heading{max-width:920px}
+.section-heading>p:last-child{font-size:17px;line-height:1.6;color:var(--muted);max-width:600px}
+.pipe-visual i{position:absolute;border:10px solid #676966;border-radius:50%;width:90px;height:90px;bottom:28px}
+.pipe-visual i:nth-child(1){left:8%}
+.pipe-visual i:nth-child(2){left:31%;width:140px;height:140px}
+.pipe-visual i:nth-child(3){right:10%;width:68px;height:68px}
+.pipe-visual b{position:absolute;width:70%;height:13px;background:var(--amber);bottom:67px;left:15%}
+.industry-card li svg,.table-row svg{width:17px;color:#9b5d00}
+.table-head,.table-row{display:grid;grid-template-columns:1fr 1fr}
+.table-head{font:400 9px "IBM Plex Mono";letter-spacing:.13em;color:#6a6a69;padding:16px;border-bottom:1px solid #c2c0ba}
+.table-row{font-size:13px;border-bottom:1px solid #c2c0ba}
+.table-row>span{padding:18px 16px}
+.table-row>span:last-child{background:#d3d0c8;font-weight:600;display:flex;align-items:center;gap:8px}
+.process li>span{font:400 10px "IBM Plex Mono"}
+.process li>div{display:grid;grid-template-columns:.5fr 1fr;gap:5vw}
+.process li p{font-size:14px;line-height:1.6;color:#626260;margin:0}
+.contact{text-align:center;padding:125px 5vw;position:relative}
+.contact>*:not(.grid-overlay){position:relative;z-index:2}
+.contact .eyebrow{justify-content:center}
+.contact h2{font-size:clamp(52px,6vw,90px)}
+.contact>p:not(.eyebrow){font-size:17px;line-height:1.6;color:var(--muted);max-width:700px;margin:28px auto}
+.contact .button{margin-top:18px}
+footer{background:#141517;border-top:1px solid var(--rules);padding:50px 4vw;display:grid;grid-template-columns:1fr 1.4fr 1fr auto;gap:35px;align-items:center}
+footer p{font-size:12px;color:#77787a}
+footer>div{display:flex;gap:22px;font-size:11px;color:#999a9c}
+footer>span{font:400 9px "IBM Plex Mono";color:#66676a}
+@media(max-width:600px){.site-header{height:68px}.nav-cta{font-size:0}.hero{padding:125px 22px 35px;min-height:auto}h1{font-size:52px}.hero-lede{font-size:18px}.actions{flex-direction:column;align-items:flex-start}.hero-proof{gap:16px;flex-wrap:wrap;margin-top:25px}.section-pad{padding:80px 22px}.capability-grid,.outcome-grid{grid-template-columns:1fr}.capability-grid article,.outcome-grid article{border-right:0;border-bottom:1px solid var(--rules);min-height:auto;padding:25px 0}.capability-grid h3,.outcome-grid h3{margin:25px 0 10px}.flow{display:none}.industry-card{padding:23px;min-height:600px}.pipe-visual,.build-visual{height:165px}.table-row,.table-head{grid-template-columns:.8fr 1.2fr}.table-row>span{padding:15px 10px}.case-metrics{padding:23px}.case-metrics strong{font-size:52px}.case-metrics>i{transform:rotate(90deg);margin-left:20px}.process li{grid-template-columns:42px 1fr}.process li p{margin-top:8px}.contact{padding:90px 22px}footer{grid-template-columns:1fr}footer>div{flex-wrap:wrap}.system-map{margin-top:-10px}.map-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+/* Premium typographic hero */
+.drawing-ref{position:absolute;font:400 8px "IBM Plex Mono";letter-spacing:.18em;color:#5c5d60;writing-mode:vertical-rl;z-index:2}
+.ref-a{right:2.1vw;top:160px}
+.ref-b{left:2.1vw;bottom:130px;transform:rotate(180deg)}
+.hero h1 em{display:block;color:var(--text);padding-left:12vw;margin-top:12px}
+.hero h1 em:after{content:"";display:inline-block;width:.68em;height:.13em;background:var(--amber);margin-left:.13em;vertical-align:.18em}
+.hero-industries>span,.hero-industries a>span{font:400 9px "IBM Plex Mono";color:var(--amber)}
+/* Built modules */
+.preview-top{height:31px;border-bottom:1px solid var(--rules);display:flex;align-items:flex-start;gap:6px;font:400 7px "IBM Plex Mono";letter-spacing:.12em;color:#68696b}
+.preview-top span{margin-right:auto}
+.preview-top i{width:5px;height:5px;border:1px solid #626367;border-radius:50%}
+.preview-body{position:absolute;inset:45px 13px 31px;display:grid;grid-template-columns:18% 1fr;gap:10px}
+.preview-side{border-right:1px solid var(--rules);display:flex;flex-direction:column;gap:10px;padding-right:10px}
+.preview-side b{height:5px;background:#3b3d40}
+.preview-side b:first-child{background:var(--amber)}
+.preview-content{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.preview-content span{border:1px solid #3a3c40;background:linear-gradient(145deg,#26282b,#202225)}
+.preview-content span:first-child{grid-column:1/-1;position:relative}
+.preview-content span:first-child:after{content:"";position:absolute;width:48%;height:3px;background:var(--amber);left:12px;bottom:12px}
+.featured .module-copy h3{font-size:40px}
+.featured .module-copy p{font-size:16px}
+/* Operational shifts */
+/* Testimonials */
+.testimonial-grid article>span{font:500 9px "IBM Plex Mono";letter-spacing:.14em;color:#754600}
+.testimonial-grid article>p{font:500 9px "IBM Plex Mono";letter-spacing:.13em;margin:auto 0 0}
+/* Restored balanced split hero */
+.hero h1 em{display:inline;color:var(--amber);padding:0;margin:0}
+.hero h1 em:after{display:none}
+/* Conversion trust sections */
+.header-contact{display:flex;align-items:center;gap:22px}
+.header-contact>a:first-child{font:500 9px "IBM Plex Mono";letter-spacing:.1em;color:var(--amber)}
+.adoption-principles article>span{font:500 9px "IBM Plex Mono";color:var(--amber)}
+.adoption-principles aside strong{font:500 9px "IBM Plex Mono";letter-spacing:.14em}
+.adoption-principles aside p{font:500 25px/1.3 "Barlow";color:var(--ground);margin:20px 0 0;max-width:570px}
+.implementation-table article>strong{font:600 15px "IBM Plex Mono";color:#8d5300}
+.implementation-table article>span:not(.implementation-stage),.implementation-table article>p{font-size:13px;line-height:1.5}
+.implementation-table article>p{margin:0;color:#5d5d5a}
+.honesty-note{display:grid;grid-template-columns:.5fr 1.5fr;gap:25px;background:#d4d1ca;padding:22px 24px;margin-top:24px}
+.honesty-note span{font:500 8px "IBM Plex Mono";letter-spacing:.12em;color:#915700}
+.honesty-note p{font-size:13px;line-height:1.55;margin:0;color:#565653}
+.firm-contact span,.team-grid article>span{font:500 8px "IBM Plex Mono";letter-spacing:.13em;color:#77787b}
+.contact-actions{display:flex;align-items:center;justify-content:center;gap:25px;margin-top:18px}
+.direct-call{font:500 10px "IBM Plex Mono";letter-spacing:.08em;border-bottom:1px solid var(--amber);padding:9px 0;color:var(--amber)}
+/* Site-wide buying-path navigation */
+.site-header{padding:0 3vw;gap:24px;overflow:visible}
+.main-nav{display:flex;align-items:center;gap:24px;font-size:12px;color:var(--muted);height:100%}
+.main-nav>a,.nav-menu>summary{white-space:nowrap;cursor:pointer;list-style:none}
+.nav-menu>summary::-webkit-details-marker,.mobile-navigation summary::-webkit-details-marker{display:none}
+.nav-menu>summary span{color:var(--amber);margin-left:4px}
+.nav-menu{height:100%;display:flex;align-items:center;position:relative}
+.nav-menu[open]>summary,.nav-menu>summary:hover,.main-nav>a:hover{color:var(--text)}
+.dropdown{position:absolute;top:79px;left:-20px;width:310px;background:#17181a;border:1px solid var(--rules);padding:18px;box-shadow:0 25px 55px rgba(0,0,0,.34);display:flex;flex-direction:column;gap:4px;color:var(--text)}
+.dropdown a{padding:9px 10px;font-size:12px}
+.dropdown a:hover{background:var(--surface);color:var(--amber)}
+.dropdown p{font:500 8px "IBM Plex Mono";letter-spacing:.15em;color:#6f7073;border-top:1px solid var(--rules);padding:15px 10px 4px;margin:5px 0 0}
+.dropdown-lead{border-left:2px solid var(--amber);background:var(--surface);padding:15px!important}
+.dropdown-lead span{font:600 17px "Oswald";letter-spacing:.04em}
+.dropdown-lead strong{display:block;font:400 11px/1.45 "Barlow";color:#999a9c;margin-top:5px}
+.nested-links{padding:5px 0 4px 17px;display:flex;flex-direction:column}
+.nested-links a{color:#b6b4af}
+.audience-dropdown{width:300px}
+.resource-dropdown{width:280px}
+.resource-lead{border-left:2px solid var(--amber);background:var(--surface)}
+.resource-lead span{display:block;font-weight:600}
+.resource-lead small{display:block;color:#848588;margin-top:4px}
+.phone-mobile,.mobile-navigation{display:none}
+.header-contact{margin-left:auto;white-space:nowrap}
+.nav-cta{font-size:12px}
+.site-footer{padding:65px 4vw 35px;display:grid;grid-template-columns:1.2fr repeat(4,1fr) 1.35fr;gap:38px;align-items:start}
+.site-footer .footer-brand p{font-size:14px;line-height:1.6;margin-top:18px;color:#8f908d}
+.footer-column,.footer-trust{display:flex;flex-direction:column;gap:10px}
+.footer-column strong,.footer-trust>strong{font:500 10px "IBM Plex Mono";letter-spacing:.14em;color:var(--amber);margin-bottom:8px}
+.footer-column a,.footer-trust a,.footer-trust address{font:400 14px/1.5 "Barlow";color:#a8a9ab}
+.footer-trust address{font-style:normal}
+.footer-trust>a:first-of-type{font:600 19px "Oswald";color:var(--text)}
+.footer-trust>div{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.copyright{grid-column:1/-1;border-top:1px solid var(--rules);padding-top:20px;margin-top:20px;font:400 10px "IBM Plex Mono";color:#77787a}
+@media(max-width:1180px){.main-nav{gap:15px}.site-header{gap:15px}.main-nav{font-size:11px}.phone-full{display:none}.phone-mobile{display:inline;font-size:17px}.site-footer{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.main-nav,.site-header nav{display:none}.site-header .header-contact{display:flex;margin-left:auto}.mobile-navigation{display:block;order:3}.mobile-navigation>summary{font:500 10px "IBM Plex Mono";letter-spacing:.13em;border:1px solid var(--rules);padding:10px;cursor:pointer}.mobile-panel{position:absolute;top:68px;left:0;right:0;background:#17181a;border-top:1px solid var(--rules);padding:14px 22px 24px;display:flex;flex-direction:column;box-shadow:0 28px 45px rgba(0,0,0,.4)}.mobile-panel>a,.mobile-panel>details>summary{font:600 18px "Oswald";text-transform:uppercase;padding:15px 0;border-bottom:1px solid var(--rules);list-style:none;cursor:pointer}.mobile-panel>details>div{padding:8px 0 13px;display:flex;flex-direction:column}.mobile-panel>details a{font-size:13px;padding:9px 12px;color:#b4b3af}.mobile-panel>details span{font:500 8px "IBM Plex Mono";letter-spacing:.13em;color:#66676a;padding:15px 12px 3px}.mobile-panel .mobile-lead{border-left:2px solid var(--amber);color:var(--text)}.mobile-panel .mobile-lead small{display:block;font:400 11px/1.4 "Barlow";color:#88898b;margin-top:4px}.site-footer{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.site-header{padding:0 18px}.site-header .nav-cta{width:38px;height:38px;padding:0;display:grid;place-items:center;border:1px solid var(--amber);font-size:0}.site-header .nav-cta svg{width:17px}.phone-mobile{font-size:16px}.header-contact{gap:10px}.mobile-navigation>summary{padding:9px 8px}.site-footer{grid-template-columns:1fr;gap:30px}.copyright{grid-column:1}}
+/* Stronger navigation typography and photographic industry cards */
+.main-nav{gap:27px;font:600 13px "Oswald";letter-spacing:.055em;text-transform:uppercase;color:#b8b7b2}
+.nav-menu>summary span{font-family:"Barlow";font-size:12px}
+.dropdown{text-transform:none;letter-spacing:0}
+.dropdown>a,.nested-links a{font:500 13px "Barlow"}
+.dropdown p{font:500 9px "IBM Plex Mono";letter-spacing:.15em}
+.dropdown-lead span{font:600 19px "Oswald";letter-spacing:.045em}
+.dropdown-lead strong{font-size:12px}
+.phone-link{font:600 13px "IBM Plex Mono"!important;letter-spacing:.03em!important}
+.nav-cta{font:600 13px "Oswald";letter-spacing:.045em;text-transform:uppercase}
+@media(max-width:1180px){.main-nav{gap:17px;font-size:12px}}
+@media(max-width:600px){.mobile-panel>details>summary,.mobile-panel>a{font-size:20px;letter-spacing:.035em}.industry-photo{height:205px;margin-top:25px}}
+/* Content-scale, generated screens and connected delivery workflow */
+.statement-content p,.split-heading>p,.comparison>div>p:not(.section-index),.firm-intro>p:not(.section-index){font-size:18px;line-height:1.65}
+.section-heading>p:last-child,.adoption-copy>p:not(.section-index),.contact>p:not(.eyebrow){font-size:18px}
+.capability-grid p,.outcome-grid p,.module-copy p,.industry-card>p,.adoption-principles p,.implementation-table article>span:not(.implementation-stage),.implementation-table article>p,.team-grid p{font-size:15px}
+.process li>span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--amber);color:#7d4a00;z-index:1;font:600 10px "IBM Plex Mono"}
+.process li>div{display:flex;flex-direction:column;gap:0;margin-top:38px}
+.process li p{font-size:15px;line-height:1.6;margin:14px 0 26px}
+.process li strong{margin-top:auto;font:600 9px "IBM Plex Mono";letter-spacing:.12em;color:#8e5400}
+.contact h2{max-width:900px;margin:0 auto}
+@media(max-width:900px){.process ol{grid-template-columns:1fr 1fr}.process ol:before{display:none}.process li{border-bottom:1px solid #c3c1bb}.process li>div{margin-top:24px}}
+@media(max-width:600px){.hero-lede{font-size:20px}.statement-content p,.split-heading>p,.comparison>div>p:not(.section-index),.firm-intro>p:not(.section-index){font-size:16px}.process ol{grid-template-columns:1fr;border-left:2px solid var(--amber);border-top:0;margin-left:18px}.process li{min-height:auto;padding:0 0 34px 34px;border-right:0}.process li>span{position:absolute;left:-22px;top:0}.process li>div{margin-top:0}.process li p{font-size:15px;margin-bottom:18px}}
+/* Evidence-led testimonial */
+/* Final CTA system */
+.button{min-height:58px;padding:18px 28px;gap:22px;font:600 15px "Oswald";letter-spacing:.055em;text-transform:uppercase;border:1px solid var(--amber);box-shadow:inset 0 0 0 0 var(--ground);transition:transform .2s ease,box-shadow .25s ease,color .25s ease}
+.button svg{width:20px;height:20px;transition:transform .2s ease}
+.button:hover{transform:translateY(-2px);box-shadow:inset 340px 0 0 0 var(--ground);color:var(--amber)}
+.button:hover svg{transform:translateX(4px)}
+.button:focus-visible,.nav-cta:focus-visible,.industry-card>a:focus-visible,.direct-call:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.contact .button{min-width:260px;justify-content:space-between}
+.nav-cta{font:600 13px "Oswald";letter-spacing:.055em;text-transform:uppercase;padding:11px 0}
+.industry-card>a svg,.testimonial-outcome>a svg{transition:transform .2s ease}
+.industry-card>a:hover svg,.testimonial-outcome>a:hover svg{transform:translateX(5px)}
+.direct-call{font:600 12px "IBM Plex Mono";letter-spacing:.04em;padding:12px 0}
+@media(max-width:600px){.button{width:100%;min-width:0!important;justify-content:space-between}.contact-actions{width:100%;max-width:360px;margin-left:auto;margin-right:auto}}
+/* ============ v10 additions ============ */
+/* Secondary hero action. Amber stays scarce: one filled amber element per screen. */
+.button.ghost{background:transparent;color:var(--text);border:1px solid var(--rules)}
+.button.ghost:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+/* Proof: three measured facts, then the forward-looking block, clearly separated */
+/* FAQ. Plain disclosure rows — no card, no accent rail. */
+.faq{background:var(--paper);color:var(--ink)}
+.faq .section-index{color:#6d6e71}
+.faq-grid{margin-top:60px;border-top:1px solid #cfccc4}
+.faq-grid details{border-bottom:1px solid #cfccc4}
+.faq-grid summary{display:flex;align-items:center;gap:22px;padding:24px 0;cursor:pointer;list-style:none;
+  font:600 19px/1.35 "Oswald";letter-spacing:.01em;color:var(--ink)}
+.faq-grid summary::-webkit-details-marker{display:none}
+.faq-grid summary:hover{color:#754600}
+.faq-grid summary:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.faq-grid summary>span{font:500 10px "IBM Plex Mono";letter-spacing:.12em;color:#8a877f;flex:0 0 auto}
+.faq-grid summary>i{flex:0 0 auto;margin-left:auto;width:13px;height:13px;position:relative}
+.faq-grid summary>i:before,.faq-grid summary>i:after{content:"";position:absolute;background:#5c5c5b;
+  transition:transform .22s ease,opacity .22s ease}
+.faq-grid summary>i:before{left:0;top:6px;width:13px;height:1px}
+.faq-grid summary>i:after{left:6px;top:0;width:1px;height:13px}
+.faq-grid details[open] summary>i:after{transform:scaleY(0);opacity:0}
+.faq-grid details[open] summary{color:#754600}
+.faq-grid p{margin:0 0 26px;padding-left:52px;max-width:74ch;font-size:16px;line-height:1.68;color:#5c5c5b}
+@media (max-width:900px){
+  .case-metrics{grid-template-columns:1fr;gap:22px;padding:24px}
+  .case-metrics>i{transform:rotate(90deg);margin-left:20px}
+  .case-forward{grid-template-columns:1fr;padding:22px 24px}
+  .faq-grid summary{font-size:17px;gap:14px}
+  .faq-grid p{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .button.ghost:hover{transform:none}
+  .faq-grid summary>i:before,.faq-grid summary>i:after{transition:none}
+}
+/* Industry card with no photograph yet — holds the grid without looking broken. */
+/* /v1 is a standalone page: the design brings its own header and footer, so the
+   site chrome from the root layout is suppressed here and nowhere else. */
+body:has(.kx10) > nav,
+body:has(.kx10) > header:not(.site-header),
+body:has(.kx10) > footer:not(.site-footer),
+body:has(.kx10) > a[href*="wa.me"],
+body:has(.kx10) > div:has(> a[href*="wa.me"]){display:none!important}
+body:has(.kx10){background:var(--ground);display:block}
+body:has(.kx10) > main{flex:none;margin:0;padding:0;max-width:none}
+/* Official brand lockup replaces the CSS-drawn mark. The kit is the source of
+   truth — see components/logo.tsx and github.com/blazerianone/kortex-brand. */
+.brand img{height:26px;width:auto;display:block}
+.site-footer .brand img{height:24px}
+
+/* ---- nav rebuilt as a component: <button> triggers instead of <summary>,
+        so the menu can hover, close on outside click and manage focus. ---- */
+/* A <button> does not inherit text-transform from a UA stylesheet, so the nav
+   type is declared here rather than left to inherit from .main-nav. */
+.nav-trigger{white-space:nowrap;cursor:pointer;background:none;border:0;padding:0;
+  display:inline-flex;align-items:center;height:100%;color:inherit;
+  font:600 13px "Oswald",system-ui,sans-serif;letter-spacing:.055em;text-transform:uppercase}
+@media(max-width:1180px){.nav-trigger{font-size:12px}}
+.nav-trigger span{color:var(--amber);margin-left:4px;transition:transform .18s ease;display:inline-block}
+.nav-menu.is-open .nav-trigger span{transform:rotate(180deg)}
+.nav-menu.is-open .nav-trigger,.nav-trigger:hover{color:var(--text)}
+.nav-trigger:focus-visible{outline:2px solid var(--amber);outline-offset:6px}
+.dropdown[hidden]{display:none}
+.dropdown-section{display:flex;flex-direction:column;gap:4px}
+/* The panel sits flush under the header, so a diagonal mouse path from the
+   trigger to the panel stays inside the menu and never dismisses it. */
+.nav-menu::after{content:"";position:absolute;top:100%;left:-20px;right:-20px;height:14px}
+
+.mobile-toggle{font:500 10px "IBM Plex Mono";letter-spacing:.13em;border:1px solid var(--rules);
+  padding:10px;cursor:pointer;background:none;color:inherit}
+.mobile-toggle:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.mobile-section>button{font:600 18px "Oswald";text-transform:uppercase;padding:15px 0;
+  border:0;border-bottom:1px solid var(--rules);background:none;color:inherit;cursor:pointer;
+  width:100%;text-align:left;display:block}
+.mobile-section>div{padding:8px 0 13px;display:flex;flex-direction:column}
+.mobile-section>div span{font:500 8px "IBM Plex Mono";letter-spacing:.15em;color:#6f7073;padding:12px 12px 4px}
+.mobile-section a{font-size:13px;padding:9px 12px;color:#b4b3af;display:block}
+.mobile-lead small{display:block;color:#848588;margin-top:3px;font-size:11px}
+@media(prefers-reduced-motion:reduce){.nav-menu.is-open .nav-trigger span{transition:none}}
+
+/* ---- Floating WhatsApp button (components/v1/whatsapp-button.tsx) ----
+   The old site's Tailwind widget is hidden on /v1 (rules above); this is its
+   Field Industrial replacement. WhatsApp green is deliberate — third-party
+   affordance, recognisability is the point. */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:9;display:flex;align-items:center;gap:0;
+  padding-bottom:env(safe-area-inset-bottom)}
+.wa-circle{display:flex;width:56px;height:56px;align-items:center;justify-content:center;
+  border-radius:50%;background:#25d366;color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.18);
+  transition:transform .2s ease}
+.wa-float:hover .wa-circle{transform:scale(1.06)}
+.wa-float:active .wa-circle{transform:scale(.95)}
+.wa-float:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:999px}
+.wa-label{overflow:hidden;white-space:nowrap;max-width:0;opacity:0;padding-right:0;
+  font:600 12px "Oswald",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text);transition:max-width .3s ease,opacity .3s ease,padding .3s ease}
+.wa-label{background:#17181a;border:1px solid var(--rules);border-radius:999px}
+.wa-float:hover .wa-label,.wa-float:focus-visible .wa-label{max-width:200px;opacity:1;
+  padding:11px 16px;margin-right:12px}
+@media(max-width:900px){.wa-label{display:none}.wa-float{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.wa-circle,.wa-label{transition:none}
+  .wa-float:hover .wa-circle{transform:none}}
+
+/* Text selection — the old site's globals.css paints ::selection terracotta
+   (--accent #C15F3C) and loads on every route, so the v1 world scopes its own
+   amber selection here. */
+.kx10 ::selection{background:var(--amber);color:var(--ground)}
+/* "Our work" pages (3 Dec 2026). Scoped to .kx2; builds on app/v1/home-v2.css tokens. */
+.kx2 .wk-crumb{text-decoration:none}
+.kx2 .wk-crumb:hover{text-decoration:underline}
+.kx2 .wk-label{display:inline-block;margin:18px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--teal);border:1px solid var(--tealdim);background:rgba(240,160,32,.06);border-radius:6px;padding:5px 10px}
+.kx2 .wk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:8px}
+.kx2 .wk-main,.kx2 .wk-side{min-width:0}
+.kx2 .wk-side{position:sticky;top:104px}
+@media(max-width:960px){.kx2 .wk-grid{grid-template-columns:1fr}.kx2 .wk-side{position:static}}
+.kx2 .wk-q{margin:14px 0 0;padding:4px 0 4px 18px;border-left:2px solid var(--teal);font-size:clamp(19px,1.8vw,23px);line-height:1.35;letter-spacing:-.01em}
+.kx2 .wk-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.kx2 .wk-steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.kx2 .wk-steps .wk-n{font-family:var(--mono);font-size:12px;color:var(--teal);padding-top:3px}
+.kx2 .wk-steps b{font-weight:600;font-size:16px}
+.kx2 .wk-steps p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+
+/* the sample-data panel */
+.kx2 .wk-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.kx2 .wk-phd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.kx2 .wk-app{font-weight:600;font-size:14px}
+.kx2 .wk-sample{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--amber);border:1px solid rgba(127,196,232,.35);background:rgba(127,196,232,.08);border-radius:6px;padding:3px 8px}
+.kx2 .wk-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:thin}
+.kx2 .wk-tabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--sans);color:var(--ink2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.kx2 .wk-tabs button .wk-n{font-family:var(--mono);font-size:11px}
+.kx2 .wk-tabs button.done{color:var(--ink)}
+.kx2 .wk-tabs button.on{color:#1C1D1F;background:var(--teal);border-color:var(--teal)}
+.kx2 .wk-screen{padding:16px 18px 18px;min-height:340px;animation:kxIn .35s ease both}
+.kx2 .wk-st{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+.kx2 .wk-ss{margin:4px 0 0;font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.kx2 .wk-rows{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.kx2 .wk-rows li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14.5px}
+.kx2 .wk-k{flex:1 1 180px;min-width:0}
+.kx2 .wk-v{font-family:var(--mono);font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.kx2 .wk-tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink2)}
+.kx2 .wk-rows li.hi{background:rgba(240,160,32,.08);box-shadow:inset 3px 0 0 var(--teal)}
+.kx2 .wk-rows li.hi .wk-tag{color:var(--teal);border-color:var(--tealdim)}
+.kx2 .wk-rows li.warn .wk-tag{color:var(--amber);border-color:rgba(127,196,232,.35)}
+.kx2 .wk-rows li.ok .wk-tag{color:var(--ink);border-color:var(--ink2)}
+.kx2 .wk-rows li.dim{color:var(--ink2)}
+.kx2 .wk-note{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--bg2);border-left:2px solid var(--amber);font-size:14px;color:var(--ink)}
+.kx2 .wk-screen[dir="rtl"] .wk-note{border-left:0;border-right:2px solid var(--amber)}
+.kx2 .wk-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.kx2 .wk-nav button{font:500 13px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+.kx2 .wk-nav button:disabled{opacity:.4;cursor:default}
+
+/* lower sections */
+.kx2 .wk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px 72px}
+.kx2 .wk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.kx2 .wk-chips a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--panel)}
+.kx2 .wk-chips a:hover{border-color:var(--teal);color:var(--teal)}
+.kx2 .wk-status{margin-top:28px;padding:14px 16px;border:1px solid rgba(240,160,32,.45);border-radius:10px;background:linear-gradient(180deg,rgba(240,160,32,.08),transparent)}
+.kx2 .wk-status .mono{color:var(--teal)}
+.kx2 .wk-status p{margin:4px 0 0;font-size:15.5px}
+.kx2 .wk-more{display:inline-block;margin-top:18px;color:var(--teal);font-weight:600;text-decoration:none}
+.kx2 .wk-measured{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:24px}
+.kx2 .wk-measured>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel);min-width:0}
+.kx2 .wk-mn{font-family:var(--mono);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em}
+.kx2 .wk-measured p{margin:4px 0 8px;font-size:14.5px;color:var(--ink)}
+.kx2 .wk-build{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
+.kx2 .wk-build li{padding:16px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--ink2);font-size:15px}
+
+/* hub */
+.kx2 .wk-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px;margin-top:36px}
+.kx2 .wk-card{display:flex;flex-direction:column;gap:10px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;transition:border-color .2s,transform .2s}
+.kx2 .wk-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.kx2 .wk-card .wk-thumb{display:block;margin:-8px -10px 6px;border:2px solid #F0A020;border-radius:8px;overflow:hidden;background:#111}
+.kx2 .wk-card .wk-thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.kx2 .wk-card .wk-area{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.kx2 .wk-card h3{font-size:22px;margin:0;line-height:1.2}
+.kx2 .wk-card .wk-f{margin:0;color:var(--ink);font-size:16px;line-height:1.4}
+.kx2 .wk-card .wk-cl{font-family:var(--mono);font-size:11.5px;color:var(--teal)}
+.kx2 .wk-card .g{margin-top:auto;font-size:15px;font-weight:600;color:var(--teal)}
+@media(prefers-reduced-motion:reduce){.kx2 .wk-screen{animation:none}.kx2 .wk-card{transition:none}}
+
+/* Real screenshots on synthetic data (legal vault first) */
+.kx2 .wk-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.kx2 .wk-shots figure{margin:0;background:var(--panel);border:2px solid #F0A020;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(240,160,32,.45)}
+.kx2 .wk-shot-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#141517;border-bottom:1px solid rgba(240,160,32,.35)}
+.kx2 .wk-shot-bar i{width:8px;height:8px;border-radius:50%;background:#3a3b3f;display:inline-block}
+.kx2 .wk-shot-bar span{margin-left:auto;font:600 10.5px/1 var(--font-mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:#F0A020}
+.kx2 .wk-shots img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:top}
+.kx2 .wk-shots figcaption{padding:12px 16px;font-size:14px;color:var(--ink2)}
+@media(max-width:760px){.kx2 .wk-shots{grid-template-columns:1fr}}
+.kx2 .wk-shots-one{grid-template-columns:1fr;margin-top:0}
+.kx2 .wk-shots-one img{max-height:none}
+
+exec
+/bin/zsh -lc 'rg --files public/work strategy/2026-12-reposition/hero-loop' in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ succeeded in 0ms:
+strategy/2026-12-reposition/hero-loop/BRIEF.md
+strategy/2026-12-reposition/hero-loop/plan_codex.err
+strategy/2026-12-reposition/hero-loop/plan_codex.md
+strategy/2026-12-reposition/hero-loop/render-v1.html
+public/work/team-rooms/01_team_space.png
+public/work/field-operations/01_service_calls.png
+public/work/field-operations/04_union_hours.png
+public/work/field-operations/02_rate_missing.png
+public/work/field-operations/03_send_back.png
+public/work/field-operations/05_po_coverage.png
+public/work/support-loop/02_support_was_here.png
+public/work/support-loop/01_permission_ask.png
+public/work/legal-case-vault/04_ask_the_evidence.png
+public/work/legal-case-vault/02_overview.png
+public/work/legal-case-vault/01_login.png
+public/work/legal-case-vault/05_protection_status.png
+public/work/legal-case-vault/03_case_page.png
+public/work/deal-truth/02_suggestions_to_confirm.png
+public/work/deal-truth/03_next_move.png
+public/work/deal-truth/01_pipeline_verdict.png
+public/work/finance-approvals/02_approval_packet.png
+public/work/finance-approvals/01_needs_a_human.png
+
+exec
+/bin/zsh -lc "python -c 'from pathlib import Path; import re; s=Path(\"strategy/2026-12-reposition/hero-loop/render-v1.html\").read_text(); print(\"\\n\".join(re.sub(r\"data:image/["'^'"\\s\\x22\\x27]+\", \"[IMAGE OMITTED]\", m.group(0)) for m in re.finditer(r\"<(style|script)["'^>]*>.*?</'"\\1>\",s,re.S)))'" in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+exec
+/bin/zsh -lc 'cat app/v1/home-v2.css' in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+exec
+/bin/zsh -lc 'cat app/v1/work/page.tsx; wc -l app/v1/design-system.css' in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ exited 127 in 72ms:
+zsh:1: command not found: python
+
+ succeeded in 124ms:
+/* Kortex v2 design system. Direction C ("show the work") from the 2 Dec 2026 canvas:
+   dark ground, v1 colours: charcoal ground, amber accent (Asim, 2 Dec 2026), Geist + Geist Mono.
+   Every rule is scoped to .kx2 so /v1 and the root site are untouched. */
+.kx2{--bg:#1C1D1F;--bg2:#202124;--panel:#232528;--panel2:#2A2C30;--line:#33353A;--ink:#E8E6E1;--ink2:#A8A7A3;
+  --teal:#F0A020;--tealdim:#4A3A1C;--amber:#7FC4E8;--paper:#E8E6E1;--paper-ink:#1C1D1F;--paper-ink2:#55544F;--paper-rule:#CFCBC2;--paper-teal:#8A5A00;
+  --sans:var(--font-geist-sans),system-ui,sans-serif;--mono:var(--font-geist-mono),ui-monospace,monospace;
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;color-scheme:dark;min-height:100vh}
+.kx2 *{box-sizing:border-box}
+.kx2 a{color:inherit}
+.kx2 a:focus-visible,.kx2 button:focus-visible,.kx2 input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.kx2 .wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+@media(min-width:1400px){.kx2 .wrap{padding-left:32px;padding-right:32px}}
+
+
+/* header */
+.kx2 .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;padding-block:20px;border-bottom:1px solid var(--line)}
+.kx2 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;margin-right:auto}
+.kx2 .navl{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px;color:var(--ink2)}
+.kx2 .navl a{text-decoration:none}.kx2 .navl a:hover{color:var(--ink)}
+.kx2 .menu{display:none}
+@media(max-width:820px){
+  .kx2 .navl,.kx2 .hdr>.btn{display:none}
+  .kx2 .menu{display:block}
+  .kx2 .menu summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .kx2 .menu summary::-webkit-details-marker{display:none}
+  .kx2 .menu[open] .panel{display:flex}
+  .kx2 .menu .panel{display:none;position:absolute;left:0;right:0;top:72px;z-index:20;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px max(16px,4vw) 20px}
+  .kx2 .menu .panel a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
+  .kx2 .hdr{position:relative}
+}
+
+/* type + buttons */
+.kx2 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.kx2 .btn.solid{background:var(--teal);border-color:var(--teal);color:#1C1D1F}
+.kx2 .btn:hover{border-color:var(--ink2)}
+.kx2 .btn.solid:hover{filter:brightness(1.06)}
+.kx2 .mono{font-family:var(--mono);font-size:12px;color:var(--ink2);letter-spacing:.04em}
+.kx2 .kx-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0}
+.kx2 h1{font-weight:600;font-size:clamp(40px,5vw,72px);line-height:1.03;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.kx2 h1 span{color:var(--teal)}
+.kx2 h2{font-weight:600;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.025em;line-height:1.06;margin:12px 0 14px;text-wrap:balance}
+.kx2 h3{letter-spacing:-.01em}
+.kx2 .lede{font-size:19px;color:var(--ink2);max-width:46ch;margin:22px 0 30px}
+.kx2 .sub{color:var(--ink2);max-width:58ch;margin:0}
+.kx2 .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.kx2 .note{font-size:14px;color:var(--ink2);margin-top:14px}
+.kx2 .sec{padding-block:clamp(64px,8vw,96px)}
+
+/* hero */
+.kx2 .kx-hero{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:56px;align-items:center;padding-block:clamp(56px,7vw,88px)}
+.kx2 .mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.kx2 .app{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(240,160,32,.35);overflow:hidden}
+.kx2 .apphd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.kx2 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kx2 .steps div{padding:12px 16px;font-size:13px;border-left:1px solid var(--line);min-width:0}
+.kx2 .steps div:first-child{border-left:0}
+.kx2 .steps b{display:block;font-size:11px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kx2 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px}
+.kx2 .box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.kx2 .big{font-family:var(--mono);font-size:clamp(20px,2.2vw,26px);font-variant-numeric:tabular-nums;margin-top:4px}
+.kx2 .diff{margin:0 18px;padding:12px 14px;border-radius:10px;background:rgba(127,196,232,.10);border:1px solid rgba(127,196,232,.35);font-size:14px}
+.kx2 .src{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--teal);border:1px solid var(--tealdim);background:rgba(240,160,32,.06);padding:3px 8px;border-radius:6px}
+.kx2 .act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:16px 18px}
+.kx2 .act span{font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line)}
+.kx2 .act .ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.kx2 .tag{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);text-align:right;margin-bottom:8px}
+@media(max-width:520px){.kx2 .steps,.kx2 .cmp{grid-template-columns:1fr}.kx2 .steps div{border-left:0;border-top:1px solid var(--line)}.kx2 .steps div:first-child{border-top:0}}
+
+/* light band: live client */
+.kx2 .client{background:var(--paper);color:var(--paper-ink)}
+.kx2 .client .sub{color:var(--paper-ink2)}
+.kx2 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:56px;align-items:center}
+.kx2 .photo{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(155deg,#3A3C41 0%,#27292C 60%,#1E1F22 100%);max-width:100%}
+.kx2 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kx2 .photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:32px;color:#B4B3AF;font-family:var(--mono);font-size:12px;letter-spacing:.04em;line-height:1.7}
+.kx2 .phone{position:absolute;right:24px;bottom:-1px;width:min(280px,64%);background:#FFFFFF;color:var(--paper-ink);border-radius:26px 26px 0 0;padding:16px 16px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.kx2 .phone .grab{width:44px;height:5px;border-radius:9px;background:#D3D0C8;margin:0 auto 12px}
+.kx2 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#FBE9C6;color:var(--paper-teal);white-space:nowrap}
+.kx2 .prow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #DDDAD3;font-size:14px}
+.kx2 .prow span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.kx2 .facts{margin:28px 0 0;border-top:1px solid var(--paper-rule)}
+.kx2 .facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--paper-rule);font-size:16px}
+.kx2 .facts dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper-teal);padding-top:3px}
+.kx2 .facts dd{margin:0}
+.kx2 .q{margin:28px 0 0;font-size:22px;line-height:1.35;letter-spacing:-.01em}
+.kx2 .q .qby{display:block;font-size:14px;color:var(--paper-ink2);margin-top:8px;letter-spacing:0}
+.kx2 .client .more{display:inline-block;margin-top:20px;font-weight:600;color:var(--paper-teal);text-decoration:none}
+
+/* problems */
+.kx2 .plist{margin-top:40px;border-top:1px solid var(--line)}
+.kx2 .prob{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.kx2 .prob .d{flex:0 0 170px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.kx2 .prob .s{flex:1 1 420px;min-width:0;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.015em;line-height:1.2}
+.kx2 .prob .g{font-size:15px;font-weight:600;color:var(--teal);white-space:nowrap}
+.kx2 .prob:hover .s{color:var(--teal)}
+
+/* day two */
+.kx2 .dark2{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kx2 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px 72px}
+.kx2 .qs{border-top:1px solid var(--line)}
+.kx2 .qs p{padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2);margin:0}
+.kx2 .qs b{color:var(--ink);font-weight:600;margin-right:6px}
+.kx2 .loop{margin-top:64px;overflow-x:auto}
+.kx2 .loop svg{display:block;width:100%;min-width:760px;height:auto}
+
+/* lanes + numbers */
+.kx2 .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin-top:36px}
+.kx2 .lane{border:1px solid var(--line);border-radius:12px;padding:26px;background:var(--panel)}
+.kx2 .lane .kk{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.kx2 .lane h3{font-size:22px;margin:10px 0 6px}
+.kx2 .lane p{margin:0;color:var(--ink2);font-size:15px}
+.kx2 .lane ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.kx2 .lane li{padding:8px 10px;border-radius:8px;background:var(--panel2)}
+.kx2 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));border-top:1px solid var(--line);margin-top:40px}
+.kx2 .pg>div{padding:28px 28px 26px 0;min-width:0}
+.kx2 .pg .n{font-family:var(--mono);font-size:clamp(30px,3vw,40px);letter-spacing:-.02em}
+.kx2 .pg p{margin:6px 0 0;color:var(--ink2);font-size:15px;max-width:30ch}
+
+/* field photos */
+.kx2 .field{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}
+
+/* offer */
+.kx2 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;margin-top:36px}
+.kx2 .o{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.kx2 .o.main{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.kx2 .o .p{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.kx2 .o h3{font-size:24px;margin:0}
+.kx2 .o p{margin:0;color:var(--ink2);font-size:15px}
+.kx2 .o .btn{margin-top:14px;align-self:flex-start}
+
+/* ownership */
+.kx2 .own{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px 72px}
+.kx2 .check{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.kx2 .check li{padding:14px 0 14px 30px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2);position:relative}
+.kx2 .check li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+/* cta + footer */
+.kx2 .cta{background:var(--teal);color:#1C1D1F}
+.kx2 .cta .wrap{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;padding-block:72px}
+.kx2 .cta h2{margin:0}
+.kx2 .cta p{margin:6px 0 0;font-size:19px}
+.kx2 .cta .btn{border-color:#1C1D1F;color:#1C1D1F}
+.kx2 .cta .btn.inv{background:#1C1D1F;color:var(--ink)}
+.kx2 .ftr{border-top:1px solid var(--line)}
+.kx2 .ftr .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:30px 44px;font-size:14px;color:var(--ink2)}
+.kx2 .ftr a{text-decoration:none}.kx2 .ftr a:hover{color:var(--ink)}
+
+/* fit check */
+.kx2 .fc{max-width:860px}
+.kx2 .fcq{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:22px 24px;margin:0 0 12px}
+.kx2 .fcq legend{float:left;width:100%;padding:0;font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+.kx2 .fcq .hint{clear:both;color:var(--ink2);font-size:14px;margin:0 0 14px}
+.kx2 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.kx2 .opts label{position:relative}
+.kx2 .opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.kx2 .opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.kx2 .opts input:checked+span{border-color:var(--teal);background:rgba(240,160,32,.10);color:var(--ink)}
+.kx2 .opts input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.kx2 .res{border:1px solid var(--teal);border-radius:14px;background:var(--panel);padding:26px;margin-top:28px}
+.kx2 .res3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:16px}
+.kx2 .res3>div{background:var(--panel2);border-radius:10px;padding:14px;min-width:0}
+.kx2 .res3 ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.kx2 .progress{font-family:var(--mono);font-size:12px;color:var(--ink2);margin:0 0 16px}
+@media(prefers-reduced-motion:reduce){.kx2 *{transition:none!important;animation:none!important}}
+
+/* phone fixes (2 Dec screenshot review): no lines across the headline, shorter photo, placeholder text clear of the phone card */
+@media(max-width:600px){
+  .kx2 .mesh{display:none}
+  .kx2 .client .photo{min-height:470px!important}
+  .kx2 .photo .ph{place-items:start center;padding-top:36px}
+}
+
+/* official lockup, same as /v1 */
+.kx2 .logo img{height:28px;width:auto;display:block}
+
+/* Inside the /v1 shell (merged 2 Dec 2026): v1's header is absolute (80px, 68px on phones),
+   and v1's global headings are Oswald caps — the new home keeps its own type. */
+.kxv1 h1,.kxv1 h2,.kxv1 h3{font-family:var(--sans);text-transform:none}
+.kxv1 .kx-hero{padding-top:calc(80px + clamp(48px,6vw,80px))}
+.kxv1 .kx-top{padding-top:calc(80px + 56px)}
+@media(max-width:600px){.kxv1 .kx-hero{padding-top:calc(68px + 40px)}.kxv1 .kx-top{padding-top:calc(68px + 40px)}}
+
+/* 2 Dec 2026 home finalisation: hero role card, day-two journey, outcomes chips, proof grid */
+.kx2 .ask{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.kx2 .ask-roles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.kx2 .ask-roles button{font:500 13px var(--sans);color:var(--ink2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.kx2 .ask-roles button.on{color:#1C1D1F;background:var(--teal);border-color:var(--teal)}
+.kx2 .ask-body{animation:kxIn .45s ease both;min-height:248px}
+.kx2 .ask-q{margin:0;font-size:19px;font-weight:600;line-height:1.3}
+.kx2 .ask-q .mono{display:block;margin-bottom:6px;color:var(--teal)}
+.kx2 .ask-a{margin:12px 0 0;color:var(--ink);font-size:15px;line-height:1.55;padding:12px 14px;background:var(--bg2);border-left:2px solid var(--teal);border-radius:0 8px 8px 0}
+.kx2 .ask-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kx2 .ask-src span{font-family:var(--mono);font-size:11.5px;color:var(--amber);background:rgba(127,196,232,.08);border:1px solid rgba(127,196,232,.25);border-radius:6px;padding:3px 8px}
+.kx2 .ask-act{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
+.kx2 .ask-act .ok{background:var(--teal);color:#1C1D1F;font-weight:600;border-radius:7px;padding:7px 12px}
+.kx2 .ask-act .who{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.kx2 .ask-bar{height:2px;background:var(--line);border-radius:2px;margin-top:14px;overflow:hidden}
+.kx2 .ask-bar span{display:block;height:100%;width:0;background:var(--teal)}
+.kx2 .ask-bar span.run{animation:kxBar 6.5s linear both}
+@keyframes kxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes kxBar{from{width:0}to{width:100%}}
+
+.kx2 .jr-head{margin-top:64px;max-width:760px}
+.kx2 .jr-head h3{font-size:clamp(22px,2.2vw,28px);line-height:1.25;margin:0}
+.kx2 .jr{margin-top:28px}
+.kx2 .jr-track{position:relative;padding-top:18px}
+.kx2 .jr-rail{position:absolute;left:calc(100%/14);right:calc(100%/14);top:18px;height:2px;background:var(--line)}
+.kx2 .jr-fill{position:absolute;left:0;top:0;bottom:0;background:var(--teal);transition:width .9s cubic-bezier(.6,0,.2,1)}
+.kx2 .jr-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(240,160,32,.18),0 0 24px rgba(240,160,32,.7);transition:left .9s cubic-bezier(.6,0,.2,1)}
+.kx2 .jr-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.kx2 .jr-stops button{width:100%;background:none;border:0;color:var(--ink2);font:600 15px var(--sans);padding:22px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.kx2 .jr-stops button.done{color:var(--ink)}
+.kx2 .jr-stops button.on{color:var(--teal)}
+.kx2 .jr-n{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink2)}
+.kx2 .jr-card{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:22px;animation:kxIn .5s ease both}
+.kx2 .jr-card>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0}
+.kx2 .jr-card h3{font-size:22px;margin:8px 0 6px}
+.kx2 .jr-card p{margin:0;color:var(--ink2);font-size:15.5px}
+.kx2 .jr-card .mono{color:var(--ink2)}
+.kx2 .jr-proof{border-color:rgba(240,160,32,.45)!important;background:linear-gradient(180deg,rgba(240,160,32,.08),transparent)!important}
+.kx2 .jr-proof .mono{color:var(--teal)!important}
+.kx2 .jr-proof p:last-child{color:var(--ink);font-size:17px;margin-top:8px}
+.kx2 .jr-loop{min-height:20px;margin:12px 0 0;color:var(--teal)}
+@media(max-width:760px){
+  .kx2 .jr-rail{display:none}
+  .kx2 .jr-stops{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .kx2 .jr-stops li{scroll-snap-align:start;flex:0 0 auto}
+  .kx2 .jr-stops button{flex-direction:row;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+  .kx2 .jr-stops button.on{border-color:var(--teal)}
+  .kx2 .jr-card{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.kx2 .jr-fill,.kx2 .jr-dot{transition:none}.kx2 .ask-body,.kx2 .jr-card{animation:none}}
+
+.kx2 .outc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kx2 .outc span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--teal);border:1px solid var(--tealdim);border-radius:6px;padding:3px 8px}
+.kx2 .pg6{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.kx2 .pg6>div{border-bottom:1px solid var(--line)}
+.kx2 .pg .why{color:var(--ink);font-size:14.5px;margin-top:10px}
+.kx2 .pg .why::before{content:"For you: ";font-family:var(--mono);font-size:11.5px;color:var(--teal);letter-spacing:.04em}
+
+/* AI + Automation Fit Check (2 Dec 2026): one question per screen, size picker with drawings */
+.kx2 .fc2{margin-top:36px;max-width:900px}
+.kx2 .fc2-prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.kx2 .fc2-prog span{display:block;height:100%;background:var(--teal);transition:width .4s ease}
+.kx2 .fc2-count{margin:10px 0 0}
+.kx2 .fc2-step{margin-top:26px;animation:kxIn .35s ease both}
+.kx2 .fc2-step h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:8px 0 0;max-width:30ch}
+.kx2 .fc2-hint{margin-top:10px}
+.kx2 .fc2-sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:26px}
+.kx2 .fc2-sizes button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
+.kx2 .fc2-sizes button svg{color:var(--teal);margin-bottom:8px}
+.kx2 .fc2-sizes button b{font-size:20px}
+.kx2 .fc2-sizes button span{color:var(--ink2);font-size:14.5px}
+.kx2 .fc2-sizes button:hover,.kx2 .fc2-sizes button.on{border-color:var(--teal);transform:translateY(-2px)}
+.kx2 .fc2-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.kx2 .fc2-chips button{font:500 16px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:12px 20px;cursor:pointer}
+.kx2 .fc2-chips button.on{background:var(--teal);border-color:var(--teal);color:#1C1D1F}
+.kx2 .fc2-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:620px}
+.kx2 .fc2-opts button{min-height:64px;font:600 17px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.kx2 .fc2-opts button:hover{border-color:var(--teal)}
+.kx2 .fc2-opts button.on{background:var(--teal);border-color:var(--teal);color:#1C1D1F}
+.kx2 .fc2-nav{display:flex;gap:10px;margin-top:26px}
+.kx2 .fc2 button.btn{cursor:pointer;background:transparent;color:var(--ink);font-family:var(--sans)}
+.kx2 .fc2 button.btn.solid{background:var(--teal);color:#1C1D1F}
+.kx2 .fc2-ex{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.kx2 .fc2-exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.kx2 .fc2-exg>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.kx2 .fc2-exg b{color:var(--teal)}
+.kx2 .fc2-exg ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px;color:var(--ink)}
+@media(max-width:520px){.kx2 .fc2-opts{grid-template-columns:1fr}}
+
+/* How we work (2 Dec 2026) */
+.kx2 .hw{margin-top:32px}
+.kx2 .hw-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.kx2 .hw-tabs button{font:600 15px var(--sans);color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
+.kx2 .hw-tabs button.on{color:#1C1D1F;background:var(--teal);border-color:var(--teal)}
+.kx2 .hw-body{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:26px;animation:kxIn .4s ease both}
+.kx2 .hw-main{min-width:0}
+.kx2 .hw-main h2{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:10px 0 12px}
+.kx2 .hw-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.kx2 .hw-steps li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink2)}
+.kx2 .hw-steps b{color:var(--teal);font-weight:600}
+.kx2 .hw-proof{margin:16px 0 0;padding:14px 16px;border:1px solid rgba(240,160,32,.45);border-radius:10px;background:linear-gradient(180deg,rgba(240,160,32,.08),transparent);font-size:15.5px}
+.kx2 .hw-proof .mono{display:block;color:var(--teal);margin-bottom:4px}
+.kx2 .hw .more{display:inline-block;margin-top:16px;color:var(--teal);text-decoration:none;font-weight:600}
+.kx2 .hw-video{margin:0;min-height:360px;border:1px dashed var(--line);border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.kx2 .hw-video .ph{font-family:var(--mono);font-size:13px;color:var(--ink2);line-height:1.7;max-width:36ch}
+@media(max-width:860px){.kx2 .hw-body{grid-template-columns:1fr}.kx2 .hw-video{min-height:220px}}
+
+/* 2 Dec 2026 review fixes: shorter hero lines; problems as a card grid instead of 15 long rows */
+.kxv1 .kx-hero{grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:48px}
+.kxv1 .kx-hero h1{font-size:clamp(38px,4vw,58px);line-height:1.04}
+.kx2 .plist.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;border-top:0}
+.kx2 .plist.grid .prob{flex-direction:column;align-items:flex-start;gap:10px;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .2s,transform .2s}
+.kx2 .plist.grid .prob .d{flex:none}
+.kx2 .plist.grid .prob .s{flex:1 1 auto;font-size:clamp(19px,1.6vw,22px)}
+.kx2 .plist.grid .prob .g{margin-top:auto}
+.kx2 .plist.grid .prob:hover{border-color:var(--teal);transform:translateY(-2px)}
+.kx2 .fc2{max-width:1000px}
+.kx2 .fc2-sizes button svg{width:160px!important;height:96px!important;max-width:100%;flex:none}
+.kx2 .fc2-sizes button{padding:26px 24px 24px}
+
+/* Hero evidence (2 Dec 2026): labelled evidence chips that open the source document */
+.kx2 .ask{position:relative}
+.kx2 .ask-src{align-items:center}
+.kx2 .ask-src .ev-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:none;border:0;padding:0 4px 0 0}
+.kx2 .ask-src button{font-family:var(--mono);font-size:11.5px;color:var(--amber);background:rgba(127,196,232,.08);border:1px solid rgba(127,196,232,.3);border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .2s,border-color .2s}
+.kx2 .ask-src button:hover{background:rgba(127,196,232,.18);border-color:var(--amber)}
+.kx2 .ev-sheet{position:absolute;inset:0;z-index:5;background:var(--panel);border-radius:14px;padding:16px 18px;overflow:auto;animation:kxIn .25s ease both;box-shadow:0 0 0 1px var(--amber)}
+.kx2 .ev-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kx2 .ev-hd .mono{color:var(--amber)}
+.kx2 .ev-hd button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.kx2 .ev-name{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin:8px 0 10px}
+.kx2 .ev-note{margin:10px 0 0;font-size:12.5px;color:var(--ink2)}
+/* the documents themselves: paper, like a real page or inbox */
+.kx2 .ev-pdf,.kx2 .ev-mail,.kx2 .ev-table{background:#F6F4EF;color:#1C1D1F;border-radius:6px;padding:16px 18px;font-size:13.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kx2 .ev-pdf{font-family:Georgia,"Times New Roman",serif}
+.kx2 .ev-pdf-hd{display:flex;flex-direction:column;border-bottom:1px solid #CFCBC2;padding-bottom:8px;margin-bottom:10px}
+.kx2 .ev-pdf-hd b{font-family:var(--sans);letter-spacing:.06em;font-size:14px}
+.kx2 .ev-pdf-hd span{font-size:12px;color:#55544F}
+.kx2 .ev-pdf p,.kx2 .ev-mail p{margin:0 0 8px;padding:2px 4px;border-radius:3px}
+.kx2 .ev-pdf p.hi,.kx2 .ev-mail p.hi,.kx2 .ev-table tr.hi td{background:rgba(240,160,32,.35);box-shadow:inset 3px 0 0 #F0A020}
+.kx2 .ev-mail{font-family:var(--sans)}
+.kx2 .ev-mail dl{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #CFCBC2;display:grid;gap:2px;font-size:12.5px}
+.kx2 .ev-mail dl div{display:grid;grid-template-columns:58px 1fr}
+.kx2 .ev-mail dt{color:#55544F}.kx2 .ev-mail dd{margin:0}
+.kx2 .ev-attach{display:inline-block;font-size:12px;border:1px solid #CFCBC2;border-radius:6px;padding:4px 8px;background:#fff}
+.kx2 .ev-table{font-family:var(--sans)}
+.kx2 .ev-t-title{font-weight:600;margin-bottom:8px}
+.kx2 .ev-table table{width:100%;border-collapse:collapse;font-size:12.5px}
+.kx2 .ev-table th{text-align:left;font-weight:600;color:#55544F;border-bottom:1px solid #CFCBC2;padding:4px 6px}
+.kx2 .ev-table td{padding:5px 6px;border-bottom:1px solid #E4E0D7}
+.kx2 .ev-foot{margin-top:8px;font-size:12px;color:#55544F;font-weight:600}
+/* evidence review fixes: one bar per highlighted row, a brighter label, documents fit the card without a scrollbar */
+.kx2 .ev-table tr.hi td{box-shadow:none}
+.kx2 .ev-table tr.hi td:first-child{box-shadow:inset 3px 0 0 #F0A020}
+.kx2 .ask-src .ev-label{color:var(--ink);font-weight:600}
+.kx2 .ev-sheet{padding:12px 16px;scrollbar-width:thin}
+.kx2 .ev-name{margin:4px 0 8px}
+.kx2 .ev-pdf,.kx2 .ev-mail,.kx2 .ev-table{padding:12px 16px;font-size:13px;line-height:1.45}
+.kx2 .ev-pdf p,.kx2 .ev-mail p{margin:0 0 6px}
+.kx2 .ev-pdf-hd{padding-bottom:6px;margin-bottom:8px}
+.kx2 .ev-note{margin-top:8px}
+
+ succeeded in 135ms:
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CtaBand } from "@/components/v1/home-v2-links";
+import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL } from "@/components/v1/labels";
+import "../home-v2.css";
+import "./work.css";
+
+// "Our work" hub (3 Dec 2026, SITE_V3_PLAN.md). Six pieces grouped by business area. Each card
+// carries its honest label: one client (Hot & Cold), one built for a real legal matter with
+// names withheld, four built and tested in our own software. Labels must match the work pages.
+export const metadata: Metadata = {
+  title: "Our work | Kortex",
+  description:
+    "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support. Each one labelled for what it is.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://kortexconsulting.com/work" },
+};
+
+const CLIENT = CLIENT_HOT_COLD_LABEL;
+const LEGAL = "Built and in use on a real legal matter. Names and data withheld.";
+const OWN = OWN_SOFTWARE_LABEL;
+
+// isQuote (default false): only a verbatim quote gets quote marks; paraphrased friction is a plain statement.
+const WORK: { area: string; title: string; friction: string; isQuote?: boolean; label: string; href: string; shot?: string }[] = [
+  { area: "Field & operations", title: "Each job typed once, from the ticket to the invoice", friction: "We were running a multimillion dollar business on spreadsheets, which is insane.", isQuote: true, label: CLIENT, href: "/v1/work/field-operations", shot: "/work/field-operations/01_service_calls.png" },
+  { area: "Legal & documents", title: "A secure evidence vault for a legal dispute", friction: "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.", label: LEGAL, href: "/v1/work/legal-case-vault", shot: "/work/legal-case-vault/02_overview.png" },
+  { area: "Team knowledge", title: "Everyone decides from the same facts", friction: "Sales, finance and delivery each have half the picture.", label: OWN, href: "/v1/work/team-rooms", shot: "/work/team-rooms/01_team_space.png" },
+  { area: "Revenue & deals", title: "What your pipeline really says", friction: "The CRM is either empty or wrong. Reps don't update it.", label: OWN, href: "/v1/work/deal-truth", shot: "/work/deal-truth/01_pipeline_verdict.png" },
+  { area: "Finance & approvals", title: "See the document behind the number", friction: "Approvals happen in email, so nobody can prove what the approver actually looked at.", label: OWN, href: "/v1/work/finance-approvals", shot: "/work/finance-approvals/02_approval_packet.png" },
+  { area: "Customer support", title: "The fix is prepared, a person decides", friction: "Support tickets wait for a person to reproduce the problem.", label: NOT_RELEASED_LABEL, href: "/v1/work/support-loop", shot: "/work/support-loop/01_permission_ask.png" },
+];
+
+export default function WorkHub() {
+  return (
+    <div className="kx2 kxv1">
+      <div className="wrap sec kx-top">
+        <p className="kx-eyebrow">Our work</p>
+        <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Friction we removed, across the business.</h1>
+        <p className="lede" style={{ maxWidth: "60ch" }}>
+          Six systems we have built, grouped by the part of the business they serve. Each one says plainly what it is:
+          client work, work built for a real matter with names withheld, or work built and tested in our own software.
+        </p>
+        <div className="wk-hub">
+          {WORK.map((w) => (
+            <Link className="wk-card" key={w.href} href={w.href}>
+              {w.shot && (
+                <span className="wk-thumb" aria-hidden="true">
+                  <span className="wk-shot-bar"><i /><i /><i /><span>Real screen · sample data</span></span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={w.shot} alt="" loading="lazy" />
+                </span>
+              )}
+              <span className="wk-area">{w.area}</span>
+              <h3>{w.title}</h3>
+              <p className="wk-f">{w.isQuote ? <>&ldquo;{w.friction}&rdquo;</> : w.friction}</p>
+              <span className="wk-cl">{w.label}</span>
+              <span className="g">See how it works →</span>
+            </Link>
+          ))}
+        </div>
+        <div className="ctas" style={{ marginTop: 32 }}>
+          <Link className="btn solid" href="/v1/contact">Book a Straight Talk call</Link>
+          <Link className="btn" href="/v1/fit-check">Take the AI + Automation Fit Check</Link>
+        </div>
+      </div>
+      <CtaBand />
+    </div>
+  );
+}
+     300 app/v1/design-system.css
+
+web search: 
+web search: https://linear.app
+exec
+/bin/zsh -lc "python3 -c 'from pathlib import Path; import re; s=Path(\"strategy/2026-12-reposition/hero-loop/render-v1.html\").read_text(); print(\"\\n\".join(re.sub(r\"data:image/["'^'"\\s\\x22\\x27]+\", \"[IMAGE OMITTED]\", m.group(0)) for m in re.finditer(r\"<(style|script)["'^>]*>.*?</'"\\1>\",s,re.S)))'" in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ succeeded in 9ms:
+<style>
+  :root{
+    --bg:#1C1D1F; --bg2:#141517; --ink:#F2EEE6; --ink2:#A9A49B; --ink3:#6E6A64;
+    --amber:#F0A020; --amber2:#FFC567; --line:rgba(242,238,230,.10);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+  .wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  header.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
+  .brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 60% 40%,var(--amber2),var(--amber) 45%,transparent 72%);box-shadow:0 0 18px rgba(240,160,32,.55)}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--ink2);font-size:13px}
+  .nav .cta{border:1px solid var(--amber);color:var(--amber);padding:8px 14px;border-radius:6px;font-size:13px}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding-block:40px 28px;min-height:calc(100vh - 140px)}
+  .copy{min-width:0;position:relative;z-index:2}
+  .eyebrow{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  h1{font-weight:300;font-size:clamp(34px,4.6vw,66px);line-height:1.02;letter-spacing:-.02em;margin:16px 0 18px}
+  h1 span{display:block;color:var(--ink2)}
+  .lede{color:var(--ink2);max-width:46ch;font-size:16px;margin:0 0 26px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:12px 18px;border-radius:6px;font-weight:500;font-size:14px;text-decoration:none}
+  .btn.p{background:var(--amber);color:#1C1D1F}
+  .btn.s{border:1px solid var(--line);color:var(--ink)}
+  .stage{position:relative;min-width:0;aspect-ratio:7/6;max-height:78vh;width:100%;border-radius:14px;overflow:hidden;
+    background:radial-gradient(60% 55% at 50% 45%,rgba(240,160,32,.10),transparent 70%),var(--bg2);border:1px solid var(--line)}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase;pointer-events:none}
+  .hud b{color:var(--amber);font-weight:500}
+  .cap{position:absolute;left:16px;right:16px;bottom:56px;max-width:560px;margin:0 auto;background:rgba(20,21,23,.86);backdrop-filter:blur(8px);
+    border:1px solid rgba(240,160,32,.35);border-radius:10px;padding:14px 16px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+  .cap.on{opacity:1;transform:none}
+  .cap .tag{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:var(--amber)}
+  .cap p{margin:6px 0 4px;font-size:15px;line-height:1.4}
+  .cap small{color:var(--ink3);font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+  .ctrl{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:8px}
+  .ctrl button{all:unset;cursor:pointer;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;color:var(--ink2);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+  .ctrl button[aria-current="true"]{color:#1C1D1F;background:var(--amber);border-color:var(--amber)}
+  .ctrl button:focus-visible{outline:2px solid var(--amber2);outline-offset:2px}
+  .notes{border-top:1px solid var(--line);padding-block:28px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;color:var(--ink2);font-size:14px}
+  .notes h3{font-size:12px;font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 8px;font-weight:500}
+  .notes p{margin:0}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:0;padding-block:28px}
+    .stage{aspect-ratio:4/5;max-height:none}
+    .nav ul{display:none}
+    .notes{grid-template-columns:1fr}
+    .cap{bottom:52px}
+  }
+</style>
+<script>
+(() => {
+  const SCENES = [
+    { img: "__S1__", label: "RULES + AUTOMATION", tag: "AUTOMATION · NO AI NEEDED",
+      txt: "A plain rule stops a job going out at cost: no customer rate, no invoice.",
+      src: "CLIENT SYSTEM · HOT & COLD · SAMPLE DATA", hot: [0.50, 0.195, 0.83, 0.245] },
+    { img: "__S2__", label: "DOCUMENT READING", tag: "AI · READS THE DOCUMENT",
+      txt: "The bill is read and checked against the books. $730 apart, so payment waits for a person.",
+      src: "OUR OWN SOFTWARE · SAMPLE DATA", hot: [0.12, 0.465, 0.945, 0.67] },
+    { img: "__S3__", label: "LOCAL MODEL + SEARCH", tag: "AI · ON OUR OWN SERVER",
+      txt: "A plain question becomes filters you can check. Every result comes from the sealed copies.",
+      src: "OUR OWN SOFTWARE · SAMPLE DATA", hot: [0.06, 0.30, 0.94, 0.60] },
+    { img: "__S4__", label: "BEHAVIOUR SIGNALS", tag: "AI · WHAT BUYERS ACTUALLY DO",
+      txt: "Buyer behaviour backs $624K of a $940K forecast, so the gap shows before the quarter ends.",
+      src: "OUR OWN SOFTWARE · SAMPLE DATA", hot: [0.115, 0.645, 0.565, 0.795] },
+  ];
+  const RING = ["RULES + AUTOMATION","DOCUMENT READING","EVIDENCE ON EVERY ANSWER","LOCAL MODEL + SEARCH",
+                "AGENTS THAT ASK FIRST","BEHAVIOUR SIGNALS","SPEECH TO ENGLISH","RETRIEVAL ON YOUR DATA"];
+  const T = 8.0; // seconds per scene
+
+  const stage = document.getElementById("stage"), cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  const cap = document.getElementById("cap"), capTag = document.getElementById("capTag"),
+        capTxt = document.getElementById("capTxt"), capSrc = document.getElementById("capSrc"), hudR = document.getElementById("hudR");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const imgs = SCENES.map(s => { const i = new Image(); i.src = s.img; return i; });
+
+  // controls
+  const ctrl = document.getElementById("ctrl"); const btns = [];
+  SCENES.forEach((s, k) => { const b = document.createElement("button"); b.textContent = String(k + 1).padStart(2, "0");
+    b.setAttribute("aria-label", "Scene " + (k + 1) + ": " + s.label); b.onclick = () => jump(k); ctrl.appendChild(b); btns.push(b); });
+  const pb = document.createElement("button"); pb.textContent = reduce ? "PLAY" : "PAUSE"; ctrl.appendChild(pb);
+  let paused = reduce || (typeof window.__T === 'number'); pb.onclick = () => { paused = !paused; pb.textContent = paused ? "PLAY" : "PAUSE"; last = performance.now(); };
+
+  // particles on a torus
+  const N = 2300, P = [];
+  for (let i = 0; i < N; i++) {
+    const u = Math.random() * Math.PI * 2, v = Math.random() * Math.PI * 2;
+    const r = 0.20 * Math.sqrt(Math.random()) + 0.015;
+    P.push({ x: (1 + r * Math.cos(v)) * Math.cos(u), y: r * Math.sin(v) * 0.9, z: (1 + r * Math.cos(v)) * Math.sin(u),
+      tx: Math.random(), ty: Math.random(), edge: Math.random() < 0.72, side: (Math.random() * 4) | 0,
+      d: Math.random() * 0.35, warm: Math.random() < 0.38, s: 0.6 + Math.random() * 1.1 });
+  }
+
+  let W = 0, H = 0, DPR = 1;
+  function size() { const r = stage.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  new ResizeObserver(size).observe(stage); size();
+
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const ramp = (t, a, b) => ease((t - a) / (b - a));
+
+  let clock = (typeof window.__T === 'number') ? window.__T : (reduce ? 5.0 : 0), last = performance.now(), visible = true, scene = -1;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; last = performance.now(); }).observe(stage);
+  function jump(k) { clock = k * T + (reduce || paused ? 5.0 : 0.4); }
+
+  function baseRect(img) {
+    const iw = img.naturalWidth || 16, ih = img.naturalHeight || 9;
+    const maxW = W * 0.84, maxH = H * 0.62; const s = Math.min(maxW / iw, maxH / ih);
+    const w = iw * s, h = ih * s; return { x: (W - w) / 2, y: (H - h) / 2 - H * 0.02, w, h };
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!visible) return;
+    if (!paused) clock += dt;
+    const k = Math.floor(clock / T) % SCENES.length, t = clock % T, S = SCENES[k], img = imgs[k];
+    if (k !== scene) { scene = k; btns.forEach((b, j) => b.setAttribute("aria-current", j === k)); hudR.innerHTML = "<b>" + String(k + 1).padStart(2, "0") + "</b> / 04";
+      capTag.textContent = S.tag; capTxt.textContent = S.txt; capSrc.textContent = S.src; }
+
+    // timeline
+    const m = ramp(t, 1.8, 3.0) * (1 - ramp(t, 6.9, 7.9));   // ring -> frame
+    const a = ramp(t, 2.6, 3.2) * (1 - ramp(t, 6.6, 7.1));   // screenshot alpha
+    const z = ramp(t, 3.3, 4.6) * (1 - ramp(t, 6.0, 6.9));   // zoom
+    cap.classList.toggle("on", z > 0.7);
+
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H * 0.47, R = Math.min(W, H) * 0.29, rot = clock * 0.16, tilt = 1.05;
+    const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+    const B = baseRect(img);
+
+    // particles
+    for (const p of P) {
+      let x = p.x * cr - p.z * sr, zz = p.x * sr + p.z * cr, y = p.y;
+      const y2 = y * ct - zz * st, z2 = y * st + zz * ct; const f = 3 / (3 + z2);
+      const rx = cx + x * R * f, ry = cy + y2 * R * f;
+      let fx, fy;
+      if (p.edge) { const q = p.tx; if (p.side === 0) { fx = B.x + q * B.w; fy = B.y; } else if (p.side === 1) { fx = B.x + B.w; fy = B.y + q * B.h; }
+        else if (p.side === 2) { fx = B.x + q * B.w; fy = B.y + B.h; } else { fx = B.x; fy = B.y + q * B.h; } }
+      else { fx = B.x + p.tx * B.w; fy = B.y + p.ty * B.h; }
+      const mm = ease((m - p.d * 0.6) / (1 - p.d * 0.6));
+      const px = rx + (fx - rx) * mm, py = ry + (fy - ry) * mm;
+      const depth = clamp((1 - z2) / 2 + 0.25, 0.15, 1);
+      let al = (0.25 + 0.75 * depth) * (1 - a * 0.92);
+      if (!p.edge) al *= (1 - mm * 0.7);
+      ctx.fillStyle = p.warm ? `rgba(240,160,32,${al})` : `rgba(242,238,230,${al * 0.8})`;
+      const sz = p.s * (0.7 + depth * 0.8);
+      ctx.fillRect(px, py, sz, sz);
+    }
+
+    // orbit labels
+    const la = 1 - m;
+    if (la > 0.02) {
+      ctx.font = `500 ${W < 520 ? 9.5 : 11}px "Geist Mono", ui-monospace, monospace`; ctx.textBaseline = "middle";
+      RING.forEach((name, i) => {
+        const u = (i / RING.length) * Math.PI * 2 + rot * 0.6;
+        const x = Math.cos(u) * 1.42, zz = Math.sin(u) * 1.42, y = 0;
+        const y2 = y * ct - zz * st, z2 = y * st + zz * ct, f = 3 / (3 + z2 * 0.6);
+        const lx = cx + x * R * f, ly = cy + y2 * R * f;
+        const active = name === S.label, depth = clamp((1 - z2 / 1.42) / 2 + 0.2, 0.2, 1);
+        const al = la * (active ? 1 : 0.30 + 0.45 * depth);
+        ctx.fillStyle = active ? `rgba(240,160,32,${al})` : `rgba(169,164,155,${al})`;
+        ctx.beginPath(); ctx.arc(lx, ly, active ? 3.2 : 2, 0, 7); ctx.fill();
+        if (W < 520 && !active) return;
+        const right = lx >= cx, tw = ctx.measureText(name).width, pad = 14;
+        let tx = right ? lx + 9 : lx - 9 - tw; tx = clamp(tx, pad, W - pad - tw); ctx.textAlign = "left";
+        ctx.fillText(name, tx, ly);
+        if (active) { ctx.strokeStyle = `rgba(240,160,32,${al * 0.5})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(cx + (lx - cx) * 0.55, cy + (ly - cy) * 0.55); ctx.stroke(); }
+      });
+    }
+
+    // screenshot with zoom
+    if (a > 0.01 && img.complete && img.naturalWidth) {
+      const [hx0, hy0, hx1, hy1] = S.hot, hw = (hx1 - hx0) * B.w, hh = (hy1 - hy0) * B.h;
+      const sMax = Math.min(W * 0.92 / hw, H * 0.40 / hh, 3.2), sc = 1 + (sMax - 1) * z;
+      const hcx = B.x + ((hx0 + hx1) / 2) * B.w, hcy = B.y + ((hy0 + hy1) / 2) * B.h;
+      const tcx = hcx + (W / 2 - hcx) * z, tcy = hcy + (H * 0.38 - hcy) * z;
+      const ix = tcx - (hcx - B.x) * sc, iy = tcy - (hcy - B.y) * sc, iw = B.w * sc, ih = B.h * sc;
+      ctx.save(); ctx.globalAlpha = a;
+      ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 40; ctx.fillStyle = "#111"; ctx.fillRect(ix, iy - 22, iw, ih + 22); ctx.shadowBlur = 0;
+      ctx.fillStyle = "#26272a"; ctx.fillRect(ix, iy - 22, iw, 22);
+      ["#5a5a5e", "#5a5a5e", "#5a5a5e"].forEach((c, j) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(ix + 12 + j * 11, iy - 11, 3.2, 0, 7); ctx.fill(); });
+      ctx.fillStyle = "#F0A020"; ctx.font = '500 10.5px "Geist Mono", ui-monospace, monospace'; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("REAL SCREEN · SAMPLE DATA", ix + 48, iy - 11);
+      ctx.drawImage(img, ix, iy, iw, ih);
+      ctx.strokeStyle = "rgba(240,160,32,.9)"; ctx.lineWidth = 2; ctx.strokeRect(ix - 1, iy - 23, iw + 2, ih + 24);
+      // dim everything but the hotspot as we zoom
+      if (z > 0.01) {
+        const bx = ix + hx0 * iw, by = iy + hy0 * ih, bw = hw * sc, bh = hh * sc;
+        ctx.fillStyle = `rgba(14,15,17,${0.55 * z})`;
+        ctx.fillRect(0, 0, W, by - 6); ctx.fillRect(0, by + bh + 6, W, H); ctx.fillRect(0, by - 6, bx - 6, bh + 12); ctx.fillRect(bx + bw + 6, by - 6, W, bh + 12);
+        ctx.globalAlpha = a * z; ctx.strokeStyle = "#F0A020"; ctx.lineWidth = 2; ctx.shadowColor = "rgba(240,160,32,.7)"; ctx.shadowBlur = 16;
+        ctx.strokeRect(bx - 6, by - 6, bw + 12, bh + 12);
+      }
+      ctx.restore();
+    }
+  }
+  if (reduce) { /* still frame, buttons step through scenes */ }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+exec
+/bin/zsh -lc 'cat app/v1/design-system.css' in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ succeeded in 0ms:
+/* Kortex — Field Industrial design system
+   Tokens, type, buttons, header, footer, section scaffolding.
+   Loaded by app/v1/layout.tsx. Every /v1 page inherits this; nothing here
+   is home-page specific. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600&display=swap");
+
+
+/* Kortex home page v10 — route-scoped to /v1.
+   Loaded only by app/v1/layout.tsx so it cannot affect any other page. */
+
+:root{--ground:#1c1d1f;--surface:#232528;--rules:#33353a;--text:#e8e6e1;--amber:#f0a020;--paper:#e8e6e1;--ink:#1c1d1f;--muted:#a8a7a3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--text);font-family:"Barlow",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{overflow:hidden}
+.site-header{height:80px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rules);position:absolute;width:100%;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font:600 19px "Oswald";letter-spacing:.16em}
+.brand-mark{width:28px;height:28px;display:inline-block;position:relative}
+.brand-mark i{position:absolute;background:var(--amber);width:7px;height:26px;top:1px;transform:skewY(-30deg)}
+.brand-mark i:nth-child(1){left:1px}
+.brand-mark i:nth-child(2){left:10px;height:18px;top:5px}
+.brand-mark i:nth-child(3){left:19px}
+.brand-mark.dark i{background:var(--ground)}
+.site-header nav{display:flex;gap:32px;font-size:13px;color:var(--muted)}
+.site-header nav a:hover{color:var(--amber)}
+.nav-cta,.inline-link,.industry-card>a{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.nav-cta{border-bottom:1px solid var(--amber);padding:9px 0}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(232,230,225,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(232,230,225,.035) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to right,transparent,black 38%,black)}
+.eyebrow,.section-index{font:500 11px "IBM Plex Mono";letter-spacing:.16em;margin:0 0 28px;display:flex;align-items:center;gap:10px}
+.eyebrow,.amber{color:var(--amber)}
+.eyebrow span{width:22px;height:1px;background:var(--amber)}
+h1,h2,h3{font-family:"Oswald",Arial,sans-serif;text-transform:uppercase}
+h1{font-size:clamp(58px,6.7vw,100px);line-height:.96;letter-spacing:-.025em;margin:0;max-width:900px}
+h1 em{font-style:normal;color:var(--amber)}
+h2{font-size:clamp(40px,4.6vw,67px);line-height:1.03;letter-spacing:-.02em;margin:0}
+.actions{display:flex;align-items:center;gap:28px;margin-top:35px}
+.button{display:inline-flex;align-items:center;gap:18px;background:var(--amber);color:var(--ground);padding:18px 22px;font-size:13px;font-weight:600;transition:.2s}
+.button:hover{transform:translateY(-2px)}
+.inline-link{border-bottom:1px solid #68696b;padding:8px 0;width:max-content}
+.n1{top:22%;left:26%}
+.n2{top:22%;right:26%}
+.n3{bottom:22%;left:26%}
+.n4{bottom:22%;right:26%}
+.section-pad{padding:115px 7vw}
+.section-index{color:#6d6e71}
+.statement-content p,.split-heading>p,.comparison>div>p:not(.section-index){font-size:16px;line-height:1.65;color:#5c5c5b;margin:0}
+.statement-content p+p{margin-top:23px}
+.section-heading{max-width:920px}
+.section-heading>p:last-child{font-size:17px;line-height:1.6;color:var(--muted);max-width:600px}
+.pipe-visual i{position:absolute;border:10px solid #676966;border-radius:50%;width:90px;height:90px;bottom:28px}
+.pipe-visual i:nth-child(1){left:8%}
+.pipe-visual i:nth-child(2){left:31%;width:140px;height:140px}
+.pipe-visual i:nth-child(3){right:10%;width:68px;height:68px}
+.pipe-visual b{position:absolute;width:70%;height:13px;background:var(--amber);bottom:67px;left:15%}
+.industry-card li svg,.table-row svg{width:17px;color:#9b5d00}
+.table-head,.table-row{display:grid;grid-template-columns:1fr 1fr}
+.table-head{font:400 9px "IBM Plex Mono";letter-spacing:.13em;color:#6a6a69;padding:16px;border-bottom:1px solid #c2c0ba}
+.table-row{font-size:13px;border-bottom:1px solid #c2c0ba}
+.table-row>span{padding:18px 16px}
+.table-row>span:last-child{background:#d3d0c8;font-weight:600;display:flex;align-items:center;gap:8px}
+.process li>span{font:400 10px "IBM Plex Mono"}
+.process li>div{display:grid;grid-template-columns:.5fr 1fr;gap:5vw}
+.process li p{font-size:14px;line-height:1.6;color:#626260;margin:0}
+.contact{text-align:center;padding:125px 5vw;position:relative}
+.contact>*:not(.grid-overlay){position:relative;z-index:2}
+.contact .eyebrow{justify-content:center}
+.contact h2{font-size:clamp(52px,6vw,90px)}
+.contact>p:not(.eyebrow){font-size:17px;line-height:1.6;color:var(--muted);max-width:700px;margin:28px auto}
+.contact .button{margin-top:18px}
+footer{background:#141517;border-top:1px solid var(--rules);padding:50px 4vw;display:grid;grid-template-columns:1fr 1.4fr 1fr auto;gap:35px;align-items:center}
+footer p{font-size:12px;color:#77787a}
+footer>div{display:flex;gap:22px;font-size:11px;color:#999a9c}
+footer>span{font:400 9px "IBM Plex Mono";color:#66676a}
+@media(max-width:600px){.site-header{height:68px}.nav-cta{font-size:0}.hero{padding:125px 22px 35px;min-height:auto}h1{font-size:52px}.hero-lede{font-size:18px}.actions{flex-direction:column;align-items:flex-start}.hero-proof{gap:16px;flex-wrap:wrap;margin-top:25px}.section-pad{padding:80px 22px}.capability-grid,.outcome-grid{grid-template-columns:1fr}.capability-grid article,.outcome-grid article{border-right:0;border-bottom:1px solid var(--rules);min-height:auto;padding:25px 0}.capability-grid h3,.outcome-grid h3{margin:25px 0 10px}.flow{display:none}.industry-card{padding:23px;min-height:600px}.pipe-visual,.build-visual{height:165px}.table-row,.table-head{grid-template-columns:.8fr 1.2fr}.table-row>span{padding:15px 10px}.case-metrics{padding:23px}.case-metrics strong{font-size:52px}.case-metrics>i{transform:rotate(90deg);margin-left:20px}.process li{grid-template-columns:42px 1fr}.process li p{margin-top:8px}.contact{padding:90px 22px}footer{grid-template-columns:1fr}footer>div{flex-wrap:wrap}.system-map{margin-top:-10px}.map-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+/* Premium typographic hero */
+.drawing-ref{position:absolute;font:400 8px "IBM Plex Mono";letter-spacing:.18em;color:#5c5d60;writing-mode:vertical-rl;z-index:2}
+.ref-a{right:2.1vw;top:160px}
+.ref-b{left:2.1vw;bottom:130px;transform:rotate(180deg)}
+.hero h1 em{display:block;color:var(--text);padding-left:12vw;margin-top:12px}
+.hero h1 em:after{content:"";display:inline-block;width:.68em;height:.13em;background:var(--amber);margin-left:.13em;vertical-align:.18em}
+.hero-industries>span,.hero-industries a>span{font:400 9px "IBM Plex Mono";color:var(--amber)}
+/* Built modules */
+.preview-top{height:31px;border-bottom:1px solid var(--rules);display:flex;align-items:flex-start;gap:6px;font:400 7px "IBM Plex Mono";letter-spacing:.12em;color:#68696b}
+.preview-top span{margin-right:auto}
+.preview-top i{width:5px;height:5px;border:1px solid #626367;border-radius:50%}
+.preview-body{position:absolute;inset:45px 13px 31px;display:grid;grid-template-columns:18% 1fr;gap:10px}
+.preview-side{border-right:1px solid var(--rules);display:flex;flex-direction:column;gap:10px;padding-right:10px}
+.preview-side b{height:5px;background:#3b3d40}
+.preview-side b:first-child{background:var(--amber)}
+.preview-content{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.preview-content span{border:1px solid #3a3c40;background:linear-gradient(145deg,#26282b,#202225)}
+.preview-content span:first-child{grid-column:1/-1;position:relative}
+.preview-content span:first-child:after{content:"";position:absolute;width:48%;height:3px;background:var(--amber);left:12px;bottom:12px}
+.featured .module-copy h3{font-size:40px}
+.featured .module-copy p{font-size:16px}
+/* Operational shifts */
+/* Testimonials */
+.testimonial-grid article>span{font:500 9px "IBM Plex Mono";letter-spacing:.14em;color:#754600}
+.testimonial-grid article>p{font:500 9px "IBM Plex Mono";letter-spacing:.13em;margin:auto 0 0}
+/* Restored balanced split hero */
+.hero h1 em{display:inline;color:var(--amber);padding:0;margin:0}
+.hero h1 em:after{display:none}
+/* Conversion trust sections */
+.header-contact{display:flex;align-items:center;gap:22px}
+.header-contact>a:first-child{font:500 9px "IBM Plex Mono";letter-spacing:.1em;color:var(--amber)}
+.adoption-principles article>span{font:500 9px "IBM Plex Mono";color:var(--amber)}
+.adoption-principles aside strong{font:500 9px "IBM Plex Mono";letter-spacing:.14em}
+.adoption-principles aside p{font:500 25px/1.3 "Barlow";color:var(--ground);margin:20px 0 0;max-width:570px}
+.implementation-table article>strong{font:600 15px "IBM Plex Mono";color:#8d5300}
+.implementation-table article>span:not(.implementation-stage),.implementation-table article>p{font-size:13px;line-height:1.5}
+.implementation-table article>p{margin:0;color:#5d5d5a}
+.honesty-note{display:grid;grid-template-columns:.5fr 1.5fr;gap:25px;background:#d4d1ca;padding:22px 24px;margin-top:24px}
+.honesty-note span{font:500 8px "IBM Plex Mono";letter-spacing:.12em;color:#915700}
+.honesty-note p{font-size:13px;line-height:1.55;margin:0;color:#565653}
+.firm-contact span,.team-grid article>span{font:500 8px "IBM Plex Mono";letter-spacing:.13em;color:#77787b}
+.contact-actions{display:flex;align-items:center;justify-content:center;gap:25px;margin-top:18px}
+.direct-call{font:500 10px "IBM Plex Mono";letter-spacing:.08em;border-bottom:1px solid var(--amber);padding:9px 0;color:var(--amber)}
+/* Site-wide buying-path navigation */
+.site-header{padding:0 3vw;gap:24px;overflow:visible}
+.main-nav{display:flex;align-items:center;gap:24px;font-size:12px;color:var(--muted);height:100%}
+.main-nav>a,.nav-menu>summary{white-space:nowrap;cursor:pointer;list-style:none}
+.nav-menu>summary::-webkit-details-marker,.mobile-navigation summary::-webkit-details-marker{display:none}
+.nav-menu>summary span{color:var(--amber);margin-left:4px}
+.nav-menu{height:100%;display:flex;align-items:center;position:relative}
+.nav-menu[open]>summary,.nav-menu>summary:hover,.main-nav>a:hover{color:var(--text)}
+.dropdown{position:absolute;top:79px;left:-20px;width:310px;background:#17181a;border:1px solid var(--rules);padding:18px;box-shadow:0 25px 55px rgba(0,0,0,.34);display:flex;flex-direction:column;gap:4px;color:var(--text)}
+.dropdown a{padding:9px 10px;font-size:12px}
+.dropdown a:hover{background:var(--surface);color:var(--amber)}
+.dropdown p{font:500 8px "IBM Plex Mono";letter-spacing:.15em;color:#6f7073;border-top:1px solid var(--rules);padding:15px 10px 4px;margin:5px 0 0}
+.dropdown-lead{border-left:2px solid var(--amber);background:var(--surface);padding:15px!important}
+.dropdown-lead span{font:600 17px "Oswald";letter-spacing:.04em}
+.dropdown-lead strong{display:block;font:400 11px/1.45 "Barlow";color:#999a9c;margin-top:5px}
+.nested-links{padding:5px 0 4px 17px;display:flex;flex-direction:column}
+.nested-links a{color:#b6b4af}
+.audience-dropdown{width:300px}
+.resource-dropdown{width:280px}
+.resource-lead{border-left:2px solid var(--amber);background:var(--surface)}
+.resource-lead span{display:block;font-weight:600}
+.resource-lead small{display:block;color:#848588;margin-top:4px}
+.phone-mobile,.mobile-navigation{display:none}
+.header-contact{margin-left:auto;white-space:nowrap}
+.nav-cta{font-size:12px}
+.site-footer{padding:65px 4vw 35px;display:grid;grid-template-columns:1.2fr repeat(4,1fr) 1.35fr;gap:38px;align-items:start}
+.site-footer .footer-brand p{font-size:14px;line-height:1.6;margin-top:18px;color:#8f908d}
+.footer-column,.footer-trust{display:flex;flex-direction:column;gap:10px}
+.footer-column strong,.footer-trust>strong{font:500 10px "IBM Plex Mono";letter-spacing:.14em;color:var(--amber);margin-bottom:8px}
+.footer-column a,.footer-trust a,.footer-trust address{font:400 14px/1.5 "Barlow";color:#a8a9ab}
+.footer-trust address{font-style:normal}
+.footer-trust>a:first-of-type{font:600 19px "Oswald";color:var(--text)}
+.footer-trust>div{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.copyright{grid-column:1/-1;border-top:1px solid var(--rules);padding-top:20px;margin-top:20px;font:400 10px "IBM Plex Mono";color:#77787a}
+@media(max-width:1180px){.main-nav{gap:15px}.site-header{gap:15px}.main-nav{font-size:11px}.phone-full{display:none}.phone-mobile{display:inline;font-size:17px}.site-footer{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.main-nav,.site-header nav{display:none}.site-header .header-contact{display:flex;margin-left:auto}.mobile-navigation{display:block;order:3}.mobile-navigation>summary{font:500 10px "IBM Plex Mono";letter-spacing:.13em;border:1px solid var(--rules);padding:10px;cursor:pointer}.mobile-panel{position:absolute;top:68px;left:0;right:0;background:#17181a;border-top:1px solid var(--rules);padding:14px 22px 24px;display:flex;flex-direction:column;box-shadow:0 28px 45px rgba(0,0,0,.4)}.mobile-panel>a,.mobile-panel>details>summary{font:600 18px "Oswald";text-transform:uppercase;padding:15px 0;border-bottom:1px solid var(--rules);list-style:none;cursor:pointer}.mobile-panel>details>div{padding:8px 0 13px;display:flex;flex-direction:column}.mobile-panel>details a{font-size:13px;padding:9px 12px;color:#b4b3af}.mobile-panel>details span{font:500 8px "IBM Plex Mono";letter-spacing:.13em;color:#66676a;padding:15px 12px 3px}.mobile-panel .mobile-lead{border-left:2px solid var(--amber);color:var(--text)}.mobile-panel .mobile-lead small{display:block;font:400 11px/1.4 "Barlow";color:#88898b;margin-top:4px}.site-footer{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.site-header{padding:0 18px}.site-header .nav-cta{width:38px;height:38px;padding:0;display:grid;place-items:center;border:1px solid var(--amber);font-size:0}.site-header .nav-cta svg{width:17px}.phone-mobile{font-size:16px}.header-contact{gap:10px}.mobile-navigation>summary{padding:9px 8px}.site-footer{grid-template-columns:1fr;gap:30px}.copyright{grid-column:1}}
+/* Stronger navigation typography and photographic industry cards */
+.main-nav{gap:27px;font:600 13px "Oswald";letter-spacing:.055em;text-transform:uppercase;color:#b8b7b2}
+.nav-menu>summary span{font-family:"Barlow";font-size:12px}
+.dropdown{text-transform:none;letter-spacing:0}
+.dropdown>a,.nested-links a{font:500 13px "Barlow"}
+.dropdown p{font:500 9px "IBM Plex Mono";letter-spacing:.15em}
+.dropdown-lead span{font:600 19px "Oswald";letter-spacing:.045em}
+.dropdown-lead strong{font-size:12px}
+.phone-link{font:600 13px "IBM Plex Mono"!important;letter-spacing:.03em!important}
+.nav-cta{font:600 13px "Oswald";letter-spacing:.045em;text-transform:uppercase}
+@media(max-width:1180px){.main-nav{gap:17px;font-size:12px}}
+@media(max-width:600px){.mobile-panel>details>summary,.mobile-panel>a{font-size:20px;letter-spacing:.035em}.industry-photo{height:205px;margin-top:25px}}
+/* Content-scale, generated screens and connected delivery workflow */
+.statement-content p,.split-heading>p,.comparison>div>p:not(.section-index),.firm-intro>p:not(.section-index){font-size:18px;line-height:1.65}
+.section-heading>p:last-child,.adoption-copy>p:not(.section-index),.contact>p:not(.eyebrow){font-size:18px}
+.capability-grid p,.outcome-grid p,.module-copy p,.industry-card>p,.adoption-principles p,.implementation-table article>span:not(.implementation-stage),.implementation-table article>p,.team-grid p{font-size:15px}
+.process li>span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--amber);color:#7d4a00;z-index:1;font:600 10px "IBM Plex Mono"}
+.process li>div{display:flex;flex-direction:column;gap:0;margin-top:38px}
+.process li p{font-size:15px;line-height:1.6;margin:14px 0 26px}
+.process li strong{margin-top:auto;font:600 9px "IBM Plex Mono";letter-spacing:.12em;color:#8e5400}
+.contact h2{max-width:900px;margin:0 auto}
+@media(max-width:900px){.process ol{grid-template-columns:1fr 1fr}.process ol:before{display:none}.process li{border-bottom:1px solid #c3c1bb}.process li>div{margin-top:24px}}
+@media(max-width:600px){.hero-lede{font-size:20px}.statement-content p,.split-heading>p,.comparison>div>p:not(.section-index),.firm-intro>p:not(.section-index){font-size:16px}.process ol{grid-template-columns:1fr;border-left:2px solid var(--amber);border-top:0;margin-left:18px}.process li{min-height:auto;padding:0 0 34px 34px;border-right:0}.process li>span{position:absolute;left:-22px;top:0}.process li>div{margin-top:0}.process li p{font-size:15px;margin-bottom:18px}}
+/* Evidence-led testimonial */
+/* Final CTA system */
+.button{min-height:58px;padding:18px 28px;gap:22px;font:600 15px "Oswald";letter-spacing:.055em;text-transform:uppercase;border:1px solid var(--amber);box-shadow:inset 0 0 0 0 var(--ground);transition:transform .2s ease,box-shadow .25s ease,color .25s ease}
+.button svg{width:20px;height:20px;transition:transform .2s ease}
+.button:hover{transform:translateY(-2px);box-shadow:inset 340px 0 0 0 var(--ground);color:var(--amber)}
+.button:hover svg{transform:translateX(4px)}
+.button:focus-visible,.nav-cta:focus-visible,.industry-card>a:focus-visible,.direct-call:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.contact .button{min-width:260px;justify-content:space-between}
+.nav-cta{font:600 13px "Oswald";letter-spacing:.055em;text-transform:uppercase;padding:11px 0}
+.industry-card>a svg,.testimonial-outcome>a svg{transition:transform .2s ease}
+.industry-card>a:hover svg,.testimonial-outcome>a:hover svg{transform:translateX(5px)}
+.direct-call{font:600 12px "IBM Plex Mono";letter-spacing:.04em;padding:12px 0}
+@media(max-width:600px){.button{width:100%;min-width:0!important;justify-content:space-between}.contact-actions{width:100%;max-width:360px;margin-left:auto;margin-right:auto}}
+/* ============ v10 additions ============ */
+/* Secondary hero action. Amber stays scarce: one filled amber element per screen. */
+.button.ghost{background:transparent;color:var(--text);border:1px solid var(--rules)}
+.button.ghost:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+/* Proof: three measured facts, then the forward-looking block, clearly separated */
+/* FAQ. Plain disclosure rows — no card, no accent rail. */
+.faq{background:var(--paper);color:var(--ink)}
+.faq .section-index{color:#6d6e71}
+.faq-grid{margin-top:60px;border-top:1px solid #cfccc4}
+.faq-grid details{border-bottom:1px solid #cfccc4}
+.faq-grid summary{display:flex;align-items:center;gap:22px;padding:24px 0;cursor:pointer;list-style:none;
+  font:600 19px/1.35 "Oswald";letter-spacing:.01em;color:var(--ink)}
+.faq-grid summary::-webkit-details-marker{display:none}
+.faq-grid summary:hover{color:#754600}
+.faq-grid summary:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.faq-grid summary>span{font:500 10px "IBM Plex Mono";letter-spacing:.12em;color:#8a877f;flex:0 0 auto}
+.faq-grid summary>i{flex:0 0 auto;margin-left:auto;width:13px;height:13px;position:relative}
+.faq-grid summary>i:before,.faq-grid summary>i:after{content:"";position:absolute;background:#5c5c5b;
+  transition:transform .22s ease,opacity .22s ease}
+.faq-grid summary>i:before{left:0;top:6px;width:13px;height:1px}
+.faq-grid summary>i:after{left:6px;top:0;width:1px;height:13px}
+.faq-grid details[open] summary>i:after{transform:scaleY(0);opacity:0}
+.faq-grid details[open] summary{color:#754600}
+.faq-grid p{margin:0 0 26px;padding-left:52px;max-width:74ch;font-size:16px;line-height:1.68;color:#5c5c5b}
+@media (max-width:900px){
+  .case-metrics{grid-template-columns:1fr;gap:22px;padding:24px}
+  .case-metrics>i{transform:rotate(90deg);margin-left:20px}
+  .case-forward{grid-template-columns:1fr;padding:22px 24px}
+  .faq-grid summary{font-size:17px;gap:14px}
+  .faq-grid p{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .button.ghost:hover{transform:none}
+  .faq-grid summary>i:before,.faq-grid summary>i:after{transition:none}
+}
+/* Industry card with no photograph yet — holds the grid without looking broken. */
+/* /v1 is a standalone page: the design brings its own header and footer, so the
+   site chrome from the root layout is suppressed here and nowhere else. */
+body:has(.kx10) > nav,
+body:has(.kx10) > header:not(.site-header),
+body:has(.kx10) > footer:not(.site-footer),
+body:has(.kx10) > a[href*="wa.me"],
+body:has(.kx10) > div:has(> a[href*="wa.me"]){display:none!important}
+body:has(.kx10){background:var(--ground);display:block}
+body:has(.kx10) > main{flex:none;margin:0;padding:0;max-width:none}
+/* Official brand lockup replaces the CSS-drawn mark. The kit is the source of
+   truth — see components/logo.tsx and github.com/blazerianone/kortex-brand. */
+.brand img{height:26px;width:auto;display:block}
+.site-footer .brand img{height:24px}
+
+/* ---- nav rebuilt as a component: <button> triggers instead of <summary>,
+        so the menu can hover, close on outside click and manage focus. ---- */
+/* A <button> does not inherit text-transform from a UA stylesheet, so the nav
+   type is declared here rather than left to inherit from .main-nav. */
+.nav-trigger{white-space:nowrap;cursor:pointer;background:none;border:0;padding:0;
+  display:inline-flex;align-items:center;height:100%;color:inherit;
+  font:600 13px "Oswald",system-ui,sans-serif;letter-spacing:.055em;text-transform:uppercase}
+@media(max-width:1180px){.nav-trigger{font-size:12px}}
+.nav-trigger span{color:var(--amber);margin-left:4px;transition:transform .18s ease;display:inline-block}
+.nav-menu.is-open .nav-trigger span{transform:rotate(180deg)}
+.nav-menu.is-open .nav-trigger,.nav-trigger:hover{color:var(--text)}
+.nav-trigger:focus-visible{outline:2px solid var(--amber);outline-offset:6px}
+.dropdown[hidden]{display:none}
+.dropdown-section{display:flex;flex-direction:column;gap:4px}
+/* The panel sits flush under the header, so a diagonal mouse path from the
+   trigger to the panel stays inside the menu and never dismisses it. */
+.nav-menu::after{content:"";position:absolute;top:100%;left:-20px;right:-20px;height:14px}
+
+.mobile-toggle{font:500 10px "IBM Plex Mono";letter-spacing:.13em;border:1px solid var(--rules);
+  padding:10px;cursor:pointer;background:none;color:inherit}
+.mobile-toggle:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.mobile-section>button{font:600 18px "Oswald";text-transform:uppercase;padding:15px 0;
+  border:0;border-bottom:1px solid var(--rules);background:none;color:inherit;cursor:pointer;
+  width:100%;text-align:left;display:block}
+.mobile-section>div{padding:8px 0 13px;display:flex;flex-direction:column}
+.mobile-section>div span{font:500 8px "IBM Plex Mono";letter-spacing:.15em;color:#6f7073;padding:12px 12px 4px}
+.mobile-section a{font-size:13px;padding:9px 12px;color:#b4b3af;display:block}
+.mobile-lead small{display:block;color:#848588;margin-top:3px;font-size:11px}
+@media(prefers-reduced-motion:reduce){.nav-menu.is-open .nav-trigger span{transition:none}}
+
+/* ---- Floating WhatsApp button (components/v1/whatsapp-button.tsx) ----
+   The old site's Tailwind widget is hidden on /v1 (rules above); this is its
+   Field Industrial replacement. WhatsApp green is deliberate — third-party
+   affordance, recognisability is the point. */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:9;display:flex;align-items:center;gap:0;
+  padding-bottom:env(safe-area-inset-bottom)}
+.wa-circle{display:flex;width:56px;height:56px;align-items:center;justify-content:center;
+  border-radius:50%;background:#25d366;color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.18);
+  transition:transform .2s ease}
+.wa-float:hover .wa-circle{transform:scale(1.06)}
+.wa-float:active .wa-circle{transform:scale(.95)}
+.wa-float:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:999px}
+.wa-label{overflow:hidden;white-space:nowrap;max-width:0;opacity:0;padding-right:0;
+  font:600 12px "Oswald",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text);transition:max-width .3s ease,opacity .3s ease,padding .3s ease}
+.wa-label{background:#17181a;border:1px solid var(--rules);border-radius:999px}
+.wa-float:hover .wa-label,.wa-float:focus-visible .wa-label{max-width:200px;opacity:1;
+  padding:11px 16px;margin-right:12px}
+@media(max-width:900px){.wa-label{display:none}.wa-float{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.wa-circle,.wa-label{transition:none}
+  .wa-float:hover .wa-circle{transform:none}}
+
+/* Text selection — the old site's globals.css paints ::selection terracotta
+   (--accent #C15F3C) and loads on every route, so the v1 world scopes its own
+   amber selection here. */
+.kx10 ::selection{background:var(--amber);color:var(--ground)}
+
+codex
+The prototype makes visitors wait through the particle intro before showing the work, and its captions appear only briefly during each eight-second scene. I recommend leading with a readable work screen, using motion to draw attention to one useful detail, and keeping the headline and call button on a quiet background.
+exec
+/bin/zsh -lc "sed -n '300,390p' app/v1/home-v2.css" in /Users/misa/Documents/AntiGravity/Kortex Consulting/.worktrees/v2-20261202
+ succeeded in 0ms:
+.kx2 .fc2-sizes button svg{width:160px!important;height:96px!important;max-width:100%;flex:none}
+.kx2 .fc2-sizes button{padding:26px 24px 24px}
+
+/* Hero evidence (2 Dec 2026): labelled evidence chips that open the source document */
+.kx2 .ask{position:relative}
+.kx2 .ask-src{align-items:center}
+.kx2 .ask-src .ev-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:none;border:0;padding:0 4px 0 0}
+.kx2 .ask-src button{font-family:var(--mono);font-size:11.5px;color:var(--amber);background:rgba(127,196,232,.08);border:1px solid rgba(127,196,232,.3);border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .2s,border-color .2s}
+.kx2 .ask-src button:hover{background:rgba(127,196,232,.18);border-color:var(--amber)}
+.kx2 .ev-sheet{position:absolute;inset:0;z-index:5;background:var(--panel);border-radius:14px;padding:16px 18px;overflow:auto;animation:kxIn .25s ease both;box-shadow:0 0 0 1px var(--amber)}
+.kx2 .ev-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kx2 .ev-hd .mono{color:var(--amber)}
+.kx2 .ev-hd button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.kx2 .ev-name{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin:8px 0 10px}
+.kx2 .ev-note{margin:10px 0 0;font-size:12.5px;color:var(--ink2)}
+/* the documents themselves: paper, like a real page or inbox */
+.kx2 .ev-pdf,.kx2 .ev-mail,.kx2 .ev-table{background:#F6F4EF;color:#1C1D1F;border-radius:6px;padding:16px 18px;font-size:13.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kx2 .ev-pdf{font-family:Georgia,"Times New Roman",serif}
+.kx2 .ev-pdf-hd{display:flex;flex-direction:column;border-bottom:1px solid #CFCBC2;padding-bottom:8px;margin-bottom:10px}
+.kx2 .ev-pdf-hd b{font-family:var(--sans);letter-spacing:.06em;font-size:14px}
+.kx2 .ev-pdf-hd span{font-size:12px;color:#55544F}
+.kx2 .ev-pdf p,.kx2 .ev-mail p{margin:0 0 8px;padding:2px 4px;border-radius:3px}
+.kx2 .ev-pdf p.hi,.kx2 .ev-mail p.hi,.kx2 .ev-table tr.hi td{background:rgba(240,160,32,.35);box-shadow:inset 3px 0 0 #F0A020}
+.kx2 .ev-mail{font-family:var(--sans)}
+.kx2 .ev-mail dl{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #CFCBC2;display:grid;gap:2px;font-size:12.5px}
+.kx2 .ev-mail dl div{display:grid;grid-template-columns:58px 1fr}
+.kx2 .ev-mail dt{color:#55544F}.kx2 .ev-mail dd{margin:0}
+.kx2 .ev-attach{display:inline-block;font-size:12px;border:1px solid #CFCBC2;border-radius:6px;padding:4px 8px;background:#fff}
+.kx2 .ev-table{font-family:var(--sans)}
+.kx2 .ev-t-title{font-weight:600;margin-bottom:8px}
+.kx2 .ev-table table{width:100%;border-collapse:collapse;font-size:12.5px}
+.kx2 .ev-table th{text-align:left;font-weight:600;color:#55544F;border-bottom:1px solid #CFCBC2;padding:4px 6px}
+.kx2 .ev-table td{padding:5px 6px;border-bottom:1px solid #E4E0D7}
+.kx2 .ev-foot{margin-top:8px;font-size:12px;color:#55544F;font-weight:600}
+/* evidence review fixes: one bar per highlighted row, a brighter label, documents fit the card without a scrollbar */
+.kx2 .ev-table tr.hi td{box-shadow:none}
+.kx2 .ev-table tr.hi td:first-child{box-shadow:inset 3px 0 0 #F0A020}
+.kx2 .ask-src .ev-label{color:var(--ink);font-weight:600}
+.kx2 .ev-sheet{padding:12px 16px;scrollbar-width:thin}
+.kx2 .ev-name{margin:4px 0 8px}
+.kx2 .ev-pdf,.kx2 .ev-mail,.kx2 .ev-table{padding:12px 16px;font-size:13px;line-height:1.45}
+.kx2 .ev-pdf p,.kx2 .ev-mail p{margin:0 0 6px}
+.kx2 .ev-pdf-hd{padding-bottom:6px;margin-bottom:8px}
+.kx2 .ev-note{margin-top:8px}
+
+codex
+## 1. Layout: full-width atmosphere, a contained demonstration
+
+Use a full-width charcoal hero with the animation concentrated beside the headline. Keep the copy area opaque and quiet; screenshots and bright particles should never travel behind text. This gives the requested immersive feel while preserving readable proof.
+
+Suggested headline: **“Most of your business doesn’t need AI. The part that does needs it built right.”** Make **“Book a free 30-minute Straight Talk call”** the single filled amber action; place **“Take the Fit Check”** second. Keep both visible immediately, before motion starts.
+
+On phones, stack headline → short explanation → CTAs → a cropped, readable work screen. Use a static default with optional playback and manual scene selection. Avoid the prototype’s tall 4:5 stage and mandatory viewport-height presentation.
+
+## 2. Content: show business work, reveal the engineering through it
+
+Recommend a mix, weighted strongly toward recognizable work. An owner books because they recognize lost margin, wasted time or uncertain decisions. Engineering earns trust when attached to that problem.
+
+Start with three scenes:
+
+| Scene | What the zoom reveals | Suggested caption |
+|---|---|---|
+| Field operations | The missing customer-rate warning | “Missing labour rates flagged before invoicing.” |
+| Finance | The $730 document discrepancy and approval authority | “See the mismatch before approving payment.” |
+| Document search | The interpreted filters and matching source emails | “Check how your question became a search.” |
+
+Keep **client work / our own software / real-matter work**, **AI / plain automation**, and **sample data** labels outside the moving image, visible throughout. Resolve the legal scene’s differing provenance labels between prototype and work hub before reuse. A screenshot of a warning alone does not prove an action is blocked; demonstrate that behavior before claiming it.
+
+Translate capabilities into evidence:
+
+- **Autonomy:** “You decide what needs approval.” Show a real approval limit and waiting action.
+- **Cost control:** “See AI spending by task.” Show actual metering, budget and alert behavior.
+- **Production monitoring:** “See failures and who is handling them.” Show an actual alert and response record.
+- **Context optimization and model routing:** supporting engineering detail. Show retrieved sources or routing logs only where they substantiate a buyer benefit; claim savings or quality improvements only with measured comparisons.
+
+## 3. Work cards: repeat the visual language, reduce the movement
+
+Keep cards static by default. On pointer hover, allow a restrained image zoom—about 1.03× over 200–300 ms—inside the existing frame. Keep titles, labels and links stationary. Keyboard focus should clearly highlight the card; touch should open it immediately.
+
+Use consistent amber framing and purposeful crops across home and hub. No autoplay previews, particles or scroll-driven cameras across six cards: the cards exist to help visitors choose a story.
+
+## 4. Sequence: establish proof, then add motion
+
+**First:** ship a readable static hero using existing field and finance captures. Replace the hero’s current interactive sample panel rather than stacking competing demonstrations. Preserve its useful evidence interactions farther down the page.
+
+**Next:** add one gentle push toward the relevant detail, with persistent captions, pause and manual selection. Begin on real work immediately; hold each result long enough to read.
+
+**Then:** capture lab evidence for approval boundaries, cost controls and monitoring on fictional data. Remove public-facing internal names from the demonstrated UI itself, including navigation and browser chrome.
+
+**Cut:** eight orbiting technique labels, repeated torus introductions, a fourth deal scene at launch, and unsupported “AI core” symbolism. These lengthen the explanation without strengthening the contractor buyer’s first impression.
+
+## 5. Risks and reference sites
+
+The largest risks are generic particle spectacle, tiny dashboard text, overstated behavior, and motion competing with the call button. The prototype also redraws while paused; reduced motion needs a genuinely static rendering path.
+
+Serve responsive compressed screenshots separately from HTML, reserve image dimensions, defer later scenes and animation code, and stop rendering offscreen or when the tab is hidden. Keep captions, controls and links in accessible HTML. Verify phone readability, keyboard use, reduced motion and performance against the static version. Judge success by completed bookings and useful Fit Checks, not animation plays.
+
+Three references to study—not names for site copy:
+
+- [Linear](https://linear.app/): take its use of concrete interface workflows as product evidence.
+- [Stripe](https://stripe.com/): take the pairing of business benefits with specific interface examples.
+- [Ramp](https://ramp.com/): take its direct language about time, money and familiar operational friction.
+
+Borrow their clarity and evidence hierarchy; develop Kortex’s motion around its own real work.
+tokens used
+75,992

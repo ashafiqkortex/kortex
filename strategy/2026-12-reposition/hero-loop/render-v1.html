@@ -1,0 +1,238 @@
+<title>Kortex Hero Motion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#1C1D1F; --bg2:#141517; --ink:#F2EEE6; --ink2:#A9A49B; --ink3:#6E6A64;
+    --amber:#F0A020; --amber2:#FFC567; --line:rgba(242,238,230,.10);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+  .wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  header.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
+  .brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 60% 40%,var(--amber2),var(--amber) 45%,transparent 72%);box-shadow:0 0 18px rgba(240,160,32,.55)}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--ink2);font-size:13px}
+  .nav .cta{border:1px solid var(--amber);color:var(--amber);padding:8px 14px;border-radius:6px;font-size:13px}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding-block:40px 28px;min-height:calc(100vh - 140px)}
+  .copy{min-width:0;position:relative;z-index:2}
+  .eyebrow{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  h1{font-weight:300;font-size:clamp(34px,4.6vw,66px);line-height:1.02;letter-spacing:-.02em;margin:16px 0 18px}
+  h1 span{display:block;color:var(--ink2)}
+  .lede{color:var(--ink2);max-width:46ch;font-size:16px;margin:0 0 26px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:12px 18px;border-radius:6px;font-weight:500;font-size:14px;text-decoration:none}
+  .btn.p{background:var(--amber);color:#1C1D1F}
+  .btn.s{border:1px solid var(--line);color:var(--ink)}
+  .stage{position:relative;min-width:0;aspect-ratio:7/6;max-height:78vh;width:100%;border-radius:14px;overflow:hidden;
+    background:radial-gradient(60% 55% at 50% 45%,rgba(240,160,32,.10),transparent 70%),var(--bg2);border:1px solid var(--line)}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase;pointer-events:none}
+  .hud b{color:var(--amber);font-weight:500}
+  .cap{position:absolute;left:16px;right:16px;bottom:56px;max-width:560px;margin:0 auto;background:rgba(20,21,23,.86);backdrop-filter:blur(8px);
+    border:1px solid rgba(240,160,32,.35);border-radius:10px;padding:14px 16px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+  .cap.on{opacity:1;transform:none}
+  .cap .tag{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:var(--amber)}
+  .cap p{margin:6px 0 4px;font-size:15px;line-height:1.4}
+  .cap small{color:var(--ink3);font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+  .ctrl{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:8px}
+  .ctrl button{all:unset;cursor:pointer;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;color:var(--ink2);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+  .ctrl button[aria-current="true"]{color:#1C1D1F;background:var(--amber);border-color:var(--amber)}
+  .ctrl button:focus-visible{outline:2px solid var(--amber2);outline-offset:2px}
+  .notes{border-top:1px solid var(--line);padding-block:28px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;color:var(--ink2);font-size:14px}
+  .notes h3{font-size:12px;font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 8px;font-weight:500}
+  .notes p{margin:0}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:0;padding-block:28px}
+    .stage{aspect-ratio:4/5;max-height:none}
+    .nav ul{display:none}
+    .notes{grid-template-columns:1fr}
+    .cap{bottom:52px}
+  }
+</style>
+
+<div class="wrap">
+  <header class="nav">
+    <div class="brand"><i></i>KORTEX</div>
+    <ul><li>Work</li><li>Solutions</li><li>How we work</li><li>Fit Check</li></ul>
+    <span class="cta">Book a Straight Talk call</span>
+  </header>
+
+  <section class="hero">
+    <div class="copy">
+      <div class="eyebrow">AI + Automation · built around your business</div>
+      <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
+      <p class="lede">Every answer shows its source, risky steps wait for your approval, and the code and data are yours. On the right: real screens from systems we built, filled with sample data.</p>
+      <div class="btns"><a class="btn p" href="#stage">Book a Straight Talk call</a><a class="btn s" href="#stage">See the work</a></div>
+    </div>
+
+    <div class="stage" id="stage" aria-label="Animation: AI and automation techniques, each zooming into a real screen where it runs">
+      <canvas id="c"></canvas>
+      <div class="hud"><span>Techniques in our work</span><span id="hudR"><b>01</b> / 04</span></div>
+      <div class="cap" id="cap" aria-live="polite"><div class="tag" id="capTag"></div><p id="capTxt"></p><small id="capSrc"></small></div>
+      <div class="ctrl" id="ctrl"></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div><h3>What moves</h3><p>A ring of thousands of points, the AI core, turns slowly with the techniques we use orbiting it. Each scene, the points gather into a screen frame, a real screenshot fades in, and the camera zooms to the exact spot where that technique does its work.</p></div>
+    <div><h3>Honest by design</h3><p>Every scene is a real screen with sample data, labelled with what does the work. One scene is deliberately "no AI needed", which is the site's thesis. Nothing here is generated imagery.</p></div>
+    <div><h3>On the site</h3><p>Runs on one canvas, no video file, under 1 MB with images. Stops when off screen, and shows a still with buttons for people who turn motion off. Click the scene buttons to jump.</p></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const SCENES = [
+    { img: "__S1__", label: "RULES + AUTOMATION", tag: "AUTOMATION · NO AI NEEDED",
+      txt: "A plain rule stops a job going out at cost: no customer rate, no invoice.",
+      src: "CLIENT SYSTEM · HOT & COLD · SAMPLE DATA", hot: [0.50, 0.195, 0.83, 0.245] },
+    { img: "__S2__", label: "DOCUMENT READING", tag: "AI · READS THE DOCUMENT",
+      txt: "The bill is read and checked against the books. $730 apart, so payment waits for a person.",
+      src: "OUR OWN SOFTWARE · SAMPLE DATA", hot: [0.12, 0.465, 0.945, 0.67] },
+    { img: "__S3__", label: "LOCAL MODEL + SEARCH", tag: "AI · ON OUR OWN SERVER",
+      txt: "A plain question becomes filters you can check. Every result comes from the sealed copies.",
+      src: "OUR OWN SOFTWARE · SAMPLE DATA", hot: [0.06, 0.30, 0.94, 0.60] },
+    { img: "__S4__", label: "BEHAVIOUR SIGNALS", tag: "AI · WHAT BUYERS ACTUALLY DO",
+      txt: "Buyer behaviour backs $624K of a $940K forecast, so the gap shows before the quarter ends.",
+      src: "OUR OWN SOFTWARE · SAMPLE DATA", hot: [0.115, 0.645, 0.565, 0.795] },
+  ];
+  const RING = ["RULES + AUTOMATION","DOCUMENT READING","EVIDENCE ON EVERY ANSWER","LOCAL MODEL + SEARCH",
+                "AGENTS THAT ASK FIRST","BEHAVIOUR SIGNALS","SPEECH TO ENGLISH","RETRIEVAL ON YOUR DATA"];
+  const T = 8.0; // seconds per scene
+
+  const stage = document.getElementById("stage"), cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  const cap = document.getElementById("cap"), capTag = document.getElementById("capTag"),
+        capTxt = document.getElementById("capTxt"), capSrc = document.getElementById("capSrc"), hudR = document.getElementById("hudR");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const imgs = SCENES.map(s => { const i = new Image(); i.src = s.img; return i; });
+
+  // controls
+  const ctrl = document.getElementById("ctrl"); const btns = [];
+  SCENES.forEach((s, k) => { const b = document.createElement("button"); b.textContent = String(k + 1).padStart(2, "0");
+    b.setAttribute("aria-label", "Scene " + (k + 1) + ": " + s.label); b.onclick = () => jump(k); ctrl.appendChild(b); btns.push(b); });
+  const pb = document.createElement("button"); pb.textContent = reduce ? "PLAY" : "PAUSE"; ctrl.appendChild(pb);
+  let paused = reduce || (typeof window.__T === 'number'); pb.onclick = () => { paused = !paused; pb.textContent = paused ? "PLAY" : "PAUSE"; last = performance.now(); };
+
+  // particles on a torus
+  const N = 2300, P = [];
+  for (let i = 0; i < N; i++) {
+    const u = Math.random() * Math.PI * 2, v = Math.random() * Math.PI * 2;
+    const r = 0.20 * Math.sqrt(Math.random()) + 0.015;
+    P.push({ x: (1 + r * Math.cos(v)) * Math.cos(u), y: r * Math.sin(v) * 0.9, z: (1 + r * Math.cos(v)) * Math.sin(u),
+      tx: Math.random(), ty: Math.random(), edge: Math.random() < 0.72, side: (Math.random() * 4) | 0,
+      d: Math.random() * 0.35, warm: Math.random() < 0.38, s: 0.6 + Math.random() * 1.1 });
+  }
+
+  let W = 0, H = 0, DPR = 1;
+  function size() { const r = stage.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  new ResizeObserver(size).observe(stage); size();
+
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const ramp = (t, a, b) => ease((t - a) / (b - a));
+
+  let clock = (typeof window.__T === 'number') ? window.__T : (reduce ? 5.0 : 0), last = performance.now(), visible = true, scene = -1;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; last = performance.now(); }).observe(stage);
+  function jump(k) { clock = k * T + (reduce || paused ? 5.0 : 0.4); }
+
+  function baseRect(img) {
+    const iw = img.naturalWidth || 16, ih = img.naturalHeight || 9;
+    const maxW = W * 0.84, maxH = H * 0.62; const s = Math.min(maxW / iw, maxH / ih);
+    const w = iw * s, h = ih * s; return { x: (W - w) / 2, y: (H - h) / 2 - H * 0.02, w, h };
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!visible) return;
+    if (!paused) clock += dt;
+    const k = Math.floor(clock / T) % SCENES.length, t = clock % T, S = SCENES[k], img = imgs[k];
+    if (k !== scene) { scene = k; btns.forEach((b, j) => b.setAttribute("aria-current", j === k)); hudR.innerHTML = "<b>" + String(k + 1).padStart(2, "0") + "</b> / 04";
+      capTag.textContent = S.tag; capTxt.textContent = S.txt; capSrc.textContent = S.src; }
+
+    // timeline
+    const m = ramp(t, 1.8, 3.0) * (1 - ramp(t, 6.9, 7.9));   // ring -> frame
+    const a = ramp(t, 2.6, 3.2) * (1 - ramp(t, 6.6, 7.1));   // screenshot alpha
+    const z = ramp(t, 3.3, 4.6) * (1 - ramp(t, 6.0, 6.9));   // zoom
+    cap.classList.toggle("on", z > 0.7);
+
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H * 0.47, R = Math.min(W, H) * 0.29, rot = clock * 0.16, tilt = 1.05;
+    const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+    const B = baseRect(img);
+
+    // particles
+    for (const p of P) {
+      let x = p.x * cr - p.z * sr, zz = p.x * sr + p.z * cr, y = p.y;
+      const y2 = y * ct - zz * st, z2 = y * st + zz * ct; const f = 3 / (3 + z2);
+      const rx = cx + x * R * f, ry = cy + y2 * R * f;
+      let fx, fy;
+      if (p.edge) { const q = p.tx; if (p.side === 0) { fx = B.x + q * B.w; fy = B.y; } else if (p.side === 1) { fx = B.x + B.w; fy = B.y + q * B.h; }
+        else if (p.side === 2) { fx = B.x + q * B.w; fy = B.y + B.h; } else { fx = B.x; fy = B.y + q * B.h; } }
+      else { fx = B.x + p.tx * B.w; fy = B.y + p.ty * B.h; }
+      const mm = ease((m - p.d * 0.6) / (1 - p.d * 0.6));
+      const px = rx + (fx - rx) * mm, py = ry + (fy - ry) * mm;
+      const depth = clamp((1 - z2) / 2 + 0.25, 0.15, 1);
+      let al = (0.25 + 0.75 * depth) * (1 - a * 0.92);
+      if (!p.edge) al *= (1 - mm * 0.7);
+      ctx.fillStyle = p.warm ? `rgba(240,160,32,${al})` : `rgba(242,238,230,${al * 0.8})`;
+      const sz = p.s * (0.7 + depth * 0.8);
+      ctx.fillRect(px, py, sz, sz);
+    }
+
+    // orbit labels
+    const la = 1 - m;
+    if (la > 0.02) {
+      ctx.font = `500 ${W < 520 ? 9.5 : 11}px "Geist Mono", ui-monospace, monospace`; ctx.textBaseline = "middle";
+      RING.forEach((name, i) => {
+        const u = (i / RING.length) * Math.PI * 2 + rot * 0.6;
+        const x = Math.cos(u) * 1.42, zz = Math.sin(u) * 1.42, y = 0;
+        const y2 = y * ct - zz * st, z2 = y * st + zz * ct, f = 3 / (3 + z2 * 0.6);
+        const lx = cx + x * R * f, ly = cy + y2 * R * f;
+        const active = name === S.label, depth = clamp((1 - z2 / 1.42) / 2 + 0.2, 0.2, 1);
+        const al = la * (active ? 1 : 0.30 + 0.45 * depth);
+        ctx.fillStyle = active ? `rgba(240,160,32,${al})` : `rgba(169,164,155,${al})`;
+        ctx.beginPath(); ctx.arc(lx, ly, active ? 3.2 : 2, 0, 7); ctx.fill();
+        if (W < 520 && !active) return;
+        const right = lx >= cx, tw = ctx.measureText(name).width, pad = 14;
+        let tx = right ? lx + 9 : lx - 9 - tw; tx = clamp(tx, pad, W - pad - tw); ctx.textAlign = "left";
+        ctx.fillText(name, tx, ly);
+        if (active) { ctx.strokeStyle = `rgba(240,160,32,${al * 0.5})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(cx + (lx - cx) * 0.55, cy + (ly - cy) * 0.55); ctx.stroke(); }
+      });
+    }
+
+    // screenshot with zoom
+    if (a > 0.01 && img.complete && img.naturalWidth) {
+      const [hx0, hy0, hx1, hy1] = S.hot, hw = (hx1 - hx0) * B.w, hh = (hy1 - hy0) * B.h;
+      const sMax = Math.min(W * 0.92 / hw, H * 0.40 / hh, 3.2), sc = 1 + (sMax - 1) * z;
+      const hcx = B.x + ((hx0 + hx1) / 2) * B.w, hcy = B.y + ((hy0 + hy1) / 2) * B.h;
+      const tcx = hcx + (W / 2 - hcx) * z, tcy = hcy + (H * 0.38 - hcy) * z;
+      const ix = tcx - (hcx - B.x) * sc, iy = tcy - (hcy - B.y) * sc, iw = B.w * sc, ih = B.h * sc;
+      ctx.save(); ctx.globalAlpha = a;
+      ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 40; ctx.fillStyle = "#111"; ctx.fillRect(ix, iy - 22, iw, ih + 22); ctx.shadowBlur = 0;
+      ctx.fillStyle = "#26272a"; ctx.fillRect(ix, iy - 22, iw, 22);
+      ["#5a5a5e", "#5a5a5e", "#5a5a5e"].forEach((c, j) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(ix + 12 + j * 11, iy - 11, 3.2, 0, 7); ctx.fill(); });
+      ctx.fillStyle = "#F0A020"; ctx.font = '500 10.5px "Geist Mono", ui-monospace, monospace'; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("REAL SCREEN · SAMPLE DATA", ix + 48, iy - 11);
+      ctx.drawImage(img, ix, iy, iw, ih);
+      ctx.strokeStyle = "rgba(240,160,32,.9)"; ctx.lineWidth = 2; ctx.strokeRect(ix - 1, iy - 23, iw + 2, ih + 24);
+      // dim everything but the hotspot as we zoom
+      if (z > 0.01) {
+        const bx = ix + hx0 * iw, by = iy + hy0 * ih, bw = hw * sc, bh = hh * sc;
+        ctx.fillStyle = `rgba(14,15,17,${0.55 * z})`;
+        ctx.fillRect(0, 0, W, by - 6); ctx.fillRect(0, by + bh + 6, W, H); ctx.fillRect(0, by - 6, bx - 6, bh + 12); ctx.fillRect(bx + bw + 6, by - 6, W, bh + 12);
+        ctx.globalAlpha = a * z; ctx.strokeStyle = "#F0A020"; ctx.lineWidth = 2; ctx.shadowColor = "rgba(240,160,32,.7)"; ctx.shadowBlur = 16;
+        ctx.strokeRect(bx - 6, by - 6, bw + 12, bh + 12);
+      }
+      ctx.restore();
+    }
+  }
+  if (reduce) { /* still frame, buttons step through scenes */ }
+  requestAnimationFrame(frame);
+})();
+</script>
