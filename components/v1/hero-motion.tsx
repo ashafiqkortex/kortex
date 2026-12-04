@@ -22,7 +22,7 @@ const SCENES: Scene[] = [
     hot: [0.5, 0.195, 0.83, 0.245], chips: [CLIENT_HOT_COLD_LABEL.replace("Client work · ", "Client · "), "Automation · no AI", "Sample data"],
     txt: "Missing customer rates are flagged before invoicing. No AI needed." },
   { img: "/hero/scene-2.webp", alt: "Finance finding: a bill disagrees with its document by 730.00",
-    hot: [0.105, 0.83, 0.8, 0.95], chips: ["Our own software", "AI reads the document", "Sample data"],
+    hot: [0.105, 0.83, 0.48, 0.95], chips: ["Our own software", "AI reads the document", "Sample data"],
     txt: "The bill is read against its document. The $730 difference waits for a person to confirm." },
   { img: "/hero/scene-3.webp", alt: "Approval packet: this step needs approval authority of 4,850; yours is 2,500",
     hot: [0.125, 0.775, 0.45, 0.835], chips: ["Our own software", "Automation · approval limits", "Sample data"],
