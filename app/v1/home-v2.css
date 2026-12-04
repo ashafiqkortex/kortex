@@ -350,7 +350,7 @@
 .kx2 .hm-scrim{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(28,29,31,.96) 0%,rgba(28,29,31,.93) 32%,rgba(28,29,31,.55) 45%,rgba(28,29,31,0) 58%)}
 .kx2 .hm-wrap{position:relative;z-index:2;width:100%;padding-top:calc(80px + clamp(40px,6vh,72px));padding-bottom:clamp(120px,16vh,180px)}
-.kx2 .hm-copy{max-width:min(600px,44vw)}
+.kx2 .hm-copy{max-width:min(560px,42vw)}
 .kx2 .hm h1{font-size:clamp(38px,4vw,60px);line-height:1.04}
 .kx2 .hm-behind{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);margin-top:10px}
 .kx2 .hm-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -361,7 +361,7 @@
   backdrop-filter:blur(10px);border:1px solid rgba(240,160,32,.35);border-radius:10px;padding:14px 16px;transition:opacity .35s,transform .35s}
 .kx2 .hm-card.off{opacity:0;transform:translateY(8px)}
 .kx2 .hm-ctrl{display:flex;gap:6px;flex-wrap:wrap}
-.kx2 .hm-dctrl{position:absolute;z-index:3;right:max(28px,4vw);bottom:28px;justify-content:flex-end}
+.kx2 .hm-dctrl{position:absolute;z-index:3;right:max(104px,calc(4vw + 76px));bottom:28px;justify-content:flex-end}
 .kx2 .hm-ctrl button{font:500 11px var(--mono);letter-spacing:.06em;color:var(--ink2);padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(20,21,23,.7);cursor:pointer}
 .kx2 .hm-ctrl button[aria-current="true"]{color:#1C1D1F;background:var(--teal);border-color:var(--teal)}
 .kx2 .hm-phone{display:none}

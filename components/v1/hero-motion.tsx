@@ -82,11 +82,11 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         warm: Math.random() < 0.42, s: 0.6 + Math.random() * 1.0 });
     }
 
-    let W = 0, H = 0, TOP = 80;
+    let W = 0, H = 0, TOP = 80, LEFT = 0;
     const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
     const ease = (x: number) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
     const ramp = (t: number, a: number, b: number) => ease((t - a) / (b - a));
-    const win = () => { const x = W * 0.47, y = TOP + 20, w = W - x - 28, h = H - y - 190; return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; };
+    const win = () => { const x = Math.max(W * 0.47, LEFT + 40), y = TOP + 20, w = W - x - 28, h = H - y - 210; return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; };
     const frameRect = (img: HTMLImageElement) => {
       const Wn = win(), iw = img.naturalWidth || 16, ih = img.naturalHeight || 9;
       const s = Math.min((Wn.w * 0.9) / iw, (Wn.h * 0.82) / ih), w = iw * s, h = ih * s;
@@ -99,6 +99,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     function size() {
       const r = el!.getBoundingClientRect(), DPR = Math.min(1.5, devicePixelRatio || 1);
       W = r.width; H = r.height; TOP = innerWidth <= 600 ? 68 : 80;
+      const copy = el!.querySelector(".hm-copy"); LEFT = copy ? copy.getBoundingClientRect().right - r.left : 0;
       cv!.width = W * DPR; cv!.height = H * DPR; ctx!.setTransform(DPR, 0, 0, DPR, 0, 0);
       if (narrow()) drawRingOnly(); else { lastDraw = 0; draw(); kick(); }
     }
