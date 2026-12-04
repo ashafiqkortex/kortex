@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { track } from "@/lib/track";
 import { Arrow } from "./icons";
 
 // Every number on screen is computed from the visitor's own inputs. Nothing is
@@ -65,6 +66,7 @@ export function RentVsOwn() {
         body: JSON.stringify({ name: "Rent vs own calculator", email, message: lines.join("\n") }),
       });
       setSendState(res.ok ? "sent" : "error");
+      if (res.ok) track("generate_lead", { form: "rent-vs-own" });
     } catch {
       setSendState("error");
     }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/track";
 import { Arrow, Check } from "@/components/v1/icons";
 
 type Phase = "idle" | "sending" | "sent" | "error";
@@ -69,6 +70,7 @@ export function WorkflowReviewForm() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) { setError(json.error ?? "Something went wrong."); setPhase("error"); return; }
+      track("generate_lead", { form: "ai-agent-development" });
       setPhase("sent");
     } catch {
       setError("We couldn't reach the server. Please call (301) 889-8546 — it goes to a person.");

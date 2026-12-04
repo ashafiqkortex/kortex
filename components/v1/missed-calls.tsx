@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { track } from "@/lib/track";
 import { Arrow } from "./icons";
 
 // Same rule as the rent-vs-own calculator: every assumption on this screen is
@@ -52,6 +53,7 @@ export function MissedCalls() {
         body: JSON.stringify({ name: "Missed-call calculator", email, message: lines.join("\n") }),
       });
       setSendState(res.ok ? "sent" : "error");
+      if (res.ok) track("generate_lead", { form: "missed-calls" });
     } catch {
       setSendState("error");
     }

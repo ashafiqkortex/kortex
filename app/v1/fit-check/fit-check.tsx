@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@/lib/track";
 import Link from "next/link";
 import { HOME as V2 } from "@/components/v1/home-v2-links";
 
@@ -190,6 +191,10 @@ export function FitCheck() {
   const qi = step - 2;
   const q = QUESTIONS[qi];
   const done = step >= total;
+  useEffect(() => {
+    if (done) track("fit_check_complete", { size: size ?? "none", functions: funcs.length });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   const pick = (w: number) => {
     setA({ ...a, [q.id]: w });
