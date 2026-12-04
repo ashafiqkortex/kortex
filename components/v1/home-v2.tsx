@@ -88,7 +88,7 @@ export default function KortexHomeV2() {
             <p className="sub">One system for field tickets, union payroll and the books, built around how their crews already work.</p>
             <dl className="facts">
               <div><dt>Payroll</dt><dd>Union wage class applied as hours go in, not fixed at payroll time.</dd></div>
-              <div><dt>Books</dt><dd>Fringe benefits reconciled to QuickBooks every month.</dd></div>
+              <div><dt>Books</dt><dd>Fringe benefits reconciled to QuickBooks every month: built, rolling out.</dd></div>
               <div><dt>Field</dt><dd>Technicians speak the description in their own language; the ticket is written in English.</dd></div>
               <div><dt>Next</dt><dd>Fleet and fuel tracking: built, rolling out now.</dd></div>
             </dl>

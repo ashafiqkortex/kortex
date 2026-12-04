@@ -22,7 +22,7 @@ const OWN = OWN_SOFTWARE_LABEL;
 
 // isQuote (default false): only a verbatim quote gets quote marks; paraphrased friction is a plain statement.
 const WORK: { area: string; title: string; friction: string; isQuote?: boolean; label: string; href: string; shot?: string }[] = [
-  { area: "Field & operations", title: "Each job typed once, from the ticket to the invoice", friction: "We were running a multimillion dollar business on spreadsheets, which is insane.", isQuote: true, label: CLIENT, href: "/v1/work/field-operations" },
+  { area: "Field & operations", title: "Each job typed once, from the ticket to the invoice", friction: "We were running a multimillion dollar business on spreadsheets, which is insane.", isQuote: true, label: CLIENT, href: "/v1/work/field-operations", shot: "/work/field-operations/01_service_calls.png" },
   { area: "Legal & documents", title: "A secure evidence vault for a legal dispute", friction: "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.", label: LEGAL, href: "/v1/work/legal-case-vault", shot: "/work/legal-case-vault/02_overview.png" },
   { area: "Team knowledge", title: "Everyone decides from the same facts", friction: "Sales, finance and delivery each have half the picture.", label: OWN, href: "/v1/work/team-rooms", shot: "/work/team-rooms/01_team_space.png" },
   { area: "Revenue & deals", title: "What your pipeline really says", friction: "The CRM is either empty or wrong. Reps don't update it.", label: OWN, href: "/v1/work/deal-truth", shot: "/work/deal-truth/01_pipeline_verdict.png" },

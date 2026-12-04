@@ -26,7 +26,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Union wage classification at the moment of entry — contract, shift window, holiday calendar and hours-to-date decide the category when work is logged, not weeks later",
       "Mobile ticketing for technicians, with on-device storage for work logged out of signal",
       "QuickBooks Desktop integration over Web Connector — full round trip proven against a company file",
-      "Monthly fringe reconciliation against QuickBooks, with the variance surfaced",
+      "Monthly fringe reconciliation against QuickBooks, with the variance surfaced (built, rolling out)",
       "Complete audit trail — original values preserved through every recalculation",
       "Fleet and fuel-card anomaly detection (built, rolling out)",
       "Live operational dashboard across tickets, time, and technicians",
@@ -38,8 +38,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ["Next.js", "QuickBooks Desktop (qbXML / Web Connector)", "Claude API", "Wex Telematics", "ExxonMobil fuel cards"],
     metrics: [
       { value: "At entry", label: "Union wages classified" },
-      { value: "Monthly", label: "Fringe reconciled to QuickBooks" },
-      { value: "Offline", label: "Mobile tickets keep working" },
+      { value: "Named", label: "Every ticket handed to a person" },
+      { value: "Offline", label: "Clock-in and clock-out keep working" },
     ],
     starterQuestions: [
       "How do you classify union wages at entry when the contract rules are this complex?",
