@@ -21,7 +21,19 @@ const STARTERS = [
   "What do you build with AI vs plain automation?",
 ];
 
-type Msg = { role: "user" | "assistant"; content: string; sig?: string; escalate?: boolean; pending?: boolean };
+// sig/turns: the server's signature over the last `turns` messages ending with this reply. Only that signed
+// window is sent back as context; anything else (refusals, notes) stays on screen but never goes to the server.
+type Msg = { role: "user" | "assistant"; content: string; sig?: string; turns?: number; escalate?: boolean; pending?: boolean };
+
+function signedContext(msgs: Msg[]): { role: Msg["role"]; content: string; sig?: string }[] {
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const m = msgs[i];
+    if (m.role === "assistant" && m.sig && m.turns) {
+      return msgs.slice(Math.max(0, i + 1 - m.turns), i + 1).map(({ role, content, sig }) => ({ role, content, sig }));
+    }
+  }
+  return [];
+}
 
 function sessionCount(add = 0): number {
   try {
@@ -61,6 +73,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
     setNote("");
     setInput("");
     setBusy(true);
+    const context = signedContext(msgs.filter((m) => !m.pending));
     const history = [...msgs.filter((m) => !m.pending), { role: "user" as const, content: q }];
     setMsgs([...history, { role: "assistant", content: "", pending: true }]);
     track("chat_message", { n: history.filter((m) => m.role === "user").length });
@@ -74,7 +87,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           website: honey.current?.value ?? "",
-          messages: history.slice(-9).map(({ role, content, sig }) => ({ role, content, sig })),
+          messages: [...context, { role: "user", content: q }],
         }),
       });
       const type = res.headers.get("content-type") || "";
@@ -96,11 +109,11 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
         while ((i = buf.indexOf("\n\n")) >= 0) {
           const line = buf.slice(0, i).replace(/^data: /, "");
           buf = buf.slice(i + 2);
-          let ev: { t?: string; text?: string; escalate?: boolean; sig?: string };
+          let ev: { t?: string; text?: string; escalate?: boolean; sig?: string; turns?: number };
           try { ev = JSON.parse(line); } catch { continue; }
           if (ev.t === "delta" && ev.text) { shown += ev.text; update({ content: shown }); }
           else if (ev.t === "done") {
-            update({ content: ev.text ?? shown, sig: ev.sig, escalate: !!ev.escalate, pending: false });
+            update({ content: ev.text ?? shown, sig: ev.sig, turns: ev.turns, escalate: !!ev.escalate, pending: false });
             if (ev.escalate) track("chat_escalate", { via: "shown" });
           }
         }

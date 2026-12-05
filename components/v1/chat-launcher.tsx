@@ -11,6 +11,11 @@ import "./chat-launcher.css";
 // Placement: stacked directly above the WhatsApp button rather than merged into it. WhatsApp keeps its
 // one-tap path (it is a known, tracked lead channel and recognisability is its point), and the two read as
 // one group in the corner. The open panel sits above both.
+//
+// Switch (owner decision, 5 Dec 2026): the chat is off until turned on. app/v1/layout.tsx renders this only
+// when wrangler.jsonc has CHAT_ENABLED "on" at build time (off: none of this code is on the page). When it
+// is rendered, it still asks the server once, after the page is idle, and shows the button only if the
+// Worker also has its API key and the var is still "on".
 
 type PanelProps = { open: boolean; onClose: () => void };
 let loader: Promise<ComponentType<PanelProps>> | null = null;
@@ -19,7 +24,23 @@ const loadPanel = () => (loader ??= import("./chat-panel").then((m) => m.ChatPan
 export function ChatLauncher() {
   const [Panel, setPanel] = useState<ComponentType<PanelProps> | null>(null);
   const [open, setOpen] = useState(false);
+  const [available, setAvailable] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let live = true;
+    const ask = () => fetch("/api/chat", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { on: false }))
+      .then((j: { on?: boolean }) => { if (live) setAvailable(j.on === true); })
+      .catch(() => { /* off */ });
+    // Asked once the page is idle, so it never competes with the page itself for the network.
+    const idle = "requestIdleCallback" in window;
+    const t = idle ? window.requestIdleCallback(ask, { timeout: 4000 }) : window.setTimeout(ask, 1500);
+    return () => {
+      live = false;
+      if (idle) window.cancelIdleCallback(t); else window.clearTimeout(t);
+    };
+  }, []);
 
   const prefetch = useCallback(() => { void loadPanel(); }, []);
   // The attribute hides the launcher and WhatsApp button while the panel is open; set it synchronously so
@@ -36,6 +57,8 @@ export function ChatLauncher() {
   const close = useCallback(() => { show(false); btn.current?.focus(); }, [show]);
 
   useEffect(() => () => document.documentElement.removeAttribute("data-chat-open"), []);
+
+  if (!available) return null;
 
   return (
     <>

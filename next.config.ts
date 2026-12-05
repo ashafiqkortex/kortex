@@ -1,5 +1,12 @@
 import type { NextConfig } from "next";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { BUILT } from "./components/v1/paths";
+
+// Site chat switch (owner decision, 5 Dec 2026): one place, CHAT_ENABLED in wrangler.jsonc "vars". Read here at
+// build so that, when it is "off", the /v1 pages carry no chat code at all (app/v1/layout.tsx); the Worker reads
+// the same var at run time and answers nothing unless it is "on" and the API key is set (app/api/chat/route.ts).
+const CHAT_SWITCH = /^\s*"CHAT_ENABLED"\s*:\s*"on"/m.test(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8")) ? "on" : "off";
 
 // Owner rule (3 Dec 2026): the site never names a competitor. Pages and posts
 // whose paths carried a vendor's name were renamed; these permanent (308)
@@ -23,6 +30,7 @@ const OLD_SITE = new Set(["/about", "/ai-agent-development", "/ai-agents-for-bus
   "/ai-customer-service", "/ai-employee", "/ai-receptionist", "/ai-sdr", "/best-answering-service", "/blog", "/contact", "/tools"]);
 
 const nextConfig: NextConfig = {
+  env: { CHAT_SWITCH },
   images: {
     // Blog hero art is authored in-house as trusted SVG.
     dangerouslyAllowSVG: true,

@@ -3,10 +3,12 @@ import Anthropic from "@anthropic-ai/sdk";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CHAT_KNOWLEDGE } from "@/lib/chat-knowledge";
 import {
-  CONTACT, LIMITS, clean, ruleCheck, postCheck, REFUSAL_TEXT, SAFE_ESCALATION, ESCALATE_MARK, type Refusal,
+  CONTACT, LIMITS, clean, ruleCheck, postCheck, REFUSAL_TEXT, SAFE_ESCALATION, ESCALATE_MARK, hasMarker, stripMarker,
+  parseGateLabel, signingWindow, canonicalTranscript, signedPrefix, historyRuleBreak, type Refusal, type Turn,
 } from "@/lib/chat-guard";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 // Site chat assistant (/v1 "Ask Kortex"). Owner's brief, 5 Dec 2026: sales and marketing help from the site's
 // own content; anything specific goes to the team by email, phone or a call request.
@@ -19,17 +21,35 @@ export const runtime = "nodejs";
 //    stronger tier earns its cost. The ~34K-token rules + knowledge block is cached for 1 hour, so a typical answer
 //    costs about 1 cent. Server-side refusal fallback on (skill default for Opus 5.5).
 //
-// Defences, in order: honeypot -> input limits -> per-IP rate limits -> rules -> small-model gate -> main model
-// (visitor text wrapped as data) -> output check while streaming and on the final text. Logs carry counts and
-// reasons only, never message text or IP addresses (matches /v1/privacy).
+// Switch: the chat is OFF unless the Worker has ANTHROPIC_API_KEY and the plain var CHAT_ENABLED is "on"
+// (wrangler.jsonc). Off, every request gets 404 and the launcher is not on the page at all.
+//
+// Defences, in order: switch -> honeypot -> input limits -> per-visitor rate limit -> rules on the new message
+// and every earlier one -> signed transcript (unsigned or edited earlier turns are dropped) -> atomic counters:
+// per visitor per minute and per day, and an all-visitors hourly ceiling (Durable Object; full or unreachable
+// -> hand over) -> small-model gate (fails closed) -> main model (visitor text wrapped as data) -> output check
+// while streaming and on the exact final text. Logs carry counts and reasons only, never message text or IP
+// addresses (matches /v1/privacy).
 
 const GATE_MODEL = "claude-haiku-5-5";
 const ANSWER_MODEL = "claude-opus-5-5";
-const PER_MINUTE = 10; // all requests: CHAT_RATE_LIMITER binding (wrangler.jsonc); model-bound ones: overCap too
-const PER_DAY = 80; // model-bound messages per visitor per day (overCap)
+const PER_MINUTE = 10; // all requests: CHAT_RATE_LIMITER binding (approximate); model-bound ones: exact counter too
+const PER_DAY = 80; // model-bound messages per visitor per UTC day (exact counter)
+// Cost circuit breaker: model-bound messages per clock hour across ALL visitors. One message is one gate call
+// plus one answer, about 1 cent with the cached knowledge block, so the ceiling caps the worst hour near $2.
+// Past it every visitor gets the hand-over reply until the hour turns. Raise it here if real traffic needs it.
+const GLOBAL_PER_HOUR = 200;
+const GATE_TIMEOUT_MS = 6000;
 
 type InMsg = { role?: unknown; content?: unknown; sig?: unknown };
 type RateLimiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
+type CounterWindow = { name: string; seconds: number; max: number };
+type CounterStub = { take(w: CounterWindow[]): Promise<{ ok: boolean; window?: string }> };
+type CounterNs = { idFromName(n: string): unknown; get(id: unknown): CounterStub };
+type ChatEnv = {
+  CHAT_RATE_LIMITER?: RateLimiter; CHAT_COUNTER?: CounterNs;
+  CHAT_ENABLED?: string; ANTHROPIC_API_KEY?: string; CHAT_SIGNING_SECRET?: string;
+};
 
 const RULES_PROMPT = `You are "Ask Kortex", the assistant on the Kortex Consulting website. You help visitors (business owners, executives, IT and operations leads) understand what Kortex builds and whether it fits their business, and you guide them to the right next step.
 
@@ -94,14 +114,21 @@ async function sha256Hex(s: string): Promise<string> {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Assistant turns come back from the browser; a signature proves we wrote them, so a visitor can't
-// forge an "assistant" message to steer the model. Key: CHAT_SIGNING_SECRET if set, else derived from the API key.
-async function signer(apiKey: string) {
-  const secret = process.env.CHAT_SIGNING_SECRET || `kortex-site-chat:${apiKey}`;
-  const key = await crypto.subtle.importKey("raw", enc.encode(await sha256Hex(secret)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return async (text: string) => {
-    const sig = await crypto.subtle.sign("HMAC", key, enc.encode(text));
-    return btoa(String.fromCharCode(...new Uint8Array(sig)));
+// The transcript comes back from the browser each turn; a signature over the whole window proves we wrote it,
+// so a visitor can't forge or edit an earlier turn. Key: CHAT_SIGNING_SECRET if set, else derived from the API key.
+async function signer(apiKey: string, secret: string | undefined) {
+  const material = secret || `kortex-site-chat:${apiKey}`;
+  const key = await crypto.subtle.importKey("raw", enc.encode(await sha256Hex(material)), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  return {
+    sign: async (turns: Turn[]) => b64(await crypto.subtle.sign("HMAC", key, enc.encode(canonicalTranscript(turns)))),
+    verify: async (turns: Turn[], sig: string) => {
+      let bin: string;
+      try { bin = atob(sig); } catch { return false; }
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return crypto.subtle.verify("HMAC", key, bytes, enc.encode(canonicalTranscript(turns)));
+    },
   };
 }
 
@@ -109,26 +136,29 @@ function json(body: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
-const memCount = new Map<string, number>();
+function chatEnv(): ChatEnv {
+  let env: ChatEnv = {};
+  try { env = getCloudflareContext().env as unknown as ChatEnv; } catch { /* outside Workers (local dev) */ }
+  return {
+    ...env,
+    CHAT_ENABLED: env.CHAT_ENABLED ?? process.env.CHAT_ENABLED,
+    ANTHROPIC_API_KEY: env.ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY,
+    CHAT_SIGNING_SECRET: env.CHAT_SIGNING_SECRET ?? process.env.CHAT_SIGNING_SECRET,
+  };
+}
 
-// Counter per visitor per time bucket, for messages that would reach a model. Backs up the Rate Limiting binding,
-// whose counts are approximate (measured 5 Dec 2026: one 429 in 30 quick requests). Cloudflare's cache is shared
-// by a data centre; this isolate's memory covers the case where the cache is unavailable. Best effort, not exact.
-async function overCap(ipHash: string, bucket: string, ttl: number, max: number): Promise<boolean> {
-  const k = `${bucket}:${ipHash}`;
-  let n = (memCount.get(k) ?? 0) + 1;
+const isOn = (env: ChatEnv) => env.CHAT_ENABLED === "on" && !!env.ANTHROPIC_API_KEY;
+
+// Atomic check-and-count in the Durable Object (workers/chat-counter). Anything other than a clear "ok"
+// (binding missing, counter unreachable) counts as full: no model call without a working cost brake.
+async function take(ns: CounterNs | undefined, name: string, windows: CounterWindow[]): Promise<string | null> {
+  if (!ns) return "no_counter";
   try {
-    const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
-    if (cache) {
-      const url = `https://site-chat-limit.invalid/${bucket}/${ipHash}`;
-      const hit = await cache.match(url);
-      n = Math.max(n, (hit ? Number(await hit.text()) || 0 : 0) + 1);
-      await cache.put(url, new Response(String(n), { headers: { "Cache-Control": `max-age=${ttl}` } }));
-    }
-  } catch { /* cache is best effort */ }
-  if (memCount.size > 5000) memCount.clear();
-  memCount.set(k, n);
-  return n > max;
+    const r = await ns.get(ns.idFromName(name)).take(windows);
+    return r.ok ? null : r.window || "full";
+  } catch {
+    return "counter_error";
+  }
 }
 
 async function gate(client: Anthropic, text: string, prevAssistant: string): Promise<Refusal | null | "error"> {
@@ -141,21 +171,24 @@ async function gate(client: Anthropic, text: string, prevAssistant: string): Pro
       output_config: { effort: "low" },
       system: GATE_PROMPT,
       messages: [{ role: "user", content: `${context}<visitor_message>${text}</visitor_message>` }],
-    });
-    const out = r.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim().toUpperCase();
-    if (out.startsWith("ALLOW")) return null;
-    if (out.startsWith("INJECTION")) return "injection";
-    if (out.startsWith("ABUSE")) return "abuse";
-    if (out.startsWith("SPAM")) return "spam";
-    if (out.startsWith("OFFTOPIC")) return "offtopic";
-    return null; // unexpected label: let the main model's own rules handle it
+    }, { timeout: GATE_TIMEOUT_MS, maxRetries: 0 });
+    // Fails closed: only an exact known label lets a message through (lib/chat-guard.ts parseGateLabel).
+    return parseGateLabel(r.content.map((b) => (b.type === "text" ? b.text : "")).join(""));
   } catch {
     return "error";
   }
 }
 
+/** Whether the chat is switched on here. The launcher asks before it shows itself. */
+export async function GET() {
+  return json({ on: isOn(chatEnv()) });
+}
+
 export async function POST(req: NextRequest) {
   const t0 = Date.now();
+  const env = chatEnv();
+  if (!isOn(env)) return json({ kind: "off" }, 404);
+
   let body: { messages?: InMsg[]; website?: unknown };
   try { body = await req.json(); } catch { return json({ error: "bad_request" }, 400); }
 
@@ -175,17 +208,14 @@ export async function POST(req: NextRequest) {
   const question = clean(last.content, LIMITS.maxUserChars);
   if (!question) return json({ error: "bad_request" }, 400);
 
-  // Rate limits, keyed by a hash of the IP (the IP itself is not stored or logged).
-  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  // Rate limits, keyed by a hash of Cloudflare's own client address. Any other header (x-forwarded-for) can be
+  // set by the visitor, so it is never used; without cf-connecting-ip everyone shares one anonymous bucket.
+  const ip = req.headers.get("cf-connecting-ip") || "anonymous-shared";
   const ipHash = (await sha256Hex(`site-chat:${ip}`)).slice(0, 24);
-  try {
-    const { env } = getCloudflareContext();
-    const rl = (env as unknown as { CHAT_RATE_LIMITER?: RateLimiter }).CHAT_RATE_LIMITER;
-    if (rl && !(await rl.limit({ key: ipHash })).success) {
-      log({ outcome: "limited", reason: "per_minute" });
-      return json({ kind: "limit", text: "You’re sending messages quickly. Give it a minute, or reach the team directly.", escalate: true }, 429);
-    }
-  } catch { /* outside Workers (local dev): no binding */ }
+  if (env.CHAT_RATE_LIMITER && !(await env.CHAT_RATE_LIMITER.limit({ key: ipHash }).catch(() => ({ success: true }))).success) {
+    log({ outcome: "limited", reason: "per_minute" });
+    return json({ kind: "limit", text: "You’re sending messages quickly. Give it a minute, or reach the team directly.", escalate: true }, 429);
+  }
 
   const verdict = ruleCheck(question);
   if (verdict) {
@@ -193,49 +223,54 @@ export async function POST(req: NextRequest) {
     return json({ kind: "refuse", text: REFUSAL_TEXT[verdict] });
   }
 
-  // Caps count only messages that would reach a model (rule refusals cost nothing).
-  const now = new Date();
-  const minute = now.toISOString().slice(0, 16);
-  if (await overCap(ipHash, `m${minute}`, 120, PER_MINUTE)) {
+  // Earlier turns count only if the whole window carries our signature; otherwise the question is answered
+  // on its own. Every earlier visitor turn goes through the rules as well.
+  const apiKey = env.ANTHROPIC_API_KEY as string;
+  const signing = await signer(apiKey, env.CHAT_SIGNING_SECRET);
+  let history: Turn[] = [];
+  const prefix = signedPrefix(raw.slice(0, -1));
+  if (prefix && (await signing.verify(prefix.turns, prefix.sig))) history = prefix.turns;
+  else if (raw.length > 1) log({ outcome: "history_dropped", reason: prefix ? "bad_signature" : "unsigned" });
+  const pastBreak = historyRuleBreak(history);
+  if (pastBreak) {
+    log({ outcome: "history_dropped", reason: `rule_${pastBreak}` });
+    history = [];
+  }
+  const prevAssistant = history.length ? history[history.length - 1].content : "";
+
+  // Exact counters (count only messages that would reach a model; rule refusals cost nothing).
+  const visitorFull = await take(env.CHAT_COUNTER, `v:${ipHash}`, [
+    { name: "minute", seconds: 60, max: PER_MINUTE },
+    { name: "day", seconds: 86400, max: PER_DAY },
+  ]);
+  if (visitorFull === "minute") {
     log({ outcome: "limited", reason: "per_minute_cap" });
     return json({ kind: "limit", text: "You’re sending messages quickly. Give it a minute, or reach the team directly.", escalate: true }, 429);
   }
-  if (await overCap(ipHash, `d${minute.slice(0, 10)}`, 86400, PER_DAY)) {
+  if (visitorFull === "day") {
     log({ outcome: "limited", reason: "per_day" });
     return json({ kind: "limit", text: "We’ve reached today’s chat limit for this connection. The team is happy to pick it up directly.", escalate: true }, 429);
   }
-
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    log({ outcome: "unavailable", reason: "no_api_key" });
+  const globalFull = visitorFull ?? (await take(env.CHAT_COUNTER, "global", [{ name: "hour", seconds: 3600, max: GLOBAL_PER_HOUR }]));
+  if (globalFull) {
+    log({ outcome: "handed_over", reason: globalFull === "hour" ? "global_ceiling" : globalFull });
     return json({ kind: "refuse", text: SAFE_ESCALATION, escalate: true });
   }
 
-  // Earlier turns: user text cleaned; assistant text kept only when its signature proves we wrote it.
-  const sign = await signer(apiKey);
-  const history: Anthropic.Beta.Messages.BetaMessageParam[] = [];
-  let prevAssistant = "";
-  for (const m of raw.slice(0, -1)) {
-    if (typeof m.content !== "string") continue;
-    if (m.role === "user") {
-      const t = clean(m.content, LIMITS.maxUserChars);
-      if (t) history.push({ role: "user", content: `<visitor_message>${t}</visitor_message>` });
-    } else if (m.role === "assistant" && typeof m.sig === "string") {
-      const t = m.content.slice(0, LIMITS.maxAssistantChars);
-      if ((await sign(t)) === m.sig) { history.push({ role: "assistant", content: t }); prevAssistant = t; }
-    }
-  }
-  while (history.length && history[0].role !== "user") history.shift();
-
   const client = new Anthropic({ apiKey, maxRetries: 1 });
   const g = await gate(client, question, prevAssistant);
-  if (g && g !== "error") {
+  if (g === "error") {
+    log({ outcome: "handed_over", reason: "gate_error", ms: Date.now() - t0 });
+    return json({ kind: "refuse", text: SAFE_ESCALATION, escalate: true });
+  }
+  if (g) {
     log({ outcome: "refused", reason: `gate_${g}`, ms: Date.now() - t0 });
     return json({ kind: "refuse", text: REFUSAL_TEXT[g] });
   }
-  if (g === "error") log({ outcome: "gate_error" });
 
-  const messages = [...history, { role: "user" as const, content: `<visitor_message>${question}</visitor_message>` }];
+  const wrap = (t: Turn): Anthropic.Beta.Messages.BetaMessageParam =>
+    t.role === "user" ? { role: "user", content: `<visitor_message>${t.content}</visitor_message>` } : { role: "assistant", content: t.content };
+  const messages = [...history, { role: "user" as const, content: question }].map(wrap);
   const turns = messages.length;
 
   const stream = new ReadableStream({
@@ -243,9 +278,12 @@ export async function POST(req: NextRequest) {
       let full = "";
       let sent = 0;
       let replaced = false;
-      const HOLD = ESCALATE_MARK.length + 2; // keep the tail back so the marker never flashes on screen
+      // The tail is held back so a marker (or a banned phrase still arriving) never reaches the screen.
+      const HOLD = ESCALATE_MARK.length + 8;
       const finish = async (text: string, escalate: boolean, outcome: string) => {
-        controller.enqueue(sse({ t: "done", text, escalate, sig: await sign(text) }));
+        // Sign the window the next request may carry back: earlier turns, this question, this reply.
+        const window = signingWindow([...history, { role: "user", content: question }, { role: "assistant", content: text }]);
+        controller.enqueue(sse({ t: "done", text, escalate, sig: await signing.sign(window), turns: window.length }));
         controller.close();
         log({ outcome, turns, escalate, ms: Date.now() - t0 });
       };
@@ -264,25 +302,27 @@ export async function POST(req: NextRequest) {
         for await (const ev of ms) {
           if (ev.type !== "content_block_delta" || ev.delta.type !== "text_delta") continue;
           full += ev.delta.text;
-          if (postCheck(full.replace(ESCALATE_MARK, ""))) { replaced = true; ms.abort(); break; }
-          const safeEnd = Math.max(sent, full.length - HOLD);
-          if (safeEnd > sent) { controller.enqueue(sse({ t: "delta", text: full.slice(sent, safeEnd) })); sent = safeEnd; }
+          // What the visitor would see: every marker removed. Checked as a whole each time, then streamed.
+          const visible = stripMarker(full);
+          if (postCheck(visible)) { replaced = true; ms.abort(); break; }
+          const safeEnd = Math.max(sent, visible.length - HOLD);
+          if (safeEnd > sent) { controller.enqueue(sse({ t: "delta", text: visible.slice(sent, safeEnd) })); sent = safeEnd; }
         }
         if (!replaced) {
           const final = await ms.finalMessage();
           if (final.stop_reason === "refusal") { await finish(SAFE_ESCALATION, true, "model_refusal"); return; }
         }
         if (replaced) { await finish(SAFE_ESCALATION, true, "replaced"); return; }
-        const escalate = full.includes(ESCALATE_MARK);
-        const text = full.split(ESCALATE_MARK).join("").replace(/\s+$/, "").trim();
+        const escalate = hasMarker(full);
+        const text = stripMarker(full).trim();
         if (!text) { await finish(SAFE_ESCALATION, true, "empty"); return; }
+        // The exact text the visitor is shown is checked once more before it is sent.
+        if (postCheck(text)) { await finish(SAFE_ESCALATION, true, "replaced"); return; }
         await finish(text, escalate, "answered");
       } catch (err) {
         if (replaced) { await finish(SAFE_ESCALATION, true, "replaced"); return; }
         const status = err instanceof Anthropic.APIError ? err.status ?? 0 : 0;
-        log({ outcome: "error", status, ms: Date.now() - t0 });
-        controller.enqueue(sse({ t: "done", text: SAFE_ESCALATION, escalate: true, sig: await sign(SAFE_ESCALATION) }));
-        controller.close();
+        await finish(SAFE_ESCALATION, true, `error_${status}`);
       }
     },
   });
