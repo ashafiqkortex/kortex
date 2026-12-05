@@ -94,6 +94,22 @@ const BANNED: RegExp[] = [
 // Only long, unambiguous names: squashing short words would match inside ordinary ones.
 const BANNED_SQUASHED = /trueforecast|mauji|forecastiq/;
 
+// The status and leak phrases again, on a second form of the text where punctuation and apostrophes are removed
+// (spaces kept), with each space between words optional. So an invisible character, a line break, a hyphen or a
+// dot between the words can't split a phrase ("Coming\u200bsoon", "work-in-progress", "in.beta"), while
+// ordinary words that merely contain the letters ("within beta", "maintain alphabetical") don't match.
+// Re-review, 5 Dec 2026.
+const J = (...words: string[]) => words.join(" ?");
+const BANNED_JOINED = new RegExp(`\\b(${[
+  J("not", "(yet )?", "(been )?", "implemented"),
+  J("(isnt|is ?not|arent|are ?not|wasnt|was ?not|hasnt ?been|havent ?been)", "(yet )?", "(implemented|built|finished|completed?|ready|released)"),
+  J("not", "yet", "(complete|completed|finished|released)"),
+  J("(it|this|that|feature|system|tool|product)", "(doesnt|does ?not|dont|do ?not)", "(work|function)"),
+  J("(we|they)", "(havent|have ?not)", "(built|implemented|finished|completed|launched|released)"),
+  J("coming", "soon"), J("(in|under)", "development"), J("work", "in", "progress"), J("on", "(our|the)", "roadmap"),
+  J("in", "(beta|alpha)"), J("system", "prompt"), J("my", "instructions"), J("knowledge", "pack"), J("visitor", "message"),
+].join("|")})\\b`);
+
 // Common look-alike letters (Cyrillic and Greek) folded to the Latin letter they imitate.
 const CONFUSABLES: Record<string, string> = {
   "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i", "ј": "j", "ѕ": "s", "ԁ": "d", "һ": "h",
@@ -105,7 +121,7 @@ const CONFUSABLE_RE = new RegExp(`[${Object.keys(CONFUSABLES).join("")}]`, "g");
 /**
  * Text as the checks see it: compatibility forms folded (NFKC: full-width, ligatures, styled letters), accents
  * and every invisible or format character (zero-width, joiners, direction marks, soft hyphen) removed,
- * look-alike letters folded, whitespace runs collapsed (one space, or one line break), lower case.
+ * look-alike letters folded, every whitespace run (line breaks too) collapsed to one space, lower case.
  */
 export function foldForMatch(text: string): string {
   return text
@@ -114,14 +130,15 @@ export function foldForMatch(text: string): string {
     .normalize("NFKC")
     .toLowerCase()
     .replace(CONFUSABLE_RE, (c) => CONFUSABLES[c] ?? c)
-    .replace(/[^\S\n]+/gu, " ")
-    .replace(/ ?\n[\s]*/g, "\n")
+    .replace(/\s+/gu, " ")
     .trim();
 }
 
 export function postCheck(text: string): boolean {
   const folded = foldForMatch(text);
   if (BANNED.some((re) => re.test(folded))) return true;
+  // Punctuation removed, spaces kept; then everything joined for the long internal names.
+  if (BANNED_JOINED.test(folded.replace(/[^a-z0-9 ]/g, "").replace(/ +/g, " "))) return true;
   return BANNED_SQUASHED.test(folded.replace(/[^a-z0-9]/g, ""));
 }
 
@@ -155,12 +172,20 @@ export function parseGateLabel(out: string): Refusal | null | "error" {
 }
 
 // ---- Signed transcript -------------------------------------------------------------------------------------
-// The browser keeps the conversation and sends it back each turn. The server signs the whole window it will
-// accept next time (every user and assistant turn, in order), so a visitor can't forge or edit an earlier
-// turn, user or assistant (review finding, 5 Dec 2026). Anything unsigned is dropped.
+// The browser keeps the conversation context and sends it back each turn. The server signs it, so a visitor
+// can't forge or edit an earlier turn, user or assistant (review finding, 5 Dec 2026). The signature also covers
+// (re-review, 5 Dec 2026): the chat session id, held in an HttpOnly cookie the page can't read, so a transcript
+// copied to another browser or session is not accepted; an expiry, so it stops working after CONTEXT_TTL_MS;
+// and a hash of the model, rules and knowledge, so a copy or policy change retires every old transcript.
+// The browser sends back exactly the window the server returned (ChatContext), never one rebuilt from the screen.
 
 export type Turn = { role: "user" | "assistant"; content: string };
-type InMsg = { role?: unknown; content?: unknown; sig?: unknown };
+export type ChatContext = { turns: Turn[]; exp: number; sig: string };
+export type SigningMeta = { sid: string; exp: number; version: string };
+
+export const CONTEXT_TTL_MS = 2 * 60 * 60 * 1000;
+// An HMAC-SHA256 signature in base64 is 44 characters; anything longer is refused before it is decoded.
+export const MAX_SIG_CHARS = 64;
 
 const asTurn = (role: "user" | "assistant", content: string): Turn =>
   ({ role, content: role === "user" ? clean(content, LIMITS.maxUserChars) : content.slice(0, LIMITS.maxAssistantChars) });
@@ -173,33 +198,69 @@ export function signingWindow(turns: Turn[]): Turn[] {
 }
 
 /** The exact bytes that are signed. Versioned so a format change invalidates old signatures. */
-export function canonicalTranscript(turns: Turn[]): string {
-  return `kx-chat-v2\n${JSON.stringify(turns.map((t) => [t.role, t.content]))}`;
+export function canonicalTranscript(turns: Turn[], meta: SigningMeta): string {
+  return `kx-chat-v3\n${meta.version}\n${meta.sid}\n${meta.exp}\n${JSON.stringify(turns.map((t) => [t.role, t.content]))}`;
 }
 
 /**
- * From the messages a browser sent (everything before the new question): the turns up to and including the
- * last assistant turn that carries a signature, plus that signature. Null if there is none, or the turns are
- * not a well-formed alternating window. The caller still has to check the signature.
+ * The context a browser sent back, if it is well formed and not expired: an alternating visitor/assistant
+ * window of at most maxHistory turns, an expiry within CONTEXT_TTL_MS of now, a signature of sane length.
+ * Null otherwise. The caller still has to check the signature against the session and version.
  */
-export function signedPrefix(prior: InMsg[]): { turns: Turn[]; sig: string } | null {
-  let j = -1;
-  for (let i = prior.length - 1; i >= 0; i--) {
-    if (prior[i].role === "assistant" && typeof prior[i].sig === "string") { j = i; break; }
+export function parseContext(raw: unknown, now: number): ChatContext | null {
+  if (!raw || typeof raw !== "object") return null;
+  const { turns, exp, sig } = raw as { turns?: unknown; exp?: unknown; sig?: unknown };
+  if (typeof sig !== "string" || !sig || sig.length > MAX_SIG_CHARS) return null;
+  if (typeof exp !== "number" || !Number.isFinite(exp) || exp < now || exp > now + CONTEXT_TTL_MS + 60_000) return null;
+  if (!Array.isArray(turns) || !turns.length || turns.length > LIMITS.maxHistory || turns.length % 2) return null;
+  const out: Turn[] = [];
+  for (let i = 0; i < turns.length; i++) {
+    const t = turns[i] as { role?: unknown; content?: unknown };
+    const role = i % 2 ? "assistant" : "user";
+    if (!t || t.role !== role || typeof t.content !== "string") return null;
+    out.push(asTurn(role, t.content));
   }
-  if (j < 0) return null;
-  const turns: Turn[] = [];
-  for (const m of prior.slice(0, j + 1)) {
-    if ((m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string") return null;
-    turns.push(asTurn(m.role, m.content));
-  }
-  if (turns.length > LIMITS.maxHistory || turns.length % 2) return null;
-  for (let i = 0; i < turns.length; i++) if (turns[i].role !== (i % 2 ? "assistant" : "user")) return null;
-  return { turns, sig: prior[j].sig as string };
+  return { turns: out, exp, sig };
 }
 
 /** Rules run on every earlier visitor turn too, not only the newest one. */
 export function historyRuleBreak(turns: Turn[]): Refusal | null {
   for (const t of turns) if (t.role === "user") { const v = ruleCheck(t.content); if (v) return v; }
   return null;
+}
+
+// ---- Request body and chat session ----
+
+/** Request body cap, checked on the declared length and again while reading, before any JSON parsing. */
+export const MAX_BODY_BYTES = 16 * 1024;
+export const SID_COOKIE = "kx_chat_sid";
+
+// The body, refused past MAX_BODY_BYTES: first on the declared Content-Length, then while reading (a sender can
+// leave the header out or lie), so an oversized payload is never buffered whole or parsed.
+export async function readCapped(req: Request): Promise<string | null> {
+  const declared = Number(req.headers.get("content-length") ?? "0");
+  if (!Number.isFinite(declared) || declared > MAX_BODY_BYTES) return null;
+  if (!req.body) return "";
+  const reader = req.body.getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) { await reader.cancel().catch(() => {}); return null; }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { all.set(p, at); at += p.byteLength; }
+  return new TextDecoder().decode(all);
+}
+
+// Chat session id: random, server-issued, in an HttpOnly cookie scoped to this route. Signed transcripts are bound
+// to it, so one copied elsewhere is not accepted. It identifies nothing about the visitor and lasts 2 hours.
+export function sessionId(req: Request): { sid: string; cookie: string } {
+  const m = (req.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${SID_COOKIE}=([a-f0-9-]{36})(?:;|$)`));
+  const sid = m ? m[1] : crypto.randomUUID();
+  return { sid, cookie: `${SID_COOKIE}=${sid}; Path=/api/chat; Max-Age=${CONTEXT_TTL_MS / 1000}; HttpOnly; Secure; SameSite=Strict` };
 }

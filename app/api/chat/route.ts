@@ -6,7 +6,9 @@ import { knowledgeFor } from "@/lib/chat-retrieve";
 import { recordChatEvent, type ChatEvent } from "@/lib/chat-events";
 import {
   CONTACT, LIMITS, clean, ruleCheck, postCheck, REFUSAL_TEXT, SAFE_ESCALATION, ESCALATE_MARK, hasMarker, stripMarker,
-  parseGateLabel, signingWindow, canonicalTranscript, signedPrefix, historyRuleBreak, foldForMatch, type Refusal, type Turn,
+  parseGateLabel, signingWindow, canonicalTranscript, parseContext, historyRuleBreak, foldForMatch, CONTEXT_TTL_MS, MAX_SIG_CHARS,
+  readCapped, sessionId,
+  type Refusal, type Turn, type SigningMeta,
 } from "@/lib/chat-guard";
 
 export const runtime = "nodejs";
@@ -80,7 +82,7 @@ const PER_DAY = 80; // model-bound messages per visitor per UTC day (exact count
 const GLOBAL_PER_HOUR = 200;
 const GATE_TIMEOUT_MS = 6000;
 
-type InMsg = { role?: unknown; content?: unknown; sig?: unknown };
+type InMsg = { role?: unknown; content?: unknown };
 type RateLimiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
 type CounterWindow = { name: string; seconds: number; max: number };
 type CounterStub = { take(w: CounterWindow[]): Promise<{ ok: boolean; window?: string }> };
@@ -177,13 +179,14 @@ async function signer(apiKey: string, secret: string | undefined) {
   const key = await crypto.subtle.importKey("raw", enc.encode(await sha256Hex(material)), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
   const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
   return {
-    sign: async (turns: Turn[]) => b64(await crypto.subtle.sign("HMAC", key, enc.encode(canonicalTranscript(turns)))),
-    verify: async (turns: Turn[], sig: string) => {
+    sign: async (turns: Turn[], meta: SigningMeta) => b64(await crypto.subtle.sign("HMAC", key, enc.encode(canonicalTranscript(turns, meta)))),
+    verify: async (turns: Turn[], meta: SigningMeta, sig: string) => {
+      if (sig.length > MAX_SIG_CHARS) return false;
       let bin: string;
       try { bin = atob(sig); } catch { return false; }
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return crypto.subtle.verify("HMAC", key, bytes, enc.encode(canonicalTranscript(turns)));
+      return crypto.subtle.verify("HMAC", key, bytes, enc.encode(canonicalTranscript(turns, meta)));
     },
   };
 }
@@ -247,8 +250,14 @@ export async function POST(req: NextRequest) {
   // Every outcome is recorded once (lib/chat-events.ts: Analytics Engine for the daily digest, plus logs).
   const rec = (e: ChatEvent) => recordChatEvent(env.CHAT_EVENTS, { ms: Date.now() - t0, ...e });
 
-  let body: { messages?: InMsg[]; website?: unknown };
-  try { body = await req.json(); } catch { return json({ error: "bad_request" }, 400); }
+  const rawBody = await readCapped(req);
+  if (rawBody === null) {
+    rec({ outcome: "rule_refused:too_long" });
+    return json({ error: "too_large" }, 413);
+  }
+  let body: { messages?: InMsg[]; ctx?: unknown; website?: unknown };
+  try { body = JSON.parse(rawBody); } catch { return json({ error: "bad_request" }, 400); }
+  if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
 
   // Honeypot: a hidden field people never see. Bots that fill it get a polite non-answer.
   if (typeof body.website === "string" && body.website.trim()) {
@@ -256,8 +265,8 @@ export async function POST(req: NextRequest) {
     return json({ kind: "refuse", text: REFUSAL_TEXT.spam });
   }
 
-  const raw = Array.isArray(body.messages) ? body.messages.slice(-(LIMITS.maxHistory + 1)) : [];
-  const last = raw[raw.length - 1];
+  // The new question is the last message; earlier turns come only from the signed context (body.ctx).
+  const last = Array.isArray(body.messages) ? body.messages[body.messages.length - 1] : undefined;
   if (!last || last.role !== "user" || typeof last.content !== "string") return json({ error: "bad_request" }, 400);
   if (last.content.length > LIMITS.maxUserChars + 50) {
     rec({ outcome: "rule_refused:too_long" });
@@ -281,14 +290,18 @@ export async function POST(req: NextRequest) {
     return json({ kind: "refuse", text: REFUSAL_TEXT[verdict] });
   }
 
-  // Earlier turns count only if the whole window carries our signature; otherwise the question is answered
-  // on its own. Every earlier visitor turn goes through the rules as well.
+  // Earlier turns count only if the context carries our signature for THIS chat session, is not expired and was
+  // signed under the current model, rules and knowledge; otherwise the question is answered on its own. Every
+  // earlier visitor turn goes through the rules as well.
   const apiKey = env.ANTHROPIC_API_KEY as string;
   const signing = await signer(apiKey, env.CHAT_SIGNING_SECRET);
+  const session = sessionId(req);
+  versionHash ??= sha256Hex(`${CHAT_ANSWER_MODEL}|${KNOWLEDGE_MODE}|${RULES_PROMPT}|${CHAT_KNOWLEDGE}`);
+  const version = await versionHash;
   let history: Turn[] = [];
-  const prefix = signedPrefix(raw.slice(0, -1));
-  if (prefix && (await signing.verify(prefix.turns, prefix.sig))) history = prefix.turns;
-  else if (raw.length > 1) log({ outcome: "history_dropped", reason: prefix ? "bad_signature" : "unsigned" });
+  const sent = parseContext(body.ctx, Date.now());
+  if (sent && (await signing.verify(sent.turns, { sid: session.sid, exp: sent.exp, version }, sent.sig))) history = sent.turns;
+  else if (body.ctx) log({ outcome: "history_dropped", reason: sent ? "bad_signature" : "malformed_or_expired" });
   const pastBreak = historyRuleBreak(history);
   if (pastBreak) {
     log({ outcome: "history_dropped", reason: `rule_${pastBreak}` });
@@ -297,9 +310,11 @@ export async function POST(req: NextRequest) {
   const prevAssistant = history.length ? history[history.length - 1].content : "";
 
   // Common first question with a stored answer: no model call at all.
+  // The context the browser sends back next time, exactly as returned here (it never rebuilds it from the screen).
   const sign = async (text: string) => {
     const window = signingWindow([...history, { role: "user", content: question }, { role: "assistant", content: text }]);
-    return { sig: await signing.sign(window), turns: window.length };
+    const exp = Date.now() + CONTEXT_TTL_MS;
+    return { ctx: { turns: window, exp, sig: await signing.sign(window, { sid: session.sid, exp, version }) } };
   };
   const cacheable = history.length === 0 && COMMON.has(normQuestion(question));
   if (cacheable) {
@@ -309,7 +324,7 @@ export async function POST(req: NextRequest) {
       if (stored?.text && !postCheck(stored.text)) {
         rec({ outcome: "cached", escalate: !!stored.escalate });
         return new Response(sse({ t: "done", text: stored.text, escalate: !!stored.escalate, ...(await sign(stored.text)) }), {
-          headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store" },
+          headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store", "Set-Cookie": session.cookie },
         });
       }
     } catch { /* cache is an optimisation only */ }
@@ -334,7 +349,8 @@ export async function POST(req: NextRequest) {
     return json({ kind: "refuse", text: SAFE_ESCALATION, escalate: true });
   }
 
-  const client = new Anthropic({ apiKey, maxRetries: 1 });
+  // No automatic retries: one admitted message means at most one gate call and one answer call.
+  const client = new Anthropic({ apiKey, maxRetries: 0 });
   const { verdict: g, usage: gateUsage } = await gate(client, question, prevAssistant);
   const gateLog = { g_in: gateUsage?.input_tokens ?? 0, g_out: gateUsage?.output_tokens ?? 0 };
   if (g === "error") {
@@ -419,6 +435,6 @@ export async function POST(req: NextRequest) {
   });
 
   return new Response(stream, {
-    headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no" },
+    headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no", "Set-Cookie": session.cookie },
   });
 }

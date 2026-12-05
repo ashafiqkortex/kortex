@@ -21,19 +21,12 @@ const STARTERS = [
   "What do you build with AI vs plain automation?",
 ];
 
-// sig/turns: the server's signature over the last `turns` messages ending with this reply. Only that signed
-// window is sent back as context; anything else (refusals, notes) stays on screen but never goes to the server.
-type Msg = { role: "user" | "assistant"; content: string; sig?: string; turns?: number; escalate?: boolean; pending?: boolean };
+type Msg = { role: "user" | "assistant"; content: string; escalate?: boolean; pending?: boolean };
 
-function signedContext(msgs: Msg[]): { role: Msg["role"]; content: string; sig?: string }[] {
-  for (let i = msgs.length - 1; i >= 0; i--) {
-    const m = msgs[i];
-    if (m.role === "assistant" && m.sig && m.turns) {
-      return msgs.slice(Math.max(0, i + 1 - m.turns), i + 1).map(({ role, content, sig }) => ({ role, content, sig }));
-    }
-  }
-  return [];
-}
+// The signed context the server returned with its last full answer, kept exactly as returned and sent back with
+// the next question. It is never rebuilt from the messages on screen, so a refusal or note shown in between
+// cannot change it; only a new signed answer replaces it.
+type ChatContext = { turns: { role: "user" | "assistant"; content: string }[]; exp: number; sig: string };
 
 function sessionCount(add = 0): number {
   try {
@@ -52,6 +45,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const honey = useRef<HTMLInputElement>(null);
+  const ctx = useRef<ChatContext | null>(null);
 
   // Focus the box when the panel opens and again when an answer finishes (it is disabled while busy).
   useEffect(() => { if (open && !busy) inputRef.current?.focus(); }, [open, busy]);
@@ -73,7 +67,6 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
     setNote("");
     setInput("");
     setBusy(true);
-    const context = signedContext(msgs.filter((m) => !m.pending));
     const history = [...msgs.filter((m) => !m.pending), { role: "user" as const, content: q }];
     setMsgs([...history, { role: "assistant", content: "", pending: true }]);
     track("chat_message", { n: history.filter((m) => m.role === "user").length });
@@ -87,7 +80,8 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           website: honey.current?.value ?? "",
-          messages: [...context, { role: "user", content: q }],
+          ...(ctx.current ? { ctx: ctx.current } : {}),
+          messages: [{ role: "user", content: q }],
         }),
       });
       const type = res.headers.get("content-type") || "";
@@ -109,11 +103,12 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
         while ((i = buf.indexOf("\n\n")) >= 0) {
           const line = buf.slice(0, i).replace(/^data: /, "");
           buf = buf.slice(i + 2);
-          let ev: { t?: string; text?: string; escalate?: boolean; sig?: string; turns?: number };
+          let ev: { t?: string; text?: string; escalate?: boolean; ctx?: ChatContext };
           try { ev = JSON.parse(line); } catch { continue; }
           if (ev.t === "delta" && ev.text) { shown += ev.text; update({ content: shown }); }
           else if (ev.t === "done") {
-            update({ content: ev.text ?? shown, sig: ev.sig, turns: ev.turns, escalate: !!ev.escalate, pending: false });
+            if (ev.ctx) ctx.current = ev.ctx;
+            update({ content: ev.text ?? shown, escalate: !!ev.escalate, pending: false });
             if (ev.escalate) track("chat_escalate", { via: "shown" });
           }
         }
