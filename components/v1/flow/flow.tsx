@@ -58,25 +58,22 @@ function Bundle({ x0, y0, x1, y1, d, k = 0.25, cream = true, out = false }: { x0
   return (
     <g style={dl(d)}>
       {(out ? [-5, 5] : [-6, 6]).map((s) => (
-        <path key={s} className={`xs xf${o}`} pathLength={1} d={curve(x0, y0 + s, x1, y1 + s * (out ? 1.6 : k), out ? 0.45 : 0.5)} />
+        <path key={s} className={`xf${o}`} d={curve(x0, y0 + s, x1, y1 + s * (out ? 1.6 : k), out ? 0.45 : 0.5)} />
       ))}
-      <path className={`xs xm${o}`} pathLength={1} d={main} />
-      <path className="xd" pathLength={1} d={main} />
-      {cream && <path className="xd xc" pathLength={1} d={curve(x0, y0 - 3, x1, y1 - 3 * k)} />}
+      <path className={`xm${o}`} d={main} />
+      <path className="xd" d={main} />
+      {cream && <path className="xd xc" d={curve(x0, y0 - 3, x1, y1 - 3 * k)} />}
     </g>
   );
 }
 
 function Lens({ id }: { id: string }) {
-  const h = `kfh-${id}`, c = `kfc-${id}`;
+  const c = `kfc-${id}`;
   return (
     <span className="kf-lens" aria-hidden="true">
       <svg className="xl" viewBox="-50 -50 100 100">
-        <defs>
-          <radialGradient id={h}><stop offset="0" stopColor="#F0A020" stopOpacity=".42" /><stop offset=".55" stopColor="#F0A020" stopOpacity=".12" /><stop offset="1" stopColor="#F0A020" stopOpacity="0" /></radialGradient>
-          <radialGradient id={c}><stop offset="0" stopColor="#FFF4DE" /><stop offset=".3" stopColor="#FFD696" /><stop offset=".72" stopColor="#F0A020" stopOpacity=".75" /><stop offset="1" stopColor="#F0A020" stopOpacity=".08" /></radialGradient>
-        </defs>
-        <circle r="49" fill={`url(#${h})`} /><circle r="27" fill="#141517" /><circle r="21" fill={`url(#${c})`} />
+        <radialGradient id={c}><stop offset="0" stopColor="#FFF4DE" /><stop offset=".3" stopColor="#FFD696" /><stop offset=".72" stopColor="#F0A020" stopOpacity=".75" /><stop offset="1" stopColor="#F0A020" stopOpacity=".1" /></radialGradient>
+        <circle r="27" fill="#141517" /><circle r="21" fill={`url(#${c})`} />
         <circle r="27" fill="none" stroke="#F0A020" strokeWidth="1.6" />
         <path d="M0-27v-8M0 27v8M-27 0h-8M27 0h8" stroke="#F0A020" strokeWidth="1.6" />
         <circle r="3.2" fill="#FFF8EA" />
@@ -124,9 +121,9 @@ export function Flow({ spec }: { spec: FlowSpec }) {
           <Bundle x0={LX + R} y0={ly} x1={OX - 12} y1={yr} d={1.5} out cream={false} />
           {held && (
             <g style={dl(1.55)}>
-              <path className="xs xh" pathLength={1} style={{ "--u": ".6s" } as V} d={curve(LX + R, ly, OX - 20, yh, 0.45)} />
+              <path className="xh" style={{ "--u": ".6s" } as V} d={curve(LX + R, ly, OX - 20, yh, 0.45)} />
               <path className="xe" pathLength={1} d={curve(LX + R, ly, OX - 20, yh, 0.45)} />
-              <path className="xs xt" pathLength={1} style={{ "--d": "2s", "--u": ".2s" } as V} d={`M${OX - 13} ${yh - 13}V${yh + 13}`} />
+              <path className="xt" style={{ "--d": "2s", "--u": ".2s" } as V} d={`M${OX - 13} ${yh - 13}V${yh + 13}`} />
             </g>
           )}
         </svg>

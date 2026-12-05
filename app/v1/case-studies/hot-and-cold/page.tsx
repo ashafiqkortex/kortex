@@ -92,7 +92,7 @@ const FLOW: FlowSpec = {
   tag: "Workflow diagram · Hot & Cold build",
   inLabel: "The record",
   inputs: [],
-  ticket: { k: "Before", t: "Handwritten tickets, coming back oil-stained", miss: "missing a unit number" },
+  ticket: { k: "BEFORE", t: "Handwritten tickets, coming back oil-stained", miss: "missing a unit number" },
   auto: ["Ticket entered once on the phone, at the job", "Checks it has a unit number", "Invoice built from the same record, two-way with QuickBooks"],
   ai: [],
   aiNone: "Not needed in this step. A rule does the check.",
