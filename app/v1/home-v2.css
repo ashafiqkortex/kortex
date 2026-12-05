@@ -4,7 +4,7 @@
 .kx2{--bg:#1C1D1F;--bg2:#202124;--panel:#232528;--panel2:#2A2C30;--line:#33353A;--ink:#E8E6E1;--ink2:#A8A7A3;
   --teal:#F0A020;--tealdim:#4A3A1C;--amber:#7FC4E8;--paper:#E8E6E1;--paper-ink:#1C1D1F;--paper-ink2:#55544F;--paper-rule:#CFCBC2;--paper-teal:#8A5A00;
   --sans:var(--font-geist-sans),system-ui,sans-serif;--mono:var(--font-geist-mono),ui-monospace,monospace;
-  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;color-scheme:dark;min-height:100vh}
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;color-scheme:dark} /* no min-height:100vh: it pushed the footer a full screen down on short pages (buyer walks, 5 Dec) */
 .kx2 *{box-sizing:border-box}
 .kx2 a{color:inherit}
 .kx2 a:focus-visible,.kx2 button:focus-visible,.kx2 input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const BLOCKS: { k: string; h: string; items: string[] }[] = [
   {
     k: "Where it runs",
-    h: "Inside your environment, not ours.",
+    h: "Built into your environment.",
     items: [
       "The system is built into your environment: your cloud tenant or your own servers. Where it runs is set in the proposal.",
       "The AI model is chosen per project: a hosted model under terms you approve, or an open model run on hardware you control, so documents stay inside it.",

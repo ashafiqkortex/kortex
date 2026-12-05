@@ -68,7 +68,7 @@ const DATA: IndustryPageProps = {
   ],
   unit: "organization",
   areas: [
-    ["/v1/solutions/operations", "Field & operations", "Hours and tickets typed once", "Hours logged on the job, classified as they go in, and reviewed by the office before they reach payroll or an invoice."],
+    ["/v1/solutions/operations", "Field & operations", "Hours and tickets typed once", "Hours logged on the job, classified as they go in, and reviewed by the office before they become an invoice."],
     ["/v1/solutions/finance", "Finance & approvals", "Approvals on the record", "The approver sees the documents behind a request, and the record keeps exactly what they approved."],
     ["/v1/solutions/legal", "Legal & documents", "Documents you can search and prove", "Read-only copies of your documents, searchable in plain language, with each result pointing back to the original."],
     ["/v1/solutions/knowledge", "Team knowledge", "Decisions and their reasons, kept", "What was decided, by whom and why, so the next person starts from the record."],
