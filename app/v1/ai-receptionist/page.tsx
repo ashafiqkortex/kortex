@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./receptionist.css";
@@ -12,13 +13,13 @@ import "./receptionist.css";
 // "Missed-Call Review" offer name is retired.
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI Receptionist | Answer and Book Calls 24/7 | Kortex",
   description:
     "Stop sending ready-to-book customers to voicemail. An AI receptionist built into an AI + Automation platform you own: it answers, qualifies and books by your rules, and hands the rest to a person.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-receptionist` },
-};
+});
 
 const MOMENTS = [
   "Calls that arrive while the office is already on the phone",
@@ -311,7 +312,7 @@ export default function V1AiReceptionistPage() {
             <p className="rcp-honest">If the numbers do not support it, we will tell you.</p>
             <div className="actions">
               <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
-              <a className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></a>
+              <Link className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></Link>
             </div>
             <p className="rcp-reassure">FREE &middot; 30 MINUTES &middot; NO OBLIGATION</p>
           </div>

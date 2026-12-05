@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./cp.css";
@@ -25,13 +26,13 @@ import "./cp.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Certified Payroll: WH-347, Davis-Bacon & Prevailing Wage",
   description:
     "What certified payroll is, who files it, the WH-347 field by field, and why reports get rejected. A plain-English guide for the contractor's office.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/certified-payroll` },
-};
+});
 
 const TOC: [string, string][] = [
   ["What certified payroll is", "#what-it-is"],

@@ -103,13 +103,13 @@ export default function ToolsPage() {
               if the problem is wider.
             </p>
             <div className="mt-7">
-              <a
+              <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-white hover:bg-[var(--accent-dim)] transition-colors"
               >
                 Book a call
                 <ArrowUpRight size={16} strokeWidth={2} />
-              </a>
+              </Link>
             </div>
           </div>
         </Container>

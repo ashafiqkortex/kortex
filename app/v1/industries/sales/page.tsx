@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { IndustryPage, type IndustryPageProps } from "@/components/v1/industry-page";
 import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
@@ -10,13 +11,13 @@ import "../industries.css";
 // not under "what we can build for you". Pains from research-2026-12-03/industries/SYNTHESIS.md; the
 // CRM-admin pain is paraphrased (the forum quote was UNREACHABLE in the check), so no quote marks.
 // Commission checks, contact cleanup and security questionnaires are NEW: "what we can build" only.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Sales Organizations | Kortex",
   description:
     "For sales teams and revenue leaders: several CRMs to update, big deals going quiet, discount approvals in email and account knowledge that leaves with the rep. What we build, and the work behind it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/sales" },
-};
+});
 
 const DATA: IndustryPageProps = {
   industry: "Sales organizations",

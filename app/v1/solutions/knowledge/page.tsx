@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
 import "../../home-v2.css";
 import "../solutions.css";
@@ -7,13 +8,13 @@ import "../solutions.css";
 // research-2026-12-03/WORK_INVENTORY.md §1 and MAUJI_FOR_CUSTOMERS.md #4, #5, #6 and #14. Rooms are built
 // and tested on copies with sample companies; company memory, source receipts and rules run in our own
 // software. "Cite or say unknown" on a client's files is built but not live, so it sits under what we can build.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Team knowledge: AI + Automation so everyone works from the same facts | Kortex",
   description:
     "Shared rooms that respect who may see what, answers that show their source, and company memory that keeps the reason for each decision. AI + Automation built around your team, owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/knowledge" },
-};
+});
 
 const DATA: SolutionAreaProps = {
   area: "Team knowledge",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { Arrow, Check } from "@/components/v1/icons";
 import { FollowUpAuditForm } from "./follow-up-audit-form";
@@ -36,13 +37,13 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI SDR | Quote and Lead Follow-Up You Own | Kortex",
   description:
     "AI SDR follow-up built into an AI + Automation platform you own: inquiries, quotes and proposals keep moving with approved messages, and real buying conversations reach your team.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-sdr` },
-};
+});
 
 /* The usual pattern after an estimate goes out. The final three steps fade —
    the follow-up trails off exactly where the sequence does. */
@@ -441,7 +442,7 @@ export default function V1AiSdrPage() {
           </p>
           <div className="contact-actions">
             <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
-            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+            <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
           </div>
         </div>
       </section>

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import "./aeo.css";
 
@@ -9,13 +11,13 @@ import "./aeo.css";
 // work is quoted as a per-project fee.
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Does Your Company Show Up in AI Search? | Kortex",
   description:
     "Answer engine optimization: see whether ChatGPT and Google AI recommend your company when customers ask who to hire. Start with a free Straight Talk call with Kortex.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/answer-engine-optimization` },
-};
+});
 
 // Plain-text FAQ copy for JSON-LD; keep it in step with the rendered rows
 // below (they are written out by hand).
@@ -105,7 +107,7 @@ export default function V1AeoPage() {
           </p>
           <div className="actions">
             <a className="button" href="#aeo-form">Request a Straight Talk call <Arrow /></a>
-            <a className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></a>
+            <Link className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></Link>
           </div>
           <p className="aeo-support">
             We test real customer questions and walk you through the answers in plain English. No
@@ -310,7 +312,7 @@ export default function V1AeoPage() {
               <li key={t}><span>{i + 1}</span><div><strong>{t}</strong><p>{d}</p></div></li>
             ))}
           </ol>
-          <a className="inline-link" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK <Arrow /></a>
+          <Link className="inline-link" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK <Arrow /></Link>
         </div>
       </section>
 

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { WorkflowReviewForm } from "./workflow-review-form";
 import "./agent.css";
@@ -34,13 +36,13 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI Agent Development | Custom AI + Automation You Own | Kortex",
   description:
     "Custom AI agent development for one defined workflow, inside an AI + Automation platform you own. Tested on your real files, sources on every answer, approvals where it matters.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-agent-development` },
-};
+});
 
 /* The four things written down before an agent begins. */
 const WRITTEN_DOWN: [string, string][] = [
@@ -384,7 +386,7 @@ export default function V1AiAgentDevelopmentPage() {
               <p className="agd-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
                 <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
-                <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+                <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
               </div>
               <p className="agd-reassure">30 MINUTES &middot; ONE WORKFLOW &middot; HONEST GO / NO-GO VIEW</p>
               <p className="agd-note">

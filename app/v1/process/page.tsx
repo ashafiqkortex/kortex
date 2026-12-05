@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { HOME } from "@/components/v1/home-v2-links";
@@ -15,13 +16,13 @@ import { KX2 } from "@/components/v1/kx2";
 // The independence ladder follows the unpublished earned-autonomy paper's shape (outcome record,
 // error rate, a named person's yes, step-down on failure, hard ceilings) without its unvalidated
 // thresholds, and is described as the rule we design to, not a shipped feature.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Our process | Kortex",
   description:
     "How a Kortex engagement runs, step by step: find the real problem, decide what needs automation, AI or a person, build, guard, trace, run and evolve. What we do, what you do, and what you receive at each step.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/process" },
-};
+});
 
 /* ---------- artifact panels (SAMPLE DATA) ---------- */
 

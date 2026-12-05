@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
@@ -9,13 +10,13 @@ import "./mep.css";
 // Cold proof limited to the brief: each job typed once, 5-6 hrs/week only as the
 // BEFORE burden, verbatim quotes only. The client's 10 -> 20-30 capacity estimate
 // was removed here (not in the brief's approved proof).
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for MEP Contractors, Built as a Platform You Own | Kortex",
   description:
     "Kortex builds custom AI + Automation platforms you own. For an MEP contractor, that means dispatch, technicians, job records, payroll and billing connected and recorded once, built around the way you already work.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/mep-contractors" },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import { FitReviewForm } from "./fit-review-form";
@@ -21,13 +22,13 @@ import "./field-service.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Custom Field Service Software for Contractors | Built Around You, Owned by You",
   description:
     "Field-service software built around the way your contractors and office actually work, owned by your company. Only what matters to you, changed as you change, with unused parts retired so running cost follows real use.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/custom-field-service-software` },
-};
+});
 
 const MATRIX: [string, string, string][] = [
   ["Starting point", "A fixed product, with the operation adapted to fit it.", "Your company's existing operation and the first workflow worth improving."],

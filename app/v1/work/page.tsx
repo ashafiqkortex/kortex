@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { CtaBand } from "@/components/v1/home-v2-links";
 import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL } from "@/components/v1/labels";
@@ -10,13 +11,13 @@ import { shotImg } from "@/components/v1/work-shot";
 // "Our work" hub (3 Dec 2026, SITE_V3_PLAN.md). Six pieces grouped by business area. Each card
 // carries its honest label: one client (Hot & Cold), one built for a real legal matter with
 // names withheld, four built and tested in our own software. Labels must match the work pages.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Our work | Kortex",
   description:
     "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support. Each one labelled for what it is.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work" },
-};
+});
 
 const CLIENT = CLIENT_HOT_COLD_LABEL;
 const LEGAL = "Built and in use on a real legal matter. Names and data withheld.";

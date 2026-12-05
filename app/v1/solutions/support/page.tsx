@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
 import "../../home-v2.css";
 import "../solutions.css";
@@ -8,13 +9,13 @@ import "../solutions.css";
 // built in our own software but not in a release; the support queue is built but not connected, so it sits
 // under what we can build. Earned autonomy is presented as our METHOD, never as a running client feature;
 // the paper is unpublished and its thresholds are not quoted. Never "autonomous support is live".
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Customer support: AI + Automation that prepares the fix and asks you to decide | Kortex",
   description:
     "Support that answers the repeat questions, reproduces the problem with permission, prepares the fix and comes back to a person for the decision. AI + Automation built around your customers, owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/support" },
-};
+});
 
 const DATA: SolutionAreaProps = {
   area: "Customer support",

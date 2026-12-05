@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import "../home-v2.css";
@@ -13,13 +14,13 @@ import { KX2 } from "@/components/v1/kx2";
 //  - Open model on controlled hardware: work/legal-case-vault (next version, tested on sample data).
 //  - 149 s restore: home proof (timed drill on a system we built and run).
 //  - Retention, export and what happens to copies at hand-off are agreed in the proposal; no default periods are promised.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Security, hosting and data | Kortex",
   description:
     "For IT, security, procurement and public-sector reviewers: where a Kortex system runs, who owns the code and data, how access and records work, and what is agreed in writing before work starts.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/security" },
-};
+});
 
 const BLOCKS: { k: string; h: string; items: string[] }[] = [
   {

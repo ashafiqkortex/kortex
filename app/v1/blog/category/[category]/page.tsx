@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS } from "@/lib/blog";
@@ -20,12 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params;
   const name = CATEGORIES.find((c) => slugify(c) === category);
   if (!name) return {};
-  return {
+  return withShare({
     title: `${name} — Kortex field notes`,
     description: `Field notes filed under ${name}.`,
     robots: { index: false, follow: false },
     alternates: { canonical: `${SITE}/blog/category/${category}` },
-  };
+  });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

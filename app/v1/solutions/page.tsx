@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import "../home-v2.css";
@@ -8,13 +9,13 @@ import { KX2 } from "@/components/v1/kx2";
 // "What we solve" hub (SITE_V3_PLAN.md, 3 Dec 2026). Problems first: a buyer arrives with a pain,
 // picks the area it lives in, then sees how we solve it. Pain lines follow MESSAGING_BRIEF.md §2
 // and SYNTHESIS.md §1; they are written as the buyer would say them, not presented as quotes.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "What we solve | Kortex",
   description:
     "The problems Kortex solves with AI + Automation, by area of the business: revenue and deals, finance and approvals, legal documents, team knowledge, customer support, and field operations.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions" },
-};
+});
 
 const AREAS: { href: string; k: string; h: string; pain: string; what: string }[] = [
   {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS, type Block } from "@/lib/blog";
@@ -20,13 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = POSTS.find((p) => p.slug === slug);
   if (!post) return {};
-  return {
+  return withShare({
     title: `${post.title} — Kortex`,
     description: post.metaDescription,
     keywords: post.keywords,
     robots: { index: false, follow: false },
     alternates: { canonical: `${SITE}/blog/${post.slug}` },
-  };
+  });
 }
 
 function Blocks({ blocks }: { blocks: Block[] }) {

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { BUILT } from "./components/v1/paths";
 
 // Owner rule (3 Dec 2026): the site never names a competitor. Pages and posts
 // whose paths carried a vendor's name were renamed; these permanent (308)
@@ -17,6 +18,10 @@ const RENAMED: [string, string][] = [
   ["/blog/servicetitan-true-cost.svg", "/blog/true-cost-of-field-service-software.svg"],
 ];
 
+// Root addresses that still have an old-site page (app/(site)); everything else in BUILT redirects to /v1.
+const OLD_SITE = new Set(["/about", "/ai-agent-development", "/ai-agents-for-business", "/ai-consultant-washington-dc",
+  "/ai-customer-service", "/ai-employee", "/ai-receptionist", "/ai-sdr", "/best-answering-service", "/blog", "/contact", "/tools"]);
+
 const nextConfig: NextConfig = {
   images: {
     // Blog hero art is authored in-house as trusted SVG.
@@ -27,7 +32,19 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Privacy and terms live under /v1 until the redesign moves to the root; temporary so the root can take over later.
     const LEGAL = [["/privacy", "/v1/privacy"], ["/terms", "/v1/terms"]].map(([source, destination]) => ({ source, destination, permanent: false }));
-    return [...RENAMED.map(([source, destination]) => ({ source, destination, permanent: true })), ...LEGAL];
+    // Live-ready walk S1/X1 (5 Dec 2026): while /v1 is the live design, a typed or bookmarked root address
+    // for a page that only exists under /v1 goes to its /v1 twin (temporary, so the root can take over at
+    // launch). Root addresses that still have an old-site page are left alone. The retired placeholder
+    // pages go to the closest written page.
+    const TWINS = [...BUILT].filter((p) => p !== "/" && !OLD_SITE.has(p) && p !== "/privacy" && p !== "/terms")
+      .map((p) => ({ source: p, destination: `/v1${p}`, permanent: false }));
+    const RETIRED = [
+      ["/operations-system", "/v1/solutions/operations"], ["/v1/soon/operations-system", "/v1/solutions/operations"],
+      ["/operations-system/what-it-costs", "/v1/process"], ["/v1/soon/operations-system/what-it-costs", "/v1/process"],
+      ["/field-service-software-quickbooks", "/v1/custom-field-service-software"], ["/v1/soon/field-service-software-quickbooks", "/v1/custom-field-service-software"],
+      ["/v1/soon/:path*", "/v1"],
+    ].map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [...RENAMED.map(([source, destination]) => ({ source, destination, permanent: true })), ...LEGAL, ...TWINS, ...RETIRED];
   },
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
 import { Flow } from "@/components/v1/flow/flow";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
@@ -10,13 +11,13 @@ import "../work.css";
 // "two departments disagree" behavior is described, with no claim to be first.
 // In flight / not built, so only under "What we can build": partner workspace with its own
 // scoped assistant (RM5), weekly what-changed digest (DK8).
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Team knowledge: everyone decides from the same facts | Kortex",
   description:
     "A shared space where sales, finance and delivery decide together, the AI answers with each person's own access, and disagreements between departments are shown, not hidden. Client work, name withheld; built and tested.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/team-rooms" },
-};
+});
 
 const D: WorkData = {
   area: "Team knowledge",

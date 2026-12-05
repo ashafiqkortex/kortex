@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
 import "../../home-v2.css";
 import "../solutions.css";
@@ -9,13 +10,13 @@ import "../solutions.css";
 // "data never leaves" (the vault's AI steps call a hosted model) and encryption at rest (no code found);
 // both are offered only as what we can build. Sign-in is described as passkeys, not "two-step". No client,
 // country, language pair or domain is named.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Legal and documents: AI + Automation for case evidence and contracts | Kortex",
   description:
     "Case documents copied read-only and searchable in plain language, contract answers that quote the clause, and access you control. AI + Automation built for confidential work, owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/legal" },
-};
+});
 
 const DATA: SolutionAreaProps = {
   area: "Legal & documents",

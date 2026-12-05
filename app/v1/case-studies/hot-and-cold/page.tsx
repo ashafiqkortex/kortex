@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 import "./case-study.css";
@@ -15,13 +17,13 @@ import "./case-study.css";
 //   20-30 service contracts, 15-20% manpower efficiency.
 // Nothing that is an expectation may be presented as a measured outcome, and
 // the not-yet-measured block below must never be quietly dropped.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Hot & Cold case study: from spreadsheets to each job typed once | Kortex",
   description:
     "A thirty-person commercial mechanical contractor in Maryland ran its whole office on one editable spreadsheet. What we built, what it replaced, and what the client's own numbers say.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/case-studies/hot-and-cold" },
-};
+});
 
 // Items still waiting on the client: the go-live date, the name and photo, and
 // every elapsed-time figure for the build. Flip to false only when the page has
@@ -372,8 +374,8 @@ export default function HotAndColdCaseStudy() {
           leave it alone, whether or not you hire us.
         </p>
         <div className="contact-actions">
-          <a className="button" href="/v1/contact">Request a Straight Talk call <Arrow /></a>
-          <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+          <Link className="button" href="/v1/contact">Request a Straight Talk call <Arrow /></Link>
+          <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
         </div>
       </section>

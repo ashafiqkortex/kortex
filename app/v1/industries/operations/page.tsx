@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { IndustryPage, type IndustryPageProps } from "@/components/v1/industry-page";
 import { CLIENT_HOT_COLD_LABEL, NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
@@ -11,13 +12,13 @@ import "../industries.css";
 // Pains from research-2026-12-03/industries/SYNTHESIS.md; the r/Payroll and r/ExecutiveAssistants
 // quotes are VERIFIED in industries/QUOTE_CHECK.md. Scheduling, joiner/leaver, billed-and-paid checks and
 // stock across locations are NEW: "what we can build for you" only.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Business Operations | Kortex",
   description:
     "For multi-location and multi-team services businesses: know-how that leaves with people, work stuck on an absent approver, changes with no undo and AI costs nobody can see. What we build, and the work behind it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/operations" },
-};
+});
 
 const DATA: IndustryPageProps = {
   industry: "Business operations",

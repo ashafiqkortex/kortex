@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { RentVsOwn } from "@/components/v1/rent-vs-own";
 import { Arrow } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "../tools.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Rent vs Own Calculator — What Per-Seat Software Really Costs | Kortex",
   description:
     "Put your own numbers in — users, per-seat price, the annual increase — and see what renting software costs over five years against owning a system outright.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/tools/rent-vs-own" },
-};
+});
 
 const FACTS = [
   ["The bill scales with headcount", "Per-seat pricing means hiring a technician raises your software cost. A system you own doesn't charge you for growing."],

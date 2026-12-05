@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { IndustryPage, type IndustryPageProps } from "@/components/v1/industry-page";
 import { CLIENT_HOT_COLD_LABEL } from "@/components/v1/labels";
@@ -13,13 +14,13 @@ import "../industries.css";
 //    they appear only under "what we can build for you".
 //  - Hosting, records and accessibility say what we build to and what is agreed in writing; no certification,
 //    authorization or framework compliance is claimed for Kortex (see /v1/security).
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Public Sector and Government Contractors | Kortex",
   description:
     "For government contractors and public agencies: union and prevailing-wage hours classified at entry, approvals on the record, document search that cites its source, built inside your own environment with accessibility as a requirement.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/public-sector" },
-};
+});
 
 const EXTRA = (
   <section className="sec" style={{ paddingTop: 0 }}>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
 import "../../home-v2.css";
 import "../solutions.css";
@@ -7,13 +8,13 @@ import "../solutions.css";
 // research-2026-12-03/WORK_INVENTORY.md §3 and §6 and MAUJI_FOR_CUSTOMERS.md #15. The deal pieces are
 // built and tested on copies with sample companies, never "live". There is no large-deal threshold in
 // the code: the follow-up watch covers every follow-up. Outreach sending and calling are not built.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Revenue and deals: AI + Automation for pipeline truth and follow-up | Kortex",
   description:
     "Deal records filled from real email, follow-ups that get chased before deals go quiet, and quotes that respect your margin. AI + Automation built around your pipeline, owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/revenue" },
-};
+});
 
 const DATA: SolutionAreaProps = {
   area: "Revenue & deals",

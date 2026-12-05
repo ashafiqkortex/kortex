@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { WorkflowReviewForm } from "./workflow-review-form";
@@ -42,13 +44,13 @@ import "./afb.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI Agents for Business | A Practical Guide | Kortex",
   description:
     "Where an AI agent helps a business, where people stay in control and when simple automation is the better answer. Automation where it works, AI where it earns its place.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-agents-for-business` },
-};
+});
 
 /* Hero visual: one ordinary workflow moving until a consequential decision
    appears. Explanatory concept in HTML/CSS — not a fake AI dashboard. The
@@ -386,7 +388,7 @@ export default function V1AiAgentsForBusinessPage() {
               <p className="afb-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
                 <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
-                <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+                <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
               </div>
               <p className="afb-reassure">30 MINUTES <i>&middot;</i> ONE WORKFLOW <i>&middot;</i> HONEST GO / NO-GO VIEW</p>
               <p className="afb-note">

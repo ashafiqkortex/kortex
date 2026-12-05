@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { BottleneckReviewForm } from "./bottleneck-review-form";
 import "./employee.css";
@@ -37,13 +39,13 @@ import "./employee.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI Employee for Business | What It Can Safely Handle | Kortex",
   description:
     "What an “AI employee” can safely handle: one defined responsibility inside an AI + Automation platform you own, with sources on answers and people responsible for decisions.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-employee` },
-};
+});
 
 /* Hero before/after responsibility map — design-spec strings. All five
    before-lines point at the owner; only one after-line does. */
@@ -391,7 +393,7 @@ export default function V1AiEmployeePage() {
                 first, whether or not you hire us and whether or not technology is needed.
               </p>
               <div className="actions">
-                <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+                <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
                 <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
               </div>
               <p className="aie-reassure">
@@ -438,7 +440,7 @@ export default function V1AiEmployeePage() {
           </p>
           <div className="actions aie-final-actions">
             <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
-            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+            <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
           </div>
         </div>
       </section>

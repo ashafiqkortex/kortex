@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { WorkflowSessionForm } from "./workflow-session-form";
@@ -31,13 +32,13 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Builders and General Contractors, Built as a Platform You Own | Kortex",
   description:
     "Kortex builds custom AI + Automation platforms you own. For a builder or GC, that means subcontractor readiness, project decisions, change exposure and pay applications connected in one place, built around your company.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/builders-and-general-contractors` },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

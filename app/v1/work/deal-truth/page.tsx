@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
 import { Flow } from "@/components/v1/flow/flow";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
@@ -11,13 +12,13 @@ import "../work.css";
 // the CRM without writing to it, so it never says "keeps your CRM up to date". Production deal
 // counts (dogfood firms, Sep 2026) are not in the approved number list and are left out.
 // Project reality is on main but outside the release, so it sits under "What we can build".
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Deal truth: what your pipeline really says | Kortex",
   description:
     "Deal records that read the buyer's own emails, follow-ups that don't go quiet unnoticed, and a forecast call leaders can stand behind. Client work, name withheld; built and tested.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/deal-truth" },
-};
+});
 
 const D: WorkData = {
   area: "Revenue & deals",

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { MissedCalls } from "@/components/v1/missed-calls";
 import { Arrow } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "../tools.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Missed-Call Calculator — What Unanswered Calls Cost | Kortex",
   description:
     "Put in your own numbers — missed calls a week, how many are customers, your average job — and see what the unanswered phone costs a contracting business per year.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/tools/missed-calls" },
-};
+});
 
 const FACTS = [
   ["The caller decides fast", "Someone with a burst pipe or a down unit is calling to solve a problem today. If the first call doesn't answer, the second one is to somebody else — and you never know it happened."],

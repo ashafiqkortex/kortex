@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import "../home-v2.css";
@@ -8,13 +9,13 @@ import { KX2 } from "@/components/v1/kx2";
 // Industries hub (site v3, 3 Dec 2026; SITE_V3_PLAN.md). Each industry page = its pains, the
 // business areas that solve them, the work that proves it, and scenarios labelled as sample data.
 // Contractors are the first proof lane, not the whole company (MESSAGING_BRIEF.md §6).
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Industries | Kortex",
   description:
     "How Kortex builds AI + Automation platforms for contractors, law firms, accounting firms, sales organizations, multi-location services businesses, public agencies and government contractors: the problems we hear, and the work behind the answer.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries" },
-};
+});
 
 const INDUSTRIES: { href: string; name: string; line: string; pains: string[] }[] = [
   {

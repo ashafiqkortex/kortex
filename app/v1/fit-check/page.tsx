@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { FitCheck } from "./fit-check";
 import "../home-v2.css";
 import { KX2 } from "@/components/v1/kx2";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation Fit Check | Kortex",
   description: "Pick your company size and answer eight questions. See where AI + Automation would help your business, and where it would not. No email needed.",
   alternates: { canonical: "https://kortexconsulting.com/fit-check" },
   robots: { index: false, follow: false },
-};
+});
 
 export default function FitCheckPage() {
   return (

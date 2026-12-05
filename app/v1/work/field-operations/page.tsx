@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
 import { Flow } from "@/components/v1/flow/flow";
 import { CLIENT_HOT_COLD_LABEL } from "@/components/v1/labels";
@@ -11,13 +12,13 @@ import "../work.css";
 // (MESSAGING_BRIEF.md section 5). The panel uses fictional jobs, not Hot & Cold's records.
 // Flow read from the client app's own user guide, 3 Dec 2026 (research-2026-12-03/FIELD_OPS_APP_FINDINGS.md).
 // Designed-not-live items are listed only under buildable.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Field operations: each job typed once | Kortex",
   description:
     "How Kortex replaced a thirty-person mechanical contractor's office spreadsheet with one record from the job ticket to the invoice. Client work for Hot & Cold Corporation.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/field-operations" },
-};
+});
 
 const D: WorkData = {
   area: "Field & operations",

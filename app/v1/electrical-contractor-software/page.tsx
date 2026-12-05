@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./electrical.css";
@@ -18,13 +19,13 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 // BEFORE burden, verbatim quotes only.
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Electrical Contractor Software: AI + Automation Built Around Your Shop | Kortex",
   description:
     "Kortex builds custom AI + Automation platforms you own. For an electrical shop, that means projects, service calls, T&M extras, timesheets and QuickBooks invoicing recorded once, built around the way you already run.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/electrical-contractor-software` },
-};
+});
 
 // Every claim on this page is either conditional ("can be built") or already
 // published on the Hot & Cold case study, so no ph() placeholders are needed.

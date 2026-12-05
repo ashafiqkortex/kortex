@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./hvac.css";
@@ -15,13 +16,13 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "HVAC Operations Software: AI + Automation Built Around Your Company | Kortex",
   description:
     "Kortex builds custom AI + Automation platforms you own. For an HVAC company, that means dispatch, job tickets, timesheets, service agreements and invoicing typed once, built around the way you already run.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/hvac-operations-software` },
-};
+});
 
 // Every fact on this page is already published on the Hot & Cold case study
 // (permission and naming confirmed Aug 2026), so no ph() placeholders are

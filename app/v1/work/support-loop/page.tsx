@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
 import { Flow } from "@/components/v1/flow/flow";
 import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
@@ -14,13 +15,13 @@ import "../work.css";
 // (unpublished paper "Earned Autonomy for AI Systems"; thresholds unvalidated), not a live client
 // feature, so it carries no thresholds or numbers here. The unified queue with drafted replies is
 // built but not connected, so it sits under "What we can build". No resolution or speed numbers exist.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Support loop: the fix is prepared, a person decides | Kortex",
   description:
     "Support that asks the customer's permission once, tells them when support was in, and attaches what they saw to the ticket. Client work, name withheld; built and tested, not yet released. Reproducing the problem and preparing the fix is how that client runs its support today, and what we can build for you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/support-loop" },
-};
+});
 
 const D: WorkData = {
   area: "Customer support",

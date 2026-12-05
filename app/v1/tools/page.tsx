@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { Arrow } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./tools.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Tools — Kortex",
   description:
     "Free calculators for owners weighing software and AI + Automation decisions. Run your own numbers before you talk to anyone, including us.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/tools" },
-};
+});
 
 export default function ToolsIndexPage() {
   return (

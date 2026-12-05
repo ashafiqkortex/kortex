@@ -1,15 +1,17 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { ContactForm } from "@/components/v1/contact-form";
 import { Arrow } from "@/components/v1/icons";
 import "./contact.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Contact Kortex | Tell us your toughest business challenge",
   description:
     "Call (301) 889-8546 or request a free 30-minute Straight Talk call with the person who would build your AI + Automation platform. Leave with the one fix worth doing first.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/contact" },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -92,7 +94,7 @@ export default function V1ContactPage() {
                 A short walk through how we work for a small business, a mid-market company and an
                 enterprise: what we look at, what we build, and the proof you get at each step.
               </p>
-              <a className="button ghost" href="/v1/how-we-work">See how we work <Arrow /></a>
+              <Link className="button ghost" href="/v1/how-we-work">See how we work <Arrow /></Link>
             </div>
 
             <div className="contact-card">
@@ -101,7 +103,7 @@ export default function V1ContactPage() {
                 Where the system runs, who owns the code and data, how access and records work, and what
                 is agreed in writing before we start.
               </p>
-              <a className="button ghost" href="/v1/security">Security, hosting and data <Arrow /></a>
+              <Link className="button ghost" href="/v1/security">Security, hosting and data <Arrow /></Link>
             </div>
 
             <div className="contact-details">
@@ -135,7 +137,7 @@ export default function V1ContactPage() {
           say that on the first call than three months in. Not ready to talk? Take the two-minute
           Fit Check and see where AI + Automation fits in your business, and where it doesn&apos;t.
         </p>
-        <a className="button ghost" href="/v1/fit-check">Take the AI + Automation Fit Check <Arrow /></a>
+        <Link className="button ghost" href="/v1/fit-check">Take the AI + Automation Fit Check <Arrow /></Link>
       </section>
     </>
   );

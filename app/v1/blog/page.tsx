@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { POSTS } from "@/lib/blog";
 import { Arrow } from "@/components/v1/icons";
@@ -8,13 +9,13 @@ const SITE = "https://kortexconsulting.com";
 const slugify = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Field notes — Kortex",
   description:
     "Notes on AI + Automation for owners: where AI earns its place, where plain automation does the job, build versus buy, and what off-the-shelf really costs.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/blog` },
-};
+});
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 export function formatDate(iso: string) {

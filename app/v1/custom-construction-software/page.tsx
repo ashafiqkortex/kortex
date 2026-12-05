@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import { FitReviewForm } from "./fit-review-form";
@@ -26,13 +27,13 @@ import "./construction.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Custom Construction Software for Contractors | Built Around You, Owned by You",
   description:
     "Construction software built around the workflow your project platform does not cover, owned by your company. Only what matters to you, changed as you change, with unused parts retired so running cost follows real use.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/custom-construction-software` },
-};
+});
 
 const MATRIX: [string, string, string][] = [
   ["Starting point", "A fixed product, with the company's process adapted to fit it", "One company workflow important enough to improve or own"],

@@ -7,6 +7,7 @@ import { Oswald, Barlow, IBM_Plex_Mono } from "next/font/google";
 import "./base.css";
 import "./design-system.css";
 import { siteMetadata } from "@/lib/site-metadata";
+import { withShare, SITE } from "@/lib/v1-share";
 import { GoogleTagQueue, GoogleTagLibrary } from "@/components/google-tag";
 import { SiteHeader } from "@/components/v1/site-header";
 import { SiteFooter } from "@/components/v1/site-footer";
@@ -14,7 +15,11 @@ import { WhatsAppButton } from "@/components/v1/whatsapp-button";
 import { ChatLauncher } from "@/components/v1/chat-launcher";
 import { ClickTracker } from "@/components/v1/click-tracker";
 
-export const metadata = siteMetadata;
+// The /v1 default: the shared site title and description, with the new-brand link preview. Pages
+// override all of it with their own (withShare in each page).
+const { openGraph: _og, twitter: _tw, ...base } = siteMetadata;
+void _og; void _tw;
+export const metadata = withShare({ ...base, alternates: { canonical: SITE }, manifest: "/manifest.webmanifest" });
 
 // Field Industrial type, self-hosted at build time by next/font (no request to Google at
 // view time, no render-blocking stylesheet). Same families and weights the Google Fonts

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { IndustryPage, type IndustryPageProps } from "@/components/v1/industry-page";
 import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
@@ -10,13 +11,13 @@ import "../industries.css";
 // scope and payroll-to-ledger checks are NEW: "what we can build for you" only. Scenarios use LIVE capabilities only
 // (MAUJI_FOR_CUSTOMERS.md §3). The ledger-and-documents gap check is outside the current
 // release (WORK_INVENTORY.md §4), so it appears only under "what we can build for you".
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Accounting Firms | Kortex",
   description:
     "For accounting firms: chasing client documents, AI that fails on real files, confidentiality between clients and approvals with no record. What we build, and the work behind it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/accounting" },
-};
+});
 
 const DATA: IndustryPageProps = {
   industry: "Accounting firms",

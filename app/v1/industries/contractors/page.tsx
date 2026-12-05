@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { IndustryPage, type IndustryPageProps } from "@/components/v1/industry-page";
 import { CLIENT_HOT_COLD_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
@@ -11,13 +12,13 @@ import "../industries.css";
 // Pains from research-2026-12-03/industries/SYNTHESIS.md; quotes VERIFIED in industries/QUOTE_CHECK.md
 // (r/Carpentry) and research-2026-12-03/QUOTE_CHECK.md #1. Estimate handoff, crew readiness, stock checks
 // and billing-packet checks are NEW, so they appear only under "what we can build for you".
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Contractors | Kortex",
   description:
     "For HVAC, plumbing, electrical, MEP and general contractors: the office problems we hear most, the parts of the business that fix them, and the work behind it, starting with Hot & Cold.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/contractors" },
-};
+});
 
 const DATA: IndustryPageProps = {
   industry: "Contractors",

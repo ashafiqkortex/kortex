@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { CustomerServiceAuditForm } from "./customer-service-audit-form";
@@ -40,13 +42,13 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI Customer Service | Custom AI + Automation You Own | Kortex",
   description:
     "AI customer service that answers routine questions from your own approved records, shows where each answer came from, and brings unusual or sensitive cases to the right person.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-customer-service` },
-};
+});
 
 /* Hero visual: one routine request handled from the job record, one
    contrasting request routed to a person. Explanatory workflow concept —
@@ -408,7 +410,7 @@ export default function V1AiCustomerServicePage() {
           </p>
           <div className="actions">
             <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
-            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+            <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
           </div>
         </div>
       </section>

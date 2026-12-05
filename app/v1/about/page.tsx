@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow } from "@/components/v1/icons";
 import { WorkflowReviewForm } from "./workflow-review-form";
 import "./about.css";
@@ -38,13 +40,13 @@ import "./about.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "About Kortex | AI + Automation platforms you own",
   description:
     "Who Kortex is, how we work, and how we build custom AI + Automation platforms that our clients own.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/about` },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -181,7 +183,7 @@ export default function AboutPage() {
           {/* Implementation detail lives on the How we work page (seven steps,
               one walk-through per company size). Previously pointed at the
               unbuilt operations-system cost stub, retired 3 Dec 2026. */}
-          <a className="abt-quiet-link" href="/v1/how-we-work">SEE HOW WE WORK <Arrow /></a>
+          <Link className="abt-quiet-link" href="/v1/how-we-work">SEE HOW WE WORK <Arrow /></Link>
         </div>
       </div>
     </section>
@@ -222,7 +224,7 @@ export default function AboutPage() {
           <h2>Talk to the person who would build it.</h2>
           <p>On a free 30-minute Straight Talk call with the person who would build it, tell us the toughest challenge slowing the company down. Leave with the one fix worth doing first, and whether it needs automation, AI, a standard product or nothing new at all, whether or not you hire us.</p>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
-          <a className="abt-quiet-link" href="/v1/fit-check">NOT READY TO TALK? TAKE THE AI + AUTOMATION FIT CHECK <Arrow /></a>
+          <Link className="abt-quiet-link" href="/v1/fit-check">NOT READY TO TALK? TAKE THE AI + AUTOMATION FIT CHECK <Arrow /></Link>
           <p className="abt-reassure">30 MINUTES <i>&middot;</i> ONE CHALLENGE <i>&middot;</i> PLAIN-ENGLISH NEXT STEP</p>
         </div>
         <div className="abt-form-wrap" id="workflow-form">

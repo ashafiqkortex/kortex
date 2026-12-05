@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import { Journey } from "@/components/v1/journey";
@@ -11,13 +12,13 @@ import { KX2 } from "@/components/v1/kx2";
 // One walk-through per company size. Only Hot & Cold is a named client result; the
 // mid-market and enterprise walk-throughs are scenarios with sample data and say so.
 // No video slot until real screen recordings exist (VIDEO_PLAN.md); the proof card sits beside the steps instead.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "How we work | Kortex",
   description:
     "How Kortex builds AI + Automation platforms for a small business, a mid-market company and an enterprise: what we look at, what we build, and the proof you get at each step.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/how-we-work" },
-};
+});
 
 // Flow theme: each walk-through's Decide / Build / Guard steps, drawn. Hot & Cold is a real client build and is
 // labelled as such; the other two are scenarios with sample data.

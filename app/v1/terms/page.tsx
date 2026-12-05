@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import "../home-v2.css";
 import "../privacy/legal.css";
 import { KX2 } from "@/components/v1/kx2";
 
 // Website terms of use (owner's yes, 5 Dec 2026). Covers the website only; engagements are governed by signed agreements.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Website terms | Kortex",
   description: "The terms for using the Kortex website: information not advice, sample data, AI answers on the site, and how engagements are agreed.",
   alternates: { canonical: "https://kortexconsulting.com/terms" },
-};
+});
 
 const UPDATED = "December 5, 2026";
 

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import { MissedCallReviewForm } from "./missed-call-review-form";
@@ -28,13 +30,13 @@ import "./answering.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Best Answering Service in 2026 | Live, AI or Hybrid: How to Choose | Kortex",
   description:
     "How to choose between live, AI and hybrid answering services for contractors and other service businesses: how each is priced, strengths, tradeoffs and whether it books the job or only takes a message.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/best-answering-service` },
-};
+});
 
 /* Five what-best-means cards. Plain phone / workflow icons, no call-center
    stock imagery. */
@@ -489,7 +491,7 @@ export default function BestAnsweringServicePage() {
               The call is a comparison of coverage models, not a sales demo &mdash; and
               &ldquo;keep your current setup&rdquo; is one of the recommendations we make.
             </p>
-            <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+            <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
             <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
           </div>
           <div className="bas-form-wrap" id="review-form">

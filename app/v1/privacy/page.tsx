@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import "../home-v2.css";
 import "./legal.css";
@@ -12,11 +13,11 @@ import { KX2 } from "@/components/v1/kx2";
 //  - Google Analytics 4 (lib/track.ts sends no names, emails or phones) and Cloudflare (hosting, security, web analytics);
 //  - the WhatsApp button opens WhatsApp.
 // Retention periods below are commitments set on the owner's yes; change them here if the practice changes.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Privacy notice | Kortex",
   description: "What the Kortex website collects, why, where it goes, how long it is kept, and how to ask us to see or delete it.",
   alternates: { canonical: "https://kortexconsulting.com/privacy" },
-};
+});
 
 const UPDATED = "December 5, 2026";
 

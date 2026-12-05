@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
 import "../../home-v2.css";
 import "../solutions.css";
@@ -8,13 +9,13 @@ import "../solutions.css";
 // their BEFORE burden and is not used as a saving. Hand-off pieces come from WORK_INVENTORY.md §6 (built and
 // tested on copies with sample companies). Scheduling, dispatch and certified payroll reports are not built:
 // they sit under what we can build.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Field and operations: AI + Automation from the job to the invoice | Kortex",
   description:
     "Field tickets, payroll rules and invoicing on one record, and hand-offs that don't stall on one person. AI + Automation built around how your crews already work, owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/operations" },
-};
+});
 
 const DATA: SolutionAreaProps = {
   area: "Field & operations",

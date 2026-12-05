@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { WorkflowReviewForm } from "./workflow-review-form";
@@ -29,13 +31,13 @@ import "./wdc.css";
 
 const SITE = "https://kortexconsulting.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI Consultant in Washington DC | AI + Automation | Kortex",
   description:
     "Bethesda-based AI consultant for businesses across Washington DC, Maryland and Northern Virginia. Custom AI + Automation platforms you own. Start with a free 30-minute Straight Talk call.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-consultant-washington-dc` },
-};
+});
 
 const FAQS: [string, string][] = [
   ["Where is Kortex based?",
@@ -361,7 +363,7 @@ export default function AiConsultantWashingtonDcPage() {
       <div className="wdc-final-grid">
         <div className="wdc-final-promise">
           <p>A free 30-minute Straight Talk call. Tell us your toughest challenge and we will tell you the one fix worth doing first, and whether it needs AI, automation or neither.</p>
-          <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
+          <Link className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</Link>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
         </div>
         <div className="wdc-form-wrap" id="review-form">

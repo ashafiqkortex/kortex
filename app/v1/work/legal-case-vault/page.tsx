@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
 import { Flow } from "@/components/v1/flow/flow";
 import "../../home-v2.css";
@@ -10,13 +11,13 @@ import "../work.css";
 // 3 Dec 2026: local model + data-level encryption built and proven on sample data (Rewterz/ksa_vault_v3_*: 20/21 quality
 // set, 16/16 tests, real-model screenshots). The LIVE vault still uses a hosted model until the switch-over (his yes). No client, country, domain,
 // party, language or jurisdiction detail. Sample data only; the live instance holds real dispute evidence.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Legal case vault: evidence you can find, prove and control | Kortex",
   description:
     "A secure evidence vault for a legal dispute: sealed read-only evidence, case-by-case documents, passkey sign-in, invite-only access, in two languages. Built and in use on a real legal matter.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/legal-case-vault" },
-};
+});
 
 const D: WorkData = {
   area: "Legal & documents",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { IndustryPage, type IndustryPageProps } from "@/components/v1/industry-page";
 import "../../home-v2.css";
 import "../industries.css";
@@ -10,13 +11,13 @@ import "../industries.css";
 // language that could identify the matter. Scenarios use LIVE capabilities only (MAUJI_FOR_CUSTOMERS.md §3).
 // Pains from research-2026-12-03/industries/SYNTHESIS.md; quotes VERIFIED in industries/QUOTE_CHECK.md.
 // Deadline capture, records follow-up and status updates are NEW: "what we can build for you" only.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Law Firms and Legal Teams | Kortex",
   description:
     "For law firms and in-house legal teams: evidence spread across mailboxes, client confidentiality and AI output nobody can verify. What we build, and the work behind it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/legal" },
-};
+});
 
 const DATA: IndustryPageProps = {
   industry: "Legal",

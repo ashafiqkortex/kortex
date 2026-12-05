@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withShare } from "@/lib/v1-share";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import "./construction.css";
@@ -9,13 +10,13 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 // are the two public offers only. Hot & Cold proof limited to the brief: office
 // run on spreadsheets, each job typed once, 5-6 hrs/week only as the BEFORE
 // burden, verbatim quotes only. No construction client exists; said plainly.
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "AI + Automation for Construction Contractors, Built as a Platform You Own | Kortex",
   description:
     "Kortex builds custom AI + Automation platforms you own. For a construction contractor, that means field records, change work, approvals, cost exposure and billing connected and recorded once, built around the way you work.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/construction-contractors" },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
