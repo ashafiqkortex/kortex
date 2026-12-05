@@ -13,7 +13,7 @@ import { CLIENT_HOT_COLD_LABEL } from "./labels";
 //  1 field-ops: the app flags labour lines with no customer rate before invoicing (a rule, no AI). Say "flagged".
 //  2 finance: the bill is read against its document; differences wait for a person to confirm or dismiss.
 //  3 finance: approval authority check ("this step needs approval authority of 4850.00; yours is 2500.00").
-//  4 legal: question -> filters, answers only from the sealed copies, model on our own server.
+//  4 legal: question -> filters, answers only from the sealed copies, the AI only sets the filters (live vault still uses a hosted model).
 
 type Scene = { img: string; alt: string; hot: [number, number, number, number]; chips: [string, string, string]; txt: string };
 
@@ -22,13 +22,13 @@ const SCENES: Scene[] = [
     hot: [0.5, 0.195, 0.83, 0.245], chips: [CLIENT_HOT_COLD_LABEL.replace("Client work · ", "Client · "), "Automation · no AI", "Sample data"],
     txt: "Missing customer rates are flagged before invoicing. No AI needed." },
   { img: "/hero/scene-2.webp", alt: "Finance finding: a bill disagrees with its document by 730.00",
-    hot: [0.105, 0.83, 0.48, 0.95], chips: ["Our own software", "AI reads the document", "Sample data"],
+    hot: [0.105, 0.83, 0.48, 0.95], chips: ["Client · name withheld", "AI reads the document", "Sample data"],
     txt: "The bill is read against its document. The $730 difference waits for a person to confirm." },
   { img: "/hero/scene-3.webp", alt: "Approval packet: this step needs approval authority of 4,850; yours is 2,500",
-    hot: [0.125, 0.775, 0.45, 0.835], chips: ["Our own software", "Automation · approval limits", "Sample data"],
+    hot: [0.125, 0.775, 0.45, 0.835], chips: ["Client · name withheld", "Automation · approval limits", "Sample data"],
     txt: "Approval limits are built in: a bill above yours goes to the person who can sign it." },
   { img: "/hero/scene-4.webp", alt: "Evidence search: a plain question turned into filters you can check",
-    hot: [0.06, 0.3, 0.94, 0.6], chips: ["Built for a real legal matter", "AI on our own server", "Sample data"],
+    hot: [0.06, 0.3, 0.94, 0.6], chips: ["Built for a real legal matter", "AI sets the filters", "Sample data"],
     txt: "A plain question becomes filters you can check. Results come only from the sealed copies." },
 ];
 

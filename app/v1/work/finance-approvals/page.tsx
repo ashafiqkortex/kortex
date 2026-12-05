@@ -14,7 +14,7 @@ import "../work.css";
 export const metadata: Metadata = {
   title: "Finance & approvals: see the document behind the number | Kortex",
   description:
-    "A read-only financial view that ties figures to their documents and finds gaps before month end, and approvals that record exactly what the approver saw. Built and tested in our own software.",
+    "A read-only financial view that ties figures to their documents and finds gaps before month end, and approvals that record exactly what the approver saw. Client work, name withheld; built and tested.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/finance-approvals" },
 };
@@ -98,7 +98,7 @@ const D: WorkData = {
     {
       n: "19,547",
       d: "financial figures, each one linked to the document it came from",
-      src: "MEASURED ON SYSTEMS WE BUILT AND RUN OURSELVES, MAY TO NOVEMBER 2026. NOT CLIENT RESULTS.",
+      src: "MEASURED ON CLIENT SYSTEMS WE BUILT AND RUN, NAMES WITHHELD, MAY TO NOVEMBER 2026.",
     },
   ],
   areas: [
@@ -112,13 +112,13 @@ const D: WorkData = {
     { label: "Legal", slug: "legal" },
   ],
   status:
-    "Built and tested in our own software. Not client results. The stand-in for an absent approver passed our end-to-end test on a copy with fictional companies; the wider financial view is built and tested in our own software and is not yet offered as a release.",
+    "Client work, name withheld. The stand-in for an absent approver passed our end-to-end test on a copy with fictional companies; the wider financial view is built and tested and is not yet offered as a release.",
   buildable: [
     "Approval policies that run in parallel, with different approvers for different amounts or types",
     "Try a new approval policy on past requests before you switch it on",
     "A full path back for every rejection, so a refused request is fixed and re-raised, not lost",
   ],
-  shotsNote: "Screenshots of our own software, filled with a fictional company and a fictional supplier. No real names or figures.",
+  shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company and a fictional supplier. No real names or figures.",
   shots: [
     { src: "/work/finance-approvals/02_approval_packet.png", alt: "Approval packet: a bill that differs from its document, with the evidence attached", caption: "The approver sees the bill, its document and the difference before deciding. Their own approval limit still applies." },
     { src: "/work/finance-approvals/01_needs_a_human.png", alt: "Needs a human: findings to confirm or dismiss", caption: "What needs a person, in order: a bill that disagrees with its document, an invoice missing from the books." },

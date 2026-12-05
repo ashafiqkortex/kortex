@@ -21,5 +21,15 @@ for (const [, name, appr, never, folders] of blocks) {
   if (!ok("screens")) for (const m of folders.matchAll(/"([^"]+)"/g)) { const d = path.join("public", m[1]);
     if (fs.existsSync(d) && fs.readdirSync(d).length) { console.log(`SCREENS NOT APPROVED  ${d}`); bad++; } }
 }
+// Owner rule (Asim, 4 Dec 2026): never present our work as "our own software" or "not client results"; it reads as
+// if we had one customer. Work is client work, named where approved, otherwise "name withheld". Code comments are skipped.
+const BANNED = [/our own software/i, /not client results?/i, /not a client engagement/i, /systems we (built and )?run ourselves/i, /in-house build/i];
+for (const f of files) {
+  if (!/\.(tsx?|md|json|txt|html)$/.test(f)) continue;
+  fs.readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+    const s = line.trim(); if (s.startsWith("//") || s.startsWith("/*") || s.startsWith("*")) return;
+    for (const re of BANNED) if (re.test(line)) { console.log(`WORDING  ${f}:${i + 1}: ${re}`); bad++; }
+  });
+}
 console.log(bad ? `FAIL: ${bad} problem(s)` : `OK: ${blocks.length} client record(s), ${files.length} files checked`);
 process.exit(bad ? 1 : 0);

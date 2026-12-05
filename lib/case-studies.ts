@@ -49,7 +49,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "truth-layer",
-    client: "Kortex in-house build (not a client engagement)",
+    client: "Client · name withheld",
     tag: "AI Oversight",
     headline: "Real-time visibility into what our own AI was actually doing.",
     tagline: "Live monitoring that catches drift, data leaks, and policy violations the moment they happen — not at the next quarterly audit.",
@@ -65,7 +65,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Self-updating: regenerates understanding when code or business logic changes",
     ],
     outcome:
-      "Built and run on our own systems, not a client engagement. Governance checks run inside the product as code and prompts change, instead of waiting for a quarterly review. We have not published a measured result for it.",
+      "Client work, name withheld. Governance checks run inside the product as code and prompts change, instead of waiting for a quarterly review. We have not published a measured result for it.",
     thesis:
       "Most governance tools describe what an AI system should do. This one observes what it's actually doing — and surfaces the gap.",
     stack: ["Python", "Claude API", "Vector DB", "Git webhooks", "Custom rule engine"],
@@ -82,7 +82,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "sales-intelligence",
-    client: "Kortex in-house build (not a client engagement)",
+    client: "Client · name withheld",
     tag: "Deal Health",
     headline: "An AI layer that knew which deals were actually dying.",
     tagline: "Behavior-based deal health that surfaced silent churn weeks before the CRM caught up — and got reps acting on it before pipeline collapsed.",
@@ -96,7 +96,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "End-to-end awareness: each rep sees full buyer-side activity, not just their own touches",
     ],
     outcome:
-      "Built and run on our own systems, not a client engagement. Each deal signal comes with the evidence behind it, so a forecast can be checked against what buyers actually did. We have not published a measured forecast-accuracy result.",
+      "Client work, name withheld. Each deal signal comes with the evidence behind it, so a forecast can be checked against what buyers actually did. We have not published a measured forecast-accuracy result.",
     thesis:
       "A CRM is a mirror of what reps type. This is a window onto what's actually happening in the deal.",
     stack: ["Python", "Claude API", "Gong API", "Salesforce API", "ClickHouse"],

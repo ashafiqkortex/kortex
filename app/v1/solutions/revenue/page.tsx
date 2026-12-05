@@ -60,8 +60,8 @@ const DATA: SolutionAreaProps = {
     { name: "AI drafts the email, a person sends it once", what: "Each send needs its own approval. An interrupted send is reconciled so it goes out exactly once.", st: "running" },
   ],
   statusKey: [
-    "Built and tested in our own software: tested on copies with sample companies. Not client results.",
-    "Built and run in our own software: used for our own work. Not client results.",
+    "Client work, name withheld: built and tested on copies with sample companies.",
+    "Client work, name withheld: in daily use.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [

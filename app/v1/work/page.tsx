@@ -38,7 +38,7 @@ export default function WorkHub() {
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Friction we removed, across the business.</h1>
         <p className="lede" style={{ maxWidth: "60ch" }}>
           Six systems we have built, grouped by the part of the business they serve. Each one says plainly what it is:
-          client work, work built for a real matter with names withheld, or work built and tested in our own software.
+          whose work it is (the client named only where they approved it, otherwise withheld) and how far it has gone: in use, tested on sample data, or not yet released.
         </p>
         <div className="wk-hub">
           {WORK.map((w) => (

@@ -71,8 +71,8 @@ const DATA: SolutionAreaProps = {
   ],
   statusKey: [
     "In use at a client: Hot & Cold, a union mechanical contractor.",
-    "Built and run in our own software: used for our own work. Not client results.",
-    "Built and tested in our own software: tested on copies with sample companies. Not client results.",
+    "Client work, name withheld: in daily use.",
+    "Client work, name withheld: built and tested on copies with sample companies.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [

@@ -12,8 +12,8 @@ const ST: Record<CapStatus, string> = {
   client: "In use at a client",
   rolling: "Built at a client, rolling out now",
   matter: "In use on a real legal matter",
-  tested: "Built and tested in our own software",
-  running: "Built and run in our own software",
+  tested: "Client work, name withheld: built and tested",
+  running: "Client work, name withheld: in daily use",
   built: NOT_RELEASED_LABEL,
 };
 

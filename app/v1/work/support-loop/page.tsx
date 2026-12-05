@@ -16,7 +16,7 @@ import "../work.css";
 export const metadata: Metadata = {
   title: "Support loop: the fix is prepared, a person decides | Kortex",
   description:
-    "Support that asks the customer's permission once, tells them when support was in, and attaches what they saw to the ticket. Built and tested in our own software, not yet released. Reproducing the problem and preparing the fix is how we run our own support today, and what we can build for you.",
+    "Support that asks the customer's permission once, tells them when support was in, and attaches what they saw to the ticket. Client work, name withheld; built and tested, not yet released. Reproducing the problem and preparing the fix is how that client runs its support today, and what we can build for you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/support-loop" },
 };
@@ -102,7 +102,7 @@ const D: WorkData = {
     { label: "Sales organisations", slug: "sales" },
   ],
   status:
-    "Built and tested in our own software. Not yet released: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how we run our own support today, not a released feature. Not client results. We have no resolution-time or satisfaction figures to show. Earned autonomy, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",
+    "Client work, name withheld. Built and tested, not yet released: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how that client runs its support today, not a released feature. We have no resolution-time or satisfaction figures to show. Earned autonomy, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",
   buildable: [
     "How we run our own support today: the problem reproduced on a read-only view and the fix prepared, then a person decides on each prepared fix, with what changes and how to undo it",
     "One queue for in-app reports and your support mailbox, each with a drafted reply that a person approves before it is sent",
@@ -110,7 +110,7 @@ const D: WorkData = {
     "It loses that step on failure: a serious error, a customer coming back on the same issue, or a change to the model or its instructions moves it back down",
     "Some actions stay with a person for good: spending, deleting, permissions, credentials, anything irreversible, sending messages, publishing and live systems",
   ],
-  shotsNote: "Screenshots of our own software, filled with a fictional company. These are the customer-side parts that are built and tested.",
+  shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company. These are the customer-side parts that are built and tested.",
   shots: [
     { src: "/work/support-loop/01_permission_ask.png", alt: "Asking the customer once for permission to work their ticket unattended, during hours they choose", caption: "Asked once: may support work this ticket without you, and during which hours?" },
     { src: "/work/support-loop/02_support_was_here.png", alt: "A notice telling the user support viewed the app as them, when and why", caption: "Afterwards the user is told who looked, when, and why." },

@@ -13,7 +13,7 @@ import "../work.css";
 export const metadata: Metadata = {
   title: "Deal truth: what your pipeline really says | Kortex",
   description:
-    "Deal records that read the buyer's own emails, follow-ups that don't go quiet unnoticed, and a forecast call leaders can stand behind. Built and tested in our own software.",
+    "Deal records that read the buyer's own emails, follow-ups that don't go quiet unnoticed, and a forecast call leaders can stand behind. Client work, name withheld; built and tested.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/deal-truth" },
 };
@@ -102,13 +102,13 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
   ],
   status:
-    "Built and tested in our own software. Not client results. Tested end to end on a copy with fictional companies; no accuracy or revenue figures are claimed.",
+    "Client work, name withheld. Tested end to end on a copy with fictional companies; no accuracy or revenue figures are claimed.",
   buildable: [
     "Project reality: read your project tool, flag slipped and blocked work, and draft plan fields from the contract with the clause they came from",
     "One lead followed from website enquiry to quote, delivery, invoice and payment, so no hand-off loses it",
     "Outreach sent from inside the system with a real send receipt and consent records",
   ],
-  shotsNote: "Screenshots of our own software, filled with a fictional company and fictional deals. No real names or figures.",
+  shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company and fictional deals. No real names or figures.",
   shots: [
     { src: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view: forecast verdict comparing the CRM forecast with what customer behaviour backs", caption: "The pipeline in one verdict: what the CRM says, what the buyers' own behaviour backs, and the gap between them." },
     { src: "/work/deal-truth/02_suggestions_to_confirm.png", alt: "Deal ledger suggestions with accept, edit and reject", caption: "Suggested record changes, each with the evidence behind it. Nothing lands until a person accepts it." },

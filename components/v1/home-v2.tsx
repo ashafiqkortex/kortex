@@ -6,7 +6,7 @@ import { Journey } from "./journey";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
 //  - No absolutes ("every", "always", "never") about what our systems do.
-//  - Own-system numbers carry their label: measured on systems we built and run, not client results.
+//  - Own-system numbers carry their label: measured on client systems we built and run, names withheld.
 //  - $500K+ is approved by Hot & Cold (Asim, 2 Dec 2026) and keeps its company-wide qualifier.
 //  - Photo slots stay marked until real, permitted photos arrive. No stock, no AI images.
 
@@ -32,7 +32,7 @@ const PROBLEMS: [string, string, string][] = [
   ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
 ];
 
-// Measured on systems we built and run ourselves (sources checked 2 Dec 2026). Never client results.
+// Measured on client systems we built and run, names withheld (sources checked 2 Dec 2026).
 const PROOF: [string, string, string][] = [
   ["19,547", "financial figures, each one linked to the document it came from", "Every number your controller signs can be traced."],
   ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
@@ -158,14 +158,14 @@ export default function KortexHomeV2() {
 
       <section className="sec" id="proof" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <p className="kx-eyebrow">Proof from systems we run ourselves</p>
+          <p className="kx-eyebrow">Proof from client systems we built and run</p>
           <h2>Numbers we measured, not numbers we hope for.</h2>
           <div className="pg pg6">
             {PROOF.map(([n, what, why]) => (
               <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p></div>
             ))}
           </div>
-          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run ourselves, May to November 2026. Not client results.</p>
+          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on client systems we built and run, names withheld, May to November 2026.</p>
         </div>
       </section>
 

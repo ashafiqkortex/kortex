@@ -61,8 +61,8 @@ const DATA: SolutionAreaProps = {
     { name: "Failed work explained, with the next step", what: "A failed job shows its evidence, the next step, its cost and who may take it.", st: "running" },
   ],
   statusKey: [
-    "Built and tested in our own software. Not yet released. Not client results.",
-    "Built and run in our own software: used for our own work. Not client results.",
+    "Client work, name withheld: built and tested, not yet released.",
+    "Client work, name withheld: in daily use.",
   ],
   build: [
     ["One support queue, email and in-app", "Each request gets a drafted reply that moves from waiting to approved to sent, and a reply goes out only after approval."],

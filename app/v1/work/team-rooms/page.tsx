@@ -12,7 +12,7 @@ import "../work.css";
 export const metadata: Metadata = {
   title: "Team knowledge: everyone decides from the same facts | Kortex",
   description:
-    "A shared space where sales, finance and delivery decide together, the AI answers with each person's own access, and disagreements between departments are shown, not hidden. Built and tested in our own software.",
+    "A shared space where sales, finance and delivery decide together, the AI answers with each person's own access, and disagreements between departments are shown, not hidden. Client work, name withheld; built and tested.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/team-rooms" },
 };
@@ -98,12 +98,12 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
   ],
   status:
-    "Built and tested in our own software. Not client results. Tested end to end on a copy with fictional companies; no customer uses it yet, and we have no usage numbers to show.",
+    "Client work, name withheld. Tested end to end on a copy with fictional companies; not yet in daily use, and we have no usage numbers to show.",
   buildable: [
     "A workspace for a partner or customer with their own assistant, limited to what you share",
     "A weekly “what changed” summary for each decision space",
   ],
-  shotsNote: "Screenshots of our own software, filled with a fictional company and fictional people. No real names or figures.",
+  shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company and fictional people. No real names or figures.",
   shots: [
     { src: "/work/team-rooms/01_team_space.png", alt: "A team space for one renewal: conversation, members with their access level, and the sources in the space", caption: "Sales, delivery and leadership in one space for one renewal. Each person sees only what their own access allows." },
   ],

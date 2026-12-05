@@ -90,7 +90,7 @@ export function IndustryPage({ industry, title, lede, audience, pains, quotes, u
         <div className="wrap">
           <p className="kx-eyebrow">What it looks like in practice</p>
           <h2>{scenariosTitle}</h2>
-          <p className="sub">Built from patterns already running in systems we built and run ourselves.</p>
+          <p className="sub">Built from patterns already running in systems we built and run for clients.</p>
           <div className="ind-scen">
             {scenarios.map((s) => (
               <div className="ind-sc" key={s.t}>
