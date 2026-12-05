@@ -25,7 +25,9 @@ const nextConfig: NextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   async redirects() {
-    return RENAMED.map(([source, destination]) => ({ source, destination, permanent: true }));
+    // Privacy and terms live under /v1 until the redesign moves to the root; temporary so the root can take over later.
+    const LEGAL = [["/privacy", "/v1/privacy"], ["/terms", "/v1/terms"]].map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [...RENAMED.map(([source, destination]) => ({ source, destination, permanent: true })), ...LEGAL];
   },
 };
 
