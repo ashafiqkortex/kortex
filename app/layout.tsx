@@ -5,6 +5,7 @@ import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { LegacySiteChrome } from "@/components/legacy-site-chrome";
 
 const GA_ID = "G-M04H6KFB8Q";
 
@@ -88,10 +89,14 @@ gtag('config', '${GA_ID}');`,
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Nav />
+        <LegacySiteChrome>
+          <Nav />
+        </LegacySiteChrome>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <LegacySiteChrome>
+          <Footer />
+          <WhatsAppButton />
+        </LegacySiteChrome>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           strategy="lazyOnload"
