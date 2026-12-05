@@ -4,6 +4,7 @@ import { HOME } from "@/components/v1/home-v2-links";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 import { KX2 } from "@/components/v1/kx2";
+import { RealScreen, type ScreenSpec } from "@/components/v1/real-screen";
 
 // Shared layout for the /v1/industries/* pages (site v3, 3 Dec 2026). Each page supplies its own
 // words as data; the claims rules for each industry stay in that page's comment.
@@ -36,9 +37,11 @@ export type IndustryPageProps = {
   trades?: [string, string][];
   /** Optional page-specific section(s), shown after the work (e.g. hosting and records for public sector). */
   extra?: ReactNode;
+  /** One real screen from a system we built, under the hero (live-ready walk B.5). */
+  screen?: ScreenSpec;
 };
 
-export function IndustryPage({ industry, title, lede, audience, pains, quotes, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades, flow, extra }: IndustryPageProps) {
+export function IndustryPage({ industry, title, lede, audience, pains, quotes, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades, flow, extra, screen }: IndustryPageProps) {
   return (
     <div className={KX2}>
       <div className="wrap sec ind-top">
@@ -49,6 +52,7 @@ export function IndustryPage({ industry, title, lede, audience, pains, quotes, u
           <Link className="btn solid" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
           <Link className="btn" href={HOME.book}>Request a Straight Talk call</Link>
         </div>
+        {screen && <div className="rs-band"><RealScreen {...screen} /></div>}
       </div>
 
       <section className="sec" style={{ paddingTop: 0 }}>

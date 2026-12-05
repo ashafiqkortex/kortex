@@ -52,6 +52,7 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/support-loop", title: "Client support that asks permission once", text: "After a client files a request, support asks once whether it may open their page and fix the problem without them. The client can change the answer at any time.", label: NOT_RELEASED_LABEL },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  screen: { shot: "/work/finance-approvals/01_needs_a_human.png", alt: "Findings that need a person, each with its source document", note: "Client work, name withheld. Built and tested." },
   flow: {
     id: "acct",
     tag: "Workflow diagram · sample data",

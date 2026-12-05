@@ -54,6 +54,7 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/finance-approvals", title: "Approvals that keep what the approver saw", text: "The packet shows the documents and duplicate checks. The person who asked can't approve their own request, and refused attempts are logged too." },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  screen: { shot: "/work/legal-case-vault/02_overview.png", alt: "Evidence vault overview: sealed copies, documents and access log", note: "From a system in use on a real legal matter; names and data withheld." },
   flow: {
     id: "lgl",
     tag: "Workflow diagram · sample data",

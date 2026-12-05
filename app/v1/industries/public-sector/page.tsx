@@ -81,6 +81,7 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/legal-case-vault", title: "An evidence vault with a log of each view", text: "Documents from several mailboxes and drives copied read-only and fingerprinted. Passkey sign-in, entry by invitation only, and a log of each view and download.", label: "Built and in use on a real legal matter. Names and data withheld." },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  screen: { shot: "/work/field-operations/04_union_hours.png", alt: "Union hours grouped by wage class", caption: "Real screen from the Hot & Cold system, filled with sample data." },
   flow: {
     id: "gov",
     tag: "Workflow diagram · Hot & Cold build",

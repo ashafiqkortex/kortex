@@ -56,6 +56,7 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/finance-approvals", title: "Approvals with a stand-in when someone is away", text: "The approver sees the documents behind the request, and the record keeps what they approved. When they are away, a stand-in covers with their own permissions." },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  screen: { shot: "/work/field-operations/03_send_back.png", alt: "A ticket sent back to the field with the reason attached", caption: "Real screen from the Hot & Cold system, filled with sample data." },
   flow: {
     id: "opsi",
     tag: "Workflow diagram · sample data",

@@ -56,6 +56,7 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/team-rooms", title: "One room per job, with outsiders on a time limit", text: "Bring in a subcontractor as a guest with a named sponsor and an end date. When the date passes, access ends." },
   ],
   scenariosTitle: "Two scenarios, step by step.",
+  screen: { shot: "/work/field-operations/04_union_hours.png", alt: "Union hours grouped by wage class", caption: "Real screen from the Hot & Cold system, filled with sample data." },
   flow: {
     id: "ctr",
     tag: "Workflow diagram · sample data",

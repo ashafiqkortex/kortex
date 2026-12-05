@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import { Arrow, Check } from "@/components/v1/icons";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
+import { RealScreen, HOT_COLD_CAPTION } from "@/components/v1/real-screen";
 import "./case-study.css";
 
 // Everything on this page is governed by the proof-honesty rules in the brain
@@ -245,6 +246,17 @@ export default function HotAndColdCaseStudy() {
             Everything above is running in the business. <strong>What it replaced was one
             spreadsheet that anyone could edit</strong>, and the paper it was printed from.
           </p>
+        </div>
+
+        {/* Live-ready walk B.4: real screens of the system. The screens are filled with sample data, so the
+            client's records never appear on the site; the note above is about the business, these are the system. */}
+        <div className="cs-screens">
+          <p className="section-index">THE SYSTEM, ON SCREEN</p>
+          <div className="rs-grid">
+            <RealScreen shot="/work/field-operations/01_service_calls.png" alt="Service calls list, each job with its ticket and status" caption={HOT_COLD_CAPTION} />
+            <RealScreen shot="/work/field-operations/02_rate_missing.png" alt="A ticket flagged before invoicing because a labor line has no customer rate" caption={HOT_COLD_CAPTION} />
+            <RealScreen shot="/work/field-operations/04_union_hours.png" alt="Union hours grouped by wage class" caption={HOT_COLD_CAPTION} />
+          </div>
         </div>
       </section>
 

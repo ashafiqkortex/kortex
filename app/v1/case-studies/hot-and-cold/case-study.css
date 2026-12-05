@@ -176,3 +176,6 @@
 .before-row .hc-wide{grid-column:2/-1;padding-top:6px}
 .before-row .hc-wide .kf{margin:12px 0 0}
 @media(max-width:900px){.before-row .hc-wide{grid-column:1/-1}}
+/* Live-ready walk B.4: real screens of the Hot & Cold system. */
+.cs-screens{margin-top:56px}
+.cs-screens .rs-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}

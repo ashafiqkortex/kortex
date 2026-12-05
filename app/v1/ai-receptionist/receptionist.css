@@ -209,3 +209,14 @@
 .rcp-dark .section-index{color:#B4B3AF}
 .rcp-calc-tag{font-size:11px}
 .rcp-calc-btn{margin-top:20px}
+/* Live-ready walk B.3: the call log replaces the empty photo slot. */
+.rcp-calllog{margin:0;background:var(--ground);color:var(--text);padding:22px 24px 20px;box-shadow:0 22px 45px rgba(0,0,0,.28);align-self:start}
+.rcp-calllog figcaption{display:flex;justify-content:space-between;gap:12px;font:500 10.5px var(--kx-plex),monospace;letter-spacing:.14em;color:#8a8985;padding-bottom:12px;border-bottom:1px solid var(--rules)}
+.rcp-calllog-tag{color:var(--amber)}
+.rcp-calllog ul{list-style:none;margin:0;padding:0}
+.rcp-calllog li{padding:16px 0;border-bottom:1px solid var(--rules)}
+.rcp-calllog li div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rcp-calllog li span{font:400 12px var(--kx-plex),monospace;letter-spacing:.06em;color:#b4b3af}
+.rcp-calllog li strong{font:600 24px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--amber)}
+.rcp-calllog li small{display:block;margin-top:4px;font:400 11px var(--kx-plex),monospace;letter-spacing:.06em;color:#8a8985}
+.rcp-calllog p{margin:14px 0 0;font-size:15px;line-height:1.55;color:#cfcdc8}

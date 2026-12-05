@@ -4,6 +4,7 @@ import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
 import { KX2 } from "@/components/v1/kx2";
+import { RealScreen, type ScreenSpec } from "@/components/v1/real-screen";
 
 // Shared layout for the /v1/solutions/* area pages (site v3, 3 Dec 2026). Each page supplies its
 // own words as data; the claims rules for each area stay in that page's comment.
@@ -37,9 +38,11 @@ export type SolutionAreaProps = {
   flow?: FlowSpec;
   /** Optional section shown between "Already built" and the links. */
   extra?: ReactNode;
+  /** One real screen from a system we built, under the hero (live-ready walk B.5). */
+  screen?: ScreenSpec;
 };
 
-export function SolutionArea({ area, title, accent, lede, pains, flow, extra, caps, statusKey, build, work, parts, industries }: SolutionAreaProps) {
+export function SolutionArea({ area, title, accent, lede, pains, flow, extra, caps, statusKey, build, work, parts, industries, screen }: SolutionAreaProps) {
   return (
     <div className={KX2}>
       <div className="wrap sec kx-top">
@@ -51,6 +54,7 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
           <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
         </div>
         {flow && <Flow spec={flow} />}
+        {screen && <div className="rs-band"><RealScreen {...screen} /></div>}
       </div>
 
       <section className="sec" style={{ paddingTop: 0 }}>

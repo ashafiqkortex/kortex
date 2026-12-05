@@ -414,3 +414,7 @@
 .kx2 .hm-how{margin:8px 0 0;font-size:14px}
 .kx2 .hm-how a{color:var(--teal);font-weight:600;text-decoration:none}
 .kx2 .hm-how a:hover,.kx2 .hm-how a:focus-visible{text-decoration:underline}
+/* Live-ready walk B.1: the Hot & Cold band shows a real screen with the phone ticket overlapping it. */
+.kx2 .hc-shot{position:relative;padding-bottom:150px;min-width:0}
+.kx2 .hc-shot .phone{right:-8px;bottom:0;border-radius:22px;width:min(270px,62%)}
+@media(max-width:600px){.kx2 .hc-shot{padding-bottom:0}.kx2 .hc-shot .phone{position:relative;right:auto;margin:-40px 12px 0 auto;width:min(290px,88%)}}

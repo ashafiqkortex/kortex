@@ -22,6 +22,7 @@ const DATA: SolutionAreaProps = {
   accent: "Each answer shows its source.",
   lede:
     "We build AI + Automation that brings your documents, email and systems into one place your team can ask, with each answer showing where it came from and each person seeing only what they are allowed to.",
+  screen: { shot: "/work/team-rooms/01_team_space.png", alt: "A team space for one renewal: conversation, members with their access, and sources", note: "Client work, name withheld. Built and tested." },
   flow: {
     id: "know",
     tag: "Workflow diagram · sample data",

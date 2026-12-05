@@ -3,6 +3,7 @@ import { withShare } from "@/lib/v1-share";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
+import { RealScreen, HOT_COLD_CAPTION } from "@/components/v1/real-screen";
 import "./mep.css";
 
 // Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is presented as a custom AI +
@@ -180,16 +181,16 @@ export default function MepContractorsPage() {
     <section className="mepx-case section-pad">
       <div className="mepx-case-label"><span>CLIENT WORK</span><span>MECHANICAL CONTRACTOR</span></div>
       <div className="mepx-case-grid">
+        {/* Live-ready walk B.2: a real screen from the Hot & Cold system (was an empty portrait box). */}
         <div className="mepx-case-media">
-          <div className="mepx-case-photo" aria-hidden="true" />
-          <div className="mepx-case-person"><small>COO, Hot &amp; Cold Corporation</small></div>
+          <RealScreen shot="/work/field-operations/04_union_hours.png" alt="Union hours by wage class in the system we built for Hot & Cold, filled with sample data" caption={HOT_COLD_CAPTION} />
         </div>
         <div>
           <h2>From an owner-held process to a repeatable service operation.</h2>
           <div className="mepx-case-block"><span>CONTEXT</span><p>Hot &amp; Cold, a thirty-person commercial mechanical contractor in Maryland, ran its office on spreadsheets. Critical job information moved through calls, messages and the knowledge of a few experienced people.</p></div>
           <div className="mepx-case-block"><span>WHAT KORTEX CHANGED</span><p>Kortex mapped the service workflow, found where information failed to return from the field, and built a connected process from job assignment through documentation and office review.</p></div>
           <div className="mepx-case-block"><span>RESULT</span><p>Each job is now typed once, from the ticket to the QuickBooks invoice. Before the build, timesheets and tickets took the office 5&ndash;6 hours a week.</p></div>
-          <blockquote>&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;</blockquote>
+          <blockquote>&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;<small className="mepx-quote-by">COO, Hot &amp; Cold Corporation</small></blockquote>
           <a className="mepx-case-link" href={v1("/case-studies/hot-and-cold")}>See how the workflow changed <Arrow /></a>
         </div>
       </div>

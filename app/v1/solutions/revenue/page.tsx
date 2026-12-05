@@ -22,6 +22,7 @@ const DATA: SolutionAreaProps = {
   accent: "Keep deals from going quiet.",
   lede:
     "We build AI + Automation around your pipeline: records filled from the email your team already sends, follow-ups that get chased, and quotes that respect your margin. It works inside the tools your people already use.",
+  screen: { shot: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view with a verdict on each deal and the evidence behind it", note: "Client work, name withheld. Built and tested." },
   flow: {
     id: "rev",
     tag: "Workflow diagram · sample data",

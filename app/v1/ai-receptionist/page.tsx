@@ -212,16 +212,18 @@ export default function V1AiReceptionistPage() {
               between the ring and the answer.
             </p>
           </div>
-          <figure className="rcp-scene">
-            {/* Neutral panel until one authentic contractor office or jobsite
-                photograph is supplied (dispatcher on another call, technician
-                with hands occupied, or empty office after hours). */}
-            <div className="rcp-photo-slot" aria-hidden="true" />
-            <div className="rcp-missed-card" aria-label="Missed call example">
-              <span>New customer &middot; 7:18 PM</span>
-              <strong>No answer</strong>
-              <span>Call ended after 21 seconds</span>
-            </div>
+          {/* Live-ready walk B.3: no photo slot (no authentic photo exists); the coded call log carries the point. */}
+          <figure className="rcp-calllog" aria-label="Sample call log: three calls after hours, none answered">
+            <figcaption><span>CALL LOG &middot; AFTER HOURS</span><span className="rcp-calllog-tag">SAMPLE DATA</span></figcaption>
+            <ul>
+              {[["New customer", "7:18 PM", "21 seconds"], ["New customer", "7:41 PM", "34 seconds"], ["Unknown caller", "8:02 PM", "12 seconds"]].map(([who, t, len]) => (
+                <li key={t}>
+                  <div><span>{who} &middot; {t}</span><strong>No answer</strong></div>
+                  <small>Call ended after {len}</small>
+                </li>
+              ))}
+            </ul>
+            <p>Three people who wanted work done, and nobody picked up.</p>
           </figure>
         </div>
       </section>

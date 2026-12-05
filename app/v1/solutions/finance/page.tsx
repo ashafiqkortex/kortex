@@ -23,6 +23,7 @@ const DATA: SolutionAreaProps = {
   accent: "Prove what the approver saw.",
   lede:
     "We build AI + Automation around your books: a read-only view tied to the invoices and contracts behind each figure, gap checks that run before month end, and approvals with a record of exactly what was signed.",
+  screen: { shot: "/work/finance-approvals/02_approval_packet.png", alt: "Approval packet showing what the approver saw and the approval limit", note: "Client work, name withheld. Built and tested." },
   flow: {
     id: "fin",
     tag: "Workflow diagram · sample data",

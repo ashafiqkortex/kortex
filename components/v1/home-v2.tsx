@@ -5,6 +5,7 @@ import { HeroMotion } from "./hero-motion";
 import { Journey } from "./journey";
 import { KX2 } from "@/components/v1/kx2";
 import { HERO_IDEAS } from "./labels";
+import { RealScreen, HOT_COLD_CAPTION } from "./real-screen";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
 //  - No absolutes ("every", "always", "never") about what our systems do.
@@ -81,7 +82,9 @@ export default function KortexHomeV2() {
 
       <section className="client sec" id="work">
         <div className="wrap cgrid">
-          <figure className="photo" style={{ margin: 0, minHeight: 600 }}>
+          {/* Live-ready walk B.1: a real screen from the Hot & Cold system with the phone ticket on top (was an empty photo box). */}
+          <div className="hc-shot">
+            <RealScreen shot="/work/field-operations/01_service_calls.png" alt="Service calls list in the system we built for Hot & Cold, filled with sample data" caption={HOT_COLD_CAPTION} />
             <div className="phone" role="img" aria-label="Job ticket screen from the app we built for Hot and Cold">
               <div className="grab" />
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15, whiteSpace: "nowrap" }}>Ticket 24-018</b><span className="pill" style={{ minWidth: 0, whiteSpace: "nowrap" }}>● Sent 2:14 pm</span></div>
@@ -91,7 +94,7 @@ export default function KortexHomeV2() {
               <div className="prow"><span>Wage class</span><span>Set at entry</span></div>
               <div className="prow" style={{ border: 0 }}><span>Parts photos</span><span>2 attached</span></div>
             </div>
-          </figure>
+          </div>
           <div>
             <p className="mono" style={{ color: "var(--paper-teal)", letterSpacing: ".08em", margin: 0 }}>LIVE TODAY · UNION MECHANICAL CONTRACTOR</p>
             <h2>Hot &amp; Cold ran the office on spreadsheets. Now each job is typed once.</h2>

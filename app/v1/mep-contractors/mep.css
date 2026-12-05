@@ -137,3 +137,6 @@
   .mepx-case-photo{height:260px}
   .mepx-questions{padding:24px 20px;margin-top:55px}
 }
+/* Live-ready walk B.2: the quote carries who said it; the media column holds a real screen. */
+.mepx-case-media{min-width:0;align-self:start}
+.mepx-quote-by{display:block;margin-top:10px;font:500 11px var(--kx-plex),monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}

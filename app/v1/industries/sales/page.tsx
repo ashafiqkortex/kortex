@@ -52,6 +52,7 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/support-loop", title: "After the sale: support that asks permission once", text: "After a customer files a request, support asks once whether it may open their page and fix the problem without them. The customer can change the answer at any time.", label: NOT_RELEASED_LABEL },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  screen: { shot: "/work/deal-truth/02_suggestions_to_confirm.png", alt: "Suggested CRM updates waiting for the rep to confirm", note: "Client work, name withheld. Built and tested." },
   flow: {
     id: "sal",
     tag: "Workflow diagram · sample data",

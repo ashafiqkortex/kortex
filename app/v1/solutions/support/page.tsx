@@ -23,6 +23,7 @@ const DATA: SolutionAreaProps = {
   accent: "Then comes back to you for the decision.",
   lede:
     "We build AI + Automation that does the groundwork on each request: the reply drafted from your own answers, the problem reproduced with the customer’s permission, the fix prepared. A person decides, until that kind of work has earned more room.",
+  screen: { shot: "/work/support-loop/01_permission_ask.png", alt: "The customer is asked once for permission before support looks at their screen", note: "Client work, name withheld. Built and tested." },
   flow: {
     id: "sup",
     tag: "Workflow diagram · sample data",

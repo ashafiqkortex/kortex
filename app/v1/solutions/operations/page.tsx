@@ -23,6 +23,7 @@ const DATA: SolutionAreaProps = {
   accent: "From the field to the invoice.",
   lede:
     "We build AI + Automation around how your crews and office already work: one record from the ticket to payroll to the invoice, and hand-offs that keep moving when someone is away. Most of it is plain automation, because that is what the work needs.",
+  screen: { shot: "/work/field-operations/01_service_calls.png", alt: "Service calls list, each job with its ticket and status", caption: "Real screen from the Hot & Cold system, filled with sample data." },
   flow: {
     id: "ops",
     tag: "Workflow diagram · sample data",

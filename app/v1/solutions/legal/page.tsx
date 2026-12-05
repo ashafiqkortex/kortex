@@ -24,6 +24,7 @@ const DATA: SolutionAreaProps = {
   accent: "Know who has seen it.",
   lede:
     "We build AI + Automation for confidential work: case documents copied read-only and searchable in plain language, contract answers that quote the clause, and sign-in and access that you control.",
+  screen: { shot: "/work/legal-case-vault/04_ask_the_evidence.png", alt: "A plain question turned into filters over sealed evidence copies", note: "From a system in use on a real legal matter; names and data withheld." },
   flow: {
     id: "legal",
     tag: "Workflow diagram · sample data",
