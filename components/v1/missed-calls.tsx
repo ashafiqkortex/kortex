@@ -124,8 +124,9 @@ export function MissedCalls() {
                 onChange={(e) => setEmail(e.target.value)} />
             </label>
             <button className="button" type="submit" disabled={sendState === "sending"}>
-              {sendState === "sending" ? "Sending…" : "Email me the breakdown"} <Arrow />
+              {sendState === "sending" ? "Sending…" : "Send my numbers to Kortex"} <Arrow />
             </button>
+            <small className="rvo-note">Sending shares these numbers and your email address with Kortex, and a person replies with the breakdown. Until you send, they stay in your browser.</small>
             {sendState === "error" && (
               <p className="rvo-error" role="alert">
                 That did not send. Call (301) 889-8546 instead — it goes to a person.

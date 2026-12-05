@@ -119,11 +119,15 @@ export function SiteHeader() {
       </nav>
 
       <div className="header-contact">
-        <a className="phone-link" href={PHONE_HREF}>
+        <a className="phone-link" href={PHONE_HREF} aria-label={`Call Kortex at ${PHONE}`}>
           <span className="phone-full">{PHONE}</span>
-          <span className="phone-mobile" aria-label="Call Kortex">☎</span>
+          <span className="phone-mobile" aria-hidden="true">☎ Call</span>
         </a>
-        <Link className="nav-cta" href={v1("/contact")}>Request a Straight Talk call <Arrow /></Link>
+        <Link className="nav-cta" href={v1("/contact")}>
+          <span className="cta-full">Request a Straight Talk call</span>
+          <span className="cta-short" aria-hidden="true">Request call</span>
+          <Arrow />
+        </Link>
       </div>
 
       <div className={`mobile-navigation${mobileOpen ? " is-open" : ""}`}>

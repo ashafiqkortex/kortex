@@ -18,8 +18,9 @@ const plex = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], display
 export default function V1Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`kx10 ${oswald.variable} ${barlow.variable} ${plex.variable}`}>
+      <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader />
-      <main>{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <SiteFooter />
       <WhatsAppButton />
       <ClickTracker />

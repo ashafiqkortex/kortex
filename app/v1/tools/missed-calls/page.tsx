@@ -24,7 +24,7 @@ export default function MissedCallsPage() {
     <>
       <section className="tools-hero">
         <div className="grid-overlay" />
-        <p className="eyebrow"><span /> FREE — NO SIGNUP, YOUR NUMBERS STAY IN YOUR BROWSER</p>
+        <p className="eyebrow"><span /> FREE — NO SIGNUP. YOUR NUMBERS STAY IN YOUR BROWSER UNLESS YOU CHOOSE TO SEND THEM</p>
         <h1>What does the unanswered phone cost you?</h1>
         <p className="tools-lede">
           Five estimates, all yours — how often the phone rings out, how many of those are real

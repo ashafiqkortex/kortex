@@ -66,6 +66,7 @@
 .rvo-send .button[disabled]{opacity:.6;cursor:progress}
 .rvo-sent{margin:28px 0 0;padding:14px 16px;border:1px solid var(--amber);
   font-size:14.5px;color:var(--text)}
+.rvo-note{font-size:13px;line-height:1.5;color:#a9a8a4;max-width:60ch}
 .rvo-error{margin:0;font-size:14px;color:#e0764f}
 
 .tools-facts{background:#e2ded4;color:var(--ink)}

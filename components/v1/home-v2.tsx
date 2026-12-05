@@ -16,6 +16,7 @@ const PROBLEMS: [string, string, string][] = [
   ["Operations", "“Every job gets typed three times.”", "/v1/solutions/operations"],
   ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", "/v1/solutions/operations"],
   ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", "/v1/solutions/operations"],
+  ["Calls", "Calls ring out after hours or while everyone’s on a job, and the caller tries the next company.", "/v1/ai-receptionist"],
   ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", "/v1/solutions/finance"],
   ["Finance", "“We don’t trust our own receivables number.”", "/v1/solutions/finance"],
   ["Finance", "Finished work doesn’t always get billed, or paid.", "/v1/solutions/finance"],
@@ -77,7 +78,7 @@ export default function KortexHomeV2() {
           <figure className="photo" style={{ margin: 0, minHeight: 600 }}>
             <div className="phone" role="img" aria-label="Job ticket screen from the app we built for Hot and Cold">
               <div className="grab" />
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15 }}>Ticket 24-018</b><span className="pill">● Sent to office 2:14 pm</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15, whiteSpace: "nowrap" }}>Ticket 24-018</b><span className="pill" style={{ minWidth: 0 }}>● Sent to office 2:14 pm</span></div>
               <div style={{ fontSize: 12, color: "var(--paper-ink2)" }}>Work performed: spoken in Spanish, written in English.</div>
               <div className="prow"><span>Pipefitter, journeyman</span><span>6.5 h</span></div>
               <div className="prow"><span>Night shift</span><span>1.0 h</span></div>

@@ -300,3 +300,18 @@ body:has(.kx10) > main{flex:none;margin:0;padding:0;max-width:none}
    (--accent #C15F3C) and loads on every route, so the v1 world scopes its own
    amber selection here. */
 .kx10 ::selection{background:var(--amber);color:var(--ground)}
+
+/* Buyer walks, 5 Dec 2026: skip link, and a labeled mobile header (no bare arrow, 44px tap targets). */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 16px;background:var(--amber);color:#1C1D1F;font:600 14px var(--kx-barlow),sans-serif;border-radius:6px;text-decoration:none}
+.skip-link:focus{top:12px;outline:2px solid #fff;outline-offset:2px}
+main:focus{outline:none}
+.nav-cta .cta-short{display:none}
+@media(max-width:600px){
+  .site-header .phone-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .site-header .phone-mobile{font:600 12px var(--kx-oswald);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+  .site-header .nav-cta{width:auto;height:44px;padding:0 10px;display:inline-flex;align-items:center;font-size:11px;letter-spacing:.05em}
+  .site-header .nav-cta .cta-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .site-header .nav-cta .cta-short{display:inline}
+  .site-header .nav-cta svg{display:none}
+  .site-header .header-contact{gap:8px}
+}

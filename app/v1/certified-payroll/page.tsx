@@ -554,6 +554,14 @@ export default function CertifiedPayrollPage() {
             office-workflow problem before it is a compliance problem, and office workflow is
             what we build for. Plain automation where it works, AI only where it earns its place.
           </p>
+          <p>
+            What we have built here so far: for Hot &amp; Cold, a union mechanical contractor, each
+            line&rsquo;s wage class is set as the hours are logged, from the contract, the shift
+            window, the holiday calendar and the week&rsquo;s hours, and the office reviews each
+            ticket before it goes further. That is the deciding step this guide is about. A WH-347
+            drafted from those approved hours is something we can build on top of it; it is not part
+            of that build today. <a className="inline-link" href={v1("/case-studies/hot-and-cold")}>Read the Hot &amp; Cold story <Arrow /></a>
+          </p>
           <div className="actions">
             <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/fit-check")}>Take the AI + Automation Fit Check <Arrow /></a>
@@ -562,6 +570,7 @@ export default function CertifiedPayrollPage() {
           <div className="cp-bridge-links">
             <a className="inline-link" href={v1("/mep-contractors")}>For mechanical, electrical and plumbing <Arrow /></a>
             <a className="inline-link" href={v1("/builders-and-general-contractors")}>For builders and GCs <Arrow /></a>
+            <a className="inline-link" href={v1("/industries/public-sector")}>For public sector and government contractors <Arrow /></a>
           </div>
         </div>
       </section>

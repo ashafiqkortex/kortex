@@ -24,7 +24,7 @@ export default function RentVsOwnPage() {
     <>
       <section className="tools-hero">
         <div className="grid-overlay" />
-        <p className="eyebrow"><span /> FREE — NO SIGNUP, YOUR NUMBERS STAY IN YOUR BROWSER</p>
+        <p className="eyebrow"><span /> FREE — NO SIGNUP. YOUR NUMBERS STAY IN YOUR BROWSER UNLESS YOU CHOOSE TO SEND THEM</p>
         <h1>What does renting your software actually cost?</h1>
         <p className="tools-lede">
           Five inputs, all yours — how many people are on it, what a seat costs, what the price

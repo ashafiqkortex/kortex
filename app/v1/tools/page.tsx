@@ -20,7 +20,7 @@ export default function ToolsIndexPage() {
         <p className="eyebrow"><span /> TOOLS</p>
         <h1>Run your own numbers first.</h1>
         <p className="tools-lede">
-          Free, no signup, and the numbers stay in your browser. Built so you can size up a
+          Free, no signup, and the numbers stay in your browser unless you choose to send them to us. Built so you can size up a
           decision before you talk to anyone — including us.
         </p>
       </section>

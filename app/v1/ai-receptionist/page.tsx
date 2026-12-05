@@ -93,7 +93,7 @@ const FAQS = [
   },
   {
     q: "Do I need to change my phone number?",
-    a: "We confirm the phone setup with you in writing before anything goes live. In the intended setup, the receptionist works with the number customers already call rather than forcing the company to advertise a new number.",
+    a: "We confirm the phone setup with you in writing before anything goes live. In the pilot, the receptionist works with the number customers already call rather than forcing the company to advertise a new number.",
   },
   {
     q: "Will it work with our calendar or scheduling software?",
@@ -101,7 +101,7 @@ const FAQS = [
   },
   {
     q: "Can we listen to the calls?",
-    a: "We confirm the recording, transcript, consent and retention rules with you in writing before anything goes live. The intended service provides call records for review so the company can see what happened and improve the instructions.",
+    a: "We confirm the recording, transcript, consent and retention rules with you in writing before anything goes live. The pilot keeps call records for review, within those rules, so you can see what happened and improve the instructions.",
   },
   {
     q: "How quickly can we start?",
@@ -166,6 +166,11 @@ export default function V1AiReceptionistPage() {
             <p className="rcp-support">
               Automation where it works. AI where it earns its place. You where it matters. We
               will help you see which calls an AI receptionist could safely handle.
+            </p>
+            <p className="rcp-status">
+              <b>Where this stands:</b> no client is shown running it yet. It starts as an after-hours
+              or overflow pilot on the number your customers already call, measured on real calls
+              before anything else changes.
             </p>
             <ul className="rcp-trust">
               <li><Check /> KEEP YOUR NUMBER</li>
@@ -311,16 +316,17 @@ export default function V1AiReceptionistPage() {
             <p className="rcp-reassure">FREE &middot; 30 MINUTES &middot; NO OBLIGATION</p>
           </div>
           <aside className="rcp-calc">
-            <span className="rcp-calc-tag">EXAMPLE ONLY &mdash; FILLED IN ON YOUR CALL</span>
+            <span className="rcp-calc-tag">WORKED EXAMPLE &middot; MADE-UP NUMBERS &middot; YOURS GO IN ON THE CALL</span>
             <div className="rcp-calc-rows">
-              <div><span>Missed calls per month</span><strong>&mdash;</strong></div>
+              <div><span>Missed calls per month</span><strong>20</strong></div>
               <i>&times;</i>
-              <div><span>Booking rate</span><strong>&mdash;</strong></div>
+              <div><span>Booking rate</span><strong>30%</strong></div>
               <i>&times;</i>
-              <div><span>Average job value</span><strong>&mdash;</strong></div>
+              <div><span>Average job value</span><strong>$450</strong></div>
               <i>=</i>
-              <div className="rcp-calc-result"><span>Estimated opportunity connected to unanswered calls</span><strong>&mdash;</strong></div>
+              <div className="rcp-calc-result"><span>Estimated opportunity connected to unanswered calls, at these example numbers</span><strong>$2,700/mo</strong></div>
             </div>
+            <Link className="button rcp-calc-btn" href="/v1/tools/missed-calls">Run your own numbers <Arrow /></Link>
           </aside>
         </div>
       </section>

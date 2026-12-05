@@ -202,3 +202,10 @@
 .rcp-calc-link svg{width:16px;height:16px;transition:transform .2s ease,color .2s ease}
 .rcp-calc-link a:hover{border-bottom-color:var(--amber)}
 .rcp-calc-link a:hover svg{transform:translateX(5px);color:#d98f10}
+
+/* Buyer walks, 5 Dec 2026: plain status line; readable eyebrows on dark; calculator example button. */
+.rcp-status{margin:18px 0 0;max-width:56ch;padding:12px 14px;border:1px solid rgba(240,160,32,.5);border-radius:6px;font-size:15px;line-height:1.55;color:#d8d6d1}
+.rcp-status b{color:var(--amber);font-weight:600}
+.rcp-dark .section-index{color:#B4B3AF}
+.rcp-calc-tag{font-size:11px}
+.rcp-calc-btn{margin-top:20px}
