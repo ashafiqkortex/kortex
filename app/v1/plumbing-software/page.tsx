@@ -151,6 +151,10 @@ const FAQS: { q: string; a: string }[] = [
     q: "Has Kortex built for a plumbing company before?",
     a: "Not yet, and we will not pretend otherwise. The first build runs at a thirty-person commercial mechanical contractor in Maryland — job tickets, timesheets, approvals and QuickBooks invoicing on one record. The office problem is the same shape in a plumbing shop, and the build is public, so you can judge it directly.",
   },
+  {
+    q: "What does it cost, and how long does it take?",
+    a: "One per-project fee, quoted after design and proposal and based on the actual scope. There are no per-seat fees, and support is optional and billed separately. The build goes one piece at a time: each piece goes live on its own and is used on real jobs for a few weeks, fixed where it is wrong, before the next one starts. The proposal names the first piece and when it is expected to go live.",
+  },
 ];
 
 const faqLd = {

@@ -149,6 +149,10 @@ const FAQS: { q: string; a: string }[] = [
     q: "How is this different from off-the-shelf HVAC software?",
     a: "Off-the-shelf software is built for the average contractor: you run the way it runs, pay for the package whether you use every feature or not, and rent it for as long as you use it. Kortex builds a custom platform around your existing process, with only what matters to you, and your company owns the code and the data. It keeps changing as you do: friction gets found and fixed, unused parts are retired, so running cost stays tied to what you use. If what you have genuinely fits you, we will say so on the first call.",
   },
+  {
+    q: "What does it cost, and how long does it take?",
+    a: "One per-project fee, quoted after design and proposal and based on the actual scope. There are no per-seat fees, and support is optional and billed separately. The build goes one piece at a time: each piece goes live on its own and is used on real jobs for a few weeks, fixed where it is wrong, before the next one starts. The proposal names the first piece and when it is expected to go live.",
+  },
 ];
 
 const faqLd = {

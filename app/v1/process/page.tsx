@@ -419,6 +419,7 @@ export default function ProcessPage() {
             <div><b>One per-project fee</b><span>Quoted after design and proposal, based on the actual scope. Covers build through hand-off.</span></div>
             <div><b>No retainer, no per-seat pricing</b><span>You pay for the system once. It doesn&rsquo;t charge you per person who uses it.</span></div>
             <div><b>Support only if you want it</b><span>Scoped to what you need and billed separately. Never bundled in by default.</span></div>
+            <div><b>Timeline, piece by piece</b><span>Each piece goes live on its own and is used on real work for a few weeks, fixed where it is wrong, before the next one starts. The proposal names the first piece and when it is expected to go live.</span></div>
           </div>
         </div>
       </section>

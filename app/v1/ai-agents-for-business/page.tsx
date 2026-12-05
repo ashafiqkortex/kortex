@@ -152,13 +152,13 @@ const OUTCOMES = [
 
 const FAQS: [string, string][] = [
   ["Is an AI agent the same as a chatbot?",
-   "No. A chatbot mainly answers questions or produces text. An agent is allowed to take defined actions inside a workflow. Those actions, permissions and stop conditions should be agreed before it begins."],
+   "No. A chatbot mainly answers questions or produces text. An agent is allowed to take defined actions inside a workflow. Those actions, permissions and stop conditions are agreed with you before it begins."],
   ["Will an AI agent replace an employee?",
    "Start with a recurring responsibility—not a whole person's job. A named employee should remain responsible for the outcome and for exceptions the agent cannot safely handle."],
   ["How is an AI agent different from simple automation?",
    "Automation follows a fixed path. An agent is useful when the next step can change according to the approved information it receives. If a fixed rule can do the work reliably, use the rule."],
   ["Can an agent work with our current software?",
-   "Possibly. It depends on access, permissions, data quality and security requirements. Every connection should be checked before it is promised."],
+   "Possibly. It depends on access, permissions, data quality and security requirements. We check each connection before we promise it."],
   ["How do we choose the first workflow?",
    "Look for work that happens often, consumes attention, has a recognizable correct outcome and can stop for a person before a costly decision."],
   ["How much does a business AI agent cost?",

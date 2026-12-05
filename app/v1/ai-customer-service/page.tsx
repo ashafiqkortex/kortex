@@ -138,9 +138,9 @@ const FAQS: [string, string][] = [
   ["Will customers know they are dealing with automation?",
    "The automation should not pretend to be a person. How it identifies itself on phone, text, email and web is agreed with you in writing before anything goes live."],
   ["What happens when the customer is upset?",
-   "The system should stop trying to resolve the request and bring it to an authorized person with the conversation and relevant context attached. The exact escalation triggers should be agreed and tested before launch."],
+   "The system should stop trying to resolve the request and bring it to an authorized person with the conversation and relevant context attached. The exact escalation triggers are agreed with you and tested before launch."],
   ["Can it use information from our current software?",
-   "Possibly. It depends on the software, access, permissions, data quality and security requirements. Kortex should verify every connection before promising it."],
+   "Possibly. It depends on the software, access, permissions, data quality and security requirements. We check each connection before we promise it."],
   ["How much customer-service work can be automated?",
    "That cannot be answered responsibly without reviewing real requests. The useful number is not how many conversations can be blocked; it is how many can be completed correctly without creating another call or complaint."],
   ["Who can see our customer data?",
@@ -305,7 +305,7 @@ export default function V1AiCustomerServicePage() {
           </div>
         </div>
         <p className="acs-bounds-closing">
-          The exact boundary depends on the business. It should be agreed before the system
+          The exact boundary depends on the business. It is agreed with you before the system
           answers a real customer.
         </p>
       </section>
@@ -339,7 +339,7 @@ export default function V1AiCustomerServicePage() {
           ))}
         </div>
         <strong className="acs-takeaway">
-          Kortex should recommend the smallest answer that solves the actual problem&mdash;even
+          We recommend the smallest answer that solves the actual problem&mdash;even
           when that answer is not AI.
         </strong>
       </section>

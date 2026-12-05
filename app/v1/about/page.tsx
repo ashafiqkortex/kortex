@@ -104,9 +104,9 @@ const PRINCIPLES: [string, string][] = [
   ["Use the simplest answer that works",
    "If a standard product or a straightforward process change solves the problem, custom technology is unnecessary."],
   ["Let users prove it before a wider rollout",
-   "The people who do the work should test the first useful piece on real cases before it reaches the whole company."],
+   "The people who do the work test the first useful piece on real cases before it reaches the whole company."],
   ["Name the person responsible",
-   "The client should know who owns each decision, deliverable, escalation and support commitment."],
+   "We tell you who owns each decision, deliverable, escalation and support commitment."],
 ];
 
 export default function AboutPage() {
@@ -119,8 +119,8 @@ export default function AboutPage() {
       <div className="abt-hero-grid">
         <div className="abt-hero-copy">
           <p className="eyebrow"><span /> ABOUT KORTEX</p>
-          <h1>The person who advises you is the person who builds it.</h1>
-          <p className="abt-lede">An AI + Automation platform touches how your work is quoted, documented, approved and billed. Kortex is a Bethesda-based firm that builds these platforms around a company&rsquo;s own documents, systems and teams. You own the code and the data, and you should know who built them.</p>
+          <h1>Advice and build come from the same hands.</h1>
+          <p className="abt-lede">An AI + Automation platform touches how your work is quoted, documented, approved and billed. Kortex is a Bethesda-based firm that builds these platforms around a company&rsquo;s own documents, systems and teams. The engineer you talk to on the call is the one who builds your system. You own the code and the data: you get the code, the documentation and the operating manual at hand-off, and optional support is scoped separately.</p>
           <div className="actions">
             <a className="button" href="#workflow-form">Request a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
@@ -159,7 +159,7 @@ export default function AboutPage() {
     {/* ---- Four operating principles: statements only, no numbering ---- */}
     <section className="abt-principles section-pad">
       <p className="eyebrow"><span /> FOUR OPERATING PRINCIPLES</p>
-      <h2>The method should reduce risk, not ask for blind trust.</h2>
+      <h2>The method reduces risk instead of asking for blind trust.</h2>
       <div className="abt-principles-grid">
         {PRINCIPLES.map(([t, p]) => <article key={t}><h3>{t}</h3><p>{p}</p></article>)}
       </div>
@@ -174,9 +174,9 @@ export default function AboutPage() {
     <section className="abt-involve section-pad">
       <p className="eyebrow"><span /> NO MYSTERY ABOUT CLIENT INVOLVEMENT</p>
       <div className="abt-involve-grid">
-        <h2>You should know what the work asks of your company before it starts.</h2>
+        <h2>You know what the work asks of your company before it starts.</h2>
         <div>
-          <p>Before an engagement is approved, Kortex should state who needs to participate, how much time each role is expected to contribute, what information or system access is required, what data may move and when the first working piece is expected.</p>
+          <p>Before you approve an engagement, we tell you in writing who needs to take part, how much time each role is expected to give, what information or system access is required, what data may move and when the first working piece is expected.</p>
           <p className="abt-closing">No open-ended workshop schedule. No company-wide rollout before the workflow has been tested with the people who use it.</p>
           {/* Implementation detail lives on the How we work page (seven steps,
               one walk-through per company size). Previously pointed at the

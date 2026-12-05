@@ -134,7 +134,7 @@ const FAQS: [string, string][] = [
   ["Should we buy an AI SDR or build one?",
    "Buy when the process is standard and the product works with your existing CRM. Consider a custom build only when the qualifying logic, operational information or required actions do not fit a standard tool."],
   ["Can it work with our current CRM or estimating software?",
-   "Possibly. It depends on the software, access, permissions, data quality and security requirements. Kortex should verify each connection before promising it."],
+   "Possibly. It depends on the software, access, permissions, data quality and security requirements. We check each connection before we promise it."],
   ["How much revenue are we losing from poor follow-up?",
    "Open pipeline without a next step is not automatically lost revenue. Kortex can show the value currently receiving no documented follow-up; closed revenue impact requires measured results over time."],
   ["How do we know it is working?",
@@ -315,7 +315,7 @@ export default function V1AiSdrPage() {
           </article>
         </div>
         <p className="sdr-bounds-closing">
-          Every message, timing rule and stop condition should be approved before the system
+          Each message, timing rule and stop condition is approved by you before the system
           contacts a real prospect.
         </p>
       </section>

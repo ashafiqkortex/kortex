@@ -189,7 +189,7 @@ export default function KortexHomeV2() {
           <div>
             <h2>Yours to own. Run by us if you want.</h2>
             <p className="sub">Your code, your data, no per-seat rent. If you ever leave us, you keep everything.</p>
-            <p className="sub" style={{ marginTop: 14 }}>Small by design: the person who advises you is the person who builds it, and the person who answers when you call.</p>
+            <p className="sub" style={{ marginTop: 14 }}>Small by design: advice and build come from the same hands. The engineer you talk to on the call is the one who builds your system. You get the code, the documentation and the operating manual at hand-off; optional support is scoped separately.</p>
           </div>
           <div>
             <p className="mono" style={{ margin: "0 0 10px" }}>FOR YOUR IT AND LEGAL TEAM</p>

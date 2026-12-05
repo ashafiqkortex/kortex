@@ -151,9 +151,9 @@ const FAQS: [string, string][] = [
   ["How do we know it is worth it?",
    "Before we build, we measure how the work runs today and agree that baseline with you. The proposal shows the cost per piece of work, including the monthly AI cost. After launch, a monthly report compares today against the baseline."],
   ["Can an agent connect to our current software?",
-   "Possibly. It depends on the systems, available access, permissions, data quality and security requirements. Kortex should verify every connection before promising it."],
+   "Possibly. It depends on the systems, available access, permissions, data quality and security requirements. We check each connection before we promise it."],
   ["How long does custom AI agent development take?",
-   "It depends on the job, the systems involved, the quality of the available records and how quickly access can be provided. Kortex should define the first working scope and delivery commitment after the workflow has been reviewed."],
+   "It depends on the job, the systems involved, the quality of the available records and how quickly access can be provided. We set the first working scope and the delivery commitment once the workflow has been reviewed."],
   ["Who owns the agent?",
    "You do. The code and data are yours, and we keep it running only if you want us to. Detailed terms for prompts, accounts, hosting, third-party services, maintenance and termination are agreed with you in writing before the engagement starts."],
 ];
