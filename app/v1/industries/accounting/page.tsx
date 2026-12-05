@@ -51,6 +51,17 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/support-loop", title: "Client support that asks permission once", text: "After a client files a request, support asks once whether it may open their page and fix the problem without them. The client can change the answer at any time.", label: NOT_RELEASED_LABEL },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  flow: {
+    id: "acct",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Tax season",
+    inputs: [["each client's file", "doc"], "items still missing"],
+    auto: ["Finds each client with missing items", "Puts the sends in one inbox for staff", "Sends an approved email once, even if the connection drops"],
+    ai: ["Drafts a chaser email listing exactly what is still needed"],
+    check: { by: "staff", cap: "Staff approve the sends" },
+    ready: { pill: "approved", out: "The chaser goes out once", gain: "Chasing becomes a review task, not a writing task." },
+    held: { pill: "stuck", out: "Says why inside the item, with the next step and who can take it." },
+  },
   scenarios: [
     {
       t: "Document chasing at tax season, approved before it sends",

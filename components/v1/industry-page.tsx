@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HOME } from "@/components/v1/home-v2-links";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Shared layout for the /v1/industries/* pages (site v3, 3 Dec 2026). Each page supplies its own
 // words as data; the claims rules for each industry stay in that page's comment.
@@ -27,11 +28,13 @@ export type IndustryPageProps = {
   scenarios: { t: string; who: string; steps: string[]; res: string }[];
   /** Text after "What we can build for you:". */
   build: string;
+  /** The first scenario drawn as a flow (Data flow theme), in the scenario's own words. */
+  flow?: FlowSpec;
   /** Optional trade pages (contractors). */
   trades?: [string, string][];
 };
 
-export function IndustryPage({ industry, title, lede, audience, pains, quotes, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades }: IndustryPageProps) {
+export function IndustryPage({ industry, title, lede, audience, pains, quotes, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades, flow }: IndustryPageProps) {
   return (
     <div className="kx2 kxv1">
       <div className="wrap sec ind-top">
@@ -91,6 +94,7 @@ export function IndustryPage({ industry, title, lede, audience, pains, quotes, u
           <p className="kx-eyebrow">What it looks like in practice</p>
           <h2>{scenariosTitle}</h2>
           <p className="sub">Built from patterns already running in systems we built and run for clients.</p>
+          {flow && <Flow spec={flow} />}
           <div className="ind-scen">
             {scenarios.map((s) => (
               <div className="ind-sc" key={s.t}>

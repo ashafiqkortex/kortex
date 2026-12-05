@@ -55,6 +55,17 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/team-rooms", title: "One room per job, with outsiders on a time limit", text: "Bring in a subcontractor as a guest with a named sponsor and an end date. When the date passes, access ends." },
   ],
   scenariosTitle: "Two scenarios, step by step.",
+  flow: {
+    id: "ctr",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Open quotes",
+    inputs: [["open quotes", "doc"], ["no reply from the customer", "mail"]],
+    auto: ["A scheduled run lists open quotes with no reply", "Puts each draft in one inbox", "Sends an approved email once"],
+    ai: ["Drafts a follow-up for each one, in the wording the owner set"],
+    check: { by: "a person", cap: "The office manager reviews them" },
+    ready: { pill: "approved", out: "The follow-up goes out once", gain: "Quotes stop going quiet by accident." },
+    held: { pill: "waits for a person", out: "Sends wait for a person." },
+  },
   scenarios: [
     {
       t: "Open quotes get followed up, and approved before they send",

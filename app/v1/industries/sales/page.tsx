@@ -51,6 +51,18 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/support-loop", title: "After the sale: support that asks permission once", text: "After a customer files a request, support asks once whether it may open their page and fix the problem without them. The customer can change the answer at any time.", label: NOT_RELEASED_LABEL },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  flow: {
+    id: "sal",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Above policy",
+    inputs: ["a discount request", ["the deal's full history", "doc"]],
+    auto: ["Lands the request in one inbox with the deal's history", "Holds the pricing rule with its exact wording", "Approval needs a fingerprint or face check"],
+    ai: [],
+    aiNone: "Not needed. The pricing rule decides what needs a yes.",
+    check: { by: "a director", cap: "A director signs off" },
+    ready: { pill: "approved", out: "A fast answer for the rep", gain: "A record finance can rely on." },
+    held: { pill: "can't approve", out: "An old open session." },
+  },
   scenarios: [
     {
       t: "Discount approvals that carry their history",

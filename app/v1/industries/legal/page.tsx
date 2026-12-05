@@ -53,6 +53,17 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/finance-approvals", title: "Approvals that keep what the approver saw", text: "The packet shows the documents and duplicate checks. The person who asked can't approve their own request, and refused attempts are logged too." },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  flow: {
+    id: "lgl",
+    tag: "Workflow diagram · sample data",
+    inLabel: "A client email",
+    inputs: [["a client email to write", "mail"], ["the firm's wording rules", "doc"]],
+    auto: ["Holds the rules with their exact wording", "Approval needs a fingerprint or face check", "Sends each approved email once"],
+    ai: ["Helps the associate draft the email, inside those rules"],
+    check: { by: "a partner", cap: "A partner approves each send" },
+    ready: { pill: "approved", out: "The client email goes out once", gain: "Faster drafting, without loosening who decides." },
+    held: { pill: "can't approve", out: "An old open session." },
+  },
   scenarios: [
     {
       t: "Research memos that show their sources",

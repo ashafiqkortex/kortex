@@ -55,6 +55,18 @@ const DATA: IndustryPageProps = {
     { href: "/v1/work/finance-approvals", title: "Approvals with a stand-in when someone is away", text: "The approver sees the documents behind the request, and the record keeps what they approved. When they are away, a stand-in covers with their own permissions." },
   ],
   scenariosTitle: "Three scenarios, step by step.",
+  flow: {
+    id: "opsi",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Across locations",
+    inputs: ["requests", "approvals", "jobs"],
+    auto: ["Lands them in one inbox: needs you, in progress, completed, failed", "Shows each item's whole journey", "Keeps approved, submitted and verified as separate states"],
+    ai: [],
+    aiNone: "Not needed to run the list. Rules sort it.",
+    check: { by: "a rule", cap: "“Done” means checked, not just reported" },
+    ready: { pill: "verified", out: "The manager runs the work from one list", gain: "Instead of from phone calls." },
+    held: { pill: "failed", out: "Says why inside the item, with the next step and who may take it." },
+  },
   scenarios: [
     {
       t: "One list for everything waiting on a person",
