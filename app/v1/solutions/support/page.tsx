@@ -22,6 +22,17 @@ const DATA: SolutionAreaProps = {
   accent: "Then comes back to you for the decision.",
   lede:
     "We build AI + Automation that does the groundwork on each request: the reply drafted from your own answers, the problem reproduced with the customer’s permission, the fix prepared. A person decides, until that kind of work has earned more room.",
+  flow: {
+    id: "sup",
+    tag: "Workflow diagram · sample data",
+    inLabel: "A request comes in",
+    inputs: [["a customer question", "mail"], "the customer's history", ["your help content", "doc"]],
+    auto: ["Sorts requests by type", "Attaches the customer's history"],
+    ai: ["Drafts the reply from your help content and the customer's record", "Shows the source"],
+    check: { by: "a person", cap: "A person approves the reply before it goes out" },
+    ready: { pill: "approved", out: "The reply goes out", gain: "Good people stop retyping answers already written down." },
+    held: { pill: "waits for a person", out: "Until that kind of reply has earned the right to go on its own." },
+  },
   pains: [
     {
       h: "Customers ask the same questions all day.",

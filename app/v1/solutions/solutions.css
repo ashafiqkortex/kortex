@@ -23,8 +23,11 @@
 .kx2 .sol-lane.you .kk{color:var(--amber)}
 .kx2 .sol-lane p{margin:0;font-size:14.5px;color:var(--ink);line-height:1.5}
 .kx2 .sol-lane.none p{color:var(--ink2)}
+/* flow theme: the three lanes joined by a strand, Automation -> AI -> You (checkpoint) */
+.kx2 .kf-lanes .sol-lane{position:relative}
+.kx2 .kf-lanes .sol-lane+.sol-lane:before{content:"";position:absolute;left:-11px;top:26px;width:11px;height:1px;background:var(--teal)}
 @media(max-width:980px){.kx2 .sol-pain{grid-template-columns:1fr}}
-@media(max-width:640px){.kx2 .sol-lanes{grid-template-columns:1fr}}
+@media(max-width:640px){.kx2 .sol-lanes{grid-template-columns:1fr}.kx2 .kf-lanes .sol-lane+.sol-lane:before{left:26px;top:-11px;width:1px;height:11px}}
 
 /* capabilities with an honest status */
 .kx2 .sol-caps{margin-top:32px;border-top:1px solid var(--line)}

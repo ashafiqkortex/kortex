@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
+import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Shared layout for the /v1/solutions/* area pages (site v3, 3 Dec 2026). Each page supplies its
 // own words as data; the claims rules for each area stay in that page's comment.
@@ -31,11 +32,13 @@ export type SolutionAreaProps = {
   work: [string, string, string][];
   parts: [string, string, string][];
   industries: [string, string][];
+  /** The page's one flow diagram (Data flow theme), drawn from one of its own pains. */
+  flow?: FlowSpec;
   /** Optional section shown between "Already built" and the links. */
   extra?: ReactNode;
 };
 
-export function SolutionArea({ area, title, accent, lede, pains, extra, caps, statusKey, build, work, parts, industries }: SolutionAreaProps) {
+export function SolutionArea({ area, title, accent, lede, pains, flow, extra, caps, statusKey, build, work, parts, industries }: SolutionAreaProps) {
   return (
     <div className="kx2 kxv1">
       <div className="wrap sec kx-top">
@@ -46,6 +49,7 @@ export function SolutionArea({ area, title, accent, lede, pains, extra, caps, st
           <Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link>
           <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
         </div>
+        {flow && <Flow spec={flow} />}
       </div>
 
       <section className="sec" style={{ paddingTop: 0 }}>
@@ -56,10 +60,10 @@ export function SolutionArea({ area, title, accent, lede, pains, extra, caps, st
             {pains.map((p) => (
               <div className="sol-pain" key={p.h}>
                 <div><h3>{p.h}</h3><p className="ctx">{p.ctx}</p></div>
-                <div className="sol-lanes">
+                <div className="sol-lanes kf-lanes">
                   <div className="sol-lane auto"><div className="kk">Automation</div><p>{p.auto}</p></div>
                   <div className="sol-lane ai"><div className="kk">AI</div><p>{p.ai}</p></div>
-                  <div className="sol-lane you"><div className="kk">You</div><p>{p.you}</p></div>
+                  <div className="sol-lane you"><div className="kk">You <FlowMark /></div><p>{p.you}</p></div>
                 </div>
               </div>
             ))}

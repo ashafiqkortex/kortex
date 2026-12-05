@@ -21,6 +21,17 @@ const DATA: SolutionAreaProps = {
   accent: "Each answer shows its source.",
   lede:
     "We build AI + Automation that brings your documents, email and systems into one place your team can ask, with each answer showing where it came from and each person seeing only what they are allowed to.",
+  flow: {
+    id: "know",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Where the answer is",
+    inputs: [["an email", "mail"], ["a PDF", "doc"], ["a drawer", "box"]],
+    auto: ["Keeps documents, email and records searchable as they change", "Tags each with who may see it"],
+    ai: ["Reads the sources behind the question", "Answers in plain language", "Shows the source it used"],
+    check: { by: "you", cap: "You decide what is trusted" },
+    ready: { pill: "shows its source", out: "One answer your team can open and check", gain: "Everyone works from the same facts." },
+    held: { pill: "can't back it", out: "When the sources can't back an answer, the answer should say so." },
+  },
   pains: [
     {
       h: "The answer is in there somewhere: an email, a PDF, a drawer.",

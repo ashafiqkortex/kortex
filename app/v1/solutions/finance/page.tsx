@@ -22,6 +22,17 @@ const DATA: SolutionAreaProps = {
   accent: "Prove what the approver saw.",
   lede:
     "We build AI + Automation around your books: a read-only view tied to the invoices and contracts behind each figure, gap checks that run before month end, and approvals with a record of exactly what was signed.",
+  flow: {
+    id: "fin",
+    tag: "Workflow diagram · sample data",
+    inLabel: "From your books",
+    inputs: ["a late invoice", "the customer's history", ["the email thread", "mail"]],
+    auto: ["Pulls late invoices from your books", "Adds their age and the customer's history", "Refreshes on a schedule"],
+    ai: ["Reads the invoice and the email thread", "Drafts the reminder or collections letter"],
+    check: { by: "a person", cap: "A person approves each send" },
+    ready: { pill: "approved", out: "The reminder goes out once", gain: "Chasing late invoices stops waiting for a spare hour." },
+    held: { pill: "stays with you", out: "Disputes and payment plans." },
+  },
   pains: [
     {
       h: "QuickBooks runs the office, and nothing talks to it.",

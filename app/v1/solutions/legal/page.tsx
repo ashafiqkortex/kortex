@@ -23,6 +23,17 @@ const DATA: SolutionAreaProps = {
   accent: "Know who has seen it.",
   lede:
     "We build AI + Automation for confidential work: case documents copied read-only and searchable in plain language, contract answers that quote the clause, and sign-in and access that you control.",
+  flow: {
+    id: "legal",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Where the evidence is",
+    inputs: [["mailboxes", "mail"], ["drives", "box"], "a plain-language question"],
+    auto: ["Copies mailboxes and drives read-only", "Fingerprints each document", "Shows counts and emails from the copies, not from the AI"],
+    ai: ["Turns a plain-language question into search filters"],
+    check: { by: "you", cap: "You decide what goes in" },
+    ready: { pill: "found", out: "The email the lawyers asked for", gain: "You can show it is the one that was collected." },
+    held: { pill: "nothing matches", out: "The page says so." },
+  },
   pains: [
     {
       h: "Our evidence is spread across mailboxes and drives.",

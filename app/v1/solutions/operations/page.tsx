@@ -22,6 +22,18 @@ const DATA: SolutionAreaProps = {
   accent: "From the field to the invoice.",
   lede:
     "We build AI + Automation around how your crews and office already work: one record from the ticket to payroll to the invoice, and hand-offs that keep moving when someone is away. Most of it is plain automation, because that is what the work needs.",
+  flow: {
+    id: "ops",
+    tag: "Workflow diagram · sample data",
+    inLabel: "At the job",
+    inputs: [["the ticket, on the phone", "phone"], "the unit number", "hours"],
+    auto: ["Checks the ticket has its unit number", "Classifies hours as they are logged", "Builds the invoice from the same record"],
+    ai: [],
+    aiNone: "Not needed here. Plain automation does it faster.",
+    check: { by: "a rule", cap: "A ticket missing its unit number doesn't submit" },
+    ready: { pill: "one record", out: "The invoice is built from the same record", gain: "Each job typed once." },
+    held: { pill: "doesn't submit", out: "Missing its unit number." },
+  },
   pains: [
     {
       h: "Every job gets typed three times.",

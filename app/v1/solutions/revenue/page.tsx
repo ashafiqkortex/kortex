@@ -21,6 +21,17 @@ const DATA: SolutionAreaProps = {
   accent: "Keep deals from going quiet.",
   lede:
     "We build AI + Automation around your pipeline: records filled from the email your team already sends, follow-ups that get chased, and quotes that respect your margin. It works inside the tools your people already use.",
+  flow: {
+    id: "rev",
+    tag: "Workflow diagram · sample data",
+    inLabel: "After a follow-up goes out",
+    inputs: [["the follow-up thread", "mail"], ["the buyer's reply", "mail"]],
+    auto: ["Watches the thread", "No answer in three business days drafts a nudge", "Two nudges with no answer tells the manager"],
+    ai: ["Drafts the nudge", "When the buyer replies with a time, drafts the meeting booking"],
+    check: { by: "a person", cap: "It goes out only when a person presses Send" },
+    ready: { pill: "sent", out: "The nudge or the booking goes out", gain: "Deals are kept from going quiet." },
+    held: { pill: "gone quiet", out: "The manager is told." },
+  },
   pains: [
     {
       h: "The CRM is empty or wrong, and someone is updating it by hand.",
