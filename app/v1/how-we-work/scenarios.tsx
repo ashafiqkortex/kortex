@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 
 type S = {
@@ -64,7 +64,8 @@ const SCEN: S[] = [
   },
 ];
 
-export function Scenarios() {
+/** flows: one server-rendered flow diagram per tab id (Data flow theme), shown under the walk-through. */
+export function Scenarios({ flows }: { flows?: Record<string, ReactNode> }) {
   const [i, setI] = useState(0);
   const s = SCEN[i];
   return (
@@ -91,6 +92,7 @@ export function Scenarios() {
           <div className="ph">[SCREEN RECORDING · 30–60 s]<br />{s.video}</div>
         </figure>
       </div>
+      {flows?.[s.id]}
     </div>
   );
 }
