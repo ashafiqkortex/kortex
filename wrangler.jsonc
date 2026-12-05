@@ -52,7 +52,7 @@
 	// One config serves the live site and branch previews (wrangler has no per-branch vars), so "on" here is
 	// on wherever this commit is deployed. Read at build by next.config.ts and at run time by app/api/chat.
 	"vars": {
-		"CHAT_ENABLED": "off"
+		"CHAT_ENABLED": "on"
 	},
 	// Site chat: exact per-visitor and all-visitors counters (Durable Object). The class lives in its own Worker,
 	// workers/chat-counter, so this Worker keeps its preview URLs. Until that Worker is deployed
@@ -60,11 +60,11 @@
 	// a binding to a Worker that doesn't exist fails the upload. Without it the chat hands every question to
 	// the team (fails closed), so switching CHAT_ENABLED on needs this binding first. The same binding carries the
 	// chat's events to the owner's daily digest (lib/chat-events.md; workers/chat-counter/SETUP.md).
-	// "durable_objects": {
-	// 	"bindings": [
-	// 		{ "name": "CHAT_COUNTER", "class_name": "ChatCounter", "script_name": "kortex-chat-counter" }
-	// 	]
-	// },
+	"durable_objects": {
+		"bindings": [
+			{ "name": "CHAT_COUNTER", "class_name": "ChatCounter", "script_name": "kortex-chat-counter" }
+		]
+	},
 	"images": {
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
