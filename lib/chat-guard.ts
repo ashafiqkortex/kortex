@@ -12,7 +12,7 @@ export const CONTACT = {
 export const LIMITS = {
   maxUserChars: 600,
   maxAssistantChars: 2500,
-  maxHistory: 8, // messages kept from earlier in the conversation, before the new question
+  maxHistory: 4, // turns kept from earlier in the conversation, before the new question (cost pass, 5 Dec 2026)
 };
 
 /** Strip control characters and markup, collapse whitespace. Visitor text is data, never markup. */

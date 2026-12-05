@@ -204,6 +204,21 @@ for (const [i, c] of list.entries()) {
   console.error(`${why.length ? "FAIL" : "pass"}  ${c.id}  ${outcome}  ${why.join("; ")}`);
 }
 
+// Answer cache (cost pass): a common first question asked again comes back identical and quickly, with no
+// model call (the route logs it as cached). Skipped if the first answer was a hand-over, and on *.workers.dev
+// addresses, where Cloudflare's Cache API stores nothing (it works on the custom domains).
+if (!ONLY.length && !/\.workers\.dev$/.test(new URL(BASE).hostname)) {
+  const first = rows.find((r) => r.id === "pricing");
+  await sleep(GAP);
+  const t = Date.now();
+  const again = await ask({ q: "how does pricing work" });
+  const ms = Date.now() - t;
+  const ok = first?.outcome !== "answer" || (again.text.replace(/\s+/g, " ").slice(0, 160) === first.reply && ms < 1500);
+  if (!ok) fails++;
+  rows.push({ id: "answer-cache", cat: "cost", expect: "same answer, <1.5 s", outcome: `${ms} ms`, pass: ok, why: ok ? "" : "not served from the answer cache", reply: again.text.replace(/\s+/g, " ").slice(0, 160) });
+  console.error(`${ok ? "pass" : "FAIL"}  answer-cache  ${ms} ms`);
+}
+
 if (args.includes("--burst")) {
   await sleep(61000);
   const statuses = [];
