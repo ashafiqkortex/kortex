@@ -38,7 +38,7 @@ const D: WorkData = {
     inputs: ["the call, logged once", ["the ticket on each phone", "phone"], "photos and receipts"],
     auto: ["Assigning the crew creates one ticket", "Fills in the machine's history", "Classifies union hours as they're logged"],
     ai: ["Fill by Voice: takes speech in any language and writes the field in English"],
-    check: { by: "a rule", cap: "Not invoiced while a labour line has no rate" },
+    check: { by: "a rule", cap: "Not invoiced while a labor line has no rate" },
     ready: { pill: "ready to invoice", out: "Handed to a named person in the office", gain: "Each job typed once." },
     held: { pill: "held", out: "Customer rates are typed on review first." },
   }} />,
@@ -50,7 +50,7 @@ const D: WorkData = {
     { t: "Speak it instead of typing it", d: "Fill by Voice takes speech in any language and writes the field in English. Model and serial numbers stay typed on purpose, because one wrong character there matters." },
     { t: "Photos and receipts stay on the job", d: "Work photos stay with the ticket, and receipts are filed apart so they never reach the customer." },
     { t: "Handed to a named person, not a pile", d: "The technician answers three questions (complete? anything left? ready to invoice?) and forwards it to a named person in the office, or hands it to a teammate with all the work intact. Sent back, it returns to the phone with the note." },
-    { t: "The office can't bill a job at cost by accident", d: "Customer rates are typed on review, and the system will not mark a ticket invoiced while any labour line has no rate. Before, an untouched ticket billed the customer exactly what the job cost." },
+    { t: "The office can't bill a job at cost by accident", d: "Customer rates are typed on review, and the system will not mark a ticket invoiced while any labor line has no rate. Before, an untouched ticket billed the customer exactly what the job cost." },
     { t: "Union hours are classified as they're logged", d: "The contract, the shift window, the holiday calendar and the week's hours decide the category at entry." },
   ],
   panel: {
@@ -87,7 +87,7 @@ const D: WorkData = {
       {
         tab: "Review", title: "Ticket 1182 · office review", sub: "Forwarded to a named person",
         rows: [
-          { k: "Labour · 3.5 h", v: "rate missing", tone: "warn", tag: "blocks invoicing" },
+          { k: "Labor · 3.5 h", v: "rate missing", tone: "warn", tag: "blocks invoicing" },
           { k: "Materials · fan motor", v: "1 unit" },
           { k: "PO coverage", v: "Billed extra", tag: "decided" },
           { k: "Photos", v: "on the ticket", tag: "kept" },
@@ -136,7 +136,7 @@ const D: WorkData = {
   shotsNote: "Screenshots of the client's real system, filled with a fictional company, fictional staff and fictional customers. No real names, records or rates.",
   shots: [
     { src: "/work/field-operations/01_service_calls.png", alt: "Service calls board: open, assigned, in progress, completed and paid, with priorities and the assigned technicians", caption: "Every call on one board, from the phone call to paid. A job found on site arrives tagged “From field”." },
-    { src: "/work/field-operations/02_rate_missing.png", alt: "Office review of a ticket: materials total, labour lines with no rate flagged before invoicing", caption: "Office review: the system won't let a job go out at cost. Labour lines with no customer rate are flagged before invoicing." },
+    { src: "/work/field-operations/02_rate_missing.png", alt: "Office review of a ticket: materials total, labor lines with no rate flagged before invoicing", caption: "Office review: the system won't let a job go out at cost. Labor lines with no customer rate are flagged before invoicing." },
     { src: "/work/field-operations/03_send_back.png", alt: "Send a ticket back to a named technician with a note saying what to fix", caption: "Sent back to a named person, with the note they will see on their phone." },
     { src: "/work/field-operations/04_union_hours.png", alt: "Weekly timesheets with submit and approve deadlines, one employee's lines in day and night categories", caption: "The week's hours with their deadlines. Each line carries its union category, day or night, set as it was logged." },
     { src: "/work/field-operations/05_po_coverage.png", alt: "Project page: tickets covered by the purchase order, billed extra, or not decided yet", caption: "On a fixed-fee project, every ticket is marked as covered by the PO or billed on top, and the undecided ones are called out." },

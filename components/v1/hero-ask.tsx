@@ -58,7 +58,7 @@ const ASKS: Ask[] = [
       {
         label: "change-order-3.pdf", type: "PDF",
         doc: { kind: "pdf", title: "CHANGE ORDER 3", meta: ["Contract 2207", "Signed 02 Sep 2026", "Page 1 of 2"],
-          body: ["Replaces repair rates in Change Order 2.", "Compressor repair: labour $145 per hour; parts at cost plus 12%.", "All other terms unchanged."],
+          body: ["Replaces repair rates in Change Order 2.", "Compressor repair: labor $145 per hour; parts at cost plus 12%.", "All other terms unchanged."],
           hi: 1 },
       },
     ],

@@ -112,7 +112,7 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
     { label: "Contractors", slug: "contractors" },
     { label: "Accounting firms", slug: "accounting" },
-    { label: "Sales organisations", slug: "sales" },
+    { label: "Sales organizations", slug: "sales" },
   ],
   status:
     "Client work, name withheld. Built and tested, not yet released: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how that client runs its support today, not a released feature. We have no resolution-time or satisfaction figures to show. Earned autonomy, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",

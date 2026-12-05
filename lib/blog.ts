@@ -708,8 +708,8 @@ export const POSTS: Post[] = [
       {
         type: "ul",
         items: [
-          "Same steps every time, no judgement needed — use a rule. Cheaper, faster, debuggable at 2am.",
-          "Steps vary, exceptions are common, judgement spans systems — an agent earns its place.",
+          "Same steps every time, no judgment needed — use a rule. Cheaper, faster, debuggable at 2am.",
+          "Steps vary, exceptions are common, judgment spans systems — an agent earns its place.",
           "Most real systems are a mix, with rules doing the predictable majority and an agent handling the tail.",
         ],
       },
@@ -751,7 +751,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "So should you build one?" },
       {
         type: "p",
-        text: "If the work is repetitive and identical every time, no — build a rule and spend the difference elsewhere. If the work is exception-heavy, spans several systems, and currently has a person opening four tabs to apply judgement, then an agent is pointed at the right shape of problem.",
+        text: "If the work is repetitive and identical every time, no — build a rule and spend the difference elsewhere. If the work is exception-heavy, spans several systems, and currently has a person opening four tabs to apply judgment, then an agent is pointed at the right shape of problem.",
       },
       {
         type: "p",
@@ -921,11 +921,11 @@ export const POSTS: Post[] = [
       },
       {
         q: "Does AI actually save accounting firms time?",
-        a: "For individuals, clearly yes — minutes per task on research, summarising, and first drafts. At firm level the picture is much weaker, because individual savings do not aggregate into capacity unless the work itself is restructured. A partner saving twenty minutes a day does not let you take on more clients.",
+        a: "For individuals, clearly yes — minutes per task on research, summarizing, and first drafts. At firm level the picture is much weaker, because individual savings do not aggregate into capacity unless the work itself is restructured. A partner saving twenty minutes a day does not let you take on more clients.",
       },
       {
         q: "What should a CPA firm automate first?",
-        a: "Client document intake and the chasing that surrounds it. It is high volume, low judgement, painful for staff, and its cost is visible in January. Tax research is the more interesting problem and the less valuable one to automate, because it is already fast for someone who knows what they are doing.",
+        a: "Client document intake and the chasing that surrounds it. It is high volume, low judgment, painful for staff, and its cost is visible in January. Tax research is the more interesting problem and the less valuable one to automate, because it is already fast for someone who knows what they are doing.",
       },
       {
         q: "Is it safe to use AI on client tax data?",
@@ -933,7 +933,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "Will AI replace accountants?",
-        a: "It has not replaced the constraint, which is qualified people. Most firms cannot hire enough of them, and that is why AI is interesting here — not as a substitute for judgement, but as a way to stop spending scarce judgement on data entry and follow-up emails.",
+        a: "It has not replaced the constraint, which is qualified people. Most firms cannot hire enough of them, and that is why AI is interesting here — not as a substitute for judgment, but as a way to stop spending scarce judgment on data entry and follow-up emails.",
       },
       {
         q: "How much does an AI implementation cost for an accounting firm?",
@@ -956,7 +956,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "It also does not accumulate. When someone works out a good prompt for summarising a client's trial balance, that knowledge lives in their chat history. The person beside them starts from scratch. When they leave, it goes with them.",
+        text: "It also does not accumulate. When someone works out a good prompt for summarizing a client's trial balance, that knowledge lives in their chat history. The person beside them starts from scratch. When they leave, it goes with them.",
       },
       {
         type: "callout",
@@ -974,7 +974,7 @@ export const POSTS: Post[] = [
       {
         type: "ul",
         items: [
-          "**Document intake.** Clients send a shoebox of PDFs, photos, and statements. Someone opens each one, works out what it is, renames it, and files it. That is pure volume with almost no judgement in it.",
+          "**Document intake.** Clients send a shoebox of PDFs, photos, and statements. Someone opens each one, works out what it is, renames it, and files it. That is pure volume with almost no judgment in it.",
           "**Data extraction.** Pulling figures off documents and into your system, then checking them against last year. Tedious, error-prone, and entirely mechanical.",
           "**The chasing.** The missing-information emails that go out and do not come back. Nobody keeps that follow-up schedule properly in March.",
           "**Client questions.** The same twenty questions every season, answered individually by whoever picks up.",
@@ -987,7 +987,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What should stay well away from automation?" },
       {
         type: "p",
-        text: "Anything that touches a filing position. Not because the technology cannot draft it, but because the accountability sits with a person whose licence is attached to the outcome.",
+        text: "Anything that touches a filing position. Not because the technology cannot draft it, but because the accountability sits with a person whose license is attached to the outcome.",
       },
       {
         type: "p",
@@ -1050,7 +1050,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "Where does AI for legal work genuinely help?",
-        a: "Client intake, document handling, and the administrative layer around matters — the work that is high volume, low judgement, and currently done by whoever has capacity. Legal research is the more discussed application and the riskier one, because a plausible wrong citation is worse than no answer.",
+        a: "Client intake, document handling, and the administrative layer around matters — the work that is high volume, low judgment, and currently done by whoever has capacity. Legal research is the more discussed application and the riskier one, because a plausible wrong citation is worse than no answer.",
       },
       {
         q: "Can AI be used on privileged or confidential client information?",
@@ -1062,7 +1062,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "What does AI governance for a law firm actually mean?",
-        a: "In practice: a written statement of what may and may not be put into which tools, a record of what was used on which matter, and a review step on anything client-facing. It does not require a committee. It requires the answers to exist somewhere other than in individual judgement under time pressure.",
+        a: "In practice: a written statement of what may and may not be put into which tools, a record of what was used on which matter, and a review step on anything client-facing. It does not require a committee. It requires the answers to exist somewhere other than in individual judgment under time pressure.",
       },
     ],
     body: [
@@ -1107,15 +1107,15 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Where does it earn its place?" },
       {
         type: "p",
-        text: "The administrative layer, where volume is high and judgement is low:",
+        text: "The administrative layer, where volume is high and judgment is low:",
       },
       {
         type: "ul",
         items: [
-          "**Client intake.** Capturing the enquiry, running conflicts, collecting what is needed to open a matter. Repetitive, and slow intake loses instructions to whoever responded faster.",
+          "**Client intake.** Capturing the inquiry, running conflicts, collecting what is needed to open a matter. Repetitive, and slow intake loses instructions to whoever responded faster.",
           "**Document handling.** Sorting, extracting, and cross-checking against what is already on file — as opposed to drafting the substance.",
           "**Matter administration.** Deadlines, status updates, the chasing that fills a day without appearing on any bill.",
-          "**The phone.** Enquiries arriving outside hours go to whoever answers. [An answering system that books rather than takes messages](/ai-receptionist) is unglamorous and measurable.",
+          "**The phone.** Inquiries arriving outside hours go to whoever answers. [An answering system that books rather than takes messages](/ai-receptionist) is unglamorous and measurable.",
         ],
       },
       {
@@ -1125,7 +1125,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What should a firm put around it?" },
       {
         type: "p",
-        text: "Less than people fear. Governance here does not mean a committee and a six-month policy exercise. It means three things existing in writing rather than in individual judgement at 9pm.",
+        text: "Less than people fear. Governance here does not mean a committee and a six-month policy exercise. It means three things existing in writing rather than in individual judgment at 9pm.",
       },
       {
         type: "ul",
@@ -1141,7 +1141,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "This is the same discipline we apply to [any agent that acts on real systems](/ai-agent-development) — boundaries first, capability second. In a professional services context the boundaries simply carry more weight, because the person accountable for the output has a licence attached to it.",
+        text: "This is the same discipline we apply to [any agent that acts on real systems](/ai-agent-development) — boundaries first, capability second. In a professional services context the boundaries simply carry more weight, because the person accountable for the output has a license attached to it.",
       },
     ],
   },
@@ -1239,7 +1239,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "It is poor at genuine distress. It cannot exercise judgement about a situation nobody anticipated. It does not know things you never told it — pricing exceptions, the customer who always gets a discount, the neighbourhood you stopped serving last year. And it will not notice that a caller is upset in the way an experienced person notices.",
+        text: "It is poor at genuine distress. It cannot exercise judgment about a situation nobody anticipated. It does not know things you never told it — pricing exceptions, the customer who always gets a discount, the neighborhood you stopped serving last year. And it will not notice that a caller is upset in the way an experienced person notices.",
       },
       {
         type: "p",

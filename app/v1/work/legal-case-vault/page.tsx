@@ -23,7 +23,7 @@ const D: WorkData = {
   title: "Dispute evidence you can find in seconds, prove unaltered, and control who sees.",
   label: "Built and in use on a real legal matter. Names and data withheld.",
   lede:
-    "A secure evidence vault for a legal dispute. Mailboxes and drives from several people are sealed into one read-only copy, organised case by case, searchable in plain language, in two languages, and open only to the people invited in.",
+    "A secure evidence vault for a legal dispute. Mailboxes and drives from several people are sealed into one read-only copy, organized case by case, searchable in plain language, in two languages, and open only to the people invited in.",
   friction: [
     "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.",
     "The lawyers keep asking for “that email”, and nobody can find it fast, prove it is unaltered, or say who has seen it.",
@@ -100,7 +100,7 @@ const D: WorkData = {
     ],
   },
   forYou: [
-    "Evidence from many mailboxes and drives in one place, organised case by case",
+    "Evidence from many mailboxes and drives in one place, organized case by case",
     "The lawyers find “that email” by asking for it, and see where it came from",
     "What was collected stays as it was collected, and you can show it",
     "Only invited people get in, with no passwords to steal or share",

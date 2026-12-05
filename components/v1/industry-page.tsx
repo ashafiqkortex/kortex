@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { HOME } from "@/components/v1/home-v2-links";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
@@ -18,7 +19,7 @@ export type IndustryPageProps = {
   pains: [string, string][];
   /** Optional forum quotes under the pains (VERIFIED only); the curly quotes are added here. */
   quotes?: { text: string; cite: string }[];
-  /** What the reader calls their organisation: business, firm or practice. */
+  /** What the reader calls their organization: business, firm or practice. */
   unit: string;
   areas: [string, string, string, string][];
   workTitle: string;
@@ -32,9 +33,11 @@ export type IndustryPageProps = {
   flow?: FlowSpec;
   /** Optional trade pages (contractors). */
   trades?: [string, string][];
+  /** Optional page-specific section(s), shown after the work (e.g. hosting and records for public sector). */
+  extra?: ReactNode;
 };
 
-export function IndustryPage({ industry, title, lede, audience, pains, quotes, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades, flow }: IndustryPageProps) {
+export function IndustryPage({ industry, title, lede, audience, pains, quotes, unit, areas, workTitle, work, scenariosTitle, scenarios, build, trades, flow, extra }: IndustryPageProps) {
   return (
     <div className="kx2 kxv1">
       <div className="wrap sec ind-top">
@@ -56,12 +59,17 @@ export function IndustryPage({ industry, title, lede, audience, pains, quotes, u
               <div className="ind-pain" key={h}><h3>{h}</h3><p>{p}</p></div>
             ))}
           </div>
-          {quotes?.map((q) => (
-            <blockquote className="ind-quote" key={q.text}>
-              &ldquo;{q.text}&rdquo;
-              <cite>{q.cite}</cite>
-            </blockquote>
-          ))}
+          {quotes && quotes.length > 0 && (
+            <div className="ind-forum">
+              <p className="ind-forum-h">Public forum posts · anonymous · not our clients</p>
+              {quotes.map((q) => (
+                <blockquote className="ind-quote" key={q.text}>
+                  &ldquo;{q.text}&rdquo;
+                  <cite>{q.cite}</cite>
+                </blockquote>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -89,11 +97,13 @@ export function IndustryPage({ industry, title, lede, audience, pains, quotes, u
         </div>
       </section>
 
+      {extra}
+
       <section className="dark2 sec">
         <div className="wrap">
           <p className="kx-eyebrow">What it looks like in practice</p>
           <h2>{scenariosTitle}</h2>
-          <p className="sub">Built from patterns already running in systems we built and run for clients.</p>
+          <p className="sub">Built from patterns in systems we have built and run, names withheld.</p>
           {flow && <Flow spec={flow} />}
           <div className="ind-scen">
             {scenarios.map((s) => (

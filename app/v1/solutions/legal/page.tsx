@@ -60,7 +60,7 @@ const DATA: SolutionAreaProps = {
       h: "Research takes hours, and half the sources aren't ones we would cite.",
       ctx: "General AI search mixes official sources with blogs and forums.",
       auto: "Searches limited to an allowlist of official government and legal sources.",
-      ai: "Summarises what it finds, labelled as research, with the links.",
+      ai: "Summarizes what it finds, labelled as research, with the links.",
       you: "Lawyers decide what gets cited.",
     },
   ],

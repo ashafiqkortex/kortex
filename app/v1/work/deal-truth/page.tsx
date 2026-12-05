@@ -110,7 +110,7 @@ const D: WorkData = {
     { label: "Team knowledge", slug: "knowledge" },
   ],
   industries: [
-    { label: "Sales organisations", slug: "sales" },
+    { label: "Sales organizations", slug: "sales" },
     { label: "Contractors", slug: "contractors" },
     { label: "Business operations", slug: "operations" },
   ],
@@ -118,12 +118,12 @@ const D: WorkData = {
     "Client work, name withheld. Tested end to end on a copy with fictional companies; no accuracy or revenue figures are claimed.",
   buildable: [
     "Project reality: read your project tool, flag slipped and blocked work, and draft plan fields from the contract with the clause they came from",
-    "One lead followed from website enquiry to quote, delivery, invoice and payment, so no hand-off loses it",
+    "One lead followed from website inquiry to quote, delivery, invoice and payment, so no hand-off loses it",
     "Outreach sent from inside the system with a real send receipt and consent records",
   ],
   shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company and fictional deals. No real names or figures.",
   shots: [
-    { src: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view: forecast verdict comparing the CRM forecast with what customer behaviour backs", caption: "The pipeline in one verdict: what the CRM says, what the buyers' own behaviour backs, and the gap between them." },
+    { src: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view: forecast verdict comparing the CRM forecast with what customer behavior backs", caption: "The pipeline in one verdict: what the CRM says, what the buyers' own behavior backs, and the gap between them." },
     { src: "/work/deal-truth/02_suggestions_to_confirm.png", alt: "Deal ledger suggestions with accept, edit and reject", caption: "Suggested record changes, each with the evidence behind it. Nothing lands until a person accepts it." },
     { src: "/work/deal-truth/03_next_move.png", alt: "A deal's next move: ask the buyer about the budget review", caption: "One deal's next move, taken from what the buyer last said, with a follow-up email one click away." },
   ],

@@ -12,7 +12,7 @@ import { CLIENT_HOT_COLD_LABEL } from "./labels";
 // Phones (<900px): still, readable crop with arrows. Reduced motion: stills, buttons step.
 //
 // Claims (checked 4 Dec against each system's code):
-//  1 field-ops: labour lines with no customer rate are flagged before invoicing (a rule, no AI). Say "flagged".
+//  1 field-ops: labor lines with no customer rate are flagged before invoicing (a rule, no AI). Say "flagged".
 //  2 finance: the bill is read against its document; the difference waits for a person to confirm or dismiss.
 //  3 finance: approval authority check ("needs approval authority of 4850.00; yours is 2500.00").
 //  4 legal: the AI only turns the question into filters; results come from the sealed copies (live vault: hosted model).
@@ -28,9 +28,9 @@ const ORBIT = ["Context optimization", "Cost optimization", "Multi-model routing
   "End-to-end operations automation", "Earned autonomy", "Company memory", "Dry run before it runs", "Role-based access"];
 
 const SCENES: Scene[] = [
-  { img: "/hero/scene-1.webp", alt: "Job ticket warning: two labour lines have no customer rate yet",
+  { img: "/hero/scene-1.webp", alt: "Job ticket warning: two labor lines have no customer rate yet",
     hot: [0.5, 0.195, 0.83, 0.245], chips: [CLIENT_HOT_COLD_LABEL.replace("Client work · ", "Client · "), "Automation · no AI", "Sample data"],
-    lit: ["Plain automation", "Checks the numbers"], input: "Job ticket · 2 labour lines",
+    lit: ["Plain automation", "Checks the numbers"], input: "Job ticket · 2 labor lines",
     step: "Checks each line has a customer rate", out: "Flagged before invoicing",
     txt: "Missing customer rates are flagged before invoicing. No AI needed." },
   { img: "/hero/scene-2.webp", alt: "Finance finding: a bill disagrees with its document by 730.00",

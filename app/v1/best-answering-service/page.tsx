@@ -47,7 +47,7 @@ const NEEDS: { d: string[]; t: string; p: string }[] = [
   {
     d: ["M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10z", "M9.1 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", "M12 17h.01"],
     t: "Understand the type of call",
-    p: "A new service enquiry, existing-customer complaint, sales call and genuine emergency should not follow the same path.",
+    p: "A new service inquiry, existing-customer complaint, sales call and genuine emergency should not follow the same path.",
   },
   {
     d: ["M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "M16 2v4", "M8 2v4", "M3 10h18", "m8.5 15 2.5 2.5 4.5-4.5"],

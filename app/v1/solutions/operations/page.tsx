@@ -53,7 +53,7 @@ const DATA: SolutionAreaProps = {
       h: "Work waits on one person.",
       ctx: "Come back from a week away and there are thirty tickets waiting on you.",
       auto: "Approvals on the record, not in a message thread. A task whose owner left goes to their manager, and an away approver gets a stand-in.",
-      ai: "Can summarise what is waiting and why, from the record.",
+      ai: "Can summarize what is waiting and why, from the record.",
       you: "You see the business from wherever you are, phone included.",
     },
     {

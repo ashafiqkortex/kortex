@@ -10,7 +10,7 @@ import "./industries.css";
 export const metadata: Metadata = {
   title: "Industries | Kortex",
   description:
-    "How Kortex builds AI + Automation platforms for contractors, law firms, accounting firms, sales organisations and multi-location services businesses: the problems we hear, and the work behind the answer.",
+    "How Kortex builds AI + Automation platforms for contractors, law firms, accounting firms, sales organizations, multi-location services businesses, public agencies and government contractors: the problems we hear, and the work behind the answer.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries" },
 };
@@ -36,7 +36,7 @@ const INDUSTRIES: { href: string; name: string; line: string; pains: string[] }[
   },
   {
     href: "/v1/industries/sales",
-    name: "Sales organisations",
+    name: "Sales organizations",
     line: "Deals, follow-ups and approvals without another system for reps to update.",
     pains: ["Reps updating several CRMs by hand", "Big deals going quiet unnoticed", "Discount approvals lost in email"],
   },
@@ -45,6 +45,12 @@ const INDUSTRIES: { href: string; name: string; line: string; pains: string[] }[
     name: "Business operations",
     line: "Multi-location and multi-team services businesses that need the same way of working everywhere.",
     pains: ["Know-how that leaves with people", "Changes that break things, with no undo", "Not knowing what AI costs, per task"],
+  },
+  {
+    href: "/v1/industries/public-sector",
+    name: "Public sector and government contractors",
+    line: "Certified payroll, approvals on the record and document search that cites its source, built inside your own environment.",
+    pains: ["Certified payroll rebuilt by hand each week", "Approvals nobody can show an auditor", "New tools stalled at the security review"],
   },
 ];
 

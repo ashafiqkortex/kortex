@@ -100,7 +100,7 @@ const MODULES: [string, string, string, string][] = [
   [
     "TIMESHEETS TO QUICKBOOKS",
     "Hours go in once and land everywhere they need to.",
-    "Crew hours recorded at the job, classified as they are logged, flowing to payroll, job costs and the invoice. QuickBooks stays at the centre — the system feeds it.",
+    "Crew hours recorded at the job, classified as they are logged, flowing to payroll, job costs and the invoice. QuickBooks stays at the center — the system feeds it.",
     "Monday stops being a data-entry day, and the wage records exist when the certified-payroll job asks for them.",
   ],
 ];
@@ -138,7 +138,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does it work with QuickBooks?",
-    a: "Yes, and for most shops this is the deciding detail. QuickBooks stays at the centre of the business, with your projects set up the way you already have them. The system feeds it in both directions instead of asking you to move your books.",
+    a: "Yes, and for most shops this is the deciding detail. QuickBooks stays at the center of the business, with your projects set up the way you already have them. The system feeds it in both directions instead of asking you to move your books.",
   },
   {
     q: "Can it handle both project work and service calls?",

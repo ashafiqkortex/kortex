@@ -97,7 +97,7 @@ const MODULES: [string, string, string, string][] = [
   [
     "INVOICING & QUICKBOOKS",
     "Finished work stops waiting on paper.",
-    "The invoice builds from the record the tech already made. QuickBooks stays at the centre — the system feeds it in both directions.",
+    "The invoice builds from the record the tech already made. QuickBooks stays at the center — the system feeds it in both directions.",
     "The job that finishes on the 3rd does not invoice on the 14th.",
   ],
 ];
@@ -143,7 +143,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does it work with QuickBooks?",
-    a: "Yes, and this is usually the deciding detail. QuickBooks stays at the centre of the business; the system is built to feed it in both directions. The first build kept the client's QuickBooks setup exactly as it was.",
+    a: "Yes, and this is usually the deciding detail. QuickBooks stays at the center of the business; the system is built to feed it in both directions. The first build kept the client's QuickBooks setup exactly as it was.",
   },
   {
     q: "How is this different from off-the-shelf HVAC software?",
@@ -231,7 +231,7 @@ export default function HvacOperationsSoftwarePage() {
         </div>
         <div>
           <ul className="hv-breakdown">{BREAKDOWNS.map((b, i) => <li key={b}><span>0{i + 1}</span>{b}</li>)}</ul>
-          <p className="hv-verdict">Your techs are not the problem. The record of their work is travelling by paper, phone and memory.</p>
+          <p className="hv-verdict">Your techs are not the problem. The record of their work is traveling by paper, phone and memory.</p>
         </div>
       </div>
     </section>

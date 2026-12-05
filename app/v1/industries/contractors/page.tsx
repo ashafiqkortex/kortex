@@ -29,7 +29,7 @@ const DATA: IndustryPageProps = {
     ["Every job gets typed again and again.", "The field ticket, the timesheet, the client's portal and the invoice each get the same job entered again, by hand, by a different person."],
     ["The field app drops a form, and someone types it again.", "Lag and lost forms on site turn into re-entry in the office, and an invoice that can't be finished."],
     ["Finished work sits unbilled, or unpaid.", "A missing waiver or billing document holds the invoice past the cutoff, and the job waits for its money."],
-    ["The software keeps costing more, and the office still does the work.", "Licence fees climb while someone in the back office still reworks the numbers to get an accurate financial statement."],
+    ["The software keeps costing more, and the office still does the work.", "License fees climb while someone in the back office still reworks the numbers to get an accurate financial statement."],
     ["Techs can't see their day.", "Dispatch lives in calls, texts and memory. Changes happen in a phone call, and whoever took it is the only one who knows."],
     ["The estimate doesn't follow the job.", "Quantities, assumptions and pricing get copied from the takeoff to a spreadsheet to the job system, and something drops on the way."],
     ["The answer to a site question gets lost.", "An RFI gets reworded on its way up, the answer comes back to a different question, and nobody can find the original."],

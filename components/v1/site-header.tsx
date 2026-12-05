@@ -59,7 +59,7 @@ export function SiteHeader() {
   }, [open, mobileOpen]);
 
   // Focus leaving the header entirely closes it — keyboard parity with the
-  // outside-click behaviour above.
+  // outside-click behavior above.
   const onBlurCapture = (e: React.FocusEvent) => {
     if (!navRef.current?.contains(e.relatedTarget as Node)) setOpen(null);
   };

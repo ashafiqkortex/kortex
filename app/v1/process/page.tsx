@@ -7,7 +7,7 @@ import "../home-v2.css";
 import "./process.css";
 
 // Our process (site v3, 3 Dec 2026; SITE_V3_PLAN.md §5). The seven steps of the journey
-// (components/v1/journey.tsx) in full detail, with the artefact the client receives at each,
+// (components/v1/journey.tsx) in full detail, with the artifact the client receives at each,
 // drawn as coded panels labelled SAMPLE DATA until real screenshots replace them.
 // Rules: no invented durations ("depends on scope" where unknown); every number in a panel is
 // sample data and the panels add up (baseline 24.5 h/week -> plan 18 h back -> today 7.0 h).
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://kortexconsulting.com/process" },
 };
 
-/* ---------- artefact panels (SAMPLE DATA) ---------- */
+/* ---------- artifact panels (SAMPLE DATA) ---------- */
 
 function Doc({ title, meta, children, foot }: { title: string; meta: string; children: ReactNode; foot?: ReactNode }) {
   return (
@@ -68,7 +68,7 @@ function Decision() {
     ["Missing-document chasers", "ai", "AI + Automation", "Each email depends on what is missing. A person approves the send.", "4.5", "$12"],
     ["Quote drafts", "ai", "AI + Automation", "Reads the job notes. Below the margin floor goes to the sales lead.", "2.0", "$9"],
     ["“Where is my job?” calls", "auto", "Automation", "The status is already in the system. Send the customer a link.", "4.0", "$0"],
-    ["Pricing exceptions", "person", "A person", "Judgement and relationships. Not worth automating.", "–", "$0"],
+    ["Pricing exceptions", "person", "A person", "Judgment and relationships. Not worth automating.", "–", "$0"],
   ];
   return (
     <Doc
@@ -266,7 +266,7 @@ const STEPS: Step[] = [
     id: "decide",
     k: "Decide",
     title: "Pick the cheapest thing that works, piece by piece.",
-    lead: "Each task gets automation, AI or a person. Plain automation where rules do the job. AI only where it earns its place. A person where judgement matters.",
+    lead: "Each task gets automation, AI or a person. Plain automation where rules do the job. AI only where it earns its place. A person where judgment matters.",
     we: [
       "Go through the baseline task by task and choose automation, AI + Automation, or a person.",
       "Say why, in plain words, for each choice.",
@@ -429,7 +429,7 @@ export default function ProcessPage() {
           <div style={{ paddingTop: "clamp(56px,7vw,88px)" }}>
             <p className="kx-eyebrow">Each step in detail</p>
             <h2>What we do, what you do, and what you receive.</h2>
-            <p className="sub">The panels show the real artefact you get at each step, filled with sample data for a made-up services company.</p>
+            <p className="sub">The panels show the real artifact you get at each step, filled with sample data for a made-up services company.</p>
             <nav className="pr-index" aria-label="Steps">
               {STEPS.map((s, n) => <a href={`#${s.id}`} key={s.id}><span>{String(n + 1).padStart(2, "0")}</span>{s.k}</a>)}
             </nav>

@@ -99,7 +99,7 @@ const MODULES: [string, string, string, string][] = [
   [
     "INVOICING & QUICKBOOKS",
     "Finished work stops waiting on paper.",
-    "The invoice builds from the ticket the plumber closed at the site. QuickBooks stays at the centre — the system feeds it in both directions.",
+    "The invoice builds from the ticket the plumber closed at the site. QuickBooks stays at the center — the system feeds it in both directions.",
     "The heater swapped on Tuesday does not invoice next week.",
   ],
 ];
@@ -145,7 +145,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does it work with QuickBooks?",
-    a: "Yes. QuickBooks stays at the centre of the business, and the system feeds it in both directions. The first build kept the client's QuickBooks setup exactly as it was.",
+    a: "Yes. QuickBooks stays at the center of the business, and the system feeds it in both directions. The first build kept the client's QuickBooks setup exactly as it was.",
   },
   {
     q: "Has Kortex built for a plumbing company before?",

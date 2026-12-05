@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const MOMENTS = [
   "Calls that arrive while the office is already on the phone",
-  "Evening and weekend enquiries",
+  "Evening and weekend inquiries",
   "Storms, emergencies and sudden call-volume spikes",
   "Lunch breaks, meetings and short-staffed days",
   "Callers who hang up instead of leaving a message",
@@ -176,7 +176,7 @@ export default function V1AiReceptionistPage() {
           <aside className="rcp-callcard" aria-label="Sample call progress">
             <div className="rcp-callcard-top"><span>SAMPLE CALL</span><i /><i /><i /></div>
             <ol className="rcp-flow">
-              <li><span>INCOMING CALL</span><p>Commercial HVAC enquiry &middot; 8:42 PM</p></li>
+              <li><span>INCOMING CALL</span><p>Commercial HVAC inquiry &middot; 8:42 PM</p></li>
               <li><span>ANSWERED</span><p>Answered by the virtual receptionist</p></li>
               <li><span>QUALIFIED</span><p>No safety hazard &middot; Existing rooftop unit &middot; Service area confirmed</p></li>
               <li><span>BOOKED</span><p>Tomorrow &middot; 8:00-10:00 AM</p></li>

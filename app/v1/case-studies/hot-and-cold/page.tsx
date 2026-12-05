@@ -118,7 +118,7 @@ const BUILD: [string, string, string][] = [
   ],
   [
     "Built to how they work",
-    "A commercial mechanical contractor with service and projects running side by side does not work the way a platform assumes. The system was built to the company rather than the company reorganised around the system.",
+    "A commercial mechanical contractor with service and projects running side by side does not work the way a platform assumes. The system was built to the company rather than the company reorganized around the system.",
     "NO PROCESS REWRITE",
   ],
   [
@@ -128,7 +128,7 @@ const BUILD: [string, string, string][] = [
   ],
   [
     "Handed over",
-    "The code, the data and the accounts belong to Hot & Cold. There is no per-seat licence and no renewal conversation, and their software bill does not go up when they hire another person.",
+    "The code, the data and the accounts belong to Hot & Cold. There is no per-seat license and no renewal conversation, and their software bill does not go up when they hire another person.",
     "THEY OWN IT",
   ],
 ];
@@ -146,7 +146,7 @@ const FIT: [string, string, boolean][] = [
   ],
   [
     "The accounting already works",
-    "QuickBooks stayed at the centre. The system was built to feed it rather than to replace it, and nobody was asked to move their books.",
+    "QuickBooks stayed at the center. The system was built to feed it rather than to replace it, and nobody was asked to move their books.",
     true,
   ],
   [

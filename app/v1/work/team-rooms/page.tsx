@@ -7,7 +7,7 @@ import "../work.css";
 
 // Team knowledge (WORK_INVENTORY.md section 1). Built in our own software and walked on a test
 // copy with fake companies; not live for a customer. No product or feature names. The
-// "two departments disagree" behaviour is described, with no claim to be first.
+// "two departments disagree" behavior is described, with no claim to be first.
 // In flight / not built, so only under "What we can build": partner workspace with its own
 // scoped assistant (RM5), weekly what-changed digest (DK8).
 export const metadata: Metadata = {
@@ -107,7 +107,7 @@ const D: WorkData = {
     { label: "Contractors", slug: "contractors" },
     { label: "Legal", slug: "legal" },
     { label: "Accounting firms", slug: "accounting" },
-    { label: "Sales organisations", slug: "sales" },
+    { label: "Sales organizations", slug: "sales" },
     { label: "Business operations", slug: "operations" },
   ],
   status:

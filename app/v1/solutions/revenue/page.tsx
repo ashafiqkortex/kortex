@@ -77,7 +77,7 @@ const DATA: SolutionAreaProps = {
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
     ["Quotes drafted from the record", "The quote starts from the deal or job record, so nothing is typed twice and the owner gets the evening back."],
-    ["One lead, every role knows where it stands", "From website enquiry to quote, delivery, invoice and payment, without a hand-off dropping the lead or its source."],
+    ["One lead, every role knows where it stands", "From website inquiry to quote, delivery, invoice and payment, without a hand-off dropping the lead or its source."],
     ["Outreach from inside your system", "Prospecting and calling with consent records and a receipt for each send."],
     ["A Monday view of what changed", "One short digest of the deals that moved, slipped or went quiet last week."],
     ["Commissions you can check", "Each closed deal tied to the plan in force and the payout, with any gap shown with its evidence."],
@@ -94,7 +94,7 @@ const DATA: SolutionAreaProps = {
     ["/v1/ai-agents-for-business", "AI agents, in practice", "What an agent should and shouldn't do on its own."],
   ],
   industries: [
-    ["/v1/industries/sales", "Sales organisations"],
+    ["/v1/industries/sales", "Sales organizations"],
     ["/v1/industries/contractors", "Contractors"],
     ["/v1/industries/operations", "Business operations"],
   ],

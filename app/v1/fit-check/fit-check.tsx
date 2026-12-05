@@ -86,7 +86,7 @@ const QUESTIONS: Q[] = [
     hint: {
       smb: "Five apps that don’t talk to each other, and one person holding them together.",
       mid: "Integrations that break, and consultants who leave a deck instead of a system.",
-      ent: "Programmes that run for months without a working result.",
+      ent: "Programs that run for months without a working result.",
     },
     lane: "platform",
     item: "Replace the patchwork with one platform built around how your business actually runs",

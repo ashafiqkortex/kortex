@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Floating WhatsApp enquiry button — /v1 version of the root-layout widget.
+ * Floating WhatsApp inquiry button — /v1 version of the root-layout widget.
  *
  * The design system hides the old site's Tailwind button on /v1 pages (it is
  * styled with the old theme's tokens); this one is plain CSS on the Field
  * Industrial system. WhatsApp's own green stays — it is a third-party
- * affordance and recognisability is the whole point of it. Mounted by
+ * affordance and recognizability is the whole point of it. Mounted by
  * app/v1/layout.tsx; styles live in design-system.css under .wa-float.
  */
 

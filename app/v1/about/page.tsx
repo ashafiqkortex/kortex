@@ -10,7 +10,7 @@ import "./about.css";
 //    experience, named responsibility and direct contact are the point. What
 //    Kortex builds follows MESSAGING_BRIEF.md (3 Dec 2026): custom AI +
 //    Automation platforms the client owns. No product names; the full service
-//    catalogue is never repeated here.
+//    catalog is never repeated here.
 //  - The FOUNDER-ORIGIN section is NOT rendered: it stays hidden until the
 //    founder supplies a real moment, real type of work and a verifiable
 //    lesson. No generic "we saw businesses struggling" story. See the doc's

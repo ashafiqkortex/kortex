@@ -4,14 +4,14 @@ import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../industries.css";
 
-// Sales organisations industry page (site v3, 3 Dec 2026). Quote is VERIFIED in
+// Sales organizations industry page (site v3, 3 Dec 2026). Quote is VERIFIED in
 // research-2026-12-03/QUOTE_CHECK.md (#6). Scenarios use LIVE capabilities only
 // (MAUJI_FOR_CUSTOMERS.md §3). Self-filling deal records are shown as built and tested (deal-truth),
 // not under "what we can build for you". Pains from research-2026-12-03/industries/SYNTHESIS.md; the
 // CRM-admin pain is paraphrased (the forum quote was UNREACHABLE in the check), so no quote marks.
 // Commission checks, contact cleanup and security questionnaires are NEW: "what we can build" only.
 export const metadata: Metadata = {
-  title: "AI + Automation for Sales Organisations | Kortex",
+  title: "AI + Automation for Sales Organizations | Kortex",
   description:
     "For sales teams and revenue leaders: several CRMs to update, big deals going quiet, discount approvals in email and account knowledge that leaves with the rep. What we build, and the work behind it.",
   robots: { index: false, follow: false },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const DATA: IndustryPageProps = {
-  industry: "Sales organisations",
+  industry: "Sales organizations",
   title: "Less updating. More selling.",
   lede:
     "We build AI + Automation platforms that read the deal from the evidence: emails, calls and documents. Follow-ups are drafted for a person to send, approvals carry their history, and the account’s story stays when the rep moves on.",

@@ -105,7 +105,7 @@ const DATA: SolutionAreaProps = {
     ["/v1/industries/contractors", "Contractors"],
     ["/v1/industries/legal", "Legal"],
     ["/v1/industries/accounting", "Accounting firms"],
-    ["/v1/industries/sales", "Sales organisations"],
+    ["/v1/industries/sales", "Sales organizations"],
     ["/v1/industries/operations", "Business operations"],
   ],
 };

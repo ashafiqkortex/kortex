@@ -93,7 +93,7 @@ const DATA: SolutionAreaProps = {
     ["/v1/industries/operations", "Business operations"],
     ["/v1/industries/contractors", "Contractors"],
     ["/v1/industries/accounting", "Accounting firms"],
-    ["/v1/industries/sales", "Sales organisations"],
+    ["/v1/industries/sales", "Sales organizations"],
   ],
   extra: (
     <section className="sec" style={{ paddingBottom: 0 }}>
