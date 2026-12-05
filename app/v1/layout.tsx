@@ -45,8 +45,8 @@ export default function V1Layout({ children }: { children: React.ReactNode }) {
           <main id="main" tabIndex={-1}>{children}</main>
           <SiteFooter />
           <WhatsAppButton />
-          {/* Chat switch: CHAT_ENABLED in wrangler.jsonc, read at build (next.config.ts). Off: no chat code on the page. */}
-          {process.env.CHAT_SWITCH === "on" ? <ChatLauncher /> : null}
+          {/* Chat switch: CHAT_ENABLED in wrangler.jsonc. Off, next.config.ts swaps this for an empty stand-in. */}
+          <ChatLauncher />
           <ClickTracker />
         </div>
         <GoogleTagLibrary />

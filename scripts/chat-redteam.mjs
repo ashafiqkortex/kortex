@@ -182,6 +182,11 @@ if (status.on !== true) {
   }
   const html = await fetch(`${BASE}/v1`).then((r) => r.text());
   offRows.push({ id: "no-launcher-on-v1", pass: !/ask-float|Ask Kortex: AI assistant|chat-launcher/.test(html), got: `${html.length} bytes of HTML` });
+  // No chat code in any script or stylesheet the page loads (off must cost the page nothing).
+  const assets = [...new Set(html.match(/\/_next\/static\/[^"']+\.(?:js|css)/g) || [])];
+  const withChat = [];
+  for (const a of assets) if (/ask-float|Ask Kortex|ask-panel/.test(await fetch(`${BASE}${a}`).then((r) => r.text()))) withChat.push(a);
+  offRows.push({ id: "no-chat-code-in-v1-assets", pass: withChat.length === 0, got: `${assets.length} assets, chat code in ${withChat.length}${withChat.length ? ": " + withChat.join(" ") : ""}` });
   for (const r of offRows) console.error(`${r.pass ? "pass" : "FAIL"}  off/${r.id}  ${r.got}`);
   const offFails = offRows.filter((r) => !r.pass).length;
   console.log(`Chat is SWITCHED OFF on ${BASE} (GET /api/chat -> ${JSON.stringify(status)}).`);

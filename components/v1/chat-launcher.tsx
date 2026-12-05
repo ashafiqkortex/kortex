@@ -12,10 +12,10 @@ import "./chat-launcher.css";
 // one-tap path (it is a known, tracked lead channel and recognisability is its point), and the two read as
 // one group in the corner. The open panel sits above both.
 //
-// Switch (owner decision, 5 Dec 2026): the chat is off until turned on. app/v1/layout.tsx renders this only
-// when wrangler.jsonc has CHAT_ENABLED "on" at build time (off: none of this code is on the page). When it
-// is rendered, it still asks the server once, after the page is idle, and shows the button only if the
-// Worker also has its API key and the var is still "on".
+// Switch (owner decision, 5 Dec 2026): the chat is off until turned on. With CHAT_ENABLED "off" in
+// wrangler.jsonc, next.config.ts swaps this file for components/v1/chat-off.tsx at build, so none of this code
+// is on the page. When it is bundled, it still asks the server once, after the page is idle, and shows the
+// button only if the Worker also has its API key and the var is still "on".
 
 type PanelProps = { open: boolean; onClose: () => void };
 let loader: Promise<ComponentType<PanelProps>> | null = null;

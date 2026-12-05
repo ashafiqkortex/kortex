@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { BUILT } from "./components/v1/paths";
 
 // Site chat switch (owner decision, 5 Dec 2026): one place, CHAT_ENABLED in wrangler.jsonc "vars". Read here at
-// build so that, when it is "off", the /v1 pages carry no chat code at all (app/v1/layout.tsx); the Worker reads
+// build so that, when it is "off", the /v1 pages carry no chat code at all (resolveAlias below); the Worker reads
 // the same var at run time and answers nothing unless it is "on" and the API key is set (app/api/chat/route.ts).
 const CHAT_SWITCH = /^\s*"CHAT_ENABLED"\s*:\s*"on"/m.test(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8")) ? "on" : "off";
 
@@ -30,7 +30,8 @@ const OLD_SITE = new Set(["/about", "/ai-agent-development", "/ai-agents-for-bus
   "/ai-customer-service", "/ai-employee", "/ai-receptionist", "/ai-sdr", "/best-answering-service", "/blog", "/contact", "/tools"]);
 
 const nextConfig: NextConfig = {
-  env: { CHAT_SWITCH },
+  // Off: the launcher import resolves to an empty stand-in, so no chat JS or CSS is bundled into the pages.
+  ...(CHAT_SWITCH === "on" ? {} : { turbopack: { resolveAlias: { "@/components/v1/chat-launcher": "./components/v1/chat-off.tsx" } } }),
   images: {
     // Blog hero art is authored in-house as trusted SVG.
     dangerouslyAllowSVG: true,
