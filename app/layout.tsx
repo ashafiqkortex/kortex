@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -25,6 +26,9 @@ const fraunces = Fraunces({
   style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
+  // Only the older root pages use Fraunces, and never above the fold; no /v1 page
+  // uses it. Not preloaded, so it no longer costs every page two font downloads.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -69,12 +73,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <head>
-        {/* Google tag (gtag.js) — static in <head> so it's detected by Tag
-            Assistant / GA install-check, and applies to every route. */}
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        />
+        {/* Google tag. The tiny queue below is inline in <head> on every route, so
+            the measurement ID is in the HTML and any event sent before the library
+            arrives (page view, early clicks via lib/track.ts) waits in dataLayer.
+            The 180 KB library itself loads when the browser is idle after page load
+            (next/script lazyOnload), so it never competes with the first paint. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
@@ -89,6 +92,10 @@ gtag('config', '${GA_ID}');`,
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );
