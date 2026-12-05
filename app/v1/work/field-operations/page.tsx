@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
+import { Flow } from "@/components/v1/flow/flow";
 import { CLIENT_HOT_COLD_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../work.css";
@@ -30,6 +31,18 @@ const D: WorkData = {
   ],
   isQuote: true,
   frictionBy: "COO · HOT & COLD (THE SECOND ON HER FATHER, FORTY YEARS IN THE BUSINESS)",
+  flow: <Flow spec={{
+    id: "wfo",
+    tag: "Workflow diagram · Hot & Cold build",
+    inLabel: "One job",
+    inputs: ["the call, logged once", ["the ticket on each phone", "phone"], "photos and receipts"],
+    auto: ["Assigning the crew creates one ticket", "Fills in the machine's history", "Classifies union hours as they're logged"],
+    ai: ["Fill by Voice: takes speech in any language and writes the field in English"],
+    check: { by: "a rule", cap: "Not invoiced while a labour line has no rate" },
+    ready: { pill: "ready to invoice", out: "Handed to a named person in the office", gain: "Each job typed once." },
+    held: { pill: "held", out: "Customer rates are typed on review first." },
+  }} />,
+  checkStep: 6,
   steps: [
     { t: "The office logs the call once", d: "Pick the customer and the contract it bills to, straight from the accounting system, write the problem in the customer's words, and choose the job-site address from suggestions, so the crew drives to the right building." },
     { t: "Assigning the crew creates the ticket", d: "The job appears on each technician's phone at once, as one ticket the office and the field both work on. Never two copies to reconcile." },

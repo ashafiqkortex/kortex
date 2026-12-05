@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
+import { Flow } from "@/components/v1/flow/flow";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../work.css";
@@ -27,6 +28,18 @@ const D: WorkData = {
     "Sales, finance and delivery each have half the picture.",
     "To decide anything about a deal we forward emails and screenshots, and someone always sees a number they shouldn't.",
   ],
+  flow: <Flow spec={{
+    id: "wtr",
+    tag: "Workflow diagram · sample data",
+    inLabel: "One space",
+    inputs: [["files posted in the space", "doc"], "a question", "a department's view"],
+    auto: ["Keeps files with the members", "Fixed rules name which department owns a fact", "Checks each record is visible to the members"],
+    ai: ["Reads the files to answer", "Answers with the asker's own access", "Asks the entitled person for a restricted figure"],
+    check: { by: "a person", cap: "The entitled person chooses what to share" },
+    ready: { pill: "released", out: "An answer the whole space may see", gain: "Everyone decides from the same facts." },
+    held: { pill: "not released", out: "When visibility can't be checked." },
+  }} />,
+  checkStep: 3,
   steps: [
     { t: "Open a space on a deal or a topic", d: "Add the colleagues who need to decide. An outsider can join as a guest with a named sponsor and an end date; after that date the guest is refused." },
     { t: "Files stay with the people in it", d: "Files posted in the space are for its members. The AI reads them to answer, but they are not filed into company-wide search or deal records unless someone publishes them." },

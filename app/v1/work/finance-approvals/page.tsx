@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
+import { Flow } from "@/components/v1/flow/flow";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../work.css";
@@ -29,6 +30,18 @@ const D: WorkData = {
     "I can't see the document behind a number, and gaps show up at month end.",
     "Approvals happen in email, so nobody can prove what the approver actually looked at.",
   ],
+  flow: <Flow spec={{
+    id: "wfa",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Read, not written",
+    inputs: [["invoices and contracts", "doc"], "the ledger", "a payment request"],
+    auto: ["Ties each fact to the ledger row it belongs to", "Fixed checks find the gaps", "Assembles the approval packet. No AI in this step"],
+    ai: ["Reads invoices and contracts and takes out the facts"],
+    check: { by: "the approver", cap: "The approver signs what they saw" },
+    ready: { pill: "signed", out: "Bound to exactly the packet shown", gain: "The record keeps what they saw, and who, when and why." },
+    held: { pill: "refused", out: "No one approves their own request." },
+  }} />,
+  checkStep: 3,
   steps: [
     { t: "It reads, it doesn't write", d: "Read-only over your accounting system plus a folder of documents it watches. Facts are taken from invoices and contracts and tied to the ledger rows they belong to." },
     { t: "Gaps are found by rules, not guesses", d: "Fixed checks look for a trial balance out of tie, documents missing from the books, and items gone stale. The database computes the figures, not the AI, and a figure the engine didn't produce is withheld." },

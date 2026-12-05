@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
+import { Flow } from "@/components/v1/flow/flow";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../work.css";
@@ -28,6 +29,18 @@ const D: WorkData = {
     "The CRM is either empty or wrong. Reps don't update it.",
     "Deals go quiet and we only learn at quarter end, and nobody connects what was sold to what delivery can carry.",
   ],
+  flow: <Flow spec={{
+    id: "wdt",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Behind each deal",
+    inputs: [["the buyer's emails", "mail"], "the CRM"],
+    auto: ["Proposes opportunities only from real people writing in", "Flags where the CRM and the emails disagree", "Watches each follow-up thread"],
+    ai: ["Reads the emails behind each deal", "Shows the buyer's own words, with the email", "Drafts the nudge or the meeting booking"],
+    check: { by: "a person", cap: "A person presses Send" },
+    ready: { pill: "sent", out: "The follow-up goes out", gain: "Leaders make the call with the evidence." },
+    held: { pill: "gone quiet", out: "After 2 nudges with no answer, the manager sees it." },
+  }} />,
+  checkStep: 4,
   steps: [
     { t: "Each deal shows what the buyer actually said", d: "A verdict on the deal, the buying committee, the tone, the buyer's own words with the email they came from, and a prepared next move." },
     { t: "New opportunities are proposed from real buyers", d: "Without AI, it proposes opportunities only from real people writing in. Automated senders, your own staff, vendors and competitors are filtered out. A person accepts each one." },

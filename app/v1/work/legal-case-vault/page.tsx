@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
+import { Flow } from "@/components/v1/flow/flow";
 import "../../home-v2.css";
 import "../work.css";
 
@@ -27,6 +28,18 @@ const D: WorkData = {
     "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.",
     "The lawyers keep asking for “that email”, and nobody can find it fast, prove it is unaltered, or say who has seen it.",
   ],
+  flow: <Flow spec={{
+    id: "wlv",
+    tag: "Workflow diagram · sample data",
+    inLabel: "Sealed, read-only",
+    inputs: [["mailboxes", "mail"], ["drives", "box"], "a plain-language question"],
+    auto: ["Copies without changing the originals", "Fingerprints each item", "Keeps each case on its own page"],
+    ai: ["Turns the question into search filters", "Suggests a description for new evidence"],
+    check: { by: "a rule", cap: "Counts come from the sealed copies, not the AI" },
+    ready: { pill: "found", out: "What the lawyers see is what was collected", gain: "Found in seconds, proven unaltered." },
+    held: { pill: "nothing matches", out: "The page says so instead of filling the gap." },
+  }} />,
+  checkStep: 2,
   steps: [
     { t: "Evidence is sealed, read-only", d: "Mailboxes and drives are copied without changing the originals. Each item is fingerprinted, and the vault opens its copy read-only, so what the lawyers see is what was collected." },
     { t: "Each case has its own page", d: "Deadlines, open items to answer and attach, the case's files and its evidence sets, kept case by case rather than in one shared pile." },

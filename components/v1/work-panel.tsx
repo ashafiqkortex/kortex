@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { HOME, CtaBand } from "./home-v2-links";
 
 // "Our work" pages (3 Dec 2026, SITE_V3_PLAN.md). One layout for all six pieces so the story
@@ -34,6 +34,10 @@ export type WorkData = {
   isQuote?: boolean;
   frictionBy?: string;
   steps: { t: string; d: string }[];
+  /** The page's flow diagram (Data flow theme), rendered on the server by the page: <Flow spec={...} />.
+   *  checkStep is the step that is its checkpoint (0-based); it gets the small checkpoint mark. */
+  flow?: ReactNode;
+  checkStep?: number;
   panel: Panel;
   forYou: string[];
   areas: Link2[];
@@ -127,7 +131,7 @@ export function WorkPage({ d }: { d: WorkData }) {
             <ol className="wk-steps">
               {d.steps.map((s, n) => (
                 <li key={s.t}>
-                  <span className="wk-n">{String(n + 1).padStart(2, "0")}</span>
+                  <span className="wk-n">{String(n + 1).padStart(2, "0")}{n === d.checkStep && <> <i className="kf-dot" aria-hidden="true" /></>}</span>
                   <div>
                     <b>{s.t}</b>
                     <p>{s.d}</p>
@@ -159,6 +163,7 @@ export function WorkPage({ d }: { d: WorkData }) {
             )}
           </div>
         </div>
+        {d.flow}
       </div>
 
       <section className="dark2 sec">

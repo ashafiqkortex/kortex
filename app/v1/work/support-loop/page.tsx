@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorkPage, type WorkData } from "@/components/v1/work-panel";
+import { Flow } from "@/components/v1/flow/flow";
 import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../work.css";
@@ -31,6 +32,18 @@ const D: WorkData = {
     "Support tickets wait for a person to reproduce the problem.",
     "Customers get asked the same permission question every time, and nobody trusts an AI to fix things unattended.",
   ],
+  flow: <Flow spec={{
+    id: "wsl",
+    tag: "Workflow diagram · sample data",
+    inLabel: "A ticket comes in",
+    inputs: [["a ticket with screenshots", "mail"], "the customer's permission"],
+    auto: ["Asks permission once, after the ticket", "One rule checks “allowed right now” before each unattended step", "Tells the customer support was in"],
+    ai: ["Prepares the likely fix", "Shows what it checked"],
+    check: { by: "a person", cap: "The prepared fix goes to a person who decides" },
+    ready: { pill: "decided", out: "The person's decision goes ahead", gain: "The customer is told support was in." },
+    held: { pill: "withdrawn", out: "A withdrawn yes takes effect at once." },
+  }} />,
+  checkStep: 5,
   steps: [
     { t: "The customer files a ticket", d: "With screenshots attached to the ticket, so the problem arrives with what the customer saw." },
     { t: "Permission is asked once, after the ticket", d: "Not before it and not as a blocker: may support open your page, reproduce the problem and fix it without you? A yes can be permanent or limited to hours the customer picks, in their own time zone." },
