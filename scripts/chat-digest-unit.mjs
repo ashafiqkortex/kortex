@@ -95,7 +95,7 @@ for (const want of [
   "3  chats started (first messages sent with no earlier answer)",
   "2  questions answered by AI",
   "1  saved-answer hit",
-  "2  refusals (1 by the site's own rules, 1 by the screening model)",
+  "2  refusals (1 by the site's own rules, 1 by the AI screening check)",
   "rules: tried to change the assistant's rules",
   "screening: off topic",
   "1  hand-over to the team instead of an answer",
@@ -106,11 +106,15 @@ for (const want of [
   "0  visitors pressed the phone number",
   "1  visitor pressed “Request a Straight Talk call”",
   "2  questions about the “pricing” page",
-  "spent yesterday (model tokens",
+  "spent yesterday (AI usage",
   "spent this month to date (Tue 1 Dec to Fri 4 Dec)",
   "per AI answer yesterday",
-  "monthly budget (MONTHLY_BUDGET_USD)",
-  "days of budget left at that pace",
+  "monthly budget; ",
+  "More than a year  of budget left at that pace",
+  "(AI calls that produced an answer)",
+  "a cap on how much one visitor can send in a day",
+  "7am US Eastern",
+  "Days are UTC",
 ]) ok(normal.text.includes(want), `normal digest has "${want}"`);
 ok(normal.text.includes(`${usd(costUsd(d))}  spent yesterday`), "yesterday's cost matches the math");
 ok(normal.text.includes(`${usd(costUsd(d) * 2)}  spent this month`), "month-to-date sums the stored days");
@@ -120,7 +124,7 @@ ok(normal.html.startsWith("<!doctype html>") && normal.html.includes("questions 
 ok(!/<script|<style/i.test(normal.html), "email html: inline styles only, no scripts");
 // Every table row in the text version is "<number> <what it measured>".
 const rows = normal.text.split("\n").filter((l) => /^\s{2,}\S+\s{2}\S/.test(l));
-ok(rows.length > 15 && rows.every((l) => /^\s+(\$?[\d.]+|–|∞)\s{2}[a-z(“]/.test(l.trim().replace(/^/, "  "))), "every number is followed by what it measured");
+ok(rows.length > 15 && rows.every((l) => /^\s+(\$?[\d.]+|–|More than a year)\s{2}[a-z(“]/.test(l.trim().replace(/^/, "  "))), "every number is followed by what it measured");
 
 // Budget alarm: Opus-sized spend, $2.20 a day -> $8.80 by the 4th, $11.20 left lasts 5 more days: runs out on the 9th.
 const pricey = emptyDay("2026-12-04");
@@ -130,10 +134,18 @@ ok(alarm.subject.startsWith("Budget alert."), "alarm subject first");
 ok(alarm.text.startsWith("!! BUDGET ALERT"), "alarm is the first thing in the email");
 ok(alarm.text.includes("runs out on Wed 9 Dec 2026, before December ends"), "alarm says when it runs out");
 ok(normal.text.includes("on a hand-over: the all-visitors hourly ceiling was reached"), "buttons shown, by reason");
-ok(alarm.text.includes("raise the monthly spend limit in the Anthropic Console") && alarm.text.includes("KNOWLEDGE_MODE in app/api/chat/route.ts"), "alarm names both actions");
+ok(alarm.text.includes("Raise the monthly limit in the Anthropic Console (Settings → Limits), or ask for the chat to be switched to its cheaper mode"), "alarm names both actions, both doable by the owner");
+ok(alarm.text.includes("5  days of budget left"), "days left shown as a number when under a year");
 ok(alarm.html.indexOf("Budget alert") < alarm.html.indexOf("Yesterday"), "alarm above the numbers in html");
 const zeroAlarm = renderDigest({ day: "2026-12-04", yesterday: null, month: [pricey, pricey, pricey, null], budgetUsd: 20 });
 ok(zeroAlarm.text.startsWith("!! BUDGET ALERT") && zeroAlarm.text.includes("No chats yesterday"), "alarm still shown on a quiet day");
+
+// The owner reads behaviour, not code: no identifiers anywhere in what is sent.
+const IDENT = /MONTHLY_BUDGET_USD|KNOWLEDGE_MODE|route\.ts|\.mjs|chat-redteam|kortex-chat-counter|Worker|model call|model tokens|from one connection|\b\d{4,} days\b/;
+for (const [name, x] of [["zero", zero], ["normal", normal], ["alarm", alarm], ["quiet alarm", zeroAlarm]]) {
+  const body = x.html.replace(/<[^>]+>/g, " ");
+  ok(!IDENT.test(x.subject) && !IDENT.test(x.text) && !IDENT.test(body), `${name}: no code identifiers (${(x.text.match(IDENT) || body.match(IDENT) || [""])[0]})`);
+}
 
 if (process.argv.includes("--render")) {
   const dir = process.argv[process.argv.indexOf("--render") + 1];

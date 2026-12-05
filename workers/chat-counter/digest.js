@@ -23,28 +23,34 @@ const REASON = {
   too_long: "too long",
   gate_error: "the screening check failed or timed out",
   global_ceiling: "the all-visitors hourly ceiling was reached",
-  no_counter: "the counter Worker was not connected",
-  counter_error: "the counter Worker could not be reached",
-  model_refusal: "the model declined to answer",
+  no_counter: "the site's usage counter was not connected",
+  counter_error: "the site's usage counter could not be reached",
+  model_refusal: "the AI declined to answer",
   cut_off: "the answer hit its length limit",
   replaced: "the answer failed the final wording check",
-  empty: "the model returned an empty answer",
-  per_minute: "more than 10 messages a minute from one connection (edge limiter)",
-  per_minute_cap: "more than 10 messages a minute from one connection (exact counter)",
-  per_day: "more than 80 messages a day from one connection",
+  empty: "the AI returned an empty answer",
+  per_minute: "stopped by a cap on how much one visitor can send in a minute",
+  per_minute_cap: "stopped by a cap on how much one visitor can send in a minute",
+  per_day: "stopped by a cap on how much one visitor can send in a day",
 };
 const CLICK = { email: "pressed “Email us”", phone: "pressed the phone number", call_request: "pressed “Request a Straight Talk call”" };
 const reasonText = (outcome) => {
   const [kind, r] = outcome.split(":");
-  if (kind === "error") return `the model API returned an error (HTTP ${r && r !== "0" ? r : "none, connection failed"})`;
+  if (kind === "error") return `the AI service returned an error${r && r !== "0" ? ` (code ${r})` : " (no connection)"}`;
   if (kind === "answered") return "an AI answer that also offered the team";
   if (kind === "cached") return "a saved answer that also offered the team";
   return REASON[r] ?? r ?? kind;
 };
 const shownWith = (o) => {
   const kind = o.split(":")[0];
-  const pre = { handover: "on a hand-over", rate_limited: "on a rate-limit reply", error: "on an error reply" }[kind];
+  const pre = { handover: "on a hand-over", rate_limited: "with a rate-limit reply", error: "on an error reply" }[kind];
   return pre ? `${pre}: ${reasonText(o)}` : `with ${reasonText(o)}`;
+};
+// Sub-rows ("<count> <reason>"); reasons that read the same are added together.
+const grouped = (entries, label) => {
+  const m = new Map();
+  for (const [o, n] of entries) m.set(label(o), (m.get(label(o)) ?? 0) + n);
+  return [...m].map(([what, n]) => [` ${n}`, what]);
 };
 const sorted = (o) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const sum = (o, pred = () => true) => Object.entries(o).reduce((s, [k, n]) => s + (pred(k) ? n : 0), 0);
@@ -74,8 +80,8 @@ export function renderDigest({ day, yesterday, month, budgetUsd }) {
     sections.push({
       title: "Budget alert", alert: true, rows: [],
       note: `${when} When the Anthropic spend limit is reached the chat stops answering and hands every question to the team. ` +
-        "Action, either one: raise the monthly spend limit in the Anthropic Console (Settings, Limits), " +
-        "or switch the chat's knowledge mode to “retrieve” (KNOWLEDGE_MODE in app/api/chat/route.ts), which sends about a fifth of the knowledge per answer; run scripts/chat-redteam.mjs on it before switching.",
+        "Raise the monthly limit in the Anthropic Console (Settings → Limits), or ask for the chat to be switched to its cheaper mode " +
+        "(it sends about a fifth of the site's knowledge with each answer; we test it before switching).",
     });
   }
 
@@ -93,21 +99,21 @@ export function renderDigest({ day, yesterday, month, budgetUsd }) {
       rows: [
         [`${y.chats}`, `${plural(y.chats, "chat")} started (first messages sent with no earlier answer)`],
         [`${y.messages}`, `${plural(y.messages, "message")} received in all`],
-        [`${k.answered ?? 0}`, `${plural(k.answered ?? 0, "question")} answered by AI (model calls that produced an answer)`],
-        [`${k.cached ?? 0}`, `saved-answer ${plural(k.cached ?? 0, "hit")} (common first questions answered from the cache, no model call)`],
-        [`${(k.rule_refused ?? 0) + (k.gate_refused ?? 0)}`, `${plural((k.rule_refused ?? 0) + (k.gate_refused ?? 0), "refusal")} (${k.rule_refused ?? 0} by the site's own rules, ${k.gate_refused ?? 0} by the screening model)`],
-        ...refusals.map(([o, n]) => [` ${n}`, `${o.startsWith("rule") ? "rules" : "screening"}: ${reasonText(o)}`]),
+        [`${k.answered ?? 0}`, `${plural(k.answered ?? 0, "question")} answered by AI (AI calls that produced an answer)`],
+        [`${k.cached ?? 0}`, `saved-answer ${plural(k.cached ?? 0, "hit")} (common first questions answered from saved answers, no AI call)`],
+        [`${(k.rule_refused ?? 0) + (k.gate_refused ?? 0)}`, `${plural((k.rule_refused ?? 0) + (k.gate_refused ?? 0), "refusal")} (${k.rule_refused ?? 0} by the site's own rules, ${k.gate_refused ?? 0} by the AI screening check)`],
+        ...grouped(refusals, (o) => `${o.startsWith("rule") ? "rules" : "screening"}: ${reasonText(o)}`),
         [`${(k.handover ?? 0) + (k.error ?? 0)}`, `${plural((k.handover ?? 0) + (k.error ?? 0), "hand-over")} to the team instead of an answer`],
-        ...handovers.map(([o, n]) => [` ${n}`, reasonText(o)]),
+        ...grouped(handovers, reasonText),
         [`${k.rate_limited ?? 0}`, `rate-limited ${plural(k.rate_limited ?? 0, "message")} (asked to slow down)`],
-        ...limited.map(([o, n]) => [` ${n}`, reasonText(o)]),
+        ...grouped(limited, reasonText),
       ],
     });
     sections.push({
       title: "The team buttons (email, phone, call request)",
       rows: [
         [`${shown}`, `${plural(shown, "time")} the buttons were shown`],
-        ...sorted(y.escalations).map(([o, n]) => [` ${n}`, shownWith(o)]),
+        ...grouped(sorted(y.escalations), shownWith),
         ...["call_request", "email", "phone"].map((c) => [`${y.clicks[c] ?? 0}`, `${plural(y.clicks[c] ?? 0, "visitor")} ${CLICK[c]}`]),
       ],
     });
@@ -115,8 +121,8 @@ export function renderDigest({ day, yesterday, month, budgetUsd }) {
     if (topics.length) {
       sections.push({
         title: "Top topics yesterday",
-        rows: topics.map(([t, n]) => [`${n}`, `${plural(n, "question")} about the “${t}” page`]),
-        note: "Topic = the site page that best matches the question's words (no model call). One question can match two pages.",
+        rows: topics.map(([t, n]) => [`${n}`, `${plural(n, "question")} about the “${t.replace(/-/g, " ")}” page`]),
+        note: "Topic = the site page that best matches the question's words (no AI call). One question can match two pages.",
       });
     }
   }
@@ -126,19 +132,21 @@ export function renderDigest({ day, yesterday, month, budgetUsd }) {
     sections.push({
       title: "Cost",
       rows: [
-        [usd(cost), "spent yesterday (model tokens × list prices)"],
+        [usd(cost), "spent yesterday (AI usage × list prices)"],
         [usd(mtdCost), `spent this month to date (${period})`],
         [answered ? usd(cost / answered) : "–", answered ? `per AI answer yesterday (yesterday's cost ÷ ${answered} ${plural(answered, "answer")}; includes the screening calls)` : "per AI answer yesterday (no AI answers)"],
       ],
-      note: `Prices checked ${PRICES.checked}. Estimated from the token counts the API reported, so it can differ from the invoice by rounding.`,
+      note: `Prices checked ${PRICES.checked}. Estimated from the usage the AI service reported, so it can differ from the invoice by rounding.`,
     });
     sections.push({
       title: "Monthly budget",
       rows: [
-        [usd(budgetUsd), `monthly budget (MONTHLY_BUDGET_USD); ${usd(mtdCost)} used, ${usd(outlook.left)} left`],
+        [usd(budgetUsd), `monthly budget; ${usd(mtdCost)} used, ${usd(outlook.left)} left`],
         [usd(outlook.perDay), `average spend a day this month (${period})`],
         [usd(outlook.projected), `projected for ${monthName} at that pace`],
-        [Number.isFinite(outlook.daysLeft) ? `${Math.floor(outlook.daysLeft)}` : "∞", Number.isFinite(outlook.daysLeft) ? `days of budget left at that pace (${outlook.daysInMonth - Number(day.slice(8))} days left in ${monthName})` : "days of budget left (nothing spent this month)"],
+        outlook.daysLeft > 365
+          ? ["More than a year", `of budget left at that pace (${outlook.daysInMonth - Number(day.slice(8))} days left in ${monthName})`]
+          : [`${Math.floor(outlook.daysLeft)}`, `days of budget left at that pace (${outlook.daysInMonth - Number(day.slice(8))} days left in ${monthName})`],
       ],
     });
   }
@@ -152,7 +160,7 @@ export function renderDigest({ day, yesterday, month, budgetUsd }) {
     s.note && s.alert ? s.note : "",
     ...s.rows.map(([n, what]) => `  ${n.padStart(9)}  ${what}`),
     s.note && !s.alert ? (s.title ? `  ${s.note}` : s.note) : "",
-  ].filter(Boolean).join("\n")).join("\n\n") + "\n\n--\nKortex site chat digest. Counts only; no message text or IP addresses are kept. Days are UTC.\n";
+  ].filter(Boolean).join("\n")).join("\n\n") + "\n\n--\nKortex site chat digest. Counts only; no message text or IP addresses are kept. Days are UTC. Sent each day at 7am US Eastern (8am in summer; 12:00 UTC).\n";
 
   // HTML (inline styles only; email clients drop <style> blocks)
   const C = { ink: "#1C1D1F", mute: "#5f6368", line: "#e6e6e6", amber: "#F0A020", alertBg: "#FFF4E0" };
@@ -175,7 +183,7 @@ export function renderDigest({ day, yesterday, month, budgetUsd }) {
     `<div style="max-width:600px;margin:0 auto;padding:20px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:${C.ink}">` +
     `<p style="margin:0 0 14px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:${C.mute}"><span style="color:${C.amber}">&#9679;</span> Kortex site chat, daily digest</p>` +
     sections.map(block).join("") +
-    `<p style="margin:16px 0 0;padding-top:12px;border-top:1px solid ${C.line};font-size:12px;color:${C.mute};line-height:1.5">Counts only; no message text or IP addresses are kept. Days are UTC. Sent each day at 12:00 UTC by the kortex-chat-counter Worker.</p>` +
+    `<p style="margin:16px 0 0;padding-top:12px;border-top:1px solid ${C.line};font-size:12px;color:${C.mute};line-height:1.5">Counts only; no message text or IP addresses are kept. Days are UTC. Sent each day at 7am US Eastern (8am in summer; 12:00 UTC).</p>` +
     `</div></body></html>`;
 
   return { subject, html, text };
