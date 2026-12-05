@@ -112,7 +112,7 @@ const D: WorkData = {
     { label: "Business operations", slug: "operations" },
   ],
   status:
-    "Client work, name withheld. Tested end to end on a copy with fictional companies; not yet in daily use, and we have no usage numbers to show.",
+    "Client work, name withheld. Built and tested: tested end to end on a copy with fictional companies. We have no usage numbers to show.",
   buildable: [
     "A workspace for a partner or customer with their own assistant, limited to what you share",
     "A weekly “what changed” summary for each decision space",

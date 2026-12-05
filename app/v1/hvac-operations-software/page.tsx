@@ -264,7 +264,7 @@ export default function HvacOperationsSoftwarePage() {
     {/* 04 — proof. The one trade page allowed to carry the full Hot & Cold
          block: this is the trade the client is in. */}
     <section className="hv-proof section-pad">
-      <div className="hv-proof-label"><span>CLIENT 001 &middot; HOT &amp; COLD CORPORATION</span><span>COMMERCIAL MECHANICAL &middot; MARYLAND &middot; 30 PEOPLE</span></div>
+      <div className="hv-proof-label"><span>CLIENT STORY &middot; HOT &amp; COLD CORPORATION</span><span>COMMERCIAL MECHANICAL &middot; MARYLAND &middot; 30 PEOPLE</span></div>
       <div className="hv-proof-grid">
         <div>
           <h2>The first build runs in a mechanical contractor&rsquo;s business today.</h2>

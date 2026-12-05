@@ -18,7 +18,7 @@ import "../work.css";
 export const metadata: Metadata = withShare({
   title: "Support loop: the fix is prepared, a person decides | Kortex",
   description:
-    "Support that asks the customer's permission once, tells them when support was in, and attaches what they saw to the ticket. Client work, name withheld; built and tested, not yet released. Reproducing the problem and preparing the fix is how that client runs its support today, and what we can build for you.",
+    "Support that asks the customer's permission once, tells them when support was in, and attaches what they saw to the ticket. Client work, name withheld; built and tested. Reproducing the problem and preparing the fix is how that client runs its support today, and what we can build for you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/support-loop" },
 });
@@ -116,7 +116,7 @@ const D: WorkData = {
     { label: "Sales organizations", slug: "sales" },
   ],
   status:
-    "Client work, name withheld. Built and tested, not yet released: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how that client runs its support today, not a released feature. We have no resolution-time or satisfaction figures to show. Earned autonomy, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",
+    "Client work, name withheld. Built and tested: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how that client runs its support today, not a released feature. We have no resolution-time or satisfaction figures to show. Earned autonomy, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",
   buildable: [
     "How we run our own support today: the problem reproduced on a read-only view and the fix prepared, then a person decides on each prepared fix, with what changes and how to undo it",
     "One queue for in-app reports and your support mailbox, each with a drafted reply that a person approves before it is sent",

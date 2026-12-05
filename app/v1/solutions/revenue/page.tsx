@@ -73,7 +73,7 @@ const DATA: SolutionAreaProps = {
   ],
   statusKey: [
     "Client work, name withheld: built and tested on copies with sample companies.",
-    "Client work, name withheld: in daily use.",
+    "Client work, name withheld: in use.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
@@ -90,7 +90,7 @@ const DATA: SolutionAreaProps = {
   ],
   parts: [
     ["/v1/ai-sdr", "Quote and lead follow-up", "How the follow-up part is built."],
-    ["/v1/ai-receptionist", "Answering and booking calls", "So inbound buyers reach a person or a booking."],
+    ["/v1/ai-receptionist", "Calls and bookings", "So inbound buyers reach a person or a booking."],
     ["/v1/answer-engine-optimization", "Showing up in AI search", "So buyers who ask an AI find you."],
     ["/v1/ai-agents-for-business", "AI agents, in practice", "What an agent should and shouldn't do on its own."],
   ],

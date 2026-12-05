@@ -12,10 +12,10 @@ export type CapStatus = "client" | "rolling" | "matter" | "tested" | "running" |
 
 const ST: Record<CapStatus, string> = {
   client: "In use at a client",
-  rolling: "Built at a client, rolling out now",
+  rolling: "Rolling out at a client",
   matter: "In use on a real legal matter",
   tested: "Client work, name withheld: built and tested",
-  running: "Client work, name withheld: in daily use",
+  running: "Client work, name withheld: in use",
   built: NOT_RELEASED_LABEL,
 };
 

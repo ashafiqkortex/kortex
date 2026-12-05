@@ -112,7 +112,7 @@ const PERSON_HANDLES = [
 const CHOOSER: { t: string; p: string; label: string; fit: string; href?: string; here?: boolean }[] = [
   { t: "New calls are being missed",
     p: "The immediate problem is answering, qualifying and booking new callers.",
-    label: "Better starting page:", fit: "AI Receptionist", href: "/ai-receptionist" },
+    label: "Better starting page:", fit: "Calls and bookings", href: "/ai-receptionist" },
   { t: "Existing customers keep asking routine questions",
     p: "The office repeatedly checks jobs, schedules, documents or accounts to respond.",
     label: "Possible fit:", fit: "AI Customer Service", here: true },

@@ -31,7 +31,7 @@ import "./answering.css";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "Best Answering Service in 2026 | Live, AI or Hybrid: How to Choose | Kortex",
+  title: "Choosing an Answering Service: Live, AI or Hybrid | Kortex",
   description:
     "How to choose between live, AI and hybrid answering services for contractors and other service businesses: how each is priced, strengths, tradeoffs and whether it books the job or only takes a message.",
   robots: { index: false, follow: false },
@@ -224,6 +224,7 @@ export default function BestAnsweringServicePage() {
           <div>
             <p className="eyebrow"><span /> ANSWERING SERVICES &mdash; HOW TO CHOOSE</p>
             <h1>The best answering service does not just pick up. It completes the <em>next step</em>.</h1>
+            <p className="doorway-pointer">What we build for this: <Link href="/v1/ai-receptionist">Calls and bookings →</Link></p>
             <p className="bas-lede">
               Some services take a message. Others qualify the caller, book the job or transfer an
               emergency while the customer is still on the phone.

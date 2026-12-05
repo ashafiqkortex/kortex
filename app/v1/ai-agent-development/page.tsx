@@ -214,6 +214,7 @@ export default function V1AiAgentDevelopmentPage() {
           <div>
             <p className="eyebrow"><span /> AI AGENT DEVELOPMENT &middot; PART OF A PLATFORM YOU OWN</p>
             <h1>Build an AI agent for one job&mdash;not a vague promise to run the business.</h1>
+            <p className="doorway-pointer">The full picture of how we build agents: <Link href="/v1/ai-agents-for-business">AI agents →</Link></p>
             <p className="agd-lede">
               Kortex builds AI agents as one part of a custom AI + Automation platform around your
               documents, systems and teams. Each agent shows the source behind its answers, works

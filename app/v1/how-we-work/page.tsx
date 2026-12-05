@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
-import { Journey } from "@/components/v1/journey";
 import { Scenarios } from "./scenarios";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 import "../home-v2.css";
@@ -67,8 +66,7 @@ export default function HowWeWorkPage() {
       <section className="dark2 sec">
         <div className="wrap">
           <p className="kx-eyebrow">The same seven steps, every time</p>
-          <h2>How we make sure it solves the right problem, is worth what it costs, and keeps working.</h2>
-          <Journey />
+          <p className="sub" style={{ maxWidth: "62ch" }}>How we make sure it solves the right problem, is worth what it costs, and keeps working: <Link href="/v1/process" style={{ color: "var(--teal)", fontWeight: 600 }}>see Our process, step by step →</Link></p>
           <div className="ctas" style={{ marginTop: 28 }}>
             <Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link>
             <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>

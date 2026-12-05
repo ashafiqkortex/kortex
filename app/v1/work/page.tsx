@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { CtaBand } from "@/components/v1/home-v2-links";
-import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL } from "@/components/v1/labels";
+import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL, STATUS } from "@/components/v1/labels";
 import "../home-v2.css";
 import "./work.css";
 import { KX2 } from "@/components/v1/kx2";
@@ -14,7 +14,7 @@ import { shotImg } from "@/components/v1/work-shot";
 export const metadata: Metadata = withShare({
   title: "Our work | Kortex",
   description:
-    "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support. Each one labelled for what it is.",
+    "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support. Each one labeled for what it is.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work" },
 });
@@ -41,8 +41,13 @@ export default function WorkHub() {
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Friction we removed, across the business.</h1>
         <p className="lede" style={{ maxWidth: "60ch" }}>
           Six systems we have built, grouped by the part of the business they serve. Each one says plainly what it is:
-          whose work it is (the client named only where they approved it, otherwise withheld) and how far it has gone: in use, tested on sample data, or not yet released.
+          whose work it is (the client named only where they approved it, otherwise withheld) and how far it has gone.
         </p>
+        <Link className="wk-lead" href="/v1/case-studies/hot-and-cold">
+          <span className="wk-area">Client story</span>
+          <h2>Hot &amp; Cold ran the office on spreadsheets. Now each job is typed once.</h2>
+          <span className="g">Read the Hot &amp; Cold story →</span>
+        </Link>
         <div className="wk-hub">
           {WORK.map((w) => (
             <Link className="wk-card" key={w.href} href={w.href}>
@@ -61,6 +66,15 @@ export default function WorkHub() {
             </Link>
           ))}
         </div>
+        <section className="wk-labels" aria-labelledby="wk-labels-h">
+          <h2 id="wk-labels-h">How we label our work</h2>
+          <dl>
+            {Object.values(STATUS).map((s) => (
+              <div key={s.name}><dt>{s.name}</dt><dd>{s.def}</dd></div>
+            ))}
+          </dl>
+          <p>Where a client approved it, we name them. Otherwise the name is withheld.</p>
+        </section>
         <div className="ctas" style={{ marginTop: 32 }}>
           <Link className="btn solid" href="/v1/contact">Request a Straight Talk call</Link>
           <Link className="btn" href="/v1/fit-check">Take the AI + Automation Fit Check</Link>

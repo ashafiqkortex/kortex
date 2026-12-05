@@ -331,3 +331,7 @@ main:focus{outline:none}
 .footer-bottom a:hover,.footer-column a:hover{color:var(--amber)}
 @media(max-width:1180px){.site-footer{grid-template-columns:repeat(3,1fr)}.site-footer .footer-brand{grid-row:auto;grid-column:1/-1}}
 @media(max-width:700px){.site-footer{grid-template-columns:repeat(2,1fr);gap:30px 20px}}
+/* Live-ready walk S6: doorway pages point to the page that owns the full picture. */
+.doorway-pointer{margin:14px 0 0;font:500 14px/1.5 var(--kx-barlow),sans-serif;color:#a8a9ab}
+.doorway-pointer a{color:var(--amber);font-weight:600;text-decoration:none}
+.doorway-pointer a:hover,.doorway-pointer a:focus-visible{text-decoration:underline}

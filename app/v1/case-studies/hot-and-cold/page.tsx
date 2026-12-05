@@ -170,7 +170,7 @@ export default function HotAndColdCaseStudy() {
 
       <section className="cs-hero">
         <div className="grid-overlay" />
-        <p className="eyebrow"><span /> CLIENT 001 · HOT &amp; COLD CORPORATION</p>
+        <p className="eyebrow"><span /> CLIENT STORY · HOT &amp; COLD CORPORATION</p>
         <h1>The whole office ran on <em>one spreadsheet</em> anyone could edit.</h1>
         <p className="cs-lede">
           Hot &amp; Cold is a commercial mechanical contractor in Maryland — thirty people,
@@ -256,7 +256,7 @@ export default function HotAndColdCaseStudy() {
             The first two were counted in the business before the build. They are what the paper
             cost every week, not a saving we are claiming. The third is simply a fact about the
             office today. Everything else this system is expected to do is in the block
-            underneath, labelled as what it is.
+            underneath, labeled as what it is.
           </p>
         </div>
 
@@ -268,7 +268,7 @@ export default function HotAndColdCaseStudy() {
         </div>
 
         <div className="cs-forward">
-          <span>WHAT THE CLIENT EXPECTS NEXT — NOT YET MEASURED</span>
+          <span>THE CLIENT&rsquo;S TARGETS FOR THE NEXT MEASUREMENT WINDOW</span>
           <p>
             Service contracts from <strong>10</strong> to somewhere between{" "}
             <strong>20 and 30</strong>{" "}on the same team, about a third of the office manager&apos;s role

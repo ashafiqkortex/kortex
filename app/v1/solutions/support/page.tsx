@@ -73,8 +73,8 @@ const DATA: SolutionAreaProps = {
     { name: "Failed work explained, with the next step", what: "A failed job shows its evidence, the next step, its cost and who may take it.", st: "running" },
   ],
   statusKey: [
-    "Client work, name withheld: built and tested, not yet released.",
-    "Client work, name withheld: in daily use.",
+    "Client work, name withheld: built and tested.",
+    "Client work, name withheld: in use.",
   ],
   build: [
     ["One support queue, email and in-app", "Each request gets a drafted reply that moves from waiting to approved to sent, and a reply goes out only after approval."],
@@ -86,7 +86,7 @@ const DATA: SolutionAreaProps = {
   ],
   parts: [
     ["/v1/ai-customer-service", "AI customer service", "How the reply and routing parts are built."],
-    ["/v1/ai-receptionist", "Answering and booking calls", "So callers reach a person or a booking."],
+    ["/v1/ai-receptionist", "Calls and bookings", "So callers reach a person or a booking."],
     ["/v1/best-answering-service", "Choosing an answering service", "Live, AI and hybrid, side by side."],
     ["/v1/ai-employee", "What AI can safely handle", "And what should stay with a person."],
   ],

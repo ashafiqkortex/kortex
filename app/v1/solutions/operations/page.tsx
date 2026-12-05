@@ -75,7 +75,7 @@ const DATA: SolutionAreaProps = {
   caps: [
     { name: "Job tickets on the phone, offline", what: "Entered at the job; a ticket without a unit number doesn't submit; saved with no signal and sent when back in range.", st: "client" },
     { name: "Timesheets classified as logged", what: "Union wage class applied as hours go in, not fixed at payroll time.", st: "client" },
-    { name: "Fringe benefits reconciled monthly", what: "Reconciled to QuickBooks every month.", st: "client" },
+    { name: "Fringe benefits reconciled monthly", what: "Reconciled to QuickBooks every month.", st: "rolling" },
     { name: "Invoices from the same record", what: "Built from the record that made the ticket, two-way with QuickBooks.", st: "client" },
     { name: "Photos on the ticket", what: "With the unit and what was out of scope.", st: "client" },
     { name: "Approvals on the record", what: "Not in a message thread.", st: "client" },
@@ -107,7 +107,7 @@ const DATA: SolutionAreaProps = {
     ["/v1/hvac-operations-software", "HVAC operations", "How this looks for an HVAC company."],
     ["/v1/mep-contractors", "MEP contractors", "Service and projects in one company."],
     ["/v1/construction-contractors", "Construction contractors", "Field to office to books."],
-    ["/v1/ai-receptionist", "Answering and booking calls", "So service calls reach a person or a booking."],
+    ["/v1/ai-receptionist", "Calls and bookings", "So service calls reach a person or a booking."],
   ],
   industries: [
     ["/v1/industries/contractors", "Contractors"],

@@ -39,7 +39,7 @@ const PROBLEMS: [string, string, string][] = [
 // Measured on systems we built and run, names withheld (sources checked 2 Dec 2026). The 4th field names the
 // system and its status where the work page cites the figure (19,547: /v1/work/finance-approvals).
 const PROOF: [string, string, string, [string, string]?][] = [
-  ["19,547", "financial figures, each one linked to the document it came from", "Every number your controller signs can be traced.", ["/v1/work/finance-approvals", "Finance & approvals · built and tested, not yet released"]],
+  ["19,547", "financial figures, each one linked to the document it came from", "Figures link back to the document they came from, so a controller can check before signing.", ["/v1/work/finance-approvals", "Finance & approvals · built and tested"]],
   ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
   ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
   ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],
@@ -84,7 +84,7 @@ export default function KortexHomeV2() {
           <figure className="photo" style={{ margin: 0, minHeight: 600 }}>
             <div className="phone" role="img" aria-label="Job ticket screen from the app we built for Hot and Cold">
               <div className="grab" />
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15, whiteSpace: "nowrap" }}>Ticket 24-018</b><span className="pill" style={{ minWidth: 0 }}>● Sent to office 2:14 pm</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}><b style={{ fontSize: 15, whiteSpace: "nowrap" }}>Ticket 24-018</b><span className="pill" style={{ minWidth: 0, whiteSpace: "nowrap" }}>● Sent 2:14 pm</span></div>
               <div style={{ fontSize: 12, color: "var(--paper-ink2)" }}>Work performed: spoken in Spanish, written in English.</div>
               <div className="prow"><span>Pipefitter, journeyman</span><span>6.5 h</span></div>
               <div className="prow"><span>Night shift</span><span>1.0 h</span></div>
@@ -98,12 +98,12 @@ export default function KortexHomeV2() {
             <p className="sub">One system for field tickets, union payroll and the books, built around how their crews already work.</p>
             <dl className="facts">
               <div><dt>Payroll</dt><dd>Union wage class applied as hours go in, not fixed at payroll time.</dd></div>
-              <div><dt>Books</dt><dd>Fringe benefits reconciled to QuickBooks every month: built, rolling out.</dd></div>
+              <div><dt>Books</dt><dd>Fringe benefits reconciled to QuickBooks every month: rolling out.</dd></div>
               <div><dt>Field</dt><dd>Technicians speak the description in their own language; the ticket is written in English.</dd></div>
-              <div><dt>Next</dt><dd>Fleet and fuel tracking: built, rolling out now.</dd></div>
+              <div><dt>Next</dt><dd>Fleet and fuel tracking: rolling out.</dd></div>
             </dl>
             <blockquote className="q">&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;<span className="qby">COO, Hot &amp; Cold Corporation</span></blockquote>
-            <p className="sub" style={{ marginTop: 24, fontSize: 15 }}><b style={{ color: "var(--paper-ink)" }}>More than $500,000 saved</b> for companies across Kortex engagements, through operational-efficiency improvements.</p>
+            <p className="sub" style={{ marginTop: 24, fontSize: 15 }}>Across Kortex engagements: <b style={{ color: "var(--paper-ink)" }}>more than $500,000 saved</b> for companies through operational-efficiency improvements. A firm-wide figure, not a Hot &amp; Cold result.</p>
             <Link className="more" href={V2.work}>Read the Hot &amp; Cold story →</Link>
             <Link className="more" href="/v1/work" style={{ marginLeft: 24 }}>See all six pieces of our work →</Link>
           </div>
@@ -174,7 +174,7 @@ export default function KortexHomeV2() {
               <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p>{src && <Link className="pg-src mono" href={src[0]}>{src[1]} →</Link>}</div>
             ))}
           </div>
-          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run, names withheld, May to November 2026. These are measurements of the systems, not client savings, and most of these systems are not yet offered as a release. <Link href="/v1/work" style={{ color: "var(--teal)" }}>Our work</Link> labels how far each one has gone.</p>
+          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run, names withheld, May to November 2026. These measure the systems themselves, not client savings. <Link href="/v1/work" style={{ color: "var(--teal)" }}>Our work page</Link> shows where each one stands.</p>
         </div>
       </section>
 

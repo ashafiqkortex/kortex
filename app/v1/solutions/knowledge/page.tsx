@@ -82,7 +82,7 @@ const DATA: SolutionAreaProps = {
   ],
   statusKey: [
     "Client work, name withheld: built and tested on copies with sample companies.",
-    "Client work, name withheld: in daily use.",
+    "Client work, name withheld: in use.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [

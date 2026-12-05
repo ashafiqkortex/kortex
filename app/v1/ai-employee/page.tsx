@@ -193,6 +193,7 @@ export default function V1AiEmployeePage() {
           <div>
             <p className="eyebrow"><span /> WHAT AN &ldquo;AI EMPLOYEE&rdquo; CAN ACTUALLY DO</p>
             <h1>Stop being the person who has to remember what happens next.</h1>
+            <p className="doorway-pointer">The full picture of how we build agents: <Link href="/v1/ai-agents-for-business">AI agents →</Link></p>
             <p className="aie-lede">
               The useful version of an AI employee is not a digital person. It is one responsibility
               inside a custom AI + Automation platform you own&mdash;checking what happened, showing

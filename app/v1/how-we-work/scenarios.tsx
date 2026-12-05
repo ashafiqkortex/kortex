@@ -27,7 +27,7 @@ const SCEN: S[] = [
       ["Build", "Phone tickets that work offline, wage class set as hours go in, invoices to QuickBooks without re-typing."],
       ["Guard", "The office reviews every ticket before it becomes an invoice. Original values are kept through every change."],
     ],
-    proof: "Live today. Fleet and fuel tracking is built and rolling out now.",
+    proof: "Live today. Fleet and fuel tracking: rolling out.",
     link: ["/v1/case-studies/hot-and-cold", "Read the Hot & Cold story →"],
   },
   {

@@ -77,13 +77,13 @@ const DATA: SolutionAreaProps = {
     { name: "Approval packet with a fingerprint", what: "Evidence, payee history, duplicate and segregation-of-duties flags, a rules-based recommendation, and a record of exactly what the approver saw.", st: "built" },
     { name: "A stand-in when the approver is away", what: "Picks one cover, keeps their own permissions, no re-delegation and no automatic approval.", st: "tested" },
     { name: "Invoices built from the job record", what: "At Hot & Cold the invoice comes from the same record as the field ticket, two-way with QuickBooks.", st: "client" },
-    { name: "Fringe benefits reconciled monthly", what: "At Hot & Cold, fringe benefits are reconciled to QuickBooks every month.", st: "client" },
+    { name: "Fringe benefits reconciled monthly", what: "At Hot & Cold, fringe benefits are reconciled to QuickBooks every month.", st: "rolling" },
     { name: "AI drafts the email, a person sends it once", what: "Each send needs its own approval. An interrupted send is reconciled so it goes out exactly once.", st: "running" },
     { name: "AI cost covered before it is spent", what: "Each AI step is covered by an allowance before it runs, and a cost that isn't known yet shows as unknown, not zero.", st: "running" },
   ],
   statusKey: [
     "In use at a client: Hot & Cold, a union mechanical contractor.",
-    "Client work, name withheld: in daily use.",
+    "Client work, name withheld: in use.",
     "Client work, name withheld: built and tested on copies with sample companies.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.

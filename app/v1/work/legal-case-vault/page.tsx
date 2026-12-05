@@ -46,7 +46,7 @@ const D: WorkData = {
     { t: "Each case has its own page", d: "Deadlines, open items to answer and attach, the case's files and its evidence sets, kept case by case rather than in one shared pile." },
     { t: "Ask the evidence in plain language", d: "AI turns the question into search filters. The counts and emails on screen come from the sealed copies, not from the AI. When nothing matches, the page says so instead of filling the gap." },
     { t: "Add new evidence the same way", d: "Upload, fingerprint, then describe it yourself or accept a suggested description." },
-    { t: "Research stays labelled as research", d: "Legal research uses web search limited to a list of sources chosen for the matter, and the results are marked as research, separate from evidence." },
+    { t: "Research stays labeled as research", d: "Legal research uses web search limited to a list of sources chosen for the matter, and the results are marked as research, separate from evidence." },
     { t: "Two languages, one switch", d: "The whole interface switches between the two languages the team works in." },
     { t: "Passkey sign-in, invite-only", d: "No passwords: Face ID, Touch ID, Windows Hello or a security key, tied to this site so it can't be phished. Entry is by a one-time owner invite or an access request the owner approves. Removing a person ends their sessions at once, and views and downloads are logged." },
   ],

@@ -152,7 +152,7 @@ export default function V1AiReceptionistPage() {
         <div className="grid-overlay" />
         <div className="rcp-hero-grid">
           <div>
-            <p className="eyebrow"><span /> 24/7 CALL ANSWERING &middot; PART OF A PLATFORM YOU OWN</p>
+            <p className="eyebrow"><span /> CALLS AND BOOKINGS &middot; PART OF A PLATFORM YOU OWN</p>
             <h1>When your team cannot pick up, <em>your next customer still needs an answer.</em></h1>
             <p className="rcp-lede">
               Kortex builds the AI receptionist into a custom AI + Automation platform you own. It

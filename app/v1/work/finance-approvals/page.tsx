@@ -23,7 +23,7 @@ export const metadata: Metadata = withShare({
 
 const D: WorkData = {
   area: "Finance & approvals",
-  title: "See the document behind the number. Prove what the approver saw.",
+  title: "A financial view tied to its documents, and approvals that keep what the approver saw.",
   label: OWN_SOFTWARE_LABEL,
   lede:
     "A read-only view over your books and your documents that finds the gaps before month end, and an approval chain that records exactly what was put in front of the person who said yes.",
@@ -102,7 +102,7 @@ const D: WorkData = {
     ],
   },
   forYou: [
-    "Each figure your controller signs can be followed back to its document",
+    "Figures link back to the document they came from, so a controller can check before signing",
     "Gaps are found during the month, not at close",
     "Approvals carry their evidence, so audit questions have answers",
     "An absent approver doesn't stall the queue, and doesn't loosen the rules",
@@ -112,7 +112,7 @@ const D: WorkData = {
     {
       n: "19,547",
       d: "financial figures, each one linked to the document it came from",
-      src: "MEASURED ON THIS SYSTEM, WHICH WE BUILT AND RUN, NAME WITHHELD, MAY TO NOVEMBER 2026. NOT YET OFFERED AS A RELEASE.",
+      src: "MEASURED ON THIS SYSTEM, WHICH WE BUILT, NAME WITHHELD, MAY TO NOVEMBER 2026. BUILT AND TESTED.",
     },
   ],
   areas: [
@@ -126,7 +126,7 @@ const D: WorkData = {
     { label: "Legal", slug: "legal" },
   ],
   status:
-    "Client work, name withheld. The stand-in for an absent approver passed our end-to-end test on a copy with fictional companies; the wider financial view is built and tested and is not yet offered as a release.",
+    "Client work, name withheld. The stand-in for an absent approver passed our end-to-end test on a copy with fictional companies; the wider financial view is built and tested.",
   buildable: [
     "Approval policies that run in parallel, with different approvers for different amounts or types",
     "Try a new approval policy on past requests before you switch it on",

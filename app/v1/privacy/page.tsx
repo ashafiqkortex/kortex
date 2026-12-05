@@ -22,9 +22,9 @@ export const metadata: Metadata = withShare({
 const UPDATED = "December 5, 2026";
 
 const ROWS: [string, string, string, string][] = [
-  ["You send a form (contact, “Request a Straight Talk call”, or a review request)", "Name and email; optionally company, phone and your message", "To reply and arrange a call", "Emailed to our business mailbox through our email provider (Resend)"],
+  ["You send a form (contact, “Request a Straight Talk call”, or a calculator)", "Name and email; optionally company, phone and your message", "To reply and arrange a call", "Emailed to our business mailbox through our email provider (Resend)"],
   ["You choose “Send my numbers to Kortex” on a calculator", "The numbers you entered and your email address", "To send you the breakdown and follow up if you ask", "Same as a form"],
-  ["You use the Fit Check or a calculator without sending", "Your answers and numbers", "To show your result on screen", "They stay in your browser. Nothing is sent to us"],
+  ["You use the Fit Check or a calculator without sending", "Your answers and numbers", "To show your result on screen", "Your answers stay in your browser. For the Fit Check, we record only that it was completed, in Google Analytics"],
   ["You use the “Ask Kortex” chat assistant, or the AI diagnostic or case-study chat on our older pages", "The text you type", "To generate the answer on screen", "Sent to our AI provider (Anthropic) to produce the answer. We don’t save it; for the chat assistant we keep only counts, such as how many questions were answered or turned away"],
   ["You browse the site", "Pages viewed, clicks on buttons such as call or request, device and browser type, approximate location", "To see which pages help visitors", "Google Analytics and Cloudflare Web Analytics. We don’t send names, emails or phone numbers to analytics"],
   ["Any visit", "IP address and request details", "Security and keeping the site running", "Our hosting and security provider (Cloudflare)"],
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
 
         <h2>How long we keep it</h2>
         <ul className="check">
-          <li>Enquiries and form messages: up to 24 months after our last contact with you, then deleted, unless they become part of a client engagement.</li>
+          <li>Inquiries and form messages: up to 24 months after our last contact with you, then deleted, unless they become part of a client engagement.</li>
           <li>Analytics: event data is kept for up to 14 months in Google Analytics.</li>
           <li>Server and security logs: as kept by Cloudflare under its own policies.</li>
         </ul>

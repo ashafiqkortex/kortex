@@ -61,7 +61,7 @@ const DATA: SolutionAreaProps = {
       h: "Research takes hours, and half the sources aren't ones we would cite.",
       ctx: "General AI search mixes official sources with blogs and forums.",
       auto: "Searches limited to an allowlist of official government and legal sources.",
-      ai: "Summarizes what it finds, labelled as research, with the links.",
+      ai: "Summarizes what it finds, labeled as research, with the links.",
       you: "Lawyers decide what gets cited.",
     },
   ],
@@ -71,7 +71,7 @@ const DATA: SolutionAreaProps = {
     { name: "Case overview", what: "Deadlines, open items to answer and attach, the case files and evidence sets, per case.", st: "matter" },
     { name: "Passkey sign-in, no passwords", what: "Face ID, Touch ID, Windows Hello or a security key. Entry by owner invite or an approved request; removing a person ends their sessions at once.", st: "matter" },
     { name: "Access log", what: "Each view and download is logged.", st: "matter" },
-    { name: "Research limited to official sources", what: "AI research restricted to an allowlist of official government and legal sites, labelled as research.", st: "matter" },
+    { name: "Research limited to official sources", what: "AI research restricted to an allowlist of official government and legal sites, labeled as research.", st: "matter" },
     { name: "Two languages", what: "The whole interface switches between two languages, with legal wording kept formal.", st: "matter" },
     { name: "Shared rooms with members-only files", what: "Answers run under each person's own access; outside guests get a named sponsor and an end date.", st: "tested" },
     { name: "Each client's information kept apart", what: "Work in one client's space doesn't inform another's, and an answer shows which spaces it drew on.", st: "running" },
@@ -79,7 +79,7 @@ const DATA: SolutionAreaProps = {
   statusKey: [
     "In use on a real legal matter. Names and data withheld.",
     "Client work, name withheld: built and tested on copies with sample companies.",
-    "Client work, name withheld: in daily use.",
+    "Client work, name withheld: in use.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
@@ -98,7 +98,7 @@ const DATA: SolutionAreaProps = {
   parts: [
     ["/v1/ai-agent-development", "Custom AI + Automation", "How we build a system around your data."],
     ["/v1/ai-employee", "What AI can safely handle", "And what should stay with a lawyer."],
-    ["/v1/ai-receptionist", "Answering intake calls", "So a new client reaches a person or a booking."],
+    ["/v1/ai-receptionist", "Calls and bookings", "So a new client reaches a person or a booking."],
   ],
   industries: [
     ["/v1/industries/legal", "Legal"],
