@@ -88,8 +88,8 @@ const DATA: IndustryPageProps = {
     auto: ["Sets the wage class as hours go in", "Keeps original values through each change"],
     ai: [],
     aiNone: "Not needed in this step. The contract rules decide the class.",
-    check: { by: "the office", cap: "The office reviews each ticket before it goes further" },
-    ready: { pill: "approved", out: "Hours ready for payroll, already classed", gain: "Wage classes are right at entry, not weeks later." },
+    check: { by: "the office", cap: "The office reviews each ticket before it becomes an invoice" },
+    ready: { pill: "approved", out: "Hours classed and reviewed", gain: "Wage classes are right at entry, not weeks later." },
   },
   scenarios: [
     {
@@ -98,7 +98,7 @@ const DATA: IndustryPageProps = {
       steps: [
         "Crews log hours on the job, on the phone, even offline.",
         "The contract, the shift window, the holiday calendar and the week's hours decide the class at entry.",
-        "The office reviews each ticket before it goes further.",
+        "The office reviews each ticket before it becomes an invoice.",
         "Original values are kept through each change, so an audit can see what was entered and what changed.",
       ],
       res: "Wage classes are right when the hours go in, not sorted out weeks later in payroll.",

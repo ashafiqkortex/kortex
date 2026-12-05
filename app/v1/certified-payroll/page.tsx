@@ -558,7 +558,7 @@ export default function CertifiedPayrollPage() {
             What we have built here so far: for Hot &amp; Cold, a union mechanical contractor, each
             line&rsquo;s wage class is set as the hours are logged, from the contract, the shift
             window, the holiday calendar and the week&rsquo;s hours, and the office reviews each
-            ticket before it goes further. That is the deciding step this guide is about. A WH-347
+            ticket before it becomes an invoice. That is the deciding step this guide is about. A WH-347
             drafted from those approved hours is something we can build on top of it; it is not part
             of that build today. <a className="inline-link" href={v1("/case-studies/hot-and-cold")}>Read the Hot &amp; Cold story <Arrow /></a>
           </p>
