@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./electrical.css";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Trade spoke of /mep-contractors, targeting the electrical cluster
 // (electrical contractor software; electrical contracting software quickbooks —
@@ -169,6 +170,19 @@ const TRADES: [string, string, string][] = [
   ["/mep-contractors", "THE PARENT PAGE", "AI + Automation for MEP contractors"],
 ];
 
+// Flow theme: the section's own chain, drawn (labels from its steps and closer).
+const FLOW: FlowSpec = {
+  id: "elec",
+  tag: "Workflow diagram · sample data",
+  inLabel: "The crew closes out daily",
+  inputs: ["what got installed", "what changed", "rough-in photos"],
+  auto: ["One record carries site, scope and the drawings reference", "Hours land classified: journeyman, apprentice, job, phase", "The invoice builds from the same record"],
+  ai: [],
+  aiNone: "Not needed in this chain. Automation carries the record.",
+  check: { by: "a signature", cap: "The T&M ticket is written and signed at the job" },
+  ready: { pill: "billed", out: "Extras reach the invoice", gain: "Less Monday data entry." },
+};
+
 export default function ElectricalContractorSoftwarePage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
@@ -236,6 +250,7 @@ export default function ElectricalContractorSoftwarePage() {
         <div><p className="section-index amber">02 / ONE RECORD, JOB TO INVOICE</p><h2>The work gets recorded once. Everything else reads from it.</h2></div>
         <p>The record the crew makes at the job is the record the schedule works from, the record the extras hang on, and the record the invoice builds from. Nothing is retyped between the wall and the money.</p>
       </div>
+      <Flow spec={FLOW} />
       <ol className="el-chain">{CHAIN.map(([t, c], i) => <li key={t}><span>0{i + 1}</span><div><h3>{t}</h3><p>{c}</p></div></li>)}</ol>
       <p className="el-closer">Less chasing foremen. Less Monday data entry. No unbilled extras riding around in gloveboxes.</p>
     </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Arrow, Check } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./plumbing.css";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Trade spoke of /mep-contractors, targeting the plumbing cluster
 // (plumbing software, plumbing service software, plumbing dispatch).
@@ -168,6 +169,19 @@ const TRADES: [string, string, string][] = [
   ["/mep-contractors", "THE PARENT PAGE", "AI + Automation for MEP contractors"],
 ];
 
+// Flow theme: the section's own chain, drawn (labels from its steps and closer).
+const FLOW: FlowSpec = {
+  id: "plmb",
+  tag: "Workflow diagram · sample data",
+  inLabel: "The plumber closes the job at the site",
+  inputs: ["photos", "camera-inspection reference", "model and serial"],
+  auto: ["The call becomes a ticket with the site's history", "Hours classified as they are logged", "The invoice builds from the same record, QuickBooks both ways"],
+  ai: [],
+  aiNone: "Not needed in this chain. Automation carries the record.",
+  check: { by: "the customer", cap: "The customer signs off at the site" },
+  ready: { pill: "one record", out: "The invoice builds from the same record", gain: "Fewer disputes fought from memory." },
+};
+
 export default function PlumbingSoftwarePage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
@@ -227,6 +241,7 @@ export default function PlumbingSoftwarePage() {
         <div><p className="section-index amber">02 / ONE RECORD, CALL TO INVOICE</p><h2>The job gets recorded once. Everything else reads from it.</h2></div>
         <p>The ticket the plumber closes at the site is the record dispatch worked from, the record the photos live on, and the record the invoice builds from. Nothing is retyped between the street and the money.</p>
       </div>
+      <Flow spec={FLOW} />
       <ol className="pl-chain">{CHAIN.map(([t, c], i) => <li key={t}><span>0{i + 1}</span><div><h3>{t}</h3><p>{c}</p></div></li>)}</ol>
       <p className="pl-closer">Less chasing the field. Fewer disputes fought from memory. Less finished work sitting between the job and the invoice.</p>
     </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import "./construction.css";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is presented as a custom AI +
 // Automation platform the client owns, not an operations system product. CTAs
@@ -108,6 +109,20 @@ const questions = [
   "Which PM, superintendent or operations leader should join the call?",
 ];
 
+// Flow theme: the section's own chain, drawn (labels from its steps and closer).
+const FLOW: FlowSpec = {
+  id: "conx",
+  tag: "Workflow diagram · sample data",
+  inLabel: "Capture the event on site",
+  inputs: ["condition", "direction", "labor and equipment", ["supporting evidence", "doc"]],
+  auto: ["Ties the event to its work package and responsible party", "Shows potential cost and change status", "Moves the approved record to billing, compliance or closeout"],
+  ai: [],
+  aiNone: "Not needed in this chain. Automation carries the record.",
+  check: { by: "a person", cap: "The right PM or reviewer decides the next action" },
+  ready: { pill: "approved", out: "The approved record moves forward", gain: "Earlier decisions." },
+  held: { pill: "exposure visible", out: "Potential cost and extra work stay in view." },
+};
+
 export default function ConstructionContractorsPage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -143,6 +158,7 @@ export default function ConstructionContractorsPage() {
         <div><p className="section-index amber">FROM FIELD EVENT TO FINANCIAL ACTION</p><h2>When something changes in the field, the business should not find out weeks later.</h2></div>
         <p>The photos, labor, scope, responsibility and approval should move together — not get reconstructed when someone finally asks what happened.</p>
       </div>
+      <Flow spec={FLOW} />
       <ol className="conx-steps">{flow.map(([t, c], i) => <li key={t}><span>0{i + 1}</span><h3>{t}</h3><p>{c}</p></li>)}</ol>
       <strong className="conx-takeaway">Better evidence. Earlier decisions. Less extra work and billing value disappearing between the site and the office.</strong>
     </section>

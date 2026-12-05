@@ -3,6 +3,7 @@ import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { WorkflowSessionForm } from "./workflow-session-form";
 import "./bgc.css";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-builders-and-general-contractors-page-copy-and-design.md, Aug 2026).
@@ -167,6 +168,20 @@ const faqs: [string, string][] = [
    "The first workflow is tested with the PM, superintendent and office roles who already do the work. It should reduce ambiguity or repeated work for them before it is expanded across the company."],
 ];
 
+// Flow theme: the section's own chain, drawn (labels from its steps and closer).
+const FLOW: FlowSpec = {
+  id: "bgc",
+  tag: "Workflow diagram · sample data",
+  inLabel: "Capture the project event",
+  inputs: ["field condition", "direction", "extra-work notice", ["supporting evidence", "doc"]],
+  auto: ["Checks agreement, insurance and compliance before work depends on them", "Puts the event in one record", "Keeps the exposure visible until it is resolved"],
+  ai: [],
+  aiNone: "Not needed in this chain. Automation carries the record.",
+  check: { by: "the reviewer", cap: "The responsible person decides what happens next" },
+  ready: { pill: "approved", out: "Moves to payment, compliance or closeout", gain: "Without being rebuilt by the office." },
+  held: { pill: "open exposure", out: "Visible until it is resolved." },
+};
+
 export default function BuildersAndGeneralContractorsPage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -240,6 +255,7 @@ export default function BuildersAndGeneralContractorsPage() {
         <div><p className="section-index amber">02 / ONE CONNECTED PROJECT WORKFLOW</p><h2>One record should show what happened, who owns it and what is at risk.</h2></div>
         <p>From project event to company action: subcontractor ready, event captured, decision assigned, exposure visible, record moved to payment or closeout.</p>
       </div>
+      <Flow spec={FLOW} />
       <ol className="bgc-steps">{flow.map((s, i) => <li key={s.t}>
         <span>0{i + 1}</span>
         <h3>{s.t}</h3>
