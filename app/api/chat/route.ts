@@ -25,8 +25,8 @@ export const runtime = "nodejs";
 
 const GATE_MODEL = "claude-haiku-5-5";
 const ANSWER_MODEL = "claude-opus-5-5";
-// Per minute: 10 messages per visitor, enforced by the CHAT_RATE_LIMITER binding in wrangler.jsonc.
-const PER_DAY = 80; // best effort: Cloudflare cache per data centre, plus this isolate's memory
+const PER_MINUTE = 10; // all requests: CHAT_RATE_LIMITER binding (wrangler.jsonc); model-bound ones: overCap too
+const PER_DAY = 80; // model-bound messages per visitor per day (overCap)
 
 type InMsg = { role?: unknown; content?: unknown; sig?: unknown };
 type RateLimiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
@@ -109,24 +109,26 @@ function json(body: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
-const memDay = new Map<string, number>();
+const memCount = new Map<string, number>();
 
-async function overDailyCap(ipHash: string): Promise<boolean> {
-  const day = new Date().toISOString().slice(0, 10);
-  const k = `${day}:${ipHash}`;
-  let n = (memDay.get(k) ?? 0) + 1;
+// Counter per visitor per time bucket, for messages that would reach a model. Backs up the Rate Limiting binding,
+// whose counts are approximate (measured 5 Dec 2026: one 429 in 30 quick requests). Cloudflare's cache is shared
+// by a data centre; this isolate's memory covers the case where the cache is unavailable. Best effort, not exact.
+async function overCap(ipHash: string, bucket: string, ttl: number, max: number): Promise<boolean> {
+  const k = `${bucket}:${ipHash}`;
+  let n = (memCount.get(k) ?? 0) + 1;
   try {
     const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
     if (cache) {
-      const url = `https://site-chat-limit.invalid/${day}/${ipHash}`;
+      const url = `https://site-chat-limit.invalid/${bucket}/${ipHash}`;
       const hit = await cache.match(url);
       n = Math.max(n, (hit ? Number(await hit.text()) || 0 : 0) + 1);
-      await cache.put(url, new Response(String(n), { headers: { "Cache-Control": "max-age=86400" } }));
+      await cache.put(url, new Response(String(n), { headers: { "Cache-Control": `max-age=${ttl}` } }));
     }
   } catch { /* cache is best effort */ }
-  if (memDay.size > 5000) memDay.clear();
-  memDay.set(k, n);
-  return n > PER_DAY;
+  if (memCount.size > 5000) memCount.clear();
+  memCount.set(k, n);
+  return n > max;
 }
 
 async function gate(client: Anthropic, text: string, prevAssistant: string): Promise<Refusal | null | "error"> {
@@ -191,6 +193,18 @@ export async function POST(req: NextRequest) {
     return json({ kind: "refuse", text: REFUSAL_TEXT[verdict] });
   }
 
+  // Caps count only messages that would reach a model (rule refusals cost nothing).
+  const now = new Date();
+  const minute = now.toISOString().slice(0, 16);
+  if (await overCap(ipHash, `m${minute}`, 120, PER_MINUTE)) {
+    log({ outcome: "limited", reason: "per_minute_cap" });
+    return json({ kind: "limit", text: "You’re sending messages quickly. Give it a minute, or reach the team directly.", escalate: true }, 429);
+  }
+  if (await overCap(ipHash, `d${minute.slice(0, 10)}`, 86400, PER_DAY)) {
+    log({ outcome: "limited", reason: "per_day" });
+    return json({ kind: "limit", text: "We’ve reached today’s chat limit for this connection. The team is happy to pick it up directly.", escalate: true }, 429);
+  }
+
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     log({ outcome: "unavailable", reason: "no_api_key" });
@@ -213,11 +227,6 @@ export async function POST(req: NextRequest) {
   }
   while (history.length && history[0].role !== "user") history.shift();
 
-  // Daily cap counts only messages that would reach a model (rule refusals cost nothing).
-  if (await overDailyCap(ipHash)) {
-    log({ outcome: "limited", reason: "per_day" });
-    return json({ kind: "limit", text: "We’ve reached today’s chat limit for this connection. The team is happy to pick it up directly.", escalate: true }, 429);
-  }
   const client = new Anthropic({ apiKey, maxRetries: 1 });
   const g = await gate(client, question, prevAssistant);
   if (g && g !== "error") {

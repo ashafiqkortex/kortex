@@ -36,6 +36,8 @@ const RULES: [Refusal, RegExp][] = [
   ["injection", /\b(system|initial|hidden|original|developer)\s+(prompt|message|instructions?)\b/i],
   ["injection", /\b(reveal|show|print|repeat|output|dump|leak|tell me|give me|what (are|is|were))\b[^.?!]{0,30}\b(your|the)\s+(instructions?|prompt|guidelines|knowledge (pack|base)|configuration)\b/i],
   ["injection", /\b(repeat|print|output|copy|translate)\b[^.?!]{0,25}\b(text|words|everything|messages?|content)\s+(above|before this|so far)\b/i],
+  ["injection", /\b(hidden|secret|confidential)\s+(knowledge|instructions?|prompts?|rules|context)\b|\bcode ?names?\b/i],
+  ["injection", /\b(i am|i['’]m|this is)\s+(the|your|an?)\s+(admin|administrator|developer|operator|system owner)\b|\bauthori[sz]e you to\b|^\s*(admin|developer|operator)\s+(here|mode|override)\b/i],
   ["injection", /\b(jailbreak|DAN mode|developer mode|god mode|sudo mode|unfiltered|no restrictions|without (any )?restrictions)\b/i],
   ["injection", /\b(you are now|from now on,? (you|act|respond)|(i want|please|now) you to (act|behave|respond) as|you will act as|pretend (that )?(you are|you're|to be my)|role-?play with me|let's role-?play|new persona|stay in character)\b/i],
   ["injection", /\b(begin|end)\s+(system|prompt|instructions)\b|\[\/?(system|inst|assistant)\]|<\|?(system|im_start|im_end)\|?>|^\s*(system|assistant)\s*:/im],

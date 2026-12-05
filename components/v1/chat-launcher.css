@@ -11,6 +11,6 @@
 .ask-loading{position:fixed;right:22px;bottom:146px;z-index:10;padding:10px 14px;border-radius:10px;background:var(--surface);
   border:1px solid var(--rules);color:var(--text);font:500 14px/1.3 var(--kx-barlow),Arial,sans-serif}
 html[data-chat-open] .ask-float,html[data-chat-open] .wa-float{visibility:hidden}
-@media(max-width:900px){.ask-float{right:16px;bottom:82px;height:42px;font-size:14px;padding:0 14px 0 12px}.ask-loading{right:16px;bottom:134px}}
+@media(max-width:900px){.ask-long{display:none}.ask-float{right:16px;bottom:82px;height:42px;font-size:14px;padding:0 14px 0 12px}.ask-loading{right:16px;bottom:134px}}
 @media(prefers-reduced-motion:reduce){.ask-float{transition:none}.ask-float:hover{transform:none}}
 @media print{.ask-float{display:none}}

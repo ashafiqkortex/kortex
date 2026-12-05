@@ -41,7 +41,8 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   const logRef = useRef<HTMLDivElement>(null);
   const honey = useRef<HTMLInputElement>(null);
 
-  useEffect(() => { if (open) inputRef.current?.focus(); }, [open]);
+  // Focus the box when the panel opens and again when an answer finishes (it is disabled while busy).
+  useEffect(() => { if (open && !busy) inputRef.current?.focus(); }, [open, busy]);
   useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight }); }, [msgs]);
 
   async function send(text: string) {
@@ -109,7 +110,6 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
       update({ content: "The connection dropped. You can try again, or reach the team directly.", escalate: true, pending: false });
     } finally {
       setBusy(false);
-      inputRef.current?.focus();
     }
   }
 

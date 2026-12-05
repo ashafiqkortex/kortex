@@ -43,6 +43,7 @@ export function ChatLauncher() {
         ref={btn}
         type="button"
         className="ask-float"
+        aria-label="Ask Kortex: AI assistant"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="ask-kortex-panel"
@@ -55,7 +56,7 @@ export function ChatLauncher() {
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
           <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
         </svg>
-        <span>Ask Kortex</span>
+        <span>Ask<span className="ask-long"> Kortex</span></span>
       </button>
       {Panel ? <Panel open={open} onClose={close} /> : open ? <div className="ask-loading" role="status">Loading the assistant…</div> : null}
     </>
