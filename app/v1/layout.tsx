@@ -11,8 +11,11 @@ import { ClickTracker } from "@/components/v1/click-tracker";
 // view time, no render-blocking stylesheet). Same families and weights the Google Fonts
 // stylesheet used to load, so the look is unchanged. The CSS reaches them through
 // --kx-oswald / --kx-barlow / --kx-plex, declared on .kx10 below.
+// Only Oswald (the headings, one file) is preloaded. Barlow and Plex start as soon as the
+// stylesheet is read; until then the size-matched fallback holds the layout still. Preloading
+// all of them made every phone download ~100 KB of fonts before the first paint.
 const oswald = Oswald({ weight: ["500", "600"], subsets: ["latin"], display: "swap", variable: "--kx-oswald" });
-const barlow = Barlow({ weight: ["400", "500", "600"], subsets: ["latin"], display: "swap", variable: "--kx-barlow" });
+const barlow = Barlow({ weight: ["400", "500", "600"], subsets: ["latin"], display: "swap", variable: "--kx-barlow", preload: false });
 const plex = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--kx-plex", preload: false });
 
 export default function V1Layout({ children }: { children: React.ReactNode }) {
