@@ -13,9 +13,9 @@ import "../work.css";
 // Flow read from the client app's own user guide, 3 Dec 2026 (research-2026-12-03/FIELD_OPS_APP_FINDINGS.md).
 // Designed-not-live items are listed only under buildable.
 export const metadata: Metadata = withShare({
-  title: "Field operations: each job typed once | Kortex",
+  title: "Field Operations | Our Work | Kortex",
   description:
-    "How Kortex replaced a thirty-person mechanical contractor's office spreadsheet with one record from the job ticket to the invoice. Client work for Hot & Cold Corporation.",
+    "How we replaced a thirty-person mechanical contractor's office spreadsheet with one record from job ticket to invoice. Client work for Hot & Cold Corporation.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/field-operations" },
 });

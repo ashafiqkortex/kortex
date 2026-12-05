@@ -14,7 +14,7 @@ import { KX2 } from "@/components/v1/kx2";
 export const metadata: Metadata = withShare({
   title: "How We Build It | AI + Automation | Kortex",
   description:
-    "The engineering ideas behind every system we build, in plain words: what each one means for you, and where it shows up in our work.",
+    "The engineering ideas behind every system we build, in plain words: what each one means for you, and where you can see it in our work. AI + Automation you own.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/how-we-build" },
 });

@@ -19,9 +19,9 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "Plumbing Software: AI + Automation Built Around Your Shop | Kortex",
+  title: "Plumbing Software | AI + Automation | Kortex",
   description:
-    "Kortex builds custom AI + Automation platforms you own. For a plumbing shop, that means dispatch, emergency calls, recurring jetting work, rough-in phases and QuickBooks invoicing recorded once, built around the way you run.",
+    "For plumbing shops: dispatch, emergency calls, recurring work, rough-in phases and QuickBooks invoicing recorded once, in a system built around you and yours.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/plumbing-software` },
 });

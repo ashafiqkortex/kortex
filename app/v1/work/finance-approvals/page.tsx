@@ -14,9 +14,9 @@ import "../work.css";
 // policy before switching it on, and complete send-back recovery paths (ORG-FLOWS OG-05).
 // Accounting product names are not given (only one is proven).
 export const metadata: Metadata = withShare({
-  title: "Finance & approvals: see the document behind the number | Kortex",
+  title: "Finance Approvals | Our Work | Kortex",
   description:
-    "A read-only financial view that ties figures to their documents and finds gaps before month end, and approvals that record exactly what the approver saw. Client work, name withheld; built and tested.",
+    "A financial view tying figures to their documents and finds gaps before month end, and approvals that keep what the approver saw. Client work, name withheld.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/finance-approvals" },
 });

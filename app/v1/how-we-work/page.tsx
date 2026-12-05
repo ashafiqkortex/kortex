@@ -12,9 +12,9 @@ import { KX2 } from "@/components/v1/kx2";
 // mid-market and enterprise walk-throughs are scenarios with sample data and say so.
 // No video slot until real screen recordings exist (VIDEO_PLAN.md); the proof card sits beside the steps instead.
 export const metadata: Metadata = withShare({
-  title: "How we work | Kortex",
+  title: "Three Sizes of Business | How We Work | Kortex",
   description:
-    "How Kortex builds AI + Automation platforms for a small business, a mid-market company and an enterprise: what we look at, what we build, and the proof you get at each step.",
+    "How Kortex builds AI + Automation for a small business, a mid-market company and an enterprise: what we look at, what we build, and the proof at each step.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/how-we-work" },
 });

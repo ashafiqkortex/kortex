@@ -34,7 +34,7 @@ const SITE = "https://kortexconsulting.com";
 export const metadata: Metadata = withShare({
   title: "AI Consultant in Washington DC | AI + Automation | Kortex",
   description:
-    "Bethesda-based AI consultant for businesses across Washington DC, Maryland and Northern Virginia. Custom AI + Automation platforms you own. Start with a free 30-minute Straight Talk call.",
+    "Bethesda-based AI consultant for businesses in DC, Maryland and Northern Virginia. Custom AI + Automation platforms you own. Free 30-minute call.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-consultant-washington-dc` },
 });

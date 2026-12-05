@@ -5,6 +5,7 @@ import { Arrow, Check } from "@/components/v1/icons";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 import { RealScreen, HOT_COLD_CAPTION } from "@/components/v1/real-screen";
 import "./case-study.css";
+import { KXT } from "@/components/v1/kxt";
 
 // Everything on this page is governed by the proof-honesty rules in the brain
 // at consulting/kortex/proof-block.md and the production notes at the foot of
@@ -19,9 +20,9 @@ import "./case-study.css";
 // Nothing that is an expectation may be presented as a measured outcome, and
 // the not-yet-measured block below must never be quietly dropped.
 export const metadata: Metadata = withShare({
-  title: "Hot & Cold case study: from spreadsheets to each job typed once | Kortex",
+  title: "Hot & Cold Client Story | AI + Automation | Kortex",
   description:
-    "A thirty-person commercial mechanical contractor in Maryland ran its whole office on one editable spreadsheet. What we built, what it replaced, and what the client's own numbers say.",
+    "A thirty-person mechanical contractor in Maryland ran its office on one editable spreadsheet. What we built, what it replaced, and what the client measured.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/case-studies/hot-and-cold" },
 });
@@ -166,7 +167,7 @@ const FIT: [string, string, boolean][] = [
 
 export default function HotAndColdCaseStudy() {
   return (
-    <>
+    <div className={KXT}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="cs-hero">
@@ -391,6 +392,6 @@ export default function HotAndColdCaseStudy() {
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
         </div>
       </section>
-    </>
+    </div>
   );
 }

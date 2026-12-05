@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { POSTS } from "@/lib/blog";
 import { Arrow } from "@/components/v1/icons";
 import "../../blog.css";
+import { KXT } from "@/components/v1/kxt";
 
 const SITE = "https://kortexconsulting.com";
 const slugify = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const name = CATEGORIES.find((c) => slugify(c) === category);
   if (!name) return {};
   return withShare({
-    title: `${name} — Kortex field notes`,
+    title: `${name} | Field Notes | Kortex`,
     description: `Field notes filed under ${name}.`,
     robots: { index: false, follow: false },
     alternates: { canonical: `${SITE}/blog/category/${category}` },
@@ -37,7 +38,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const posts = POSTS.filter((p) => p.category === name).sort((a, b) => (a.date < b.date ? 1 : -1));
 
   return (
-    <>
+    <div className={KXT}>
       <section className="blog-hero">
         <div className="grid-overlay" />
         <Link className="post-back" href="/v1/blog">← All field notes</Link>
@@ -70,6 +71,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </div>
         <Link className="button ghost cat-back" href="/v1/blog">Every field note <Arrow /></Link>
       </section>
-    </>
+    </div>
   );
 }

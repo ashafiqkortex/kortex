@@ -7,6 +7,7 @@ import { Arrow } from "@/components/v1/icons";
 import { inline } from "@/components/v1/inline";
 import "../blog.css";
 import "./post.css";
+import { KXT } from "@/components/v1/kxt";
 
 const SITE = "https://kortexconsulting.com";
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = POSTS.find((p) => p.slug === slug);
   if (!post) return {};
   return withShare({
-    title: `${post.title} — Kortex`,
+    title: `${post.seoTitle ?? post.title} | Kortex`,
     description: post.metaDescription,
     keywords: post.keywords,
     robots: { index: false, follow: false },
@@ -81,7 +82,7 @@ export default async function V1PostPage({ params }: { params: Promise<{ slug: s
   ].filter(Boolean);
 
   return (
-    <>
+    <div className={KXT}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <article className="post">
@@ -147,6 +148,6 @@ export default async function V1PostPage({ params }: { params: Promise<{ slug: s
           </div>
         </section>
       </article>
-    </>
+    </div>
   );
 }

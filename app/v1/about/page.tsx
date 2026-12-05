@@ -4,6 +4,7 @@ import { withShare } from "@/lib/v1-share";
 import { Arrow } from "@/components/v1/icons";
 import { WorkflowReviewForm } from "./workflow-review-form";
 import "./about.css";
+import { KXT } from "@/components/v1/kxt";
 
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-about-page-copy-and-design.md, Aug 2026).
@@ -43,7 +44,7 @@ const SITE = "https://kortexconsulting.com";
 export const metadata: Metadata = withShare({
   title: "About Kortex | AI + Automation platforms you own",
   description:
-    "Who Kortex is, how we work, and how we build custom AI + Automation platforms that our clients own.",
+    "Who Kortex is and how we work: custom AI + Automation platforms built around your business, by the engineer you talk to, and owned by you in writing.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/about` },
 });
@@ -112,7 +113,7 @@ const PRINCIPLES: [string, string][] = [
 ];
 
 export default function AboutPage() {
-  return <>
+  return <div className={KXT}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
     {/* ---- Hero: 7/5 split — copy beside the temporary firm-facts panel ---- */}
@@ -232,5 +233,5 @@ export default function AboutPage() {
         </div>
       </div>
     </section>
-  </>;
+  </div>;
 }

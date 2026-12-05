@@ -9,9 +9,9 @@ import "../solutions.css";
 // built and tested on copies with sample companies, never "live". There is no large-deal threshold in
 // the code: the follow-up watch covers every follow-up. Outreach sending and calling are not built.
 export const metadata: Metadata = withShare({
-  title: "Revenue and deals: AI + Automation for pipeline truth and follow-up | Kortex",
+  title: "Revenue and Deals | AI + Automation | Kortex",
   description:
-    "Deal records filled from real email, follow-ups that get chased before deals go quiet, and quotes that respect your margin. AI + Automation built around your pipeline, owned by you.",
+    "Deal records filled from real email, follow-ups chased before deals go quiet, and quotes that respect your margin. Built around your pipeline, owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/revenue" },
 });

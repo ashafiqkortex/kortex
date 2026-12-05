@@ -12,9 +12,9 @@ import "./aeo.css";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "Does Your Company Show Up in AI Search? | Kortex",
+  title: "AI Search Visibility | AI + Automation | Kortex",
   description:
-    "Answer engine optimization: see whether ChatGPT and Google AI recommend your company when customers ask who to hire. Start with a free Straight Talk call with Kortex.",
+    "See whether ChatGPT and Google AI recommend your company when customers ask who to hire, and what to change so they do. Start with a free call.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/answer-engine-optimization` },
 });

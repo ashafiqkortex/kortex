@@ -4,9 +4,10 @@ import Link from "next/link";
 import { Arrow } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "./tools.css";
+import { KXT } from "@/components/v1/kxt";
 
 export const metadata: Metadata = withShare({
-  title: "Tools — Kortex",
+  title: "Free Calculators | AI + Automation | Kortex",
   description:
     "Free calculators for owners weighing software and AI + Automation decisions. Run your own numbers before you talk to anyone, including us.",
   robots: { index: false, follow: false },
@@ -15,7 +16,7 @@ export const metadata: Metadata = withShare({
 
 export default function ToolsIndexPage() {
   return (
-    <>
+    <div className={KXT}>
       <section className="tools-hero">
         <div className="grid-overlay" />
         <p className="eyebrow"><span /> TOOLS</p>
@@ -51,6 +52,6 @@ export default function ToolsIndexPage() {
           there&apos;s a number you wish you could work out about your own business,{" "}
           <Link href={v1("/contact")}>tell us</Link>. The good ones come from owners.</p>
       </section>
-    </>
+    </div>
   );
 }

@@ -13,9 +13,9 @@ import "../work.css";
 // counts (dogfood firms, Sep 2026) are not in the approved number list and are left out.
 // Project reality is on main but outside the release, so it sits under "What we can build".
 export const metadata: Metadata = withShare({
-  title: "Deal truth: what your pipeline really says | Kortex",
+  title: "Deal Truth | Our Work | Kortex",
   description:
-    "Deal records that read the buyer's own emails, follow-ups that don't go quiet unnoticed, and a forecast call leaders can stand behind. Client work, name withheld; built and tested.",
+    "Deal records that read the buyer's own emails, follow-ups that don't go quiet unnoticed, and a forecast leaders can stand behind. Client work, name withheld.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/deal-truth" },
 });

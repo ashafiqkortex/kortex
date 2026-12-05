@@ -28,9 +28,9 @@ import "./construction.css";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "Custom Construction Software for Contractors | Built Around You, Owned by You",
+  title: "Custom Construction Software | AI + Automation | Kortex",
   description:
-    "Construction software built around the workflow your project platform does not cover, owned by your company. Only what matters to you, changed as you change, with unused parts retired so running cost follows real use.",
+    "Construction software built around the workflow your project platform misses, owned by your company, changed as you change, with running cost that follows use.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/custom-construction-software` },
 });

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { POSTS } from "@/lib/blog";
 import { Arrow } from "@/components/v1/icons";
 import "./blog.css";
+import { KXT } from "@/components/v1/kxt";
 
 const SITE = "https://kortexconsulting.com";
 const slugify = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -42,7 +43,7 @@ export default function V1BlogIndex() {
   };
 
   return (
-    <>
+    <div className={KXT}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="blog-hero">
@@ -90,6 +91,6 @@ export default function V1BlogIndex() {
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }

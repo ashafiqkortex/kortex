@@ -20,9 +20,9 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "Electrical Contractor Software: AI + Automation Built Around Your Shop | Kortex",
+  title: "Electrical Contractor Software | AI + Automation | Kortex",
   description:
-    "Kortex builds custom AI + Automation platforms you own. For an electrical shop, that means projects, service calls, T&M extras, timesheets and QuickBooks invoicing recorded once, built around the way you already run.",
+    "For electrical shops: projects, service calls, T&M extras, timesheets and QuickBooks invoicing recorded once, in a system built around you and owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/electrical-contractor-software` },
 });

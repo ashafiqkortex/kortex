@@ -33,7 +33,7 @@ const SITE = "https://kortexconsulting.com";
 export const metadata: Metadata = withShare({
   title: "Choosing an Answering Service: Live, AI or Hybrid | Kortex",
   description:
-    "How to choose between live, AI and hybrid answering services for contractors and other service businesses: how each is priced, strengths, tradeoffs and whether it books the job or only takes a message.",
+    "Live, AI or hybrid answering services compared for contractors and service businesses: pricing, tradeoffs, and whether it books the job or takes a message.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/best-answering-service` },
 });

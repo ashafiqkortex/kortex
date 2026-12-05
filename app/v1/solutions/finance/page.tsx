@@ -10,7 +10,7 @@ import "../solutions.css";
 // are "not yet released". Not claimed: that every number traces to its document (binding not re-measured).
 // Accounting products other than QuickBooks (Hot & Cold's own) are not named.
 export const metadata: Metadata = withShare({
-  title: "Finance and approvals: AI + Automation for the books, approvals and receivables | Kortex",
+  title: "Finance and Approvals | AI + Automation | Kortex",
   description:
     "See the document behind each number, find gaps before month end, and prove what an approver saw. AI + Automation built around your books, owned by you.",
   robots: { index: false, follow: false },

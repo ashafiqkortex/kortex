@@ -15,7 +15,7 @@ import "../industries.css";
 export const metadata: Metadata = withShare({
   title: "AI + Automation for Contractors | Kortex",
   description:
-    "For HVAC, plumbing, electrical, MEP and general contractors: the office problems we hear most, the parts of the business that fix them, and the work behind it, starting with Hot & Cold.",
+    "For HVAC, plumbing, electrical, MEP and general contractors: the office problems we hear most, what fixes them, and the work behind it, from Hot & Cold onward.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/contractors" },
 });

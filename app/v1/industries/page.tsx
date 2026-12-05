@@ -10,9 +10,9 @@ import { KX2 } from "@/components/v1/kx2";
 // business areas that solve them, the work that proves it, and scenarios labelled as sample data.
 // Contractors are the first proof lane, not the whole company (MESSAGING_BRIEF.md §6).
 export const metadata: Metadata = withShare({
-  title: "Industries | Kortex",
+  title: "Who We Build For | AI + Automation | Kortex",
   description:
-    "How Kortex builds AI + Automation platforms for contractors, law firms, accounting firms, sales organizations, multi-location services businesses, public agencies and government contractors: the problems we hear, and the work behind the answer.",
+    "AI + Automation for contractors, law firms, accounting firms, sales teams, services firms and the public sector: the problems we hear, and the work behind it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries" },
 });

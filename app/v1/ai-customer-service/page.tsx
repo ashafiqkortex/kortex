@@ -43,9 +43,9 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "AI Customer Service | Custom AI + Automation You Own | Kortex",
+  title: "AI Customer Service | AI + Automation | Kortex",
   description:
-    "AI customer service that answers routine questions from your own approved records, shows where each answer came from, and brings unusual or sensitive cases to the right person.",
+    "AI customer service that answers routine questions from your approved records, shows its source, and brings unusual cases to the right person.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-customer-service` },
 });

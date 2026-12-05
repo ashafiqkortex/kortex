@@ -358,3 +358,13 @@ dialog.img-zoom::backdrop{background:rgba(12,13,14,.86);backdrop-filter:blur(3px
 dialog.img-zoom img{width:100%;height:auto;max-height:92vh;object-fit:contain;display:block;cursor:zoom-out;border:1px solid #3d3f43;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .rs-band{margin-top:28px}
 .rs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px;margin-top:24px}
+/* Type layer (components/v1/kxt.ts), live-ready walk S4: the conversion-path pages read like the home page.
+   Mixed-case Geist for headings and buttons; eyebrows and labels keep their mono. Doubled class to win over
+   the page sheets without !important. */
+.kxt.kxt :is(h1,h2,h3){font-family:var(--font-geist-sans),system-ui,sans-serif;text-transform:none;font-weight:600}
+.kxt.kxt h1{font-size:clamp(36px,4.4vw,60px);line-height:1.06;letter-spacing:-.025em;max-width:22ch}
+.kxt.kxt h2{font-size:clamp(28px,3.1vw,44px);line-height:1.12;letter-spacing:-.02em}
+.kxt.kxt h3{letter-spacing:-.01em;line-height:1.25}
+.kxt.kxt h1 em,.kxt.kxt h2 em{font-style:normal}
+.kxt.kxt :is(.button,.button.ghost){font-family:var(--font-geist-sans),system-ui,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;font-size:16px}
+.kxt.kxt .blog-card h3,.kxt.kxt .blog-lead-card h2{font-family:var(--font-geist-sans),system-ui,sans-serif;text-transform:none;letter-spacing:-.01em}

@@ -10,9 +10,9 @@ import { KX2 } from "@/components/v1/kx2";
 // picks the area it lives in, then sees how we solve it. Pain lines follow MESSAGING_BRIEF.md §2
 // and SYNTHESIS.md §1; they are written as the buyer would say them, not presented as quotes.
 export const metadata: Metadata = withShare({
-  title: "What we solve | Kortex",
+  title: "What We Solve | AI + Automation | Kortex",
   description:
-    "The problems Kortex solves with AI + Automation, by area of the business: revenue and deals, finance and approvals, legal documents, team knowledge, customer support, and field operations.",
+    "The problems Kortex solves with AI + Automation, by area: revenue and deals, finance and approvals, legal documents, team knowledge, support and field work.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions" },
 });

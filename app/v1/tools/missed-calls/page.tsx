@@ -5,9 +5,10 @@ import { MissedCalls } from "@/components/v1/missed-calls";
 import { Arrow } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "../tools.css";
+import { KXT } from "@/components/v1/kxt";
 
 export const metadata: Metadata = withShare({
-  title: "Missed-Call Calculator — What Unanswered Calls Cost | Kortex",
+  title: "Missed-Call Calculator | Kortex",
   description:
     "Put in your own numbers — missed calls a week, how many are customers, your average job — and see what the unanswered phone costs a contracting business per year.",
   robots: { index: false, follow: false },
@@ -22,7 +23,7 @@ const FACTS = [
 
 export default function MissedCallsPage() {
   return (
-    <>
+    <div className={KXT}>
       <section className="tools-hero">
         <div className="grid-overlay" />
         <p className="eyebrow"><span /> FREE — NO SIGNUP. YOUR NUMBERS STAY IN YOUR BROWSER UNLESS YOU CHOOSE TO SEND THEM</p>
@@ -71,6 +72,6 @@ export default function MissedCallsPage() {
           <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
         </div>
       </section>
-    </>
+    </div>
   );
 }

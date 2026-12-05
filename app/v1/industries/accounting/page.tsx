@@ -14,7 +14,7 @@ import "../industries.css";
 export const metadata: Metadata = withShare({
   title: "AI + Automation for Accounting Firms | Kortex",
   description:
-    "For accounting firms: chasing client documents, AI that fails on real files, confidentiality between clients and approvals with no record. What we build, and the work behind it.",
+    "For accounting firms: chasing client documents, AI that fails on real files, confidentiality between clients, and approvals with no record. What we build.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/accounting" },
 });

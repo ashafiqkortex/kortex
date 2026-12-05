@@ -8,9 +8,9 @@ import "./home-v2.css";
 // rendered; kept restorable until 1 Jan 2027, then removed if nothing uses it.
 // Still out of the index while /v1 is a preview — robots.ts disallows it too.
 export const metadata: Metadata = withShare({
-  title: "Kortex | Custom AI + Automation platforms you own",
+  title: "Kortex | Custom AI + Automation Platforms You Own",
   description:
-    "Kortex builds custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, risky steps wait for your approval, and the code and data are yours.",
+    "Custom AI + Automation platforms built around your documents, systems and teams. Every answer shows its source, risky steps wait for you, and you own it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com" },
 });

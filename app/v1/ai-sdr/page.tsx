@@ -38,9 +38,9 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "AI SDR | Quote and Lead Follow-Up You Own | Kortex",
+  title: "Sales Follow-Up | AI + Automation | Kortex",
   description:
-    "AI SDR follow-up built into an AI + Automation platform you own: inquiries, quotes and proposals keep moving with approved messages, and real buying conversations reach your team.",
+    "Inquiries, quotes and proposals keep moving with approved follow-up messages, and real buying conversations reach your team. Built and owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-sdr` },
 });

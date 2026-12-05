@@ -4,11 +4,12 @@ import { withShare } from "@/lib/v1-share";
 import { ContactForm } from "@/components/v1/contact-form";
 import { Arrow } from "@/components/v1/icons";
 import "./contact.css";
+import { KXT } from "@/components/v1/kxt";
 
 export const metadata: Metadata = withShare({
-  title: "Contact Kortex | Tell us your toughest business challenge",
+  title: "Request a Straight Talk Call | Kortex",
   description:
-    "Call (301) 889-8546 or request a free 30-minute Straight Talk call with the person who would build your AI + Automation platform. Leave with the one fix worth doing first.",
+    "Call (301) 889-8546 or request a free 30-minute Straight Talk call with the person who would build your system. Leave with the one fix worth doing first.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/contact" },
 });
@@ -48,7 +49,7 @@ const CHALLENGES = [
 
 export default function V1ContactPage() {
   return (
-    <>
+    <div className={KXT}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="contact-hero">
@@ -139,6 +140,6 @@ export default function V1ContactPage() {
         </p>
         <Link className="button ghost" href="/v1/fit-check">Take the AI + Automation Fit Check <Arrow /></Link>
       </section>
-    </>
+    </div>
   );
 }

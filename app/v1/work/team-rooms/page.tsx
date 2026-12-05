@@ -12,9 +12,9 @@ import "../work.css";
 // In flight / not built, so only under "What we can build": partner workspace with its own
 // scoped assistant (RM5), weekly what-changed digest (DK8).
 export const metadata: Metadata = withShare({
-  title: "Team knowledge: everyone decides from the same facts | Kortex",
+  title: "Team Rooms | Our Work | Kortex",
   description:
-    "A shared space where sales, finance and delivery decide together, the AI answers with each person's own access, and disagreements between departments are shown, not hidden. Client work, name withheld; built and tested.",
+    "One shared space where sales, finance and delivery decide together, the AI answers with each person's own access, and disagreements are shown. Client work.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/team-rooms" },
 });

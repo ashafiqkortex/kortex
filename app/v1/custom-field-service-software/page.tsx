@@ -23,9 +23,9 @@ import "./field-service.css";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "Custom Field Service Software for Contractors | Built Around You, Owned by You",
+  title: "Custom Field Service Software | AI + Automation | Kortex",
   description:
-    "Field-service software built around the way your contractors and office actually work, owned by your company. Only what matters to you, changed as you change, with unused parts retired so running cost follows real use.",
+    "Field-service software built around how your crews and office really work, owned by your company, changed as you change, with running cost that follows use.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/custom-field-service-software` },
 });

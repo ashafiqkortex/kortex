@@ -47,7 +47,7 @@ const SITE = "https://kortexconsulting.com";
 export const metadata: Metadata = withShare({
   title: "AI Agents for Business | A Practical Guide | Kortex",
   description:
-    "Where an AI agent helps a business, where people stay in control and when simple automation is the better answer. Automation where it works, AI where it earns its place.",
+    "Where an AI agent helps a business, where people stay in control, and when plain automation is the better answer. A practical guide from Kortex.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-agents-for-business` },
 });

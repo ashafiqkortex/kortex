@@ -12,9 +12,9 @@ import "./mep.css";
 // BEFORE burden, verbatim quotes only. The client's 10 -> 20-30 capacity estimate
 // was removed here (not in the brief's approved proof).
 export const metadata: Metadata = withShare({
-  title: "AI + Automation for MEP Contractors, Built as a Platform You Own | Kortex",
+  title: "AI + Automation for MEP Contractors | Kortex",
   description:
-    "Kortex builds custom AI + Automation platforms you own. For an MEP contractor, that means dispatch, technicians, job records, payroll and billing connected and recorded once, built around the way you already work.",
+    "For MEP contractors: dispatch, technicians, job records, payroll and billing connected and recorded once, in a system built around you and owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/mep-contractors" },
 });

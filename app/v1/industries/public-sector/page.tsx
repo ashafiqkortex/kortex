@@ -15,9 +15,9 @@ import "../industries.css";
 //  - Hosting, records and accessibility say what we build to and what is agreed in writing; no certification,
 //    authorization or framework compliance is claimed for Kortex (see /v1/security).
 export const metadata: Metadata = withShare({
-  title: "AI + Automation for Public Sector and Government Contractors | Kortex",
+  title: "AI + Automation for the Public Sector | Kortex",
   description:
-    "For government contractors and public agencies: union and prevailing-wage hours classified at entry, approvals on the record, document search that cites its source, built inside your own environment with accessibility as a requirement.",
+    "For government contractors and agencies: prevailing-wage hours classified at entry, approvals on the record, cited document search, inside your environment.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/public-sector" },
 });

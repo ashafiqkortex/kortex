@@ -12,6 +12,8 @@ export type Faq = { q: string; a: string };
 export type Post = {
   slug: string;
   title: string;
+  /** Shorter title for the browser tab and search results, when "title | Kortex" would pass 60 characters. */
+  seoTitle?: string;
   excerpt: string;
   category: string;
   date: string; // ISO — published date
@@ -32,6 +34,7 @@ export type Post = {
 export const POSTS: Post[] = [
   {
     slug: "best-software-for-contractors",
+    seoTitle: "Contractor Software: 5 Kinds and Where Each Stops",
     title: "The 5 Kinds of Software Most Contractors Run (and Where Each One Stops)",
     excerpt:
       "An honest look at the kinds of tools running home services shops: what each is genuinely good at, and the ceiling you hit with all of them.",
@@ -40,7 +43,7 @@ export const POSTS: Post[] = [
     readingTime: "8 min read",
     author: "Asim, Kortex",
     metaDescription:
-      "The software HVAC, plumbing and electrical contractors actually run: field-service apps, all-in-one platforms, big platforms, QuickBooks and photo apps. What each does well, and its ceiling.",
+      "The software HVAC, plumbing and electrical contractors run, from field-service apps to QuickBooks and photo apps: what each does well, and where it stops.",
     keywords: [
       "best software for contractors",
       "best HVAC software",
@@ -160,6 +163,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "true-cost-of-field-service-software",
+    seoTitle: "The Real Cost of Field-Service Software",
     title: "Your Field-Service Software Is Costing You More Than the Subscription",
     excerpt:
       "The subscription is the part you can see. The bigger bill is the labor you keep paying because the software never learned how your shop actually works, and the features you pay for and never use.",
@@ -168,7 +172,7 @@ export const POSTS: Post[] = [
     readingTime: "7 min read",
     author: "Asim, Kortex",
     metaDescription:
-      "Is your field-service software worth it? The subscription is only part of the cost. How to run the real five-year math, and when a system built around you makes more sense than off-the-shelf.",
+      "The subscription is only part of what field-service software costs. How to run the real five-year math, and when a system built around you makes more sense.",
     keywords: [
       "field service software cost",
       "is field service software worth it",
@@ -253,6 +257,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "ai-features-vs-ai-systems",
+    seoTitle: "AI Features vs. AI Systems for Contractors",
     title: "AI Features vs. AI Systems: Why Most Contractor AI Projects Flop",
     excerpt:
       "Every platform you pay for just shipped \"AI.\" Most of it is a button you click. The thing that actually moves the needle is a system that runs without you.",
@@ -347,6 +352,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "grow-without-hiring",
+    seoTitle: "How to Grow a Contracting Business Without Hiring",
     title: "How to Grow a Contracting Business When You Can't Hire",
     excerpt:
       "The trades are short about a third of the people they need. You can't recruit your way out of that. So the only lever left is squeezing more out of the crew you've already got.",
@@ -525,6 +531,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "custom-vs-off-the-shelf",
+    seoTitle: "Custom vs. Off-the-Shelf Software for Contractors",
     title: "Custom Software vs. Off-the-Shelf: What $500K–$10M Contractors Actually Need",
     excerpt:
       "Off-the-shelf is the right call, right up until it isn't. Here's the honest line between when a subscription is fine and when you've outgrown renting somebody else's software.",
@@ -623,6 +630,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "what-is-an-ai-agent",
+    seoTitle: "What Is an AI Agent? A Plain Answer",
     title: "What Is an AI Agent? A Plain Answer, and Where the Word Gets Abused",
     excerpt:
       "An AI agent pursues a goal across several steps and acts on your systems. Everything else being sold under the name is something simpler wearing the label.",
@@ -761,6 +769,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "choosing-an-answering-service",
+    seoTitle: "How to Choose an Answering Service",
     title: "How to Choose an Answering Service (and the Billing Trap Nobody Mentions)",
     excerpt:
       "Most answering service comparisons argue about price. The pricing model matters more — and the standard one charges you extra for having a good month.",
@@ -889,6 +898,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "ai-for-accountants",
+    seoTitle: "AI for Accountants: The Capacity Problem",
     title: "AI for Accountants: Adoption Is Solved. Capacity Isn't.",
     excerpt:
       "Most accounting firms now use AI weekly. Very few have gained a day back. The gap between those two facts is where the actual work is.",
@@ -1014,6 +1024,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "ai-for-law-firms",
+    seoTitle: "AI for Law Firms: Use Is Common, Governance Is Not",
     title: "AI for Law Firms: Everyone Is Using It, Almost Nobody Is Governing It",
     excerpt:
       "69% of legal professionals use generative AI at work. Over half say their firm offers no training on it and has no plans to. That gap is a liability.",
@@ -1147,6 +1158,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "how-does-an-ai-receptionist-work",
+    seoTitle: "How Does an AI Receptionist Work?",
     title: "How Does an AI Receptionist Work? The Eight Seconds That Matter",
     excerpt:
       "What actually happens between the phone ringing and a job landing on your calendar — including the calls it should refuse to handle.",

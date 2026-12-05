@@ -14,7 +14,7 @@ import "../industries.css";
 export const metadata: Metadata = withShare({
   title: "AI + Automation for Law Firms and Legal Teams | Kortex",
   description:
-    "For law firms and in-house legal teams: evidence spread across mailboxes, client confidentiality and AI output nobody can verify. What we build, and the work behind it.",
+    "For law firms and legal teams: evidence spread across mailboxes, client confidentiality, and AI output nobody can verify. What we build, and the work behind it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/legal" },
 });

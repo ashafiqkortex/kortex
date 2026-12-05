@@ -14,9 +14,9 @@ import "./receptionist.css";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "AI Receptionist | Answer and Book Calls 24/7 | Kortex",
+  title: "Calls and Bookings | AI + Automation | Kortex",
   description:
-    "Stop sending ready-to-book customers to voicemail. An AI receptionist built into an AI + Automation platform you own: it answers, qualifies and books by your rules, and hands the rest to a person.",
+    "Stop sending ready-to-book customers to voicemail. An AI receptionist you own answers, qualifies and books by your rules, and hands the rest to a person.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-receptionist` },
 });

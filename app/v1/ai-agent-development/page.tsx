@@ -37,9 +37,9 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "AI Agent Development | Custom AI + Automation You Own | Kortex",
+  title: "AI Agent Development | AI + Automation | Kortex",
   description:
-    "Custom AI agent development for one defined workflow, inside an AI + Automation platform you own. Tested on your real files, sources on every answer, approvals where it matters.",
+    "AI agents built for one defined job inside a platform you own: tested on your real files, sources on every answer, and approvals where it matters.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-agent-development` },
 });

@@ -10,9 +10,9 @@ import "../solutions.css";
 // tested on copies with sample companies). Scheduling, dispatch and certified payroll reports are not built:
 // they sit under what we can build.
 export const metadata: Metadata = withShare({
-  title: "Field and operations: AI + Automation from the job to the invoice | Kortex",
+  title: "Field and Operations | AI + Automation | Kortex",
   description:
-    "Field tickets, payroll rules and invoicing on one record, and hand-offs that don't stall on one person. AI + Automation built around how your crews already work, owned by you.",
+    "Field tickets, payroll rules and invoicing on one record, and hand-offs that don't stall on one person. Built around how your crews already work, owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/operations" },
 });

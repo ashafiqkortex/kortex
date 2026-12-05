@@ -12,9 +12,9 @@ import "../work.css";
 // set, 16/16 tests, real-model screenshots). The LIVE vault still uses a hosted model until the switch-over (his yes). No client, country, domain,
 // party, language or jurisdiction detail. Sample data only; the live instance holds real dispute evidence.
 export const metadata: Metadata = withShare({
-  title: "Legal case vault: evidence you can find, prove and control | Kortex",
+  title: "Legal Case Vault | Our Work | Kortex",
   description:
-    "A secure evidence vault for a legal dispute: sealed read-only evidence, case-by-case documents, passkey sign-in, invite-only access, in two languages. Built and in use on a real legal matter.",
+    "A secure evidence vault for a legal dispute: sealed read-only evidence, passkey sign-in, invite-only access, in two languages. In use on a real legal matter.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/legal-case-vault" },
 });

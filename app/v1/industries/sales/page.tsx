@@ -14,7 +14,7 @@ import "../industries.css";
 export const metadata: Metadata = withShare({
   title: "AI + Automation for Sales Organizations | Kortex",
   description:
-    "For sales teams and revenue leaders: several CRMs to update, big deals going quiet, discount approvals in email and account knowledge that leaves with the rep. What we build, and the work behind it.",
+    "For sales teams: CRMs nobody updates, big deals going quiet, discount approvals in email, and account knowledge that leaves with the rep. What we build for it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/sales" },
 });

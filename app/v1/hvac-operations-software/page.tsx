@@ -17,9 +17,9 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "HVAC Operations Software: AI + Automation Built Around Your Company | Kortex",
+  title: "HVAC Operations Software | AI + Automation | Kortex",
   description:
-    "Kortex builds custom AI + Automation platforms you own. For an HVAC company, that means dispatch, job tickets, timesheets, service agreements and invoicing typed once, built around the way you already run.",
+    "For HVAC companies: dispatch, job tickets, timesheets, service agreements and invoicing typed once, in a system built around how you run and owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/hvac-operations-software` },
 });

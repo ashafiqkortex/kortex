@@ -40,9 +40,9 @@ import "./employee.css";
 const SITE = "https://kortexconsulting.com";
 
 export const metadata: Metadata = withShare({
-  title: "AI Employee for Business | What It Can Safely Handle | Kortex",
+  title: "AI Employee for Business | AI + Automation | Kortex",
   description:
-    "What an “AI employee” can safely handle: one defined responsibility inside an AI + Automation platform you own, with sources on answers and people responsible for decisions.",
+    "What an “AI employee” can safely handle: one defined responsibility in a platform you own, sources on answers, and people deciding what matters.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE}/ai-employee` },
 });

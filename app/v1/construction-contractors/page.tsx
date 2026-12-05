@@ -11,9 +11,9 @@ import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 // run on spreadsheets, each job typed once, 5-6 hrs/week only as the BEFORE
 // burden, verbatim quotes only. No construction client exists; said plainly.
 export const metadata: Metadata = withShare({
-  title: "AI + Automation for Construction Contractors, Built as a Platform You Own | Kortex",
+  title: "AI + Automation for Construction Contractors | Kortex",
   description:
-    "Kortex builds custom AI + Automation platforms you own. For a construction contractor, that means field records, change work, approvals, cost exposure and billing connected and recorded once, built around the way you work.",
+    "For construction contractors: field records, change work, approvals, cost exposure and billing recorded once, in a system built around you and owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/construction-contractors" },
 });

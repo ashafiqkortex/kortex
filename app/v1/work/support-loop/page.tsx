@@ -16,9 +16,9 @@ import "../work.css";
 // feature, so it carries no thresholds or numbers here. The unified queue with drafted replies is
 // built but not connected, so it sits under "What we can build". No resolution or speed numbers exist.
 export const metadata: Metadata = withShare({
-  title: "Support loop: the fix is prepared, a person decides | Kortex",
+  title: "Support Loop | Our Work | Kortex",
   description:
-    "Support that asks the customer's permission once, tells them when support was in, and attaches what they saw to the ticket. Client work, name withheld; built and tested. Reproducing the problem and preparing the fix is how that client runs its support today, and what we can build for you.",
+    "Support that asks the customer's permission once, shows them when support was in, and attaches what they saw to the ticket. Client work, name withheld.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work/support-loop" },
 });

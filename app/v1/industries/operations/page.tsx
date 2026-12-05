@@ -15,7 +15,7 @@ import "../industries.css";
 export const metadata: Metadata = withShare({
   title: "AI + Automation for Business Operations | Kortex",
   description:
-    "For multi-location and multi-team services businesses: know-how that leaves with people, work stuck on an absent approver, changes with no undo and AI costs nobody can see. What we build, and the work behind it.",
+    "For multi-team services businesses: know-how that leaves with people, work stuck on an absent approver, and AI costs nobody can see. What we build for it.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/industries/operations" },
 });

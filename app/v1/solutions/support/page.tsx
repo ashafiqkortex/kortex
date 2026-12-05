@@ -10,9 +10,9 @@ import "../solutions.css";
 // under what we can build. Earned autonomy is presented as our METHOD, never as a running client feature;
 // the paper is unpublished and its thresholds are not quoted. Never "autonomous support is live".
 export const metadata: Metadata = withShare({
-  title: "Customer support: AI + Automation that prepares the fix and asks you to decide | Kortex",
+  title: "Customer Support | AI + Automation | Kortex",
   description:
-    "Support that answers the repeat questions, reproduces the problem with permission, prepares the fix and comes back to a person for the decision. AI + Automation built around your customers, owned by you.",
+    "Support that answers repeat questions, reproduces the problem with permission, prepares the fix and brings the decision to a person. Built and owned by you.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/support" },
 });

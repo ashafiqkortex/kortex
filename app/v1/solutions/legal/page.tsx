@@ -11,9 +11,9 @@ import "../solutions.css";
 // both are offered only as what we can build. Sign-in is described as passkeys, not "two-step". No client,
 // country, language pair or domain is named.
 export const metadata: Metadata = withShare({
-  title: "Legal and documents: AI + Automation for case evidence and contracts | Kortex",
+  title: "Legal and Documents | AI + Automation | Kortex",
   description:
-    "Case documents copied read-only and searchable in plain language, contract answers that quote the clause, and access you control. AI + Automation built for confidential work, owned by you.",
+    "Case documents copied read-only and searchable in plain language, contract answers that quote the clause, and access you control. Built for confidential work.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/solutions/legal" },
 });

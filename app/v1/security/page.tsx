@@ -15,9 +15,9 @@ import { KX2 } from "@/components/v1/kx2";
 //  - 149 s restore: home proof (timed drill on a system we built and run).
 //  - Retention, export and what happens to copies at hand-off are agreed in the proposal; no default periods are promised.
 export const metadata: Metadata = withShare({
-  title: "Security, hosting and data | Kortex",
+  title: "Security, Hosting and Data | Kortex",
   description:
-    "For IT, security, procurement and public-sector reviewers: where a Kortex system runs, who owns the code and data, how access and records work, and what is agreed in writing before work starts.",
+    "For IT, security and procurement reviewers: where a Kortex system runs, who owns the code and data, how access and records work, and what is agreed in writing.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/security" },
 });

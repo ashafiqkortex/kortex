@@ -5,9 +5,10 @@ import { RentVsOwn } from "@/components/v1/rent-vs-own";
 import { Arrow } from "@/components/v1/icons";
 import { v1 } from "@/components/v1/paths";
 import "../tools.css";
+import { KXT } from "@/components/v1/kxt";
 
 export const metadata: Metadata = withShare({
-  title: "Rent vs Own Calculator — What Per-Seat Software Really Costs | Kortex",
+  title: "Rent vs Own Software Calculator | Kortex",
   description:
     "Put your own numbers in — users, per-seat price, the annual increase — and see what renting software costs over five years against owning a system outright.",
   robots: { index: false, follow: false },
@@ -22,7 +23,7 @@ const FACTS = [
 
 export default function RentVsOwnPage() {
   return (
-    <>
+    <div className={KXT}>
       <section className="tools-hero">
         <div className="grid-overlay" />
         <p className="eyebrow"><span /> FREE — NO SIGNUP. YOUR NUMBERS STAY IN YOUR BROWSER UNLESS YOU CHOOSE TO SEND THEM</p>
@@ -71,6 +72,6 @@ export default function RentVsOwnPage() {
           <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -17,9 +17,9 @@ import { KX2 } from "@/components/v1/kx2";
 // error rate, a named person's yes, step-down on failure, hard ceilings) without its unvalidated
 // thresholds, and is described as the rule we design to, not a shipped feature.
 export const metadata: Metadata = withShare({
-  title: "Our process | Kortex",
+  title: "Our Process | How We Work | Kortex",
   description:
-    "How a Kortex engagement runs, step by step: find the real problem, decide what needs automation, AI or a person, build, guard, trace, run and evolve. What we do, what you do, and what you receive at each step.",
+    "How a Kortex engagement runs, step by step: find the real problem, decide automation, AI or a person, then build, guard and run. What you get at each step.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/process" },
 });

@@ -12,9 +12,9 @@ import { shotImg } from "@/components/v1/work-shot";
 // carries its honest label: one client (Hot & Cold), one built for a real legal matter with
 // names withheld, four built and tested in our own software. Labels must match the work pages.
 export const metadata: Metadata = withShare({
-  title: "Our work | Kortex",
+  title: "Our Work | AI + Automation | Kortex",
   description:
-    "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support. Each one labeled for what it is.",
+    "Six systems Kortex has built, across field operations, legal evidence, team knowledge, deals, finance approvals and customer support, each labeled for status.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/work" },
 });
