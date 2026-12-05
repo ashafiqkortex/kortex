@@ -425,6 +425,9 @@
 .kx2 .hm-g .zh{opacity:0;transition:opacity .3s}
 .kx2 .hm-g.on .zh{opacity:1}
 .kx2 .hm-g.on{cursor:zoom-in}
+/* The text column's full-width wrapper sat over the screens and swallowed clicks on them; only the copy takes clicks. */
+.kx2 .hm-wrap{pointer-events:none}
+.kx2 .hm-copy{pointer-events:auto}
 .kx2 .hm-g:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
 .kx2 button.hm-crop{display:block;padding:0;font:inherit;color:inherit;text-align:left;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .kx2 button.hm-crop:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
