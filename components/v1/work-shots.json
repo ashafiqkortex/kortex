@@ -1,0 +1,92 @@
+{
+ "/work/deal-truth/01_pipeline_verdict.png": {
+  "webp": "/work/deal-truth/01_pipeline_verdict.webp",
+  "w": 1200,
+  "h": 642
+ },
+ "/work/deal-truth/02_suggestions_to_confirm.png": {
+  "webp": "/work/deal-truth/02_suggestions_to_confirm.webp",
+  "w": 1200,
+  "h": 625
+ },
+ "/work/deal-truth/03_next_move.png": {
+  "webp": "/work/deal-truth/03_next_move.webp",
+  "w": 1200,
+  "h": 371
+ },
+ "/work/field-operations/01_service_calls.png": {
+  "webp": "/work/field-operations/01_service_calls.webp",
+  "w": 1200,
+  "h": 750
+ },
+ "/work/field-operations/02_rate_missing.png": {
+  "webp": "/work/field-operations/02_rate_missing.webp",
+  "w": 1200,
+  "h": 750
+ },
+ "/work/field-operations/03_send_back.png": {
+  "webp": "/work/field-operations/03_send_back.webp",
+  "w": 1200,
+  "h": 750
+ },
+ "/work/field-operations/04_union_hours.png": {
+  "webp": "/work/field-operations/04_union_hours.webp",
+  "w": 1200,
+  "h": 750
+ },
+ "/work/field-operations/05_po_coverage.png": {
+  "webp": "/work/field-operations/05_po_coverage.webp",
+  "w": 1200,
+  "h": 750
+ },
+ "/work/finance-approvals/01_needs_a_human.png": {
+  "webp": "/work/finance-approvals/01_needs_a_human.webp",
+  "w": 1200,
+  "h": 471
+ },
+ "/work/finance-approvals/02_approval_packet.png": {
+  "webp": "/work/finance-approvals/02_approval_packet.webp",
+  "w": 1200,
+  "h": 588
+ },
+ "/work/legal-case-vault/01_login.png": {
+  "webp": "/work/legal-case-vault/01_login.webp",
+  "w": 1200,
+  "h": 488
+ },
+ "/work/legal-case-vault/02_overview.png": {
+  "webp": "/work/legal-case-vault/02_overview.webp",
+  "w": 1200,
+  "h": 1107
+ },
+ "/work/legal-case-vault/03_case_page.png": {
+  "webp": "/work/legal-case-vault/03_case_page.webp",
+  "w": 1200,
+  "h": 1782
+ },
+ "/work/legal-case-vault/04_ask_the_evidence.png": {
+  "webp": "/work/legal-case-vault/04_ask_the_evidence.webp",
+  "w": 1200,
+  "h": 807
+ },
+ "/work/legal-case-vault/05_protection_status.png": {
+  "webp": "/work/legal-case-vault/05_protection_status.webp",
+  "w": 1200,
+  "h": 835
+ },
+ "/work/support-loop/01_permission_ask.png": {
+  "webp": "/work/support-loop/01_permission_ask.webp",
+  "w": 680,
+  "h": 500
+ },
+ "/work/support-loop/02_support_was_here.png": {
+  "webp": "/work/support-loop/02_support_was_here.webp",
+  "w": 1200,
+  "h": 284
+ },
+ "/work/team-rooms/01_team_space.png": {
+  "webp": "/work/team-rooms/01_team_space.webp",
+  "w": 1200,
+  "h": 755
+ }
+}

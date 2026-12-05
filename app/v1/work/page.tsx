@@ -5,6 +5,7 @@ import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL } from "@
 import "../home-v2.css";
 import "./work.css";
 import { KX2 } from "@/components/v1/kx2";
+import { shotImg } from "@/components/v1/work-shot";
 
 // "Our work" hub (3 Dec 2026, SITE_V3_PLAN.md). Six pieces grouped by business area. Each card
 // carries its honest label: one client (Hot & Cold), one built for a real legal matter with
@@ -48,7 +49,7 @@ export default function WorkHub() {
                 <span className="wk-thumb" aria-hidden="true">
                   <span className="wk-shot-bar"><i /><i /><i /><span>Real screen · sample data</span></span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={w.shot} alt="" loading="lazy" />
+                  <img src={shotImg(w.shot).src} alt="" loading="lazy" />
                 </span>
               )}
               <span className="wk-area">{w.area}</span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { HOME, CtaBand } from "./home-v2-links";
 import { KX2 } from "@/components/v1/kx2";
+import { shotImg } from "./work-shot";
 
 // "Our work" pages (3 Dec 2026, SITE_V3_PLAN.md). One layout for all six pieces so the story
 // is told the same way each time: the friction, what we built, a SAMPLE DATA screen, what it
@@ -149,7 +150,7 @@ export function WorkPage({ d }: { d: WorkData }) {
                     <div className="wk-shot-bar" aria-hidden="true"><i /><i /><i /><span>Real screen · sample data</span></div>
                     <a href={d.shots[0].src} target="_blank" rel="noopener">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={d.shots[0].src} alt={d.shots[0].alt} />
+                      <img {...shotImg(d.shots[0].src)} alt={d.shots[0].alt} />
                     </a>
                     <figcaption>{d.shots[0].caption}</figcaption>
                   </figure>
@@ -216,7 +217,7 @@ export function WorkPage({ d }: { d: WorkData }) {
                 <figure key={x.src}>
                   <div className="wk-shot-bar" aria-hidden="true"><i /><i /><i /><span>Real screen · sample data</span></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={x.src} alt={x.alt} loading="lazy" />
+                  <img {...shotImg(x.src)} alt={x.alt} loading="lazy" />
                   <figcaption>{x.caption}</figcaption>
                 </figure>
               ))}
