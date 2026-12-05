@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Arrow, Check } from "@/components/v1/icons";
 import { WorkflowReviewForm } from "./workflow-review-form";
 import "./agent.css";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-ai-agent-development-page-copy-and-design.md, Aug 2026).
@@ -185,6 +186,20 @@ const jsonLd = [
   },
 ];
 
+// Flow theme: the four steps and the operating card, drawn.
+const FLOW: FlowSpec = {
+  id: "agd",
+  tag: "Workflow diagram · sample data",
+  inLabel: "A completed job",
+  inputs: ["field notes", "photos", "labor", "approvals"],
+  auto: ["Checks required information", "Updates review status"],
+  ai: ["Reads the approved job record", "Identifies missing information", "Requests the correct next step"],
+  check: { by: "a person", cap: "Stops for the office manager when needed" },
+  ready: { pill: "reviewed", out: "The job record moves forward" },
+  held: { pill: "stopped", out: "Scope changed, record disputed, or billing judgment required." },
+  paper: true,
+};
+
 export default function V1AiAgentDevelopmentPage() {
   return (
     <>
@@ -256,6 +271,7 @@ export default function V1AiAgentDevelopmentPage() {
           {/* Read → Decide → Act → Ask a Person, one concrete example per step.
               No technical labels: no context window, tools, orchestration,
               memory or model. */}
+          <Flow spec={FLOW} />
           <ol className="agd-steps" aria-label="How an agent moves one piece of work forward">
             {STEPS.map(([t, ex], i) => (
               <li key={t} className={i === 3 ? "agd-step-stop" : undefined}>
