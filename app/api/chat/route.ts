@@ -173,12 +173,6 @@ export async function POST(req: NextRequest) {
   const question = clean(last.content, LIMITS.maxUserChars);
   if (!question) return json({ error: "bad_request" }, 400);
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    log({ outcome: "unavailable", reason: "no_api_key" });
-    return json({ kind: "refuse", text: SAFE_ESCALATION, escalate: true });
-  }
-
   // Rate limits, keyed by a hash of the IP (the IP itself is not stored or logged).
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const ipHash = (await sha256Hex(`site-chat:${ip}`)).slice(0, 24);
@@ -190,6 +184,18 @@ export async function POST(req: NextRequest) {
       return json({ kind: "limit", text: "You’re sending messages quickly. Give it a minute, or reach the team directly.", escalate: true }, 429);
     }
   } catch { /* outside Workers (local dev): no binding */ }
+
+  const verdict = ruleCheck(question);
+  if (verdict) {
+    log({ outcome: "refused", reason: `rule_${verdict}`, ms: Date.now() - t0 });
+    return json({ kind: "refuse", text: REFUSAL_TEXT[verdict] });
+  }
+
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) {
+    log({ outcome: "unavailable", reason: "no_api_key" });
+    return json({ kind: "refuse", text: SAFE_ESCALATION, escalate: true });
+  }
 
   // Earlier turns: user text cleaned; assistant text kept only when its signature proves we wrote it.
   const sign = await signer(apiKey);
@@ -207,11 +213,6 @@ export async function POST(req: NextRequest) {
   }
   while (history.length && history[0].role !== "user") history.shift();
 
-  const verdict = ruleCheck(question);
-  if (verdict) {
-    log({ outcome: "refused", reason: `rule_${verdict}`, ms: Date.now() - t0 });
-    return json({ kind: "refuse", text: REFUSAL_TEXT[verdict] });
-  }
   // Daily cap counts only messages that would reach a model (rule refusals cost nothing).
   if (await overDailyCap(ipHash)) {
     log({ outcome: "limited", reason: "per_day" });
