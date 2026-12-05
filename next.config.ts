@@ -18,13 +18,6 @@ const RENAMED: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
-  experimental: {
-    // Put each page's CSS in a <style> tag in the HTML instead of separate
-    // render-blocking stylesheet requests. On a slow phone connection the
-    // stylesheet round trip was the largest remaining delay before first paint
-    // (measured: strategy/2026-12-reposition/flow-theme/SPEED_BASELINE.md).
-    inlineCss: true,
-  },
   images: {
     // Blog hero art is authored in-house as trusted SVG.
     dangerouslyAllowSVG: true,
