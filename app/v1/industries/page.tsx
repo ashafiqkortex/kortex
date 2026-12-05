@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import "../home-v2.css";
 import "./industries.css";
+import { KX2 } from "@/components/v1/kx2";
 
 // Industries hub (site v3, 3 Dec 2026; SITE_V3_PLAN.md). Each industry page = its pains, the
 // business areas that solve them, the work that proves it, and scenarios labelled as sample data.
@@ -56,7 +57,7 @@ const INDUSTRIES: { href: string; name: string; line: string; pains: string[] }[
 
 export default function IndustriesPage() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec ind-top">
         <p className="kx-eyebrow">Industries</p>
         <h1>Same way of working. Your industry&rsquo;s problems.</h1>

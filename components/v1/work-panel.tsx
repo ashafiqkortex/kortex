@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { HOME, CtaBand } from "./home-v2-links";
+import { KX2 } from "@/components/v1/kx2";
 
 // "Our work" pages (3 Dec 2026, SITE_V3_PLAN.md). One layout for all six pieces so the story
 // is told the same way each time: the friction, what we built, a SAMPLE DATA screen, what it
@@ -108,7 +109,7 @@ export function WorkPanel({ panel }: { panel: Panel }) {
 
 export function WorkPage({ d }: { d: WorkData }) {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow"><Link href="/v1/work" className="wk-crumb">Our work</Link> · {d.area}</p>
         <h1 style={{ fontSize: "clamp(34px,4.2vw,56px)" }}>{d.title}</h1>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import "../home-v2.css";
 import "./security.css";
+import { KX2 } from "@/components/v1/kx2";
 
 // Security, hosting and data (buyer walks, 5 Dec 2026), for IT, security, procurement and public-sector reviewers.
 // Claims rules for this page:
@@ -65,7 +66,7 @@ const FRAMEWORKS = ["NIST SP 800-53", "NIST SP 800-171", "CJIS Security Policy",
 
 export default function SecurityPage() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow">Security, hosting and data</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Security, hosting and data, in plain terms.</h1>

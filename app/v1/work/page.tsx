@@ -4,6 +4,7 @@ import { CtaBand } from "@/components/v1/home-v2-links";
 import { CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import "../home-v2.css";
 import "./work.css";
+import { KX2 } from "@/components/v1/kx2";
 
 // "Our work" hub (3 Dec 2026, SITE_V3_PLAN.md). Six pieces grouped by business area. Each card
 // carries its honest label: one client (Hot & Cold), one built for a real legal matter with
@@ -32,7 +33,7 @@ const WORK: { area: string; title: string; friction: string; isQuote?: boolean; 
 
 export default function WorkHub() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow">Our work</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Friction we removed, across the business.</h1>

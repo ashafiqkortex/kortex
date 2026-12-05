@@ -3,6 +3,7 @@ import { HOME as V2, CtaBand } from "./home-v2-links";
 import { HeroAsk } from "./hero-ask";
 import { HeroMotion } from "./hero-motion";
 import { Journey } from "./journey";
+import { KX2 } from "@/components/v1/kx2";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
 //  - No absolutes ("every", "always", "never") about what our systems do.
@@ -47,7 +48,7 @@ const PROOF: [string, string, string, [string, string]?][] = [
 
 export default function KortexHomeV2() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <HeroMotion>
         <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
         <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so checking it takes seconds, not a redo. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>

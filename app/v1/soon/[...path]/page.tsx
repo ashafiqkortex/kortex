@@ -3,6 +3,8 @@ import Link from "next/link";
 import { PLANNED } from "@/components/v1/paths";
 import { Arrow } from "@/components/v1/icons";
 import "./soon.css";
+// The path below is shown in <code>, which has always been set in Geist Mono (base.css).
+import { geistMono } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Not written yet — Kortex",
@@ -19,7 +21,7 @@ export default async function SoonPage({ params }: { params: Promise<{ path: str
   const label = PLANNED[canonical] ?? "This page";
 
   return (
-    <section className="soon">
+    <section className={`soon ${geistMono.variable}`}>
       <div className="grid-overlay" />
       <p className="eyebrow"><span /> NOT WRITTEN YET</p>
       <h1>{label}</h1>

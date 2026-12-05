@@ -5,6 +5,7 @@ import { HOME } from "@/components/v1/home-v2-links";
 import { Journey } from "@/components/v1/journey";
 import "../home-v2.css";
 import "./process.css";
+import { KX2 } from "@/components/v1/kx2";
 
 // Our process (site v3, 3 Dec 2026; SITE_V3_PLAN.md §5). The seven steps of the journey
 // (components/v1/journey.tsx) in full detail, with the artifact the client receives at each,
@@ -383,7 +384,7 @@ const PATH: { t: string; when: string; what: string; you: string }[] = [
 
 export default function ProcessPage() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec pr-top">
         <p className="kx-eyebrow">Our process</p>
         <h1>Seven steps. Each one ends in something you can check.</h1>

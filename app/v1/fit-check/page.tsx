@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FitCheck } from "./fit-check";
 import "../home-v2.css";
+import { KX2 } from "@/components/v1/kx2";
 
 export const metadata: Metadata = {
   title: "AI + Automation Fit Check | Kortex",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function FitCheckPage() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow">Free · about 2 minutes · no email</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>AI + Automation Fit Check</h1>

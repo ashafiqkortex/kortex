@@ -5,6 +5,7 @@ import { Journey } from "@/components/v1/journey";
 import { Scenarios } from "./scenarios";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 import "../home-v2.css";
+import { KX2 } from "@/components/v1/kx2";
 
 // "See how we work" (2 Dec 2026, Asim: replaces "No deck, no demo" on the contact page).
 // One walk-through per company size. Only Hot & Cold is a named client result; the
@@ -55,7 +56,7 @@ const ENT: FlowSpec = {
 
 export default function HowWeWorkPage() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow">How we work</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>One way of working. Three sizes of business.</h1>

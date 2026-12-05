@@ -1,0 +1,90 @@
+/* Base for the /v1 site (5 Dec 2026). /v1 used to inherit the older root site's whole Tailwind
+   sheet (~66 KB, ~11 KB compressed, render-blocking) from the shared root layout, but used only
+   two parts of it: Tailwind's reset ("preflight", which the design system was written against)
+   and a few page-wide rules from app/(site)/globals.css. Those parts are copied here, compiled
+   output verbatim, so every page renders exactly as before; the utilities, the old palette and
+   the old fonts are no longer downloaded. Proven by a computed-style diff of every element on
+   8 pages at 1440 and 390 px (speed round 2, SPEED_BASELINE.md).
+   Fonts: Tailwind resolved its default fonts to Geist on <html>; the newer-style pages put Geist
+   on their own root element (components/v1/kx2.ts), so the defaults read it from there. */
+
+@layer base {
+  *, :after, :before, ::backdrop { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0 }
+  ::file-selector-button { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0 }
+  html, :host {
+    -webkit-text-size-adjust: 100%; tab-size: 4; line-height: 1.5;
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent;
+  }
+  hr { height: 0; color: inherit; border-top-width: 1px }
+  abbr:where([title]) { -webkit-text-decoration: underline dotted; text-decoration: underline dotted }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit }
+  a { color: inherit; -webkit-text-decoration: inherit; text-decoration: inherit }
+  b, strong { font-weight: bolder }
+  code, kbd, samp, pre {
+    font-family: var(--font-geist-mono, ui-monospace), SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-feature-settings: normal; font-variation-settings: normal; font-size: 1em;
+  }
+  small { font-size: 80% }
+  sub, sup { vertical-align: baseline; font-size: 75%; line-height: 0; position: relative }
+  sub { bottom: -.25em }
+  sup { top: -.5em }
+  table { text-indent: 0; border-color: inherit; border-collapse: collapse }
+  :-moz-focusring { outline: auto }
+  progress { vertical-align: baseline }
+  summary { display: list-item }
+  ol, ul, menu { list-style: none }
+  img, svg, video, canvas, audio, iframe, embed, object { vertical-align: middle; display: block }
+  img, video { max-width: 100%; height: auto }
+  button, input, select, optgroup, textarea {
+    font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit;
+    color: inherit; opacity: 1; background-color: #0000; border-radius: 0;
+  }
+  ::file-selector-button {
+    font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit;
+    color: inherit; opacity: 1; background-color: #0000; border-radius: 0;
+  }
+  :where(select:is([multiple], [size])) optgroup { font-weight: bolder }
+  :where(select:is([multiple], [size])) optgroup option { padding-inline-start: 20px }
+  ::file-selector-button { margin-inline-end: 4px }
+  ::placeholder { opacity: 1 }
+  @supports (not ((-webkit-appearance: -apple-pay-button))) or (contain-intrinsic-size: 1px) {
+    ::placeholder { color: currentColor }
+    @supports (color: color-mix(in lab, red, red)) {
+      ::placeholder { color: color-mix(in oklab, currentcolor 50%, transparent) }
+    }
+  }
+  textarea { resize: vertical }
+  ::-webkit-search-decoration { -webkit-appearance: none }
+  ::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit }
+  ::-webkit-datetime-edit { display: inline-flex }
+  ::-webkit-datetime-edit-fields-wrapper { padding: 0 }
+  ::-webkit-datetime-edit { padding-block: 0 }
+  ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field,
+  ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field,
+  ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field { padding-block: 0 }
+  ::-webkit-calendar-picker-indicator { line-height: 1 }
+  :-moz-ui-invalid { box-shadow: none }
+  button, input:where([type=button], [type=reset], [type=submit]) { appearance: button }
+  ::file-selector-button { appearance: button }
+  ::-webkit-inner-spin-button { height: auto }
+  ::-webkit-outer-spin-button { height: auto }
+  [hidden]:where(:not([hidden=until-found])) { display: none !important }
+  button { cursor: pointer; color: inherit; font: inherit; background: 0 0; border: 0; padding: 0 }
+}
+
+/* Page-wide rules /v1 inherited from the older site's globals.css (unlayered there, so here too).
+   The design system overrides the body background, colour and font for /v1. */
+html { scroll-behavior: smooth }
+body {
+  background: #f0eee6; color: #191815;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-size: 16px; line-height: 1.6; overflow-x: hidden;
+}
+:focus-visible { outline: 1px solid #c15f3c; outline-offset: 2px; border-radius: 2px }
+input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
+::-webkit-scrollbar { width: 8px; height: 8px }
+::-webkit-scrollbar-track { background: #f0eee6 }
+::-webkit-scrollbar-thumb { background: #d8d3c2; border-radius: 4px }
+::-webkit-scrollbar-thumb:hover { background: #8a887f }

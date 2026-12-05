@@ -1,11 +1,19 @@
-// The Field Industrial shell. Design system loads here so every /v1 page
-// inherits it; page-specific styles are imported by the page itself.
+// Root layout for the /v1 site (the Field Industrial shell). It is a root layout of its own
+// (the older root pages have theirs in app/(site)/layout.tsx), so /v1 pages load only their own
+// CSS and fonts: base.css (the small reset the design system was written against, in place of
+// the older site's whole Tailwind sheet), then the design system; page styles are imported by
+// each page. Geist is attached by the newer-style pages themselves (components/v1/kx2.ts).
 import { Oswald, Barlow, IBM_Plex_Mono } from "next/font/google";
+import "./base.css";
 import "./design-system.css";
+import { siteMetadata } from "@/lib/site-metadata";
+import { GoogleTagQueue, GoogleTagLibrary } from "@/components/google-tag";
 import { SiteHeader } from "@/components/v1/site-header";
 import { SiteFooter } from "@/components/v1/site-footer";
 import { WhatsAppButton } from "@/components/v1/whatsapp-button";
 import { ClickTracker } from "@/components/v1/click-tracker";
+
+export const metadata = siteMetadata;
 
 // Field Industrial type, self-hosted at build time by next/font (no request to Google at
 // view time, no render-blocking stylesheet). Same families and weights the Google Fonts
@@ -20,13 +28,21 @@ const plex = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], display
 
 export default function V1Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`kx10 ${oswald.variable} ${barlow.variable} ${plex.variable}`}>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader />
-      <main id="main" tabIndex={-1}>{children}</main>
-      <SiteFooter />
-      <WhatsAppButton />
-      <ClickTracker />
-    </div>
+    <html lang="en">
+      <head>
+        <GoogleTagQueue />
+      </head>
+      <body>
+        <div className={`kx10 ${oswald.variable} ${barlow.variable} ${plex.variable}`}>
+          <a className="skip-link" href="#main">Skip to content</a>
+          <SiteHeader />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <SiteFooter />
+          <WhatsAppButton />
+          <ClickTracker />
+        </div>
+        <GoogleTagLibrary />
+      </body>
+    </html>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import "../home-v2.css";
 import "./solutions.css";
+import { KX2 } from "@/components/v1/kx2";
 
 // "What we solve" hub (SITE_V3_PLAN.md, 3 Dec 2026). Problems first: a buyer arrives with a pain,
 // picks the area it lives in, then sees how we solve it. Pain lines follow MESSAGING_BRIEF.md §2
@@ -62,7 +63,7 @@ const AREAS: { href: string; k: string; h: string; pain: string; what: string }[
 
 export default function SolutionsHubPage() {
   return (
-    <div className="kx2 kxv1">
+    <div className={KX2}>
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow">What we solve</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>Start with what hurts. We&rsquo;ll show you how we fix it.</h1>
