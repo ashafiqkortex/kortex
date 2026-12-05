@@ -7,7 +7,8 @@ import { KX2 } from "@/components/v1/kx2";
 // Privacy notice (owner's yes, 5 Dec 2026). Written from what the site's code does, checked 5 Dec:
 //  - forms post to /api/contact, which emails the enquiry through Resend to our mailbox (no database);
 //  - the /v1 Fit Check and calculators run in the browser; "Send my numbers" uses /api/contact;
-//  - the older pages' AI diagnostic and case-study chat send the typed text to Anthropic to answer;
+//  - the /v1 "Ask Kortex" chat (app/api/chat) and the older pages' AI diagnostic and case-study chat send the typed
+//    text to Anthropic to answer; the chat logs only counts and refusal reasons, never the text or the IP address;
 //  - Google Analytics 4 (lib/track.ts sends no names, emails or phones) and Cloudflare (hosting, security, web analytics);
 //  - the WhatsApp button opens WhatsApp.
 // Retention periods below are commitments set on the owner's yes; change them here if the practice changes.
@@ -23,7 +24,7 @@ const ROWS: [string, string, string, string][] = [
   ["You send a form (contact, “Request a Straight Talk call”, or a review request)", "Name and email; optionally company, phone and your message", "To reply and arrange a call", "Emailed to our business mailbox through our email provider (Resend)"],
   ["You choose “Send my numbers to Kortex” on a calculator", "The numbers you entered and your email address", "To send you the breakdown and follow up if you ask", "Same as a form"],
   ["You use the Fit Check or a calculator without sending", "Your answers and numbers", "To show your result on screen", "They stay in your browser. Nothing is sent to us"],
-  ["You use the AI diagnostic or the case-study chat on our older pages", "The text you type", "To generate the answer on screen", "Sent to our AI provider (Anthropic) to produce the answer. We don’t save it"],
+  ["You use the “Ask Kortex” chat assistant, or the AI diagnostic or case-study chat on our older pages", "The text you type", "To generate the answer on screen", "Sent to our AI provider (Anthropic) to produce the answer. We don’t save it; for the chat assistant we keep only counts, such as how many questions were answered or turned away"],
   ["You browse the site", "Pages viewed, clicks on buttons such as call or request, device and browser type, approximate location", "To see which pages help visitors", "Google Analytics and Cloudflare Web Analytics. We don’t send names, emails or phone numbers to analytics"],
   ["Any visit", "IP address and request details", "Security and keeping the site running", "Our hosting and security provider (Cloudflare)"],
   ["You use “Chat on WhatsApp”", "What you send in WhatsApp", "To reply to you", "WhatsApp (Meta), under its own terms"],
