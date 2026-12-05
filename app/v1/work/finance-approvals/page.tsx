@@ -111,7 +111,7 @@ const D: WorkData = {
     {
       n: "19,547",
       d: "financial figures, each one linked to the document it came from",
-      src: "MEASURED ON CLIENT SYSTEMS WE BUILT AND RUN, NAMES WITHHELD, MAY TO NOVEMBER 2026.",
+      src: "MEASURED ON THIS SYSTEM, WHICH WE BUILT AND RUN, NAME WITHHELD, MAY TO NOVEMBER 2026. NOT YET OFFERED AS A RELEASE.",
     },
   ],
   areas: [

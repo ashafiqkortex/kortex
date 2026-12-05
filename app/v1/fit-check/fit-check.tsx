@@ -210,7 +210,7 @@ export function FitCheck() {
   return (
     <div className="fc2">
       <div className="fc2-prog" aria-hidden="true"><span style={{ width: `${(Math.min(step, total) / total) * 100}%` }} /></div>
-      <p className="mono fc2-count" aria-live="polite">{done ? "Your result" : `Step ${step + 1} of ${total}`}</p>
+      <p className="mono fc2-count" aria-live="polite">{done ? "Your result" : step === 0 ? "Before the questions · your company size" : step === 1 ? "Before the questions · where to help first (optional)" : `Question ${qi + 1} of ${QUESTIONS.length}`}</p>
 
       {step === 0 && (
         <div className="fc2-step" key="size">
@@ -246,7 +246,6 @@ export function FitCheck() {
 
       {q && size && !done && (
         <div className="fc2-step" key={q.id}>
-          <p className="mono" style={{ color: "var(--teal)", margin: 0 }}>QUESTION {qi + 1} OF {QUESTIONS.length}</p>
           <h2>{q.q}</h2>
           <p className="sub fc2-hint">{q.hint[size]}</p>
           <div className="fc2-opts">

@@ -11,7 +11,6 @@ type S = {
   problem: string;
   steps: [string, string][];
   proof: string;
-  video: string;
   link?: [string, string];
 };
 
@@ -29,13 +28,12 @@ const SCEN: S[] = [
       ["Guard", "The office reviews every ticket before it becomes an invoice. Original values are kept through every change."],
     ],
     proof: "Live today. Fleet and fuel tracking is built and rolling out now.",
-    video: "Technician finishes a ticket on the phone; the office approves it; it lands in the books.",
     link: ["/v1/case-studies/hot-and-cold", "Read the Hot & Cold story →"],
   },
   {
     id: "mid",
     tab: "Mid-market",
-    label: "SCENARIO · SAMPLE DATA, BUILT ON CLIENT SYSTEMS WE RUN, NAMES WITHHELD",
+    label: "SCENARIO · SAMPLE DATA · A 200-PERSON SERVICES COMPANY",
     title: "One set of facts for finance, sales and operations, with a view for each role.",
     problem: "A 200-person services company. Receivables, the pipeline and project status live in different tools. The forecast says one thing and the buyers’ emails say another. Month-end takes two weeks.",
     steps: [
@@ -44,23 +42,21 @@ const SCEN: S[] = [
       ["Build", "One platform: every figure opens its source document; each deal shows what the buyer actually said; slipping projects show up early."],
       ["Guard", "Each role sees only its own view. The AI drafts; anything it posts to the books waits for a person to approve it."],
     ],
-    proof: "On client systems we built, names withheld: 19,547 financial figures each linked to its source, and 1,297 project slips found in nearly 5 years of history, half of them flagged before the due date. Measured on those systems, May to November 2026.",
-    video: "Click a number in the finance view and land on the invoice it came from; ask “which deals have gone quiet?”",
+    proof: "The parts this scenario uses are measured on systems we built and run, names withheld, May to November 2026: 19,547 financial figures each linked to its source, and 1,297 project slips found in nearly 5 years of history, half of them flagged before the due date. Those systems are not yet offered as a release.",
   },
   {
     id: "ent",
     tab: "Enterprise",
-    label: "SCENARIO · SAMPLE DATA · A MULTI-BRAND HOTEL GROUP, NAMES WITHHELD",
+    label: "SCENARIO · SAMPLE DATA · A MULTI-BRAND HOTEL GROUP",
     title: "Many brands, many teams, one platform, without losing what makes each brand its own.",
     problem: "A hotel group with several brands and hundreds of properties. Each brand has its own team and its own custom-built site. Booking sites take 15 to 25% of every booking they refer, and changing anything means changing it hundreds of times.",
     steps: [
       ["Find", "We map how each brand team publishes content and how a guest gets from curiosity to a confirmed booking."],
-      ["Decide", "One shared set of building blocks that each brand styles its own way. Automation for publishing. AI for content and guest questions in each language."],
+      ["Decide", "One shared set of building blocks that each brand styles its own way. Automation for publishing. AI drafts content and guest answers in each language, from content the brand team has approved."],
       ["Build", "A target of three clicks from curiosity to confirmation, with no booking-site detour. Brand teams keep their own look."],
-      ["Guard", "Rollout in batches, starting with 50 properties and two brands, with a per-property rollback in minutes."],
+      ["Guard", "Each brand team approves new AI-written content before it goes live. Rollout in batches, starting with 50 properties and two brands, with a per-property rollback in minutes."],
     ],
     proof: "Each batch is measured against the brand’s own baseline before the next one starts.",
-    video: "One change to the shared building blocks shows up across three brands, each in its own colours; a guest books in three clicks.",
   },
 ];
 
@@ -85,12 +81,11 @@ export function Scenarios({ flows }: { flows?: Record<string, ReactNode> }) {
               <li key={k}><b>{k}</b><span>{t}</span></li>
             ))}
           </ol>
+        </div>
+        <aside className="hw-side">
           <p className="hw-proof"><span className="mono">PROOF</span>{s.proof}</p>
           {s.link && <Link className="more" href={s.link[0]}>{s.link[1]}</Link>}
-        </div>
-        <figure className="hw-video">
-          <div className="ph">[SCREEN RECORDING · 30–60 s]<br />{s.video}</div>
-        </figure>
+        </aside>
       </div>
       {flows?.[s.id]}
     </div>

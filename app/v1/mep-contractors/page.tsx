@@ -136,7 +136,7 @@ export default function MepContractorsPage() {
     <section className="mepx-modules section-pad">
       <div className="split-heading">
         <div><p className="section-index">START WITH THE BREAKDOWN THAT COSTS THE MOST</p><h2>Build the missing layer between your field and office.</h2></div>
-        <p>Kortex does not begin with a fixed package of software features. We measure how work moves through your company first, decide piece by piece between plain automation, AI or a person, and build the first working piece around the problem costing the most. Where AI answers a question, the answer shows its source, so nobody re-checks it blind.</p>
+        <p>Kortex does not begin with a fixed package of software features. We measure how work moves through your company first, decide piece by piece between plain automation, AI or a person, and build the first working piece around the problem costing the most. Where AI answers a question, the answer shows its source, so checking it takes seconds, not a redo.</p>
       </div>
       <div className="mepx-module-grid">{modules.map(([tag, t, c, fx]) => <article key={tag}>
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>

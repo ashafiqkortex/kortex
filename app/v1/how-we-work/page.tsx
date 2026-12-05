@@ -9,7 +9,7 @@ import "../home-v2.css";
 // "See how we work" (2 Dec 2026, Asim: replaces "No deck, no demo" on the contact page).
 // One walk-through per company size. Only Hot & Cold is a named client result; the
 // mid-market and enterprise walk-throughs are scenarios with sample data and say so.
-// Video slots wait for Asim's screen recordings (strategy/2026-12-reposition/VIDEO_PLAN.md).
+// No video slot until real screen recordings exist (VIDEO_PLAN.md); the proof card sits beside the steps instead.
 export const metadata: Metadata = {
   title: "How we work | Kortex",
   description:
@@ -25,10 +25,10 @@ const SMB: FlowSpec = {
   tag: "Workflow diagram · Hot & Cold build",
   inLabel: "A ticket from the field",
   inputs: [["a phone ticket", "phone"], "spoken notes", "photos"],
-  auto: ["Sets the wage class as hours go in", "Keeps original values through each change", "Sends invoices to QuickBooks without re-typing"],
+  auto: ["Sets the wage class as hours go in", "Keeps original values through each change"],
   ai: ["Turns spoken notes and photos into clean entries"],
   check: { by: "the office", cap: "The office reviews each ticket before it becomes an invoice" },
-  ready: { pill: "approved", out: "It lands in the books", gain: "Timesheets stop being re-typed into QuickBooks." },
+  ready: { pill: "approved", out: "The invoice goes to QuickBooks", gain: "From the reviewed ticket, without re-typing." },
 };
 const MID: FlowSpec = {
   id: "hw-mid",
@@ -47,8 +47,8 @@ const ENT: FlowSpec = {
   inLabel: "Many brands",
   inputs: ["brand content", "guest questions", "each brand's look"],
   auto: ["Publishes from one shared set of building blocks", "Rolls out in batches"],
-  ai: ["Writes content and answers guest questions in each language"],
-  check: { by: "a rule", cap: "Each batch is measured before the next one starts" },
+  ai: ["Drafts content and guest answers in each language, from approved content"],
+  check: { by: "the brand team", cap: "New AI-written content is approved before it goes live; each batch is measured before the next" },
   ready: { pill: "next batch", out: "Brand teams keep their own look", gain: "Changes made once, not hundreds of times." },
   held: { pill: "rolled back", out: "Per property, in minutes." },
 };

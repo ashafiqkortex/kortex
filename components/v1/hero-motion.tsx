@@ -133,10 +133,12 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         pf: 1 - ramp(t, 0, 0.8), pz: 1 - ramp(t, 0, 0.45) };
     }
 
-    function pill(c: CanvasRenderingContext2D, x: number, y: number, text: string, on: boolean, alpha: number) {
+    // lo: leftmost x a label may start at. Orbit labels pass the text column's right edge so they never sit behind the copy.
+    function pill(c: CanvasRenderingContext2D, x: number, y: number, text: string, on: boolean, alpha: number, lo = 8) {
       c.save(); c.globalAlpha = alpha; c.font = `${on ? 600 : 500} ${on ? 13 : 12.5}px ${MONO}`; c.textBaseline = "middle";
       const wd = c.measureText(text).width + (on ? 22 : 0), h = on ? 24 : 16;
-      const x0 = Math.max(8, Math.min(W - wd - 12, x - wd / 2));
+      if (lo + wd > W - 12) { c.restore(); return; } // no room beside the copy: skip rather than clip
+      const x0 = Math.max(lo, Math.min(W - wd - 12, x - wd / 2));
       if (on) {
         c.fillStyle = "rgba(36,28,14,.92)"; c.strokeStyle = "rgba(240,160,32,.95)"; c.lineWidth = 1;
         c.shadowColor = "rgba(240,160,32,.6)"; c.shadowBlur = 14; c.beginPath(); c.roundRect(x0, y - h / 2, wd, h, 12); c.fill(); c.stroke(); c.shadowBlur = 0;
@@ -191,7 +193,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       }).sort((a, b) => a.depth - b.depth);
       for (const s of slots) {
         const fade = (0.3 + 0.7 * s.depth) * st.intro * (1 - 0.35 * st.f) * (1 - 0.9 * st.z);
-        if (fade > 0.03) pill(ctx, s.ox, s.oy, s.name, false, fade);
+        if (fade > 0.03) pill(ctx, s.ox, s.oy, s.name, false, fade, LEFT + 24);
       }
 
       // the glass deck
@@ -312,10 +314,10 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       <div className="hm-scrim" aria-hidden="true" />
       <div className="hm-deck" ref={deckRef}>
         {SCENES.map((s, k) => (
-          <div className="hm-g" data-k={k} key={s.img} title={`Play scene ${k + 1}`} aria-hidden="true">
-            <div className="gb"><i /><i /><i />&nbsp;SAMPLE DATA</div>
+          <div className="hm-g" data-k={k} key={s.img} title={`Play scene ${k + 1}`}>
+            <div className="gb" aria-hidden="true"><i /><i /><i />&nbsp;SAMPLE DATA</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="vp"><div className="zm"><img alt="" src={s.img} /></div><div className="hl" /></div>
+            <div className="vp"><div className="zm"><img alt={`Real screen, sample data. ${s.alt}`} src={s.img} /></div><div className="hl" aria-hidden="true" /></div>
           </div>
         ))}
       </div>

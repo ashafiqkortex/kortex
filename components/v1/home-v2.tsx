@@ -6,7 +6,8 @@ import { Journey } from "./journey";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
 //  - No absolutes ("every", "always", "never") about what our systems do.
-//  - Own-system numbers carry their label: measured on client systems we built and run, names withheld.
+//  - Own-system numbers carry their label: measured on systems we built and run, names withheld; most are not yet
+//    released, so the footnote says so and points to /v1/work, where each system carries its status (buyer walks, 5 Dec).
 //  - $500K+ is approved by Hot & Cold (Asim, 2 Dec 2026) and keeps its company-wide qualifier.
 //  - Photo slots stay marked until real, permitted photos arrive. No stock, no AI images.
 
@@ -32,9 +33,10 @@ const PROBLEMS: [string, string, string][] = [
   ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
 ];
 
-// Measured on client systems we built and run, names withheld (sources checked 2 Dec 2026).
-const PROOF: [string, string, string][] = [
-  ["19,547", "financial figures, each one linked to the document it came from", "Every number your controller signs can be traced."],
+// Measured on systems we built and run, names withheld (sources checked 2 Dec 2026). The 4th field names the
+// system and its status where the work page cites the figure (19,547: /v1/work/finance-approvals).
+const PROOF: [string, string, string, [string, string]?][] = [
+  ["19,547", "financial figures, each one linked to the document it came from", "Every number your controller signs can be traced.", ["/v1/work/finance-approvals", "Finance & approvals · built and tested, not yet released"]],
   ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
   ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
   ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],
@@ -47,7 +49,7 @@ export default function KortexHomeV2() {
     <div className="kx2 kxv1">
       <HeroMotion>
         <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
-        <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so nobody re-checks the AI. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
+        <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so checking it takes seconds, not a redo. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
         <div className="ctas">
           <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
           <Link className="btn" href={V2.book}>Book a Straight Talk call</Link>
@@ -158,14 +160,14 @@ export default function KortexHomeV2() {
 
       <section className="sec" id="proof" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <p className="kx-eyebrow">Proof from client systems we built and run</p>
+          <p className="kx-eyebrow">Proof from systems we built and run</p>
           <h2>Numbers we measured, not numbers we hope for.</h2>
           <div className="pg pg6">
-            {PROOF.map(([n, what, why]) => (
-              <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p></div>
+            {PROOF.map(([n, what, why, src]) => (
+              <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p>{src && <Link className="pg-src mono" href={src[0]}>{src[1]} →</Link>}</div>
             ))}
           </div>
-          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on client systems we built and run, names withheld, May to November 2026.</p>
+          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run, names withheld, May to November 2026. These are measurements of the systems, not client savings, and most of these systems are not yet offered as a release. <Link href="/v1/work" style={{ color: "var(--teal)" }}>Our work</Link> labels how far each one has gone.</p>
         </div>
       </section>
 

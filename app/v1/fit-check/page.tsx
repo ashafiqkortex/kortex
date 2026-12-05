@@ -15,7 +15,7 @@ export default function FitCheckPage() {
       <div className="wrap sec kx-top">
         <p className="kx-eyebrow">Free · about 2 minutes · no email</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>AI + Automation Fit Check</h1>
-        <p className="lede">Pick your company size, then eight quick questions. Your result shows on this page, and nothing is sent anywhere.</p>
+        <p className="lede">Pick your company size and, if you like, where you want help first. Then eight quick questions. Your result shows on this page, and nothing is sent anywhere.</p>
         <FitCheck />
       </div>
     </div>

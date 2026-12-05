@@ -131,7 +131,7 @@ const FIT_NOT: [string, string][] = [
 const FAQS: { q: string; a: string }[] = [
   {
     q: "What is HVAC field service software?",
-    a: "Software that runs the service side of an HVAC company: dispatch, job tickets, technician hours, service agreements and invoicing. Most vendors sell it as a subscription platform your company adapts to. Kortex builds a custom AI + Automation platform around the way your company already runs, and you own it outright, with no per-seat fees. Plain automation does most of the work; AI is used only where it earns its place, and its answers show their source so nobody has to re-check them blind.",
+    a: "Software that runs the service side of an HVAC company: dispatch, job tickets, technician hours, service agreements and invoicing. Most vendors sell it as a subscription platform your company adapts to. Kortex builds a custom AI + Automation platform around the way your company already runs, and you own it outright, with no per-seat fees. Plain automation does most of the work; AI is used only where it earns its place, and its answers show their source, so checking them takes seconds, not a redo.",
   },
   {
     q: "Does it handle dispatch?",
