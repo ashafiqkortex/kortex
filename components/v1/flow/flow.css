@@ -33,7 +33,7 @@
 .kf .kf-c{transform:translate(-50%,-50%)}
 .kf .kf-lens{display:block;width:84px;height:84px}
 .kf svg.xl{display:block;width:100%;height:100%;stroke:none;filter:drop-shadow(0 0 12px #F0A02080)}
-.kf .kf-cap{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);width:max-content;max-width:140px;text-align:center;font:600 10.5px/1.4 var(--km);letter-spacing:.06em;color:var(--A)}
+.kf .kf-cap{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);width:max-content;max-width:145px;text-align:center;font:600 11px/1.4 var(--km);letter-spacing:.06em;color:var(--A)}
 .kf .kf-cap span{display:block}
 .kf.xp .kf-cap{color:var(--br)}
 .kf .kf-out{transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:17%}
