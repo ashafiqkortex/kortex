@@ -134,16 +134,20 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     }
 
     // lo: leftmost x a label may start at. Orbit labels pass the text column's right edge so they never sit behind the copy.
+    type Box = { l: number; t: number; r: number; b: number };
+    const hit = (a: Box, b: Box) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
     function pill(c: CanvasRenderingContext2D, x: number, y: number, text: string, on: boolean, alpha: number, lo = 8,
-      avoid?: { l: number; t: number; r: number; b: number }) {
+      avoid?: Box, placed?: Box[]) {
       c.save(); c.globalAlpha = alpha; c.font = `${on ? 600 : 500} ${on ? 13 : 12.5}px ${MONO}`; c.textBaseline = "middle";
       const wd = c.measureText(text).width + (on ? 22 : 0), h = on ? 24 : 16, edge = on ? 12 : 24;
       if (lo + wd > W - edge) { c.restore(); return; } // no room beside the copy: skip rather than clip
       const x0 = Math.max(lo, Math.min(W - wd - edge, x - wd / 2));
-      if (avoid && x0 < avoid.r && x0 + wd > avoid.l && y + h / 2 > avoid.t && y - h / 2 < avoid.b) {
-        // inside the screen stack's box: move to the nearer edge above or below it, or skip if that leaves the hero
-        y = y - avoid.t < avoid.b - y ? avoid.t - h : avoid.b + h;
-        if (y < TOP + h || y > H - 12) { c.restore(); return; }
+      if (avoid || placed) {
+        // Live-ready walk H1: a label never sits on the screen stack or on another label. One that would is hidden
+        // while it passes behind (it reads as going behind the screens), so nothing is ever clipped or overprinted.
+        const bx: Box = { l: x0 - 6, t: y - h / 2 - 4, r: x0 + wd + 6, b: y + h / 2 + 4 };
+        if (y < TOP + h || y > H - 12 || (avoid && hit(bx, avoid)) || (placed && placed.some((p) => hit(bx, p)))) { c.restore(); return; }
+        placed?.push(bx);
       }
       if (on) {
         c.fillStyle = "rgba(36,28,14,.92)"; c.strokeStyle = "rgba(240,160,32,.95)"; c.lineWidth = 1;
@@ -200,10 +204,13 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       // the glass deck
       const cw = Math.min(Wn.w * 0.58, Wn.h * 0.62 * 1.6), ch = cw / 1.6, vpW = cw, vpH = ch - 26;
       if (innerWidth >= 1100) {
-        const box = { l: Wn.cx - cw * 0.72, r: Wn.cx + cw * 0.72, t: Wn.cy - ch * 0.66, b: Wn.cy + ch * 0.66 };
-        for (const s of slots) {
+        // The fanned deck's outer edge (cards are offset by up to 1.5 steps each way and drawn at 0.84 scale).
+        const hx = cw * 0.42 + Wn.w * 0.1125 + 12, hy = ch * 0.42 + Wn.h * 0.11 + 12;
+        const box = { l: Wn.cx - hx, r: Wn.cx + hx, t: Wn.cy - hy, b: Wn.cy + hy };
+        const placed: Box[] = [];
+        for (const s of [...slots].reverse()) { // front labels claim their place first
           const fade = (0.3 + 0.7 * s.depth) * st.intro * (1 - 0.35 * st.f) * (1 - 0.9 * st.z);
-          if (fade > 0.03) pill(ctx, s.ox, s.oy, s.name, false, fade, LEFT + 24, box);
+          if (fade > 0.03) pill(ctx, s.ox, s.oy, s.name, false, fade, LEFT + 24, box, placed);
         }
       }
       const S2 = Math.min((Wn.w * 0.97) / cw, (Wn.h * 0.97) / ch);

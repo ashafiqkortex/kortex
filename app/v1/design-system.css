@@ -325,7 +325,8 @@ main:focus{outline:none}
 .mobile-pinned-call{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--rules);color:var(--text);font:600 15px var(--kx-oswald),sans-serif;letter-spacing:.04em}
 /* Footer built from NAV: seven columns, then a bottom row for legal and search pages. */
 .site-footer{grid-template-columns:1.3fr repeat(4,1fr)}
-.site-footer .footer-brand{grid-row:span 2}
+.site-footer .footer-brand{grid-row:span 2;display:flex;flex-direction:column;align-items:flex-start}
+.site-footer .footer-brand .brand img{height:28px;width:auto}
 .footer-bottom{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--rules);padding-top:20px;margin-top:6px}
 .footer-bottom a{font:400 13px/1.5 var(--kx-barlow);color:#8f908d}
 .footer-bottom a:hover,.footer-column a:hover{color:var(--amber)}
