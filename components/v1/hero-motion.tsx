@@ -261,8 +261,11 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         const fw = cw * S2, fh = ch * S2, top = Wn.cy - fh / 2, right = Wn.cx + fw / 2 - 12 * S2;
         fx.save(); fx.font = `600 13px ${MONO}`; const widths = S.lit.map((n) => fx.measureText(n).width + 22); fx.restore();
         let px = right - widths.reduce((a, b) => a + b + 8, -8);
+        // The title bar carries the "SAMPLE DATA" label (dots + label, ~160px at full size). On narrower decks the
+        // pills would cover it, so they sit just under the bar instead: the provenance label is never hidden.
+        const barLabelEnd = Wn.cx - fw / 2 + 160 * S2, pinY = px < barLabelEnd ? top + 13 * S2 + 34 : top + 13 * S2;
         S.lit.forEach((name, j) => {
-          const core = { x: bx + (j ? 34 : -34), y: by - 20 + j * 36 }, pin = { x: px + widths[j] / 2, y: top + 13 * S2 };
+          const core = { x: bx + (j ? 34 : -34), y: by - 20 + j * 36 }, pin = { x: px + widths[j] / 2, y: pinY };
           const toCore = ramp(st.t, 1.0 + j * 0.22, 1.7 + j * 0.22), toPin = ramp(st.t, 2.4 + j * 0.12, 3.1 + j * 0.12);
           const x = lerp(lerp(bx, core.x, toCore), pin.x, toPin), y = lerp(lerp(by, core.y, toCore), pin.y, toPin);
           pill(fx, x, y, name, true, st.lit);
