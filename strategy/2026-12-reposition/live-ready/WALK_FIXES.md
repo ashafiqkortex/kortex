@@ -335,3 +335,21 @@ Builder details from the same walk:
 | S6 Merge the agent doorway pages? | Keep them separate, with pointers |
 | S11 / S12 Social account URLs, GBP link, WhatsApp Business | Leave slots empty until the accounts exist |
 | L4, B.1, B.2 Founder photo, Hot & Cold photos and COO portrait (client permission) | Use real screens for now |
+
+---
+
+## Builder verification, 5 Dec 2026 (preview at 78b130a)
+
+- Cloudflare Workers Builds: success on every pushed commit (last 78b130a).
+- Type-check, lint and client-approval check on builder-01: 0 errors. Route check: 54 built routes cover every /v1 page.
+- Smoke on the preview: 55 routes, 0 bad. Link crawl (`scripts/check-links.mjs`): 73 pages, 79 links, 0 bad.
+- Phone Lighthouse medians (lh-tool r2.sh, against SPEED_BASELINE round 2):
+
+| page | round 2 after | now | runs |
+|---|---|---|---|
+| /v1 | 98 / 2.2s (6-run median 2.0s) | 97 / 2.5s (6 runs) | 97/100/96/96/100/91; 2.5/1.3/2.6/2.4/1.6/3.3s |
+| /v1/solutions/finance | 100 / 1.5s | 100 / 1.4s | 100/100/98; 1.4/1.3/2.2s |
+| /v1/how-we-build (new) | — | 100 / 1.3s | 100/100/100; 1.3/1.2/1.3s |
+
+  The home runs split into the same two groups SPEED_BASELINE describes (1.3–1.6s vs 2.4–3.3s, the script/first-paint
+  race), so 2.5s vs 2.2s is inside that band; score stays ≥ 95 and the median LCP at the 2.5s target. CLS 0.023.
