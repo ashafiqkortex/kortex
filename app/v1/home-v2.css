@@ -345,11 +345,11 @@
 /* 4 Dec 2026: full-screen motion hero (components/v1/hero-motion.tsx; plan hero-loop/FINAL_PLAN.md).
    Canvas behind the copy; a charcoal scrim keeps the text side >= 4.5:1 on every frame. Amber here is var(--teal). */
 .kx2 .hm{position:relative;overflow:hidden;min-height:min(100vh,960px);display:flex;align-items:center;
-  background:radial-gradient(70% 70% at 72% 50%,rgba(240,160,32,.07),transparent 70%),var(--bg)}
+  background:radial-gradient(55% 65% at 70% 48%,rgba(240,160,32,.10),rgba(28,29,31,0) 70%),radial-gradient(120% 90% at 70% 40%,#232427,#18191b 70%)}
 .kx2 .hm canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .kx2 .hm-scrim{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(28,29,31,.96) 0%,rgba(28,29,31,.93) 32%,rgba(28,29,31,.55) 45%,rgba(28,29,31,0) 58%)}
-.kx2 .hm-wrap{position:relative;z-index:2;width:100%;padding-top:calc(80px + clamp(40px,6vh,72px));padding-bottom:clamp(120px,16vh,180px)}
+.kx2 .hm-wrap{position:relative;z-index:4;width:100%;padding-top:calc(80px + clamp(40px,6vh,72px));padding-bottom:clamp(120px,16vh,180px)}
 .kx2 .hm-copy{max-width:min(560px,42vw)}
 .kx2 .hm h1{font-size:clamp(38px,4vw,60px);line-height:1.04}
 .kx2 .hm-behind{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);margin-top:10px}
@@ -386,3 +386,22 @@
 @media (prefers-reduced-motion:reduce){.kx2 .hm-card,.kx2 .hm-crop img,.kx2 .hm-hl{transition:none}}
 .kx2 .hm-story{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font:400 11px var(--mono);letter-spacing:.04em;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .kx2 .hm-story b{font-weight:500;color:var(--ink)} .kx2 .hm-story .ar{color:var(--teal)}
+
+/* v4 hero (4 Dec 2026): amber burst (back canvas) + real screens as glass cards (HTML, 3D) + input and lit
+   capabilities (front canvas). Stack: burst 0, scrim 1, deck 2, front 3, copy/card/controls 4. */
+.kx2 .hm .hm-back{z-index:0}
+.kx2 .hm-scrim{z-index:1}
+.kx2 .hm-deck{position:absolute;inset:0;z-index:2;perspective:1500px;pointer-events:none}
+.kx2 .hm .hm-front{z-index:3;pointer-events:none}
+.kx2 .hm-card,.kx2 .hm-dctrl{z-index:4}
+.kx2 .hm-g{position:absolute;left:0;top:0;transform-style:preserve-3d;border-radius:12px;overflow:hidden;will-change:transform,opacity;
+  background:linear-gradient(160deg,rgba(255,214,150,.10),rgba(28,29,31,.35) 40%,rgba(20,21,23,.55));backdrop-filter:blur(3px);
+  border:1px solid rgba(255,208,140,.55);box-shadow:0 0 0 1px rgba(240,160,32,.12) inset,0 0 28px rgba(240,160,32,.22),0 30px 60px -20px rgba(0,0,0,.7)}
+.kx2 .hm-g .gb{height:26px;display:flex;align-items:center;gap:5px;padding-left:11px;font:500 10px var(--mono);letter-spacing:.1em;color:var(--teal);background:rgba(20,21,23,.55);border-bottom:1px solid rgba(255,208,140,.25)}
+.kx2 .hm-g .gb i{width:6px;height:6px;border-radius:50%;background:rgba(242,238,230,.35)}
+.kx2 .hm-g .vp{position:relative;overflow:hidden}
+.kx2 .hm-g .zm{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.kx2 .hm-g .zm img{display:block;width:100%;height:100%;max-width:none}
+.kx2 .hm-g .hl{position:absolute;border:2px solid var(--teal);border-radius:4px;opacity:0;box-shadow:0 0 0 9999px rgba(14,15,17,var(--dim,0)),0 0 18px rgba(240,160,32,.75)}
+.kx2 .hm-g::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 35%)}
+@media (max-width:899px){.kx2 .hm-deck,.kx2 .hm .hm-front{display:none}}
