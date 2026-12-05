@@ -366,7 +366,7 @@
 .kx2 .hm-ctrl button{font:500 11px var(--mono);letter-spacing:.06em;color:var(--ink2);padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(20,21,23,.7);cursor:pointer}
 .kx2 .hm-ctrl button[aria-current="true"]{color:#1C1D1F;background:var(--teal);border-color:var(--teal)}
 .kx2 .hm-phone{display:none}
-.kx2 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kx2 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border-width:0}
 .kx2 .hm-try-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:48px;align-items:center}
 .kx2 .hm-try h2{font-size:clamp(28px,3vw,40px);line-height:1.1;margin:10px 0 0}
 @media (max-width:899px){

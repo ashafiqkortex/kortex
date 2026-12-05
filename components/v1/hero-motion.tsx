@@ -292,6 +292,16 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Only scene 1 is needed for the first paint (and is the only image preloaded). The other
+  // three glass screens load lazily (never on phones, where the deck is hidden); after the
+  // page has loaded they are fetched in idle time so the phone's arrows still switch instantly.
+  useEffect(() => {
+    const warm = () => SCENES.slice(1).forEach((s) => { new Image().src = s.img; });
+    const idle = () => { if ("requestIdleCallback" in window) requestIdleCallback(warm); else setTimeout(warm, 200); };
+    if (document.readyState === "complete") idle(); else addEventListener("load", idle, { once: true });
+    return () => removeEventListener("load", idle);
+  }, []);
+
   useEffect(() => {
     const box = crop.current; if (!box) return;
     const S = SCENES[pk], img = new Image(); img.src = S.img;
@@ -317,7 +327,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
           <div className="hm-g" data-k={k} key={s.img} title={`Play scene ${k + 1}`}>
             <div className="gb" aria-hidden="true"><i /><i /><i />&nbsp;SAMPLE DATA</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="vp"><div className="zm"><img alt={`Real screen, sample data. ${s.alt}`} src={s.img} /></div><div className="hl" aria-hidden="true" /></div>
+            <div className="vp"><div className="zm"><img alt={`Real screen, sample data. ${s.alt}`} src={s.img} loading={k ? "lazy" : undefined} /></div><div className="hl" aria-hidden="true" /></div>
           </div>
         ))}
       </div>
