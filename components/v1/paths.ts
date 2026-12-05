@@ -34,7 +34,11 @@ export const BUILT = new Set(["/", "/contact", "/blog", "/case-studies/hot-and-c
   "/industries/accounting",
   "/industries/sales",
   "/industries/operations",
-  "/process"]);
+  "/process",
+  "/industries/public-sector",
+  "/security",
+  "/privacy",
+  "/terms"]);
 
 export const PLANNED: Record<string, string> = {
   "/operations-system": "The flagship offer page",
