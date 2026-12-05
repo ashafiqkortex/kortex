@@ -328,7 +328,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "Nobody clicked anything. Nobody stayed late. That's not a feature in a menu. That's your back office running itself. The clever AI part isn't even the point. The connected workflow is.",
+        text: "The routine steps ran without anyone re-typing or chasing them, and nobody stayed late. The one job that didn't fit the rules landed with a person, with everything they needed to decide. That's not a feature in a menu. The clever AI part isn't even the point. The connected workflow, with its checks, is.",
       },
       {
         type: "callout",
