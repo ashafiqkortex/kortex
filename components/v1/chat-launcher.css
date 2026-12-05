@@ -18,8 +18,8 @@ html[data-chat-open] .ask-float,html[data-chat-open] .wa-float{visibility:hidden
 @media(min-width:768px){html:has(.ask-float) .kx10 .site-footer{padding-bottom:160px}}
 @media(max-width:1100px){.ask-float{right:18px}}
 @media(max-width:900px){.ask-float{right:22px;bottom:82px;height:44px;min-width:44px;padding:0 11px}.ask-loading{right:16px;bottom:134px}}
-/* Phones: follows the WhatsApp button, hidden at the top of the page and while reading down (whatsapp-button.tsx). */
-@media(max-width:767px){.ask-float{right:16px;bottom:70px}.wa-float.is-tucked~.ask-float{transform:translateY(140px);opacity:0;pointer-events:none}
-  html:has(.ask-float) .kx10 .site-footer{padding-bottom:170px}}
+/* Under 1280px: follows the WhatsApp button, hidden at the top of the page and while reading down (whatsapp-button.tsx). */
+@media(max-width:1279px){.wa-float.is-tucked~.ask-float{transform:translateY(150px);opacity:0;pointer-events:none}}
+@media(max-width:767px){.ask-float{right:16px;bottom:70px}html:has(.ask-float) .kx10 .site-footer{padding-bottom:170px}}
 @media(prefers-reduced-motion:reduce){.ask-float,.ask-text{transition:none}}
 @media print{.ask-float{display:none}}

@@ -27,16 +27,17 @@ function trackClick() {
 }
 
 // Live-ready walk S5: on phones the button must never sit on top of what someone is reading or typing.
-// Under 768px it is 44px, it stays away while the first screen is in view (the page's own call-to-action
+// Under 768px it is 44px. Under 1280px (gutters too narrow to sit clear of the content) it stays away while the first screen is in view (the page's own call-to-action
 // sits there and must not be covered at load), it slides away while the page scrolls down (back on scroll
 // up), and it hides while a form is on screen. The page keeps room at the bottom for it (design-system.css).
 // The Ask Kortex launcher, when on, follows the same state (chat-launcher.css).
 function useTucked() {
-  // Starts tucked so a phone never shows it over the first screen before the page script runs (the tucked
-  // style applies only under 768px).
+  // Starts tucked so a phone or tablet never shows it over the first screen before the page script runs (the
+  // tucked style applies only under 1280px).
   const [tucked, setTucked] = useState(true);
   useEffect(() => {
-    const phone = window.matchMedia("(max-width: 767px)");
+    // Below 1280px the page's side gutter is too narrow for the button to sit clear of the content.
+    const phone = window.matchMedia("(max-width: 1279px)");
     let lastY = window.scrollY, down = false, overForm = false;
     const atTop = () => window.scrollY < window.innerHeight * 0.6;
     const apply = () => setTucked(phone.matches && (atTop() || down || overForm));
