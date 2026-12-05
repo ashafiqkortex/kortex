@@ -27,18 +27,25 @@ function trackClick() {
 }
 
 // Live-ready walk S5: on phones the button must never sit on top of what someone is reading or typing.
-// Under 768px it is 44px, it slides away while the page scrolls down (back on scroll up), and it hides
-// while a form is on screen. The page keeps room at the bottom for it (design-system.css).
+// Under 768px it is 44px, it stays away while the first screen is in view (the page's own call-to-action
+// sits there and must not be covered at load), it slides away while the page scrolls down (back on scroll
+// up), and it hides while a form is on screen. The page keeps room at the bottom for it (design-system.css).
+// The Ask Kortex launcher, when on, follows the same state (chat-launcher.css).
 function useTucked() {
-  const [tucked, setTucked] = useState(false);
+  // Starts tucked so a phone never shows it over the first screen before the page script runs (the tucked
+  // style applies only under 768px).
+  const [tucked, setTucked] = useState(true);
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 767px)");
     let lastY = window.scrollY, down = false, overForm = false;
-    const apply = () => setTucked(phone.matches && (down || overForm));
+    const atTop = () => window.scrollY < window.innerHeight * 0.6;
+    const apply = () => setTucked(phone.matches && (atTop() || down || overForm));
     const onScroll = () => {
       const y = window.scrollY;
-      if (Math.abs(y - lastY) > 8) { down = y > lastY && y > 120; lastY = y; apply(); }
+      if (Math.abs(y - lastY) > 8) { down = y > lastY && y > 120; lastY = y; }
+      apply();
     };
+    apply();
     const seen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }

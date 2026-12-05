@@ -286,6 +286,10 @@ body:has(.kx10){background:var(--ground);display:block}
 .wa-label{background:#17181a;border:1px solid var(--rules);border-radius:999px}
 .wa-float:hover .wa-label,.wa-float:focus-visible .wa-label{max-width:200px;opacity:1;
   padding:11px 16px;margin-right:12px}
+/* Under 1100px the page's content runs close to the edge: the button moves into the gutter so it covers nothing,
+   and the page ends clear of it. */
+@media(max-width:1100px){.wa-float{right:14px}}
+@media(min-width:768px){.kx10 .site-footer{padding-bottom:100px}}
 @media(max-width:900px){.wa-label{display:none}.wa-float{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.wa-circle,.wa-label{transition:none}
   .wa-float:hover .wa-circle{transform:none}}

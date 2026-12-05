@@ -1,16 +1,25 @@
-/* "Ask Kortex" launcher (components/v1/chat-launcher.tsx). Sits directly above the WhatsApp button
-   (.wa-float: 56px circle at right 22 / bottom 22; 16 / 16 under 900px). Tokens from app/v1/design-system.css. */
-.ask-float{position:fixed;right:22px;bottom:90px;z-index:9;display:inline-flex;align-items:center;gap:8px;
-  height:44px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--amber);background:var(--ground);color:var(--text);
+/* "Ask Kortex" launcher (components/v1/chat-launcher.tsx). A circle stacked directly above the WhatsApp button
+   (.wa-float, design-system.css), the same width, so the pair stays in the page's right gutter and covers no text;
+   the "Ask Kortex" label slides out on hover or focus. Tokens from app/v1/design-system.css. */
+.ask-float{position:fixed;right:26px;bottom:90px;z-index:9;display:inline-flex;align-items:center;justify-content:center;gap:0;
+  height:48px;min-width:48px;padding:0 13px;border-radius:999px;border:1px solid var(--amber);background:var(--ground);color:var(--text);
   font:600 15px/1 var(--kx-barlow),Arial,sans-serif;letter-spacing:.01em;cursor:pointer;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s ease,background-color .15s ease}
+  box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s ease,opacity .25s ease,background-color .15s ease}
 .ask-float svg{color:var(--amber);flex:none}
-.ask-float:hover{background:var(--surface);transform:translateY(-1px)}
+.ask-text{overflow:hidden;white-space:nowrap;max-width:0;opacity:0;transition:max-width .3s ease,opacity .3s ease,margin .3s ease}
+.ask-float:hover .ask-text,.ask-float:focus-visible .ask-text{max-width:130px;opacity:1;margin-left:8px}
+.ask-float:hover{background:var(--surface)}
 .ask-float:active{transform:scale(.97)}
 .ask-float:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .ask-loading{position:fixed;right:22px;bottom:146px;z-index:10;padding:10px 14px;border-radius:10px;background:var(--surface);
   border:1px solid var(--rules);color:var(--text);font:500 14px/1.3 var(--kx-barlow),Arial,sans-serif}
 html[data-chat-open] .ask-float,html[data-chat-open] .wa-float{visibility:hidden}
-@media(max-width:900px){.ask-long{display:none}.ask-float{right:16px;bottom:82px;height:42px;font-size:14px;padding:0 14px 0 12px}.ask-loading{right:16px;bottom:134px}}
-@media(prefers-reduced-motion:reduce){.ask-float{transition:none}.ask-float:hover{transform:none}}
+/* The page ends clear of both buttons (WhatsApp alone reserves less, design-system.css). */
+@media(min-width:768px){html:has(.ask-float) .kx10 .site-footer{padding-bottom:160px}}
+@media(max-width:1100px){.ask-float{right:18px}}
+@media(max-width:900px){.ask-float{right:22px;bottom:82px;height:44px;min-width:44px;padding:0 11px}.ask-loading{right:16px;bottom:134px}}
+/* Phones: follows the WhatsApp button, hidden at the top of the page and while reading down (whatsapp-button.tsx). */
+@media(max-width:767px){.ask-float{right:16px;bottom:70px}.wa-float.is-tucked~.ask-float{transform:translateY(140px);opacity:0;pointer-events:none}
+  html:has(.ask-float) .kx10 .site-footer{padding-bottom:170px}}
+@media(prefers-reduced-motion:reduce){.ask-float,.ask-text{transition:none}}
 @media print{.ask-float{display:none}}

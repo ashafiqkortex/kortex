@@ -8,7 +8,7 @@ import "./chat-launcher.css";
 // its styles and its logic load the first time a visitor reaches for it (hover, focus or tap), so the chat
 // costs nothing on page speed until it is used.
 //
-// Placement: stacked directly above the WhatsApp button rather than merged into it. WhatsApp keeps its
+// Placement: a circle stacked directly above the WhatsApp button rather than merged into it. WhatsApp keeps its
 // one-tap path (it is a known, tracked lead channel and recognisability is its point), and the two read as
 // one group in the corner. The open panel sits above both.
 //
@@ -79,7 +79,7 @@ export function ChatLauncher() {
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
           <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
         </svg>
-        <span>Ask<span className="ask-long"> Kortex</span></span>
+        <span className="ask-text">Ask Kortex</span>
       </button>
       {Panel ? <Panel open={open} onClose={close} /> : open ? <div className="ask-loading" role="status">Loading the assistant…</div> : null}
     </>
