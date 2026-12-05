@@ -42,8 +42,8 @@ Plain settings, already in `wrangler.jsonc` (change them there and push):
 | `DIGEST_TO` | ashafiq@kortexconsulting.com | Who gets the digest |
 | `MONTHLY_BUDGET_USD` | 20 | The budget the digest measures against; it warns first thing when the month is on track to pass it |
 
-The sender is `Kortex <hello@kortexconsulting.com>`, the same as the contact form (Resend has that
-domain verified). To change it, add a plain variable `DIGEST_FROM`.
+The sender is `Kortex <hello@kortexconsulting.com>`, the same as the contact form (once kortexconsulting.com is verified in Resend; see step 1 of strategy/2026-12-reposition/live-ready/OWNER_STEPS.md)
+. To change it, add a plain variable `DIGEST_FROM`.
 
 ## C. Connect the site to the Worker
 
