@@ -15,6 +15,9 @@ export const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  // Small labels only, never the largest text on a page; not preloaded so phones fetch
+  // fewer bytes before the first paint (speed round 2). It starts when the CSS is read.
+  preload: false,
 });
 
 export const fraunces = Fraunces({
