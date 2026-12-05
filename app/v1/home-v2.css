@@ -357,7 +357,7 @@
 .kx2 .hm-chips span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2)}
 .kx2 .hm-chips span.k{border-color:rgba(240,160,32,.6);color:var(--teal)}
 .kx2 .hm-txt{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--ink)}
-.kx2 .hm-card{position:absolute;z-index:3;right:max(28px,4vw);bottom:84px;width:min(500px,40vw);background:rgba(20,21,23,.88);
+.kx2 .hm-card{position:absolute;z-index:3;right:max(28px,4vw);bottom:84px;width:min(560px,42vw);background:rgba(20,21,23,.88);
   backdrop-filter:blur(10px);border:1px solid rgba(240,160,32,.35);border-radius:10px;padding:14px 16px;transition:opacity .35s,transform .35s}
 .kx2 .hm-card.off{opacity:0;transform:translateY(8px)}
 .kx2 .hm-ctrl{display:flex;gap:6px;flex-wrap:wrap}
@@ -384,3 +384,5 @@
 }
 @media (max-width:600px){.kx2 .hm-wrap{padding-top:calc(68px + 32px)}}
 @media (prefers-reduced-motion:reduce){.kx2 .hm-card,.kx2 .hm-crop img,.kx2 .hm-hl{transition:none}}
+.kx2 .hm-story{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font:400 11px var(--mono);letter-spacing:.04em;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.kx2 .hm-story b{font-weight:500;color:var(--ink)} .kx2 .hm-story .ar{color:var(--teal)}
