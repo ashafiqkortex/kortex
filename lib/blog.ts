@@ -323,8 +323,8 @@ export const POSTS: Post[] = [
       {
         type: "image",
         src: "/blog/diagram-ai-flow.svg",
-        alt: "A workflow running from a 9pm call through booking, dispatch, invoice, payment and review with zero human touches",
-        caption: "A system, not a feature: every step hands off on its own.",
+        alt: "A workflow running from a 9pm call through booking, dispatch, invoice, payment and review, with a rule checking each hand-off and exceptions held for a person",
+        caption: "A system, not a feature: each step hands off to the next, a rule checks the hand-off, and exceptions go to a person.",
       },
       {
         type: "p",
