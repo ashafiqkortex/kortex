@@ -229,15 +229,9 @@ footer>span{font:400 9px var(--kx-plex);color:#66676a}
   .faq-grid summary>i:before,.faq-grid summary>i:after{transition:none}
 }
 /* Industry card with no photograph yet — holds the grid without looking broken. */
-/* /v1 is a standalone page: the design brings its own header and footer, so the
-   site chrome from the root layout is suppressed here and nowhere else. */
-body:has(.kx10) > nav,
-body:has(.kx10) > header:not(.site-header),
-body:has(.kx10) > footer:not(.site-footer),
-body:has(.kx10) > a[href*="wa.me"],
-body:has(.kx10) > div:has(> a[href*="wa.me"]){display:none!important}
+/* /v1 has its own root layout (app/v1/layout.tsx), so the older site's header, footer and
+   main wrapper are no longer on the page; only the page background is set here. */
 body:has(.kx10){background:var(--ground);display:block}
-body:has(.kx10) > main{flex:none;margin:0;padding:0;max-width:none}
 /* Official brand lockup replaces the CSS-drawn mark. The kit is the source of
    truth — see components/logo.tsx and github.com/blazerianone/kortex-brand. */
 .brand img{height:26px;width:auto;display:block}
