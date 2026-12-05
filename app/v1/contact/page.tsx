@@ -95,6 +95,15 @@ export default function V1ContactPage() {
               <a className="button ghost" href="/v1/how-we-work">See how we work <Arrow /></a>
             </div>
 
+            <div className="contact-card">
+              <strong>FOR IT, SECURITY AND PROCUREMENT</strong>
+              <p>
+                Where the system runs, who owns the code and data, how access and records work, and what
+                is agreed in writing before we start.
+              </p>
+              <a className="button ghost" href="/v1/security">Security, hosting and data <Arrow /></a>
+            </div>
+
             <div className="contact-details">
               <div>
                 <span>CALL</span>

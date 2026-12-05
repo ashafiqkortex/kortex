@@ -33,6 +33,7 @@ const COLUMNS = [
   ]},
   { title: "COMPANY", links: [
     ["/about", "About"],
+    ["/security", "Security, hosting and data"],
     ["/contact", "Contact"],
     // Search doorways, footer only, never primary nav.
     ["/ai-consultant-washington-dc", "Washington DC AI consulting"],

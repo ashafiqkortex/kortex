@@ -199,6 +199,7 @@ export default function KortexHomeV2() {
               <li>Approval steps on anything risky or hard to undo</li>
               <li>Where your data lives, and whether any model may learn from it, is agreed in writing before we start</li>
             </ul>
+            <Link className="more" href="/v1/security" style={{ display: "inline-block", marginTop: 16, color: "var(--teal)", fontWeight: 600, textDecoration: "none" }}>Security, hosting and data →</Link>
           </div>
         </div>
       </section>
