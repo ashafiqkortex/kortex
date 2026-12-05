@@ -57,3 +57,7 @@
 .post-back:hover{color:var(--amber)}
 a.tag{transition:.15s}
 a.tag:hover{border-color:var(--amber);color:var(--amber)}
+/* Live-ready walk L3: each card opens with the post's own diagram; a lone card spans the row. */
+.blog-card-cover{display:block;width:calc(100% + 60px);margin:-30px -30px 6px;height:auto;aspect-ratio:2/1;object-fit:cover;background:#efede7;border-bottom:1px solid #dcd8cf}
+.blog-grid>.blog-card:only-child{grid-column:1/-1}
+.blog-grid>.blog-card:only-child .blog-card-cover{max-height:360px}

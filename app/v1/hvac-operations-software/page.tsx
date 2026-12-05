@@ -136,11 +136,11 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does it handle dispatch?",
-    a: "Yes. A dispatch board is usually one of the first modules an HVAC company needs: who is out, what is urgent, what moved. The point is that a heat-wave morning gets rearranged on one screen instead of across nine phone calls.",
+    a: "Yes, it can. A dispatch board is usually one of the first pieces an HVAC company asks us to build: who is out, what is urgent, what moved. A heat-wave morning gets rearranged on one screen instead of across nine phone calls.",
   },
   {
     q: "Can it manage service agreements and seasonal maintenance?",
-    a: "Yes. Maintenance contracts, the visits each one includes and what each site needs can be scheduled from the job record, so tune-up season stops depending on a calendar one person keeps in their head.",
+    a: "Yes, it can. We build maintenance contracts, the visits each one includes and each site's needs onto the job record, so tune-up season stops depending on a calendar one person keeps in their head.",
   },
   {
     q: "Does it work with QuickBooks?",

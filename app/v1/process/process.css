@@ -115,3 +115,15 @@
 .kx2 .pr-rules .up b{color:#8FD19E}
 .kx2 .pr-rules .down b{color:#E8958A}
 .kx2 .pr-rules .stay b{color:var(--amber)}
+/* Live-ready walk R1: the baseline table as one card per task on phones. */
+@media(max-width:600px){
+  .kx2 .pr-cards{min-width:0}
+  .kx2 .pr-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .kx2 .pr-cards,.kx2 .pr-cards tbody,.kx2 .pr-cards tr,.kx2 .pr-cards td{display:block}
+  .kx2 .pr-cards tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .kx2 .pr-cards tr.tot{border-color:var(--teal)}
+  .kx2 .pr-cards td{border:0;padding:3px 0}
+  .kx2 .pr-cards td:first-child{font-weight:600;padding-bottom:6px}
+  .kx2 .pr-cards td[data-l]{display:flex;justify-content:space-between;gap:12px;text-align:right}
+  .kx2 .pr-cards td[data-l]::before{content:attr(data-l);font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);text-align:left}
+}

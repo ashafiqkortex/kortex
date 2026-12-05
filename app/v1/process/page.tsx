@@ -50,13 +50,14 @@ function Baseline() {
       foot={<><span>Cost at a loaded rate of $30 per hour, 4.33 weeks a month.</span><span><b>Signed off:</b> Operations manager</span></>}
     >
       <div className="pr-scroll">
-        <table className="pr-tbl">
+        {/* Live-ready walk R1: below 600px each row becomes a card (process.css, .pr-cards), so no column is cut off. */}
+        <table className="pr-tbl pr-cards">
           <thead><tr><th>Task</th><th className="n">Hours / week</th><th className="n">Of which checking</th><th className="n">Errors / month</th><th className="n">Cost / month</th></tr></thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r[0]}><td>{r[0]}</td><td className="n">{r[1]}</td><td className="n hi">{r[2]}</td><td className="n">{r[3]}</td><td className="n">{r[4]}</td></tr>
+              <tr key={r[0]}><td>{r[0]}</td><td className="n" data-l="Hours / week">{r[1]}</td><td className="n hi" data-l="Of which checking">{r[2]}</td><td className="n" data-l="Errors / month">{r[3]}</td><td className="n" data-l="Cost / month">{r[4]}</td></tr>
             ))}
-            <tr className="tot"><td>Total</td><td className="n">24.5</td><td className="n hi">4.5</td><td className="n">12</td><td className="n">$3,183</td></tr>
+            <tr className="tot"><td>Total</td><td className="n" data-l="Hours / week">24.5</td><td className="n hi" data-l="Of which checking">4.5</td><td className="n" data-l="Errors / month">12</td><td className="n" data-l="Cost / month">$3,183</td></tr>
           </tbody>
         </table>
       </div>

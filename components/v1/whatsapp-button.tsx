@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 /**
  * Floating WhatsApp inquiry button — /v1 version of the root-layout widget.
  *
@@ -24,10 +26,37 @@ function trackClick() {
   });
 }
 
+// Live-ready walk S5: on phones the button must never sit on top of what someone is reading or typing.
+// Under 768px it is 44px, it slides away while the page scrolls down (back on scroll up), and it hides
+// while a form is on screen. The page keeps room at the bottom for it (design-system.css).
+function useTucked() {
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 767px)");
+    let lastY = window.scrollY, down = false, overForm = false;
+    const apply = () => setTucked(phone.matches && (down || overForm));
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 8) { down = y > lastY && y > 120; lastY = y; apply(); }
+    };
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }
+      overForm = seen.size > 0; apply();
+    }, { threshold: 0.15 });
+    document.querySelectorAll("main form").forEach((f) => io.observe(f));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    phone.addEventListener("change", apply);
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); phone.removeEventListener("change", apply); };
+  }, []);
+  return tucked;
+}
+
 export function WhatsAppButton() {
+  const tucked = useTucked();
   return (
     <a
-      className="wa-float"
+      className={`wa-float${tucked ? " is-tucked" : ""}`}
       href={HREF}
       target="_blank"
       rel="noopener noreferrer"

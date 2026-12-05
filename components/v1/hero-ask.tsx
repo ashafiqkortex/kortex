@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Hero card: one person asks the platform a question; the answer comes back with its evidence
 // and, where something is hard to undo, waits for a person. Clicking a piece of evidence opens
@@ -173,7 +173,21 @@ export function HeroAsk() {
   const [i, setI] = useState(0);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
-  const paused = hover || open !== null;
+  // Live-ready walk H9: the first tap on a role or a source stops the rotation for good, and on touch screens
+  // it starts only once the whole card is in view, so nobody loses their place while reading.
+  const [stopped, setStopped] = useState(false);
+  const [inView, setInView] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const paused = hover || open !== null || stopped || !inView;
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const io = new IntersectionObserver(([e]) => setInView(e.intersectionRatio >= (coarse ? 0.98 : 0.3)), { threshold: [0, 0.3, 0.98, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -192,10 +206,10 @@ export function HeroAsk() {
   const k = ASKS[i];
   const ev = open !== null ? k.src[open] : null;
   return (
-    <div className="ask" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+    <div className="ask" ref={box} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <div className="ask-roles" role="tablist" aria-label="Pick a role">
         {ASKS.map((x, n) => (
-          <button key={x.role} role="tab" aria-selected={n === i} className={n === i ? "on" : ""} onClick={() => { setI(n); setOpen(null); }} type="button">
+          <button key={x.role} role="tab" aria-selected={n === i} className={n === i ? "on" : ""} onClick={() => { setI(n); setOpen(null); setStopped(true); }} type="button">
             {x.role}
           </button>
         ))}
@@ -206,7 +220,7 @@ export function HeroAsk() {
         <div className="ask-src">
           <span className="ev-label">Evidence</span>
           {k.src.map((s, n) => (
-            <button type="button" key={s.label} onClick={() => setOpen(n)} aria-haspopup="dialog" title="Open the source">
+            <button type="button" key={s.label} onClick={() => { setOpen(n); setStopped(true); }} aria-haspopup="dialog" title="Open the source">
               ↗ {s.label}
             </button>
           ))}

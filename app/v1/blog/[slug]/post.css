@@ -77,3 +77,6 @@
   border:1px solid #cfccc4;padding:2px 6px}
 .post-callout .prose-link{color:var(--amber);border-bottom-color:#7a5410}
 .post-callout strong{color:var(--text)}
+/* Live-ready walk L2: the reading column is centered, and diagrams break out wider so they stay readable. */
+.post-prose{max-width:720px;margin:0 auto}
+@media(min-width:1040px){.post-prose figure{width:960px;margin-left:-120px;margin-right:-120px}}

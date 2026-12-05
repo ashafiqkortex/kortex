@@ -9,6 +9,7 @@ import { KX2 } from "@/components/v1/kx2";
 export const metadata: Metadata = withShare({
   title: "Website terms | Kortex",
   description: "The terms for using the Kortex website: information not advice, sample data, AI answers on the site, and how engagements are agreed.",
+  robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/terms" },
 });
 

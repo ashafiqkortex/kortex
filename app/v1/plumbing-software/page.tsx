@@ -138,11 +138,11 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does it handle dispatch and emergency calls?",
-    a: "Yes. Dispatch is usually the first module a plumbing shop needs: emergencies, routed work and project crews on one board, so a burst main moves the day on a screen instead of through five phone calls.",
+    a: "Yes, it can. A dispatch board is usually one of the first pieces a plumbing shop asks us to build: emergencies, routed work and project crews on one board. A burst main gets the day rearranged on one screen instead of through five phone calls.",
   },
   {
     q: "Can it schedule recurring jetting and maintenance accounts?",
-    a: "Yes. Recurring routes, backflow tests and contract visits are scheduled from the site's own record — with the history and access notes attached — instead of from a calendar one person keeps in their head.",
+    a: "Yes, it can. We build recurring routes, backflow tests and contract visits onto each site's own record, with the history and access notes attached, so they stop depending on a calendar one person keeps in their head.",
   },
   {
     q: "Does it work with QuickBooks?",
@@ -150,7 +150,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Has Kortex built for a plumbing company before?",
-    a: "Not yet, and we will not pretend otherwise. The first build runs at a thirty-person commercial mechanical contractor in Maryland — job tickets, timesheets, approvals and QuickBooks invoicing on one record. The office problem is the same shape in a plumbing shop, and the build is public, so you can judge it directly.",
+    a: "Not for a plumbing shop specifically. Our trade work runs at Hot & Cold, a thirty-person commercial mechanical contractor in Maryland: tickets, timesheets, approvals and QuickBooks invoicing on one record. The office problem has the same shape in a plumbing shop, and the Hot & Cold story is public, so you can judge it directly.",
   },
   {
     q: "What does it cost, and how long does it take?",

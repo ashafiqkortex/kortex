@@ -16,10 +16,13 @@ import { KX2 } from "@/components/v1/kx2";
 export const metadata: Metadata = withShare({
   title: "Privacy notice | Kortex",
   description: "What the Kortex website collects, why, where it goes, how long it is kept, and how to ask us to see or delete it.",
+  robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/privacy" },
 });
 
 const UPDATED = "December 5, 2026";
+
+const HEADS = ["When", "What", "Why", "Where it goes"];
 
 const ROWS: [string, string, string, string][] = [
   ["You send a form (contact, “Request a Straight Talk call”, or a calculator)", "Name and email; optionally company, phone and your message", "To reply and arrange a call", "Emailed to our business mailbox through our email provider (Resend)"],
@@ -46,8 +49,8 @@ export default function PrivacyPage() {
         <h2>What we collect, and where it goes</h2>
         <div className="lg-table" role="region" aria-label="What we collect" tabIndex={0}>
           <table>
-            <thead><tr><th>When</th><th>What</th><th>Why</th><th>Where it goes</th></tr></thead>
-            <tbody>{ROWS.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
+            <thead><tr>{HEADS.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>{ROWS.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} data-l={HEADS[i]}>{c}</td>)}</tr>)}</tbody>
           </table>
         </div>
 

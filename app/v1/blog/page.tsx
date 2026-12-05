@@ -76,6 +76,9 @@ export default function V1BlogIndex() {
         <div className="blog-grid">
           {rest.map((p) => (
             <Link className="blog-card" key={p.slug} href={`/v1/blog/${p.slug}`}>
+              {/* Cover: the post's own in-house diagram (live-ready walk L3). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="blog-card-cover" src={p.hero} alt="" loading="lazy" width={1600} height={800} />
               <div className="blog-card-meta">
                 <span className="tag">{p.category}</span>
                 <span>{p.readingTime}</span>

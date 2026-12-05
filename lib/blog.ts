@@ -48,7 +48,7 @@ export const POSTS: Post[] = [
       "software for plumbing business",
       "custom field service software",
     ],
-    hero: "/blog/best-software-for-contractors.png",
+    hero: "/blog/best-software-for-contractors.svg",
     heroAlt:
       "Abstract warm illustration of five separate software tools tangled together by manual connections",
     takeaways: [
@@ -176,7 +176,7 @@ export const POSTS: Post[] = [
       "field service software for contractors",
       "custom software vs off-the-shelf",
     ],
-    hero: "/blog/true-cost-of-field-service-software.png",
+    hero: "/blog/true-cost-of-field-service-software.svg",
     heroAlt:
       "Abstract warm illustration of a single software subscription line splitting into many hidden labor costs",
     takeaways: [
@@ -269,7 +269,7 @@ export const POSTS: Post[] = [
       "AI automation for plumbers",
       "AI system vs AI feature",
     ],
-    hero: "/blog/ai-features-vs-ai-systems.png",
+    hero: "/blog/ai-features-vs-ai-systems.svg",
     heroAlt:
       "Abstract warm illustration contrasting a single disconnected button with a connected end-to-end workflow",
     takeaways: [
@@ -363,7 +363,7 @@ export const POSTS: Post[] = [
       "grow contracting business",
       "automation for home services",
     ],
-    hero: "/blog/grow-without-hiring.png",
+    hero: "/blog/grow-without-hiring.svg",
     heroAlt:
       "Abstract warm illustration of a small team producing far more output through connected automation",
     takeaways: [
@@ -457,7 +457,7 @@ export const POSTS: Post[] = [
       "field service invoicing automation",
       "home services operations",
     ],
-    hero: "/blog/twenty-thousand-dollar-office-problem.png",
+    hero: "/blog/twenty-thousand-dollar-office-problem.svg",
     heroAlt:
       "Abstract warm illustration of paperwork and double-entry quietly draining money from an office",
     takeaways: [
@@ -541,7 +541,7 @@ export const POSTS: Post[] = [
       "off the shelf vs custom software",
       "contractor software decision",
     ],
-    hero: "/blog/custom-vs-off-the-shelf.png",
+    hero: "/blog/custom-vs-off-the-shelf.svg",
     heroAlt:
       "Abstract warm illustration weighing a rented subscription against an owned custom system",
     takeaways: [

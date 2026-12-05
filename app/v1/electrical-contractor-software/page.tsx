@@ -151,7 +151,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Has Kortex built for an electrical contractor before?",
-    a: "Not yet, and we will not pretend otherwise. The first build runs at a thirty-person commercial mechanical contractor in Maryland — tickets, timesheets, approvals and QuickBooks invoicing on one record. The office problem is the same shape in an electrical shop, and the build is public, so you can judge it directly.",
+    a: "Not for an electrical shop specifically. Our trade work runs at Hot & Cold, a thirty-person commercial mechanical contractor in Maryland: tickets, timesheets, approvals and QuickBooks invoicing on one record. The office problem has the same shape in an electrical shop, and the Hot & Cold story is public, so you can judge it directly.",
   },
 ];
 

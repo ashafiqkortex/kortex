@@ -14,3 +14,14 @@
 .kx2 .lg-list li h2::before{content:counter(t,decimal-leading-zero) "  ";font-family:var(--mono);font-size:13px;color:var(--teal)}
 .kx2 .lg-list li h2{margin:20px 0 8px}
 .kx2 .lg-foot{margin-top:40px;font-size:14.5px}
+/* Live-ready walk L1: on phones each row is a card with four labeled lines, so no column is cut off. */
+@media(max-width:600px){
+  .kx2 .lg-table{overflow:visible;border:0}
+  .kx2 .lg-table table{min-width:0}
+  .kx2 .lg-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .kx2 .lg-table table,.kx2 .lg-table tbody,.kx2 .lg-table tr,.kx2 .lg-table td{display:block}
+  .kx2 .lg-table tr{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin-bottom:12px}
+  .kx2 .lg-table td,.kx2 .lg-table tr:last-child td{border-bottom:1px solid var(--line);padding:8px 0}
+  .kx2 .lg-table tr td:last-child{border-bottom:0}
+  .kx2 .lg-table td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+}

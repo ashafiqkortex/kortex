@@ -42,7 +42,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <div className="grid-overlay" />
         <Link className="post-back" href="/v1/blog">← All field notes</Link>
         <p className="eyebrow"><span /> {name.toUpperCase()}</p>
-        <h1>{posts.length} {posts.length === 1 ? "note" : "notes"} on {name.toLowerCase()}.</h1>
+        <h1>{name}</h1>
+        <p className="blog-lede">{posts.length} field {posts.length === 1 ? "note" : "notes"}</p>
         <nav className="cat-nav" aria-label="Categories">
           {CATEGORIES.map((c) => (
             <Link key={c} href={`/v1/blog/category/${slugify(c)}`}
@@ -57,6 +58,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <div className="blog-grid">
           {posts.map((p) => (
             <Link className="blog-card" key={p.slug} href={`/v1/blog/${p.slug}`}>
+              {/* Cover: the post's own in-house diagram (live-ready walk L3). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="blog-card-cover" src={p.hero} alt="" loading="lazy" width={1600} height={800} />
               <div className="blog-card-meta"><span className="tag">{p.category}</span><span>{p.readingTime}</span></div>
               <h3>{p.title}</h3>
               <p>{p.excerpt}</p>
