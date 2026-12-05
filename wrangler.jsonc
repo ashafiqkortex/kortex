@@ -38,6 +38,15 @@
 			"service": "kortex"
 		}
 	],
+	// Site chat (app/api/chat): 10 messages per minute per visitor, keyed by a hash of the IP.
+	// Workers Rate Limiting binding; namespace_id is any account-unique number, created on deploy.
+	"ratelimits": [
+		{
+			"name": "CHAT_RATE_LIMITER",
+			"namespace_id": "5121",
+			"simple": { "limit": 10, "period": 60 }
+		}
+	],
 	"images": {
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
