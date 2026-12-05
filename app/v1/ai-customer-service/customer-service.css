@@ -8,7 +8,7 @@
 
 /* Placeholder marker — bracketed copy that still needs confirmation. */
 .ph{background:rgba(240,160,32,.13);border:1px dashed rgba(240,160,32,.55);padding:1px 6px;
-  font:500 .82em "IBM Plex Mono",monospace;letter-spacing:.02em;color:#a86e0a}
+  font:500 .82em var(--kx-plex),monospace;letter-spacing:.02em;color:#a86e0a}
 .acs-dark .ph{color:#f2b45c}
 
 /* Doc minimum for eyebrows and section indexes is 12px. */
@@ -16,7 +16,7 @@
 .acs-final .eyebrow,.acs-interruptions .section-index,.acs-bounds .section-index{font-size:12px}
 
 /* shared */
-.acs-takeaway{display:block;margin-top:48px;font:500 22px/1.45 "Barlow",system-ui,sans-serif;max-width:650px}
+.acs-takeaway{display:block;margin-top:48px;font:500 22px/1.45 var(--kx-barlow),system-ui,sans-serif;max-width:650px}
 
 /* ---- 01 hero (dark, 7/5 split) ---- */
 .acs-hero{background:var(--ground);color:var(--text);position:relative;overflow:hidden;padding:150px 7vw 84px}
@@ -25,15 +25,15 @@
 .acs-lede{font-size:20px;line-height:1.6;color:var(--muted);max-width:56ch;margin:26px 0 0}
 .acs-support{font-size:16px;line-height:1.6;color:#8a8985;max-width:52ch;margin:24px 0 0}
 .acs-trust{list-style:none;display:flex;flex-wrap:wrap;gap:14px 26px;margin:34px 0 0;padding:24px 0 0;border-top:1px solid var(--rules)}
-.acs-trust li{display:flex;align-items:center;gap:9px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#b9b7b1}
+.acs-trust li{display:flex;align-items:center;gap:9px;font:500 12px var(--kx-plex),monospace;letter-spacing:.1em;color:#b9b7b1}
 .acs-trust svg{width:14px;height:14px;color:var(--amber)}
 
 /* Hero visual: routine request answered from the job record, contrasting
    request routed to a person. Amber only on the human branch. */
 .acs-hero-visual{display:flex;flex-direction:column;gap:14px}
 .acs-req{border:1px solid var(--rules);background:var(--surface);padding:20px 22px}
-.acs-req-tag{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.15em;color:#8a8985}
-.acs-req-quote{margin:10px 0 0;font:500 18px/1.4 "Barlow",system-ui,sans-serif;color:var(--text)}
+.acs-req-tag{font:500 10px var(--kx-plex),monospace;letter-spacing:.15em;color:#8a8985}
+.acs-req-quote{margin:10px 0 0;font:500 18px/1.4 var(--kx-barlow),system-ui,sans-serif;color:var(--text)}
 .acs-req ol{list-style:none;margin:16px 0 0;padding:0}
 .acs-req li{display:flex;align-items:baseline;gap:11px;padding:8px 0;border-top:1px dashed #3a3c40;
   font-size:14.5px;line-height:1.5;color:var(--muted)}
@@ -50,8 +50,8 @@
 .acs-rows{list-style:none;margin:52px 0 0;padding:0;border-top:1px solid #cfccc4}
 .acs-rows li{display:grid;grid-template-columns:64px 1fr;align-items:start;gap:0 12px;
   padding:28px 0;border-bottom:1px solid #cfccc4}
-.acs-rows li>span{font:500 12px "IBM Plex Mono",monospace;color:#8a5200;padding-top:10px}
-.acs-row-quote{margin:0;font:600 clamp(24px,2.6vw,34px)/1.15 "Oswald",system-ui,sans-serif;
+.acs-rows li>span{font:500 12px var(--kx-plex),monospace;color:#8a5200;padding-top:10px}
+.acs-row-quote{margin:0;font:600 clamp(24px,2.6vw,34px)/1.15 var(--kx-oswald),system-ui,sans-serif;
   text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
 .acs-row-action{margin:12px 0 0;font-size:17px;line-height:1.6;color:#5c5c5b;max-width:650px}
 .acs-interruptions .acs-takeaway{color:var(--ink)}
@@ -60,13 +60,13 @@
 .acs-workflow{background:var(--surface);color:var(--text)}
 .acs-workflow h2{font-size:clamp(34px,4.2vw,58px);max-width:22ch}
 .acs-workflow-lede{font-size:19px;line-height:1.65;color:var(--muted);max-width:650px;margin:28px 0 0}
-.acs-workflow-label{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.15em;text-transform:uppercase;
+.acs-workflow-label{font:500 11px var(--kx-plex),monospace;letter-spacing:.15em;text-transform:uppercase;
   color:#8a8985;margin:40px 0 0}
 .acs-steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);
   border-top:1px solid var(--rules);border-bottom:1px solid var(--rules)}
 .acs-steps li{display:flex;flex-direction:column;padding:26px 24px 30px;border-right:1px solid var(--rules)}
 .acs-steps li:last-child{border-right:0}
-.acs-steps li>span{font:500 11px "IBM Plex Mono",monospace;color:#8e8f91}
+.acs-steps li>span{font:500 11px var(--kx-plex),monospace;color:#8e8f91}
 .acs-steps h3{font-size:21px;letter-spacing:.015em;margin:32px 0 12px}
 .acs-steps p{font-size:15px;line-height:1.6;color:var(--muted);margin:0}
 .acs-steps .acs-step-human{border-left:3px solid var(--amber);background:#1f2124}
@@ -79,7 +79,7 @@
 .acs-bounds h2{font-size:clamp(34px,4.2vw,58px);max-width:16ch}
 .acs-bounds-grid{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
 .acs-panel{border:1px solid #cfccc4;background:#efede7;padding:28px 30px}
-.acs-panel h3{font:600 21px "Oswald",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;
+.acs-panel h3{font:600 21px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;
   line-height:1.25;margin:0 0 18px}
 .acs-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .acs-panel li{display:flex;gap:12px;font-size:17px;line-height:1.55;color:#3f3f3d}
@@ -95,12 +95,12 @@
 .acs-chooser-grid{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:var(--rules);border:1px solid var(--rules)}
 .acs-chooser-grid article{background:var(--surface);padding:28px 26px 30px;display:flex;flex-direction:column}
-.acs-chooser-grid h3{font:600 21px "Oswald",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;
+.acs-chooser-grid h3{font:600 21px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;
   line-height:1.25;margin:0 0 14px}
 .acs-chooser-grid article>p:not(.acs-route){margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
 .acs-route{margin:24px 0 0;padding-top:16px;border-top:1px dashed #3a3c40;display:flex;flex-direction:column;
   gap:8px;margin-top:auto}
-.acs-route strong{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+.acs-route strong{font:500 10px var(--kx-plex),monospace;letter-spacing:.14em;text-transform:uppercase;
   color:#8a8985}
 .acs-route span{font-size:16px;line-height:1.5;color:var(--text)}
 .acs-route .inline-link{font-size:14px}
@@ -113,7 +113,7 @@
 .acs-audit h2{font-size:clamp(34px,4.2vw,56px);max-width:20ch}
 .acs-audit-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:start}
 .acs-audit-lede{font-size:19px;line-height:1.65;color:var(--muted);max-width:56ch;margin:0}
-.acs-audit-label{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.15em;text-transform:uppercase;
+.acs-audit-label{font:500 11px var(--kx-plex),monospace;letter-spacing:.15em;text-transform:uppercase;
   color:#8a8985;margin:32px 0 14px}
 .acs-audit-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;max-width:620px}
 .acs-audit-list li{display:flex;gap:12px;font-size:17px;line-height:1.55;color:var(--text)}
@@ -140,15 +140,15 @@
 .acs-form-wrap .v1-form{display:flex;flex-direction:column;gap:18px;padding:30px 32px;
   background:var(--surface);border:1px solid var(--rules);position:relative}
 .acs-form-wrap .v1-form>div[data-step]{display:flex;flex-direction:column;gap:18px}
-.acs-form-step{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--amber);margin:0}
-.acs-form-wrap .form-index{font:600 21px "Oswald",system-ui,sans-serif;text-transform:uppercase;
+.acs-form-step{font:500 11px var(--kx-plex),monospace;letter-spacing:.14em;color:var(--amber);margin:0}
+.acs-form-wrap .form-index{font:600 21px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;
   letter-spacing:.02em;color:var(--text);margin:0}
 .acs-form-wrap .v1-form label{display:flex;flex-direction:column;gap:8px;color:#b9b7b1;
-  font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+  font:500 12px var(--kx-plex),monospace;letter-spacing:.08em;text-transform:uppercase}
 .acs-form-wrap .v1-form label em,.acs-channels legend em{font-style:normal;color:var(--amber)}
 .acs-form-wrap .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .acs-form-wrap .v1-form input:not([type="checkbox"]),.acs-form-wrap .v1-form textarea{
-  font:400 16px/1.5 "Barlow",system-ui,sans-serif;color:var(--text);background:#1f2124;
+  font:400 16px/1.5 var(--kx-barlow),system-ui,sans-serif;color:var(--text);background:#1f2124;
   border:1px solid var(--rules);padding:13px 14px;width:100%;text-transform:none;letter-spacing:0}
 .acs-form-wrap .v1-form input:focus-visible,.acs-form-wrap .v1-form textarea:focus-visible{
   outline:2px solid var(--amber);outline-offset:1px}
@@ -159,12 +159,12 @@
 
 /* Request-channel checkboxes — 44px touch targets. */
 .acs-channels{border:0;margin:0;padding:0}
-.acs-channels legend{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;
+.acs-channels legend{font:500 12px var(--kx-plex),monospace;letter-spacing:.08em;text-transform:uppercase;
   color:#b9b7b1;padding:0;margin-bottom:8px}
 .acs-channels>div{display:flex;flex-wrap:wrap;gap:10px}
 .acs-channels>div label{flex-direction:row;align-items:center;gap:10px;cursor:pointer;
   border:1px solid var(--rules);background:#1f2124;padding:11px 16px;min-height:44px;
-  font:400 15px "Barlow",system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--text)}
+  font:400 15px var(--kx-barlow),system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--text)}
 .acs-channels input[type="checkbox"]{appearance:none;margin:0;width:16px;height:16px;flex:0 0 auto;
   border:1px solid #68696b;background:transparent;display:grid;place-items:center;cursor:pointer}
 .acs-channels input[type="checkbox"]:checked{border-color:var(--amber);background:var(--amber)}
@@ -185,7 +185,7 @@
 .acs-form-wrap .form-sent-mark{display:inline-flex;width:46px;height:46px;align-items:center;
   justify-content:center;background:var(--amber);color:var(--ground)}
 .acs-form-wrap .form-sent-mark svg{width:22px;height:22px}
-.acs-form-wrap .form-sent h3{font:600 27px "Oswald",system-ui,sans-serif;text-transform:uppercase;
+.acs-form-wrap .form-sent h3{font:600 27px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;
   letter-spacing:.02em;margin:20px 0 0}
 .acs-form-wrap .form-sent p{margin:12px auto 0;max-width:44ch;font-size:16px;line-height:1.62;
   color:var(--muted)}

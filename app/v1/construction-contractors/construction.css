@@ -10,13 +10,13 @@
 .conx-hero-copy{position:relative;z-index:2;max-width:1050px}
 .conx-hero h1{max-width:1000px}
 .conx-lede{font-size:21px;line-height:1.5;max-width:700px;margin:36px 0 0;color:var(--text)}
-.conx-cta-note{font:400 12px "IBM Plex Mono",monospace;letter-spacing:.04em;color:#7c7b78;margin:20px 0 0}
+.conx-cta-note{font:400 12px var(--kx-plex),monospace;letter-spacing:.04em;color:#7c7b78;margin:20px 0 0}
 .conx-trust{position:relative;z-index:2;border-top:1px solid var(--rules);margin-top:70px;padding:22px 0 42px;
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:400 10px "IBM Plex Mono",monospace;letter-spacing:.13em;color:#7e7f82}
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:400 10px var(--kx-plex),monospace;letter-spacing:.13em;color:#7e7f82}
 .conx-trust i{font-style:normal;color:#54555a}
 
 /* ---- shared ---- */
-.conx-takeaway{display:block;margin-top:48px;font:500 23px/1.42 "Barlow",system-ui,sans-serif;max-width:720px}
+.conx-takeaway{display:block;margin-top:48px;font:500 23px/1.42 var(--kx-barlow),system-ui,sans-serif;max-width:720px}
 
 /* ---- the margin leak (light) ---- */
 .conx-leak{background:var(--paper);color:var(--ink)}
@@ -28,7 +28,7 @@
 .conx-breaks{list-style:none;margin:60px 0 0;padding:0;border-top:1px solid #cfccc4}
 .conx-breaks li{display:grid;grid-template-columns:54px 1fr;align-items:baseline;gap:0;
   padding:15px 0;border-bottom:1px solid #cfccc4;font-size:16px;line-height:1.55;color:#494a47;max-width:860px}
-.conx-breaks li span{font:500 10px "IBM Plex Mono",monospace;color:#8a5200}
+.conx-breaks li span{font:500 10px var(--kx-plex),monospace;color:#8a5200}
 .conx-leak .conx-takeaway{color:var(--ink)}
 
 /* ---- field event to financial action (dark) ---- */
@@ -38,7 +38,7 @@
   border-top:1px solid var(--rules);border-bottom:1px solid var(--rules)}
 .conx-steps li{padding:26px 24px 36px;border-right:1px solid var(--rules)}
 .conx-steps li:last-child{border-right:0}
-.conx-steps li>span{font:500 10px "IBM Plex Mono",monospace;color:var(--amber)}
+.conx-steps li>span{font:500 10px var(--kx-plex),monospace;color:var(--amber)}
 .conx-steps h3{font-size:21px;letter-spacing:.015em;margin:42px 0 12px}
 .conx-steps p{font-size:14px;line-height:1.62;color:var(--muted);margin:0}
 .conx-flow .conx-takeaway{color:var(--text)}
@@ -49,11 +49,11 @@
 .conx-module-list{margin-top:65px;border-top:1px solid var(--ink)}
 .conx-module-list article{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:32px 0 36px;border-bottom:1px solid #cfccc4}
 .conx-module-head{display:grid;grid-template-columns:54px 1fr;align-items:baseline}
-.conx-module-head span{font:500 10px "IBM Plex Mono",monospace;color:#8a5200}
+.conx-module-head span{font:500 10px var(--kx-plex),monospace;color:#8a5200}
 .conx-module-head h3{font-size:27px;line-height:1.12;letter-spacing:.01em;margin:0;max-width:20ch}
 .conx-module-list article>div>p{font-size:16px;line-height:1.62;color:#5c5c5b;margin:0}
 .conx-effect{margin-top:16px!important;color:#494a47!important}
-.conx-effect strong{display:block;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.15em;color:#8a5200;margin-bottom:6px}
+.conx-effect strong{display:block;font:500 9px var(--kx-plex),monospace;letter-spacing:.15em;color:#8a5200;margin-bottom:6px}
 .conx-modules .actions{margin-top:45px}
 
 /* ---- keep your stack (dark) ---- */
@@ -65,7 +65,7 @@
 .conx-keeps li{display:flex;align-items:baseline;gap:14px;padding:17px 0;border-bottom:1px solid var(--rules);
   font-size:15.5px;line-height:1.55}
 .conx-keeps svg{flex:0 0 auto;width:17px;color:var(--amber);transform:translateY(2px)}
-.conx-verify{margin:24px 0 0;font:400 11px/1.7 "IBM Plex Mono",monospace;letter-spacing:.04em;color:#9a9a96}
+.conx-verify{margin:24px 0 0;font:400 11px/1.7 var(--kx-plex),monospace;letter-spacing:.04em;color:#9a9a96}
 
 /* ---- pilot on real work (light) ---- */
 .conx-pilot{background:var(--paper);color:var(--ink)}
@@ -74,11 +74,11 @@
 .conx-pilot-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:6vw;margin-top:60px;align-items:start}
 .conx-pilot-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .conx-pilot-steps li{display:grid;grid-template-columns:54px 1fr;padding:22px 0;border-bottom:1px solid #cfccc4}
-.conx-pilot-steps li>span{font:500 10px "IBM Plex Mono",monospace;color:#8a5200;padding-top:6px}
+.conx-pilot-steps li>span{font:500 10px var(--kx-plex),monospace;color:#8a5200;padding-top:6px}
 .conx-pilot-steps h3{font-size:21px;letter-spacing:.015em;margin:0 0 8px}
 .conx-pilot-steps p{font-size:15px;line-height:1.6;color:#5c5c5b;margin:0;max-width:60ch}
 .conx-roles{background:#d5d3cd;border:1px solid #c3c1bb;padding:28px;display:flex;flex-direction:column}
-.conx-roles>strong{font:500 9px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#8a5200}
+.conx-roles>strong{font:500 9px var(--kx-plex),monospace;letter-spacing:.16em;color:#8a5200}
 .conx-roles ul{list-style:none;margin:18px 0 26px;padding:0;display:flex;flex-direction:column}
 .conx-roles li{display:flex;align-items:baseline;gap:11px;padding:13px 0;border-bottom:1px dashed #b3b0a9;
   font-size:14.5px;line-height:1.55;color:#44453f}
@@ -89,20 +89,20 @@
 /* ---- client work (dark) ---- */
 .conx-case{background:var(--surface);color:var(--text)}
 .conx-case-label{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  font:500 10px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#8e8f91;
+  font:500 10px var(--kx-plex),monospace;letter-spacing:.14em;color:#8e8f91;
   border-bottom:1px solid var(--rules);padding-bottom:18px;margin-bottom:40px}
 .conx-case h2{max-width:19ch}
 .conx-honest{margin:28px 0 0;font-size:15px;line-height:1.7;max-width:78ch;color:var(--muted)}
 .conx-case-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;margin-top:55px;align-items:start}
 .conx-case-facts>div{border-top:1px solid var(--rules);padding:20px 0 26px}
-.conx-case-facts span{display:block;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.15em;color:var(--amber);margin-bottom:10px}
+.conx-case-facts span{display:block;font:500 9px var(--kx-plex),monospace;letter-spacing:.15em;color:var(--amber);margin-bottom:10px}
 .conx-case-facts p{font-size:15.5px;line-height:1.68;color:#c6c4bf;margin:0}
-.conx-case-voice blockquote{margin:0;font:500 21px/1.5 "Barlow",system-ui,sans-serif;color:var(--text)}
+.conx-case-voice blockquote{margin:0;font:500 21px/1.5 var(--kx-barlow),system-ui,sans-serif;color:var(--text)}
 .conx-person{display:flex;align-items:center;gap:18px;margin:30px 0 34px}
 .conx-portrait{width:74px;height:74px;flex:0 0 auto;border:1px dashed #55565a;display:grid;place-items:center;
-  font:400 7px "IBM Plex Mono",monospace;text-align:center;color:#8e8f91}
-.conx-person strong{font:600 15px "Oswald",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
-.conx-person p{margin:4px 0 0;font:400 10px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#8e8f91}
+  font:400 7px var(--kx-plex),monospace;text-align:center;color:#8e8f91}
+.conx-person strong{font:600 15px var(--kx-oswald),system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.conx-person p{margin:4px 0 0;font:400 10px var(--kx-plex),monospace;letter-spacing:.1em;color:#8e8f91}
 
 /* ---- fit (light) ---- */
 .conx-fit{background:var(--paper);color:var(--ink)}
@@ -111,9 +111,9 @@
   border-top:1px solid var(--ink);border-left:1px solid #cfccc4}
 .conx-fit-list li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:20px 24px 24px 0;
   border-bottom:1px solid #cfccc4;margin-left:24px;font-size:15.5px;line-height:1.55;color:#494a47}
-.conx-fit-list li span{font:500 10px "IBM Plex Mono",monospace;color:#8a5200}
+.conx-fit-list li span{font:500 10px var(--kx-plex),monospace;color:#8a5200}
 .conx-notfit{display:grid;grid-template-columns:.5fr 1.5fr;gap:25px;background:#d4d1ca;padding:24px 26px;margin-top:45px}
-.conx-notfit span{font:500 8px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#915700}
+.conx-notfit span{font:500 8px var(--kx-plex),monospace;letter-spacing:.12em;color:#915700}
 .conx-notfit p{font-size:14.5px;line-height:1.6;margin:0;color:#565653}
 
 /* ---- final CTA (dark) ---- */
@@ -123,12 +123,12 @@
 .conx-contact-grid>div>p:not(.eyebrow){font-size:18px;line-height:1.62;color:var(--muted);max-width:56ch;margin:26px 0 0}
 .conx-contact-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:38px}
 .conx-questions{background:var(--surface);border:1px solid var(--rules);padding:30px}
-.conx-questions>strong{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--amber)}
+.conx-questions>strong{font:500 10px var(--kx-plex),monospace;letter-spacing:.16em;color:var(--amber)}
 .conx-questions ol{list-style:none;margin:16px 0 0;padding:0}
 .conx-questions li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:15px 0;
   border-bottom:1px solid var(--rules);font-size:15px;line-height:1.55;color:#c6c4bf}
 .conx-questions li:last-child{border-bottom:0}
-.conx-questions li span{font:500 10px "IBM Plex Mono",monospace;color:var(--amber)}
+.conx-questions li span{font:500 10px var(--kx-plex),monospace;color:var(--amber)}
 
 /* ---- responsive ---- */
 @media(max-width:1100px){

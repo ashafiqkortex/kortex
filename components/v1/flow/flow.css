@@ -1,6 +1,6 @@
 /* Data flow theme (owner-approved 5 Dec 2026). Every rule scoped to .kf. */
 .kf{--A:#F0A020;--cr:#F2EEE6;--cb:rgba(20,21,23,.94);--cl:rgba(255,208,140,.5);--fg:#E8E6E1;--mu:#A8A7A3;--pa:#232528;--ln:#3A3C41;--hl:#A8A7A3;--hb:rgba(20,21,23,.7);--br:#7d4a00;
-  --km:"IBM Plex Mono",monospace;--ks:Barlow,sans-serif;--kh:Oswald,sans-serif;position:relative;margin:40px 0 0;container-type:inline-size}
+  --km:var(--kx-plex),monospace;--ks:var(--kx-barlow),sans-serif;--kh:var(--kx-oswald),sans-serif;position:relative;margin:40px 0 0;container-type:inline-size}
 .kx2 .kf{--km:var(--mono);--ks:var(--sans);--kh:var(--sans)}
 .kf.xp{--cb:#F1EEE6;--cl:#C2C0BA;--cr:#9A5B00;--fg:#1C1D1F;--mu:#5C5C5B;--pa:#F1EEE6;--ln:#C2C0BA;--hl:#1C1D1F;--hb:0}
 .kf p,.kf ul{margin:0}

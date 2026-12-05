@@ -18,23 +18,23 @@
 .abt-hero h1{font-size:clamp(48px,5.3vw,74px);max-width:16ch}
 .abt-lede{font-size:20px;line-height:1.6;max-width:650px;margin:32px 0 0;color:var(--text)}
 .abt-quiet{display:inline-flex;align-items:center;min-height:44px;margin-top:26px;
-  font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#8a8985;border-bottom:1px solid #3a3c40}
+  font:500 12px var(--kx-plex),monospace;letter-spacing:.14em;color:#8a8985;border-bottom:1px solid #3a3c40}
 .abt-quiet:hover,.abt-quiet:focus-visible{color:var(--amber);border-color:var(--amber)}
 .abt-quiet:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 .abt-trust{position:relative;z-index:2;border-top:1px solid var(--rules);margin-top:64px;padding:22px 0 42px;
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:400 11px "IBM Plex Mono",monospace;letter-spacing:.13em;color:#7e7f82}
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:400 11px var(--kx-plex),monospace;letter-spacing:.13em;color:#7e7f82}
 .abt-trust i{font-style:normal;color:#54555a}
 
 /* Clean firm-facts panel — the doc's acceptable temporary stand-in for a
    real working-session photograph. Phone and email stay interactive with
    44px-minimum tap targets. */
 .abt-facts{border:1px solid #4a4c50;background:#191a1c;padding:20px 22px}
-.abt-facts-tag{display:block;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--amber)}
+.abt-facts-tag{display:block;font:500 10px var(--kx-plex),monospace;letter-spacing:.16em;color:var(--amber)}
 .abt-facts ul{list-style:none;margin:8px 0 0;padding:0}
 .abt-facts li{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;
   min-height:48px;padding:6px 0;border-top:1px solid #2c2d31}
 .abt-facts li:first-child{border-top:0}
-.abt-facts li span{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#8e8f91}
+.abt-facts li span{font:500 10px var(--kx-plex),monospace;letter-spacing:.14em;color:#8e8f91}
 .abt-facts li p{margin:0;font-size:15px;line-height:1.45;color:var(--text)}
 .abt-facts li a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);
   border-bottom:1px solid rgba(240,160,32,.4)}
@@ -65,21 +65,21 @@
    name, role and responsibility read before the portrait on mobile. */
 .abt-founder{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:start;
   margin-top:70px;border:1px solid #4a4c50;background:#191a1c;padding:44px}
-.abt-founder h3,.abt-supporting h3{font-family:"Oswald",Arial,sans-serif;text-transform:uppercase;
+.abt-founder h3,.abt-supporting h3{font-family:var(--kx-oswald),Arial,sans-serif;text-transform:uppercase;
   font-size:30px;line-height:1.1;letter-spacing:-.01em;margin:0}
-.abt-role{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+.abt-role{font:500 12px var(--kx-plex),monospace;letter-spacing:.14em;text-transform:uppercase;
   color:var(--amber);margin:14px 0 0}
 .abt-bio{font-size:18px;line-height:1.65;color:#c6c4bf;margin:22px 0 0;max-width:650px}
 .abt-detail{margin:30px 0 0;display:grid;gap:0}
 .abt-detail>div{padding:16px 0;border-top:1px solid #2c2d31;display:grid;grid-template-columns:190px 1fr;gap:16px}
-.abt-detail dt{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.15em;color:#8e8f91;margin:0}
+.abt-detail dt{font:500 10px var(--kx-plex),monospace;letter-spacing:.15em;color:#8e8f91;margin:0}
 .abt-detail dd{font-size:16px;line-height:1.55;color:#b9b7b1;margin:0}
 
 /* Portrait slot — labeled placeholder until a real, current photograph is
    supplied. Never a generated face, stock person or silhouette. */
 .abt-portrait{border:1px dashed #4a4c50;background:var(--ground);min-height:340px;
   display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
-.abt-portrait .ph{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em}
+.abt-portrait .ph{font:500 11px var(--kx-plex),monospace;letter-spacing:.12em}
 .abt-portrait-sm{min-height:200px;margin-bottom:24px}
 
 .abt-supporting{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
@@ -87,7 +87,7 @@
 .abt-supporting .abt-bio{font-size:17px}
 .abt-supporting .abt-detail>div{grid-template-columns:1fr;gap:8px}
 .abt-note{margin:34px 0 0;max-width:720px;
-  font:400 12px/1.7 "IBM Plex Mono",monospace;letter-spacing:.04em;color:#9a9a96}
+  font:400 12px/1.7 var(--kx-plex),monospace;letter-spacing:.04em;color:#9a9a96}
 
 /* ---- relevant experience (light, four evidence blocks) ---- */
 .abt-exp{background:var(--paper);color:var(--ink)}
@@ -97,7 +97,7 @@
 .abt-exp-grid h3{font-size:21px;line-height:1.2;letter-spacing:.015em;margin:0 0 14px}
 .abt-exp-grid p{font-size:17px;line-height:1.6;color:#5c5c5b;margin:0}
 .abt-evidence{margin:34px 0 26px;max-width:720px;
-  font:400 12px/1.7 "IBM Plex Mono",monospace;letter-spacing:.04em;color:#79766e}
+  font:400 12px/1.7 var(--kx-plex),monospace;letter-spacing:.04em;color:#79766e}
 .abt-exp .inline-link{font-size:14px}
 
 /* ---- four operating principles (dark, statements only, no numbering) ---- */
@@ -116,7 +116,7 @@
 .abt-involve-grid>div>p{font-size:19px;line-height:1.65;color:#5c5c5b;margin:0;max-width:650px}
 .abt-closing{margin-top:22px!important;font-weight:600;color:#3f3f3d!important}
 .abt-quiet-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:26px;
-  font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#8a5200;border-bottom:1px solid #b3b0a9}
+  font:500 12px var(--kx-plex),monospace;letter-spacing:.14em;color:#8a5200;border-bottom:1px solid #b3b0a9}
 .abt-quiet-link:hover,.abt-quiet-link:focus-visible{color:var(--ink);border-color:var(--ink)}
 .abt-quiet-link:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 .abt-quiet-link svg{width:15px}
@@ -131,7 +131,7 @@
 .abt-card>div{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;
   min-height:56px;padding:10px 0;border-top:1px solid #2c2d31}
 .abt-card>div:first-child{border-top:0}
-.abt-card span{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.15em;color:#8e8f91}
+.abt-card span{font:500 10px var(--kx-plex),monospace;letter-spacing:.15em;color:#8e8f91}
 .abt-card address{font-style:normal;font-size:16px;line-height:1.5;color:var(--text)}
 .abt-card a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--text);
   border-bottom:1px solid rgba(240,160,32,.4)}
@@ -144,9 +144,9 @@
 .abt-final h2{font-size:clamp(38px,4.4vw,58px);max-width:15ch}
 .abt-final-copy>p:not(.eyebrow):not(.abt-reassure){font-size:19px;line-height:1.65;color:var(--muted);margin:26px 0 30px;max-width:50ch}
 .abt-final-copy .direct-call{display:inline-flex;align-items:center;min-height:44px}
-.abt-reassure{margin:28px 0 0;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#8a8985}
+.abt-reassure{margin:28px 0 0;font:500 11px var(--kx-plex),monospace;letter-spacing:.14em;color:#8a8985}
 .abt-reassure i{font-style:normal;color:#54555a;margin:0 6px}
-.abt-form-step{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--amber);margin:0}
+.abt-form-step{font:500 11px var(--kx-plex),monospace;letter-spacing:.14em;color:var(--amber);margin:0}
 
 /* The .v1-form base styles live in the contact page's stylesheet, not the
    design system, so the pieces this form needs are declared here — scoped to
@@ -154,15 +154,15 @@
 .abt-form-wrap .v1-form{display:flex;flex-direction:column;gap:18px;padding:30px 32px;
   border:1px solid var(--rules);background:var(--surface)}
 .abt-form-wrap .v1-form>div[data-step]{display:flex;flex-direction:column;gap:18px}
-.abt-form-wrap .form-index{font:600 21px "Oswald",system-ui,sans-serif;text-transform:uppercase;
+.abt-form-wrap .form-index{font:600 21px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;
   letter-spacing:.02em;color:var(--text);margin:0}
 .abt-form-wrap .v1-form label{display:flex;flex-direction:column;gap:8px;color:#b9b7b1;
-  font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+  font:500 12px var(--kx-plex),monospace;letter-spacing:.08em;text-transform:uppercase}
 .abt-form-wrap .v1-form label em{font-style:normal;color:var(--amber)}
 .abt-form-wrap .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .abt-form-wrap .v1-form input,.abt-form-wrap .v1-form textarea{
   background:var(--ground);border:1px solid #3a3c40;color:var(--text);
-  font:400 16px/1.5 "Barlow",system-ui,sans-serif;padding:13px 14px;width:100%;
+  font:400 16px/1.5 var(--kx-barlow),system-ui,sans-serif;padding:13px 14px;width:100%;
   text-transform:none;letter-spacing:0}
 .abt-form-wrap .v1-form input:focus-visible,.abt-form-wrap .v1-form textarea:focus-visible{
   outline:2px solid var(--amber);outline-offset:1px}
@@ -178,7 +178,7 @@
 .abt-form-wrap .form-sent-mark{display:inline-flex;width:46px;height:46px;align-items:center;
   justify-content:center;border:1px solid var(--amber);color:var(--amber);margin-bottom:20px}
 .abt-form-wrap .form-sent-mark svg{width:22px;height:22px}
-.abt-form-wrap .form-sent h3{font:600 27px "Oswald",system-ui,sans-serif;text-transform:uppercase;
+.abt-form-wrap .form-sent h3{font:600 27px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;
   letter-spacing:.02em;margin:0;color:var(--text)}
 .abt-form-wrap .form-sent p{margin:12px auto 0;max-width:44ch;font-size:16px;line-height:1.62;
   color:var(--muted)}

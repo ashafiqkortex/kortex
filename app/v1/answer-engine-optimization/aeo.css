@@ -25,13 +25,13 @@
 .aeo-search h2 em,.aeo-check h2 em{color:var(--ink)}
 .aeo-problem h2 em,.aeo-next h2 em{color:var(--text)}
 .aeo-support{font-size:16px;line-height:1.6;color:var(--muted);margin:22px 0 0;max-width:52ch}
-.aeo-trust{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.13em;margin:26px 0 0}
+.aeo-trust{font:500 12px var(--kx-plex),monospace;letter-spacing:.13em;margin:26px 0 0}
 /* Bracketed placeholders awaiting confirmation — visibly unfinished, amber-tinted */
 .ph{font-style:normal;color:var(--amber);background:rgba(240,160,32,.1);
   border:1px dashed rgba(240,160,32,.55);padding:0 5px;white-space:nowrap}
 .aeo-sample .ph,.aeo-example .ph{white-space:normal}
 .aeo-search .ph,.aeo-check .ph,.aeo-faq .ph{color:#b36200;background:rgba(240,160,32,.14);border-color:#c98d1e}
-.aeo-editor-note{font:400 12px/1.7 "IBM Plex Mono",monospace;letter-spacing:.02em;margin:26px 0 0;max-width:76ch}
+.aeo-editor-note{font:400 12px/1.7 var(--kx-plex),monospace;letter-spacing:.02em;margin:26px 0 0;max-width:76ch}
 
 /* ---- hero: dark, 7/5 split ---- */
 .aeo-hero{position:relative;overflow:hidden;background:var(--ground);color:var(--text);
@@ -46,19 +46,19 @@
 /* sample AI-answer mock — Kortex interface style, clearly an explanatory card */
 .aeo-answer{background:var(--surface);border:1px solid var(--rules);padding:22px 24px 24px;max-width:460px;justify-self:end;width:100%}
 .aeo-answer-top{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--rules);
-  padding-bottom:14px;margin-bottom:20px;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--amber)}
+  padding-bottom:14px;margin-bottom:20px;font:500 10px var(--kx-plex),monospace;letter-spacing:.16em;color:var(--amber)}
 .aeo-answer-top span{margin-right:auto}
 .aeo-answer-top i{width:6px;height:6px;border:1px solid #626367;border-radius:50%}
-.aeo-answer-label{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.15em;color:#8f8e8a;margin:0 0 10px}
-.aeo-answer-q{font:500 19px/1.45 "Barlow",system-ui,sans-serif;margin:0 0 22px}
+.aeo-answer-label{font:500 10px var(--kx-plex),monospace;letter-spacing:.15em;color:#8f8e8a;margin:0 0 10px}
+.aeo-answer-q{font:500 19px/1.45 var(--kx-barlow),system-ui,sans-serif;margin:0 0 22px}
 .aeo-answer-list{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column}
 .aeo-answer-list li{display:flex;align-items:center;gap:14px;padding:11px 0;
   border-bottom:1px solid var(--rules);font-size:16px;color:#c9c7c2}
-.aeo-answer-list li span{font:500 11px "IBM Plex Mono",monospace;color:#7c7b78;flex:0 0 auto}
+.aeo-answer-list li span{font:500 11px var(--kx-plex),monospace;color:#7c7b78;flex:0 0 auto}
 .aeo-answer-absent{border:1px dashed #55565a;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.aeo-answer-absent span{font:500 9px "IBM Plex Mono",monospace;letter-spacing:.15em;color:#8f8e8a}
+.aeo-answer-absent span{font:500 9px var(--kx-plex),monospace;letter-spacing:.15em;color:#8f8e8a}
 .aeo-answer-absent p{margin:0;font-size:16px;font-weight:500;color:var(--text)}
-.aeo-answer-note{margin:18px 0 0;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--amber)}
+.aeo-answer-note{margin:18px 0 0;font:500 12px var(--kx-plex),monospace;letter-spacing:.06em;color:var(--amber)}
 .aeo-answer-note:before{content:"— "}
 
 /* ---- search is changing: paper band, three typed-question cards ---- */
@@ -69,10 +69,10 @@
 .aeo-questions blockquote{margin:0;background:#f4f3ee;border:1px solid #dedcd4;
   box-shadow:0 12px 28px rgba(28,29,31,.07);padding:26px 26px 30px}
 /* Spoken-quote convention: sentence case, amber quote marks. */
-.aeo-questions p{margin:0;font:500 20px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink)}
+.aeo-questions p{margin:0;font:500 20px/1.5 var(--kx-barlow),system-ui,sans-serif;color:var(--ink)}
 .aeo-questions p:before{content:"\201C";color:#d98f10;margin-right:1px}
 .aeo-questions p:after{content:"\201D";color:#d98f10;margin-left:1px}
-.aeo-pull{font:500 24px/1.4 "Barlow",system-ui,sans-serif;color:var(--ink);margin:30px 0 0;max-width:34ch}
+.aeo-pull{font:500 24px/1.4 var(--kx-barlow),system-ui,sans-serif;color:var(--ink);margin:30px 0 0;max-width:34ch}
 
 /* ---- the problem: dark, copy + comparison card ---- */
 .aeo-problem{background:var(--ground);color:var(--text);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
@@ -82,9 +82,9 @@
   border-bottom:1px solid var(--rules)}
 .aeo-list li:before{content:"";position:absolute;left:2px;top:19px;width:10px;height:2px;background:var(--amber)}
 .aeo-compare{background:var(--surface);border:1px solid var(--rules);padding:26px 28px 28px;position:sticky;top:110px}
-.aeo-compare-tag{font:500 9px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#8f8e8a}
+.aeo-compare-tag{font:500 9px var(--kx-plex),monospace;letter-spacing:.16em;color:#8f8e8a}
 .aeo-compare-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
-.aeo-compare-cols strong{display:block;font:600 16px "Oswald",system-ui,sans-serif;
+.aeo-compare-cols strong{display:block;font:600 16px var(--kx-oswald),system-ui,sans-serif;
   text-transform:uppercase;letter-spacing:.03em;margin-bottom:14px}
 .aeo-compare-cols ul{list-style:none;margin:0;padding:0}
 .aeo-compare-cols li{padding:9px 0;border-bottom:1px solid var(--rules);font-size:15.5px;line-height:1.45;color:#c9c7c2}
@@ -93,7 +93,7 @@
 /* Punch line: white text with an amber tick — amber body copy on dark was
    swept out with the browns (amber is labels, markers and actions only). */
 .aeo-compare-line{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--rules);
-  font:500 17px/1.5 "Barlow",system-ui,sans-serif;color:var(--text)}
+  font:500 17px/1.5 var(--kx-barlow),system-ui,sans-serif;color:var(--text)}
 .aeo-compare-line:before{content:"";display:inline-block;width:14px;height:2px;
   background:var(--amber);vertical-align:middle;margin-right:10px}
 
@@ -105,37 +105,37 @@
 .aeo-check-head{max-width:920px}
 .aeo-check .aeo-body{color:#3f3f3d}
 .aeo-check-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;margin-top:44px;align-items:start}
-.aeo-check-label{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#b36200;margin:0 0 18px}
+.aeo-check-label{font:500 11px var(--kx-plex),monospace;letter-spacing:.16em;color:#b36200;margin:0 0 18px}
 .aeo-checklist{list-style:none;margin:0 0 30px;padding:0}
 .aeo-checklist li{display:flex;gap:14px;align-items:baseline;padding:11px 0;
   border-bottom:1px solid #dedcd4;font-size:18px;line-height:1.5}
 .aeo-checklist svg{flex:0 0 auto;width:17px;height:17px;color:#b36200;transform:translateY(2px)}
 .aeo-check .actions{margin-top:30px}
 .aeo-chips{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
-.aeo-chips span{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.13em;
+.aeo-chips span{font:500 11px var(--kx-plex),monospace;letter-spacing:.13em;
   border:1px solid #c2c0ba;padding:8px 12px;color:#54544f}
 /* one-page report template preview */
 .aeo-report{margin:0;background:#fff;border:1px solid #cfccc4;padding:26px 28px 30px;
   box-shadow:14px 14px 0 rgba(28,29,31,.06)}
-.aeo-report figcaption{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#8a877f;
+.aeo-report figcaption{font:500 10px var(--kx-plex),monospace;letter-spacing:.16em;color:#8a877f;
   border-bottom:1px solid #cfccc4;padding-bottom:14px;margin-bottom:6px}
 .aeo-report-row{display:flex;align-items:baseline;justify-content:space-between;gap:18px;
   padding:16px 0;border-bottom:1px solid #e4e1d9}
 .aeo-report-row:last-child{border-bottom:0}
 .aeo-report-row span{font-size:16px;font-weight:500;color:var(--ink);white-space:nowrap}
 .aeo-report-row i{flex:1;border-bottom:1px dashed #b9b5aa;transform:translateY(-3px)}
-.aeo-report-row b{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#b36200}
+.aeo-report-row b{font:500 12px var(--kx-plex),monospace;letter-spacing:.1em;color:#b36200}
 
 /* ---- example result: surface band, one large labeled sample ---- */
 .aeo-example{background:var(--surface);color:var(--text)}
 .aeo-sample{border:1px solid var(--rules);background:var(--ground);padding:28px 30px 32px;margin-top:52px}
-.aeo-sample-tag{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--amber)}
+.aeo-sample-tag{font:500 10px var(--kx-plex),monospace;letter-spacing:.16em;color:var(--amber)}
 .aeo-sample-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:24px}
 .aeo-sample-cols>div{padding:0 34px 0 0}
 .aeo-sample-cols>div+div{border-left:1px solid var(--rules);padding:0 0 0 34px}
-.aeo-sample-k{font:600 13px "Oswald",system-ui,sans-serif;letter-spacing:.1em;color:#8f8e8a}
+.aeo-sample-k{font:600 13px var(--kx-oswald),system-ui,sans-serif;letter-spacing:.1em;color:#8f8e8a}
 .aeo-sample dl{margin:18px 0 0}
-.aeo-sample dt{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.15em;color:#8f8e8a;margin:22px 0 8px}
+.aeo-sample dt{font:500 10px var(--kx-plex),monospace;letter-spacing:.15em;color:#8f8e8a;margin:22px 0 8px}
 .aeo-sample dt:first-child{margin-top:0}
 .aeo-sample dd{margin:0;font-size:18px;line-height:1.6;color:#dcdad5}
 .aeo-example .aeo-editor-note{color:#77787a}
@@ -147,11 +147,11 @@
 .aeo-steps{list-style:none;margin:0 0 34px;padding:0;display:flex;flex-direction:column}
 .aeo-steps li{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--rules)}
 .aeo-steps li span{width:38px;height:38px;border-radius:50%;border:1px solid var(--amber);
-  display:grid;place-items:center;font:600 12px "IBM Plex Mono",monospace;color:var(--amber);flex:0 0 auto}
-.aeo-steps strong{display:block;font:600 18px "Oswald",system-ui,sans-serif;
+  display:grid;place-items:center;font:600 12px var(--kx-plex),monospace;color:var(--amber);flex:0 0 auto}
+.aeo-steps strong{display:block;font:600 18px var(--kx-oswald),system-ui,sans-serif;
   text-transform:uppercase;letter-spacing:.03em}
 .aeo-steps p{margin:5px 0 0;font-size:16px;line-height:1.55;color:var(--muted)}
-.aeo-next .inline-link{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--text)}
+.aeo-next .inline-link{font:500 12px var(--kx-plex),monospace;letter-spacing:.08em;color:var(--text)}
 .aeo-next .aeo-editor-note{color:#77787a}
 
 /* ---- FAQ: paper band (design system .faq/.faq-grid). Home conventions:
@@ -173,26 +173,26 @@
 .aeo-close .eyebrow span{background:var(--ink)}
 .aeo-close h2{color:var(--ink)}
 .aeo-close .aeo-body{color:rgba(28,29,31,.85)}
-.aeo-close-phone{display:inline-block;font:600 26px "Oswald",system-ui,sans-serif;
+.aeo-close-phone{display:inline-block;font:600 26px var(--kx-oswald),system-ui,sans-serif;
   letter-spacing:.04em;color:var(--ink);margin-top:26px;border-bottom:2px solid var(--ink);padding-bottom:6px}
 .aeo-close-phone:hover{opacity:.75}
 .aeo-close .aeo-trust{color:var(--ink)}
 .aeo-close .ph{color:var(--ink);background:rgba(28,29,31,.08);border-color:rgba(28,29,31,.55)}
 .aeo-form{background:var(--surface);border:1px solid var(--rules);padding:30px 32px 34px;
   display:flex;flex-direction:column;gap:18px;box-shadow:0 24px 48px rgba(28,29,31,.28)}
-.aeo-form-head{font:600 22px "Oswald",system-ui,sans-serif;text-transform:uppercase;
+.aeo-form-head{font:600 22px var(--kx-oswald),system-ui,sans-serif;text-transform:uppercase;
   letter-spacing:.02em;margin:0 0 4px}
 .aeo-form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .aeo-form label{display:flex;flex-direction:column;gap:8px;
-  font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#b9b7b1}
+  font:500 11px var(--kx-plex),monospace;letter-spacing:.1em;text-transform:uppercase;color:#b9b7b1}
 .aeo-form label em{font-style:normal;color:#7c7b78;text-transform:none;letter-spacing:.02em}
-.aeo-form input{font:400 17px/1.5 "Barlow",system-ui,sans-serif;color:var(--text);
+.aeo-form input{font:400 17px/1.5 var(--kx-barlow),system-ui,sans-serif;color:var(--text);
   background:#1a1b1d;border:1px solid var(--rules);padding:13px 14px;width:100%;
   letter-spacing:0;text-transform:none}
 .aeo-form input:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 .aeo-form .button{align-self:flex-start;margin-top:8px;border:0}
 .aeo-form-note{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
-.aeo-form-note span{display:block;font:500 9px "IBM Plex Mono",monospace;
+.aeo-form-note span{display:block;font:500 9px var(--kx-plex),monospace;
   letter-spacing:.16em;color:#8f8e8a;margin-bottom:8px}
 
 /* ---- responsive ---- */
