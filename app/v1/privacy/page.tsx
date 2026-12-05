@@ -54,6 +54,13 @@ export default function PrivacyPage() {
           </table>
         </div>
 
+        <h2>Cookies</h2>
+        <p>
+          If you use the &ldquo;Ask Kortex&rdquo; chat assistant, we set one cookie that keeps your conversation together for up to
+          two hours. It holds a random code, nothing about you, and it is only used by the chat. Google Analytics sets its own
+          cookies to count visits; you can block them with your browser&rsquo;s settings.
+        </p>
+
         <h2>What we don&rsquo;t do</h2>
         <p>We don&rsquo;t sell personal information, and we don&rsquo;t share it for cross-context behavioral advertising. We don&rsquo;t use advertising pixels on this site.</p>
 
