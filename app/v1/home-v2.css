@@ -405,3 +405,7 @@
 .kx2 .hm-g .hl{position:absolute;border:2px solid var(--teal);border-radius:4px;opacity:0;box-shadow:0 0 0 9999px rgba(14,15,17,var(--dim,0)),0 0 18px rgba(240,160,32,.75)}
 .kx2 .hm-g::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 35%)}
 @media (max-width:899px){.kx2 .hm-deck,.kx2 .hm .hm-front{display:none}}
+/* v5 (4 Dec 2026): moving layers fade out below the menu bar; glass screens are clickable; arrows */
+.kx2 .hm .hm-back,.kx2 .hm .hm-front,.kx2 .hm-deck{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 76px,#000 150px);mask-image:linear-gradient(180deg,transparent 0,transparent 76px,#000 150px)}
+.kx2 .hm-g{cursor:pointer;pointer-events:auto}
+.kx2 .hm-ctrl button.arr{font-size:14px;padding:5px 13px}
