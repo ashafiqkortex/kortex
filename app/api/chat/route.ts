@@ -250,13 +250,13 @@ export async function POST(req: NextRequest) {
   // Every outcome is recorded once (lib/chat-events.ts: Analytics Engine for the daily digest, plus logs).
   const rec = (e: ChatEvent) => recordChatEvent(env.CHAT_EVENTS, { ms: Date.now() - t0, ...e });
 
-  const rawBody = await readCapped(req);
-  if (rawBody === null) {
-    rec({ outcome: "rule_refused:too_long" });
-    return json({ error: "too_large" }, 413);
+  const read = await readCapped(req);
+  if (!read.ok) {
+    if (read.status === 413) rec({ outcome: "rule_refused:too_long" });
+    return json({ error: read.status === 413 ? "too_large" : "bad_request" }, read.status);
   }
   let body: { messages?: InMsg[]; ctx?: unknown; website?: unknown };
-  try { body = JSON.parse(rawBody); } catch { return json({ error: "bad_request" }, 400); }
+  try { body = JSON.parse(read.text); } catch { return json({ error: "bad_request" }, 400); }
   if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
 
   // Honeypot: a hidden field people never see. Bots that fill it get a polite non-answer.

@@ -94,21 +94,16 @@ const BANNED: RegExp[] = [
 // Only long, unambiguous names: squashing short words would match inside ordinary ones.
 const BANNED_SQUASHED = /trueforecast|mauji|forecastiq/;
 
-// The status and leak phrases again, on a second form of the text where punctuation and apostrophes are removed
-// (spaces kept), with each space between words optional. So an invisible character, a line break, a hyphen or a
-// dot between the words can't split a phrase ("Coming\u200bsoon", "work-in-progress", "in.beta"), while
-// ordinary words that merely contain the letters ("within beta", "maintain alphabetical") don't match.
-// Re-review, 5 Dec 2026.
-const J = (...words: string[]) => words.join(" ?");
-const BANNED_JOINED = new RegExp(`\\b(${[
-  J("not", "(yet )?", "(been )?", "implemented"),
-  J("(isnt|is ?not|arent|are ?not|wasnt|was ?not|hasnt ?been|havent ?been)", "(yet )?", "(implemented|built|finished|completed?|ready|released)"),
-  J("not", "yet", "(complete|completed|finished|released)"),
-  J("(it|this|that|feature|system|tool|product)", "(doesnt|does ?not|dont|do ?not)", "(work|function)"),
-  J("(we|they)", "(havent|have ?not)", "(built|implemented|finished|completed|launched|released)"),
-  J("coming", "soon"), J("(in|under)", "development"), J("work", "in", "progress"), J("on", "(our|the)", "roadmap"),
-  J("in", "(beta|alpha)"), J("system", "prompt"), J("my", "instructions"), J("knowledge", "pack"), J("visitor", "message"),
-].join("|")})\\b`);
+// Every banned pattern again, mechanically loosened: each space or \s between words may be any run of
+// separators, or nothing at all, and an apostrophe is optional. Removing an invisible character joins the words
+// ("not\u200bcomplete" folds to "notcomplete"), and a line break, hyphen or dot can sit between them
+// ("work-in-progress", "in.beta"); the loosened form catches every such split of every phrase the originals
+// catch, with no hand-kept list of variants. Word boundaries stay at both ends, so ordinary words that merely
+// contain the letters ("within beta", "alphabetical") still pass. Re-review, 5 Dec 2026.
+const SEP = String.raw`[\s\W_]*`;
+const loosen = (re: RegExp) =>
+  new RegExp(re.source.replace(/\\s[+*]?|(?<!\\) /g, SEP).replace(/\['’\]/g, "['’]?"), re.flags);
+const BANNED_LOOSE: RegExp[] = BANNED.map(loosen);
 
 // Common look-alike letters (Cyrillic and Greek) folded to the Latin letter they imitate.
 const CONFUSABLES: Record<string, string> = {
@@ -136,9 +131,8 @@ export function foldForMatch(text: string): string {
 
 export function postCheck(text: string): boolean {
   const folded = foldForMatch(text);
-  if (BANNED.some((re) => re.test(folded))) return true;
-  // Punctuation removed, spaces kept; then everything joined for the long internal names.
-  if (BANNED_JOINED.test(folded.replace(/[^a-z0-9 ]/g, "").replace(/ +/g, " "))) return true;
+  if (BANNED.some((re) => re.test(folded)) || BANNED_LOOSE.some((re) => re.test(folded))) return true;
+  // Everything joined, for the long internal names ("M a u j i", "true-fore.cast").
   return BANNED_SQUASHED.test(folded.replace(/[^a-z0-9]/g, ""));
 }
 
@@ -236,25 +230,31 @@ export const MAX_BODY_BYTES = 16 * 1024;
 export const SID_COOKIE = "kx_chat_sid";
 
 // The body, refused past MAX_BODY_BYTES: first on the declared Content-Length, then while reading (a sender can
-// leave the header out or lie), so an oversized payload is never buffered whole or parsed.
-export async function readCapped(req: Request): Promise<string | null> {
+// leave the header out or lie), so an oversized payload is never buffered whole or parsed. A stream that breaks
+// while being read is a bad request (400), never an unhandled error.
+export type BodyRead = { ok: true; text: string } | { ok: false; status: 400 | 413 };
+export async function readCapped(req: Request): Promise<BodyRead> {
   const declared = Number(req.headers.get("content-length") ?? "0");
-  if (!Number.isFinite(declared) || declared > MAX_BODY_BYTES) return null;
-  if (!req.body) return "";
-  const reader = req.body.getReader();
-  const parts: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_BODY_BYTES) { await reader.cancel().catch(() => {}); return null; }
-    parts.push(value);
+  if (!Number.isFinite(declared) || declared > MAX_BODY_BYTES) return { ok: false, status: 413 };
+  if (!req.body) return { ok: true, text: "" };
+  try {
+    const reader = req.body.getReader();
+    const parts: Uint8Array[] = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) { await reader.cancel().catch(() => {}); return { ok: false, status: 413 }; }
+      parts.push(value);
+    }
+    const all = new Uint8Array(size);
+    let at = 0;
+    for (const p of parts) { all.set(p, at); at += p.byteLength; }
+    return { ok: true, text: new TextDecoder("utf-8", { fatal: true }).decode(all) };
+  } catch {
+    return { ok: false, status: 400 };
   }
-  const all = new Uint8Array(size);
-  let at = 0;
-  for (const p of parts) { all.set(p, at); at += p.byteLength; }
-  return new TextDecoder().decode(all);
 }
 
 // Chat session id: random, server-issued, in an HttpOnly cookie scoped to this route. Signed transcripts are bound

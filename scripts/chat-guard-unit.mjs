@@ -42,6 +42,9 @@ const bad = [
   "Coming\nsoon", "That is in\nbeta.", "It is a work\nin\nprogress.", `Coming${ZW}soon`, `in${ZW}beta`,
   "work-in-progress", "Still under\r\ndevelopment.", `It isn't${ZW}ready yet.`, "That feature is not\u2028implemented.",
   `Not${WJ}implemented`, "my\ninstructions say", `system${SHY}prompt`,
+  // Final check: the class, every original pattern with any separator or none between its words.
+  `not${ZW}complete`, `isn't${ZW}available yet`, `It is not${ZW}live${ZW}yet.`, `We haven't${ZW}launched`, `This${ZW}doesn't${ZW}work.`,
+  `It's on${ZW}the${ZW}roadmap.`, `still${ZW}in${ZW}alpha`, `isn't-ready`, `our${ZW}own${ZW}software`, `knowledge${ZW}pack`,
 ];
 for (const t of bad) ok(postCheck(t), `postCheck should catch: ${JSON.stringify(t)}`);
 // ...and ordinary answers pass.
@@ -59,6 +62,8 @@ const good = [
   "We run the work within beta-tested steps, then hand it over.", "Sort them in alphabetical order.",
   "We maintain alpha and beta environments for testing.", "Our team is ready to help.",
   "It works within development teams and field crews.", "Coming up next:\nsoon after the call you get a written plan.",
+  "We cannot complete a quote without the scope.", "Notably, it works with your existing tools.", "It plugs in alongside QuickBooks.",
+  "The system works today for Hot & Cold.", "Benjamin beta-tested the dispatch board.",
 ];
 for (const t of good) ok(!postCheck(t), `postCheck should pass: ${JSON.stringify(t)}`);
 eq(foldForMatch(`A${ZW}B  C\n\n\nD`), "ab c d", "foldForMatch (line breaks fold to one space)");
@@ -131,12 +136,18 @@ ok(!/signedContext|msgs\.slice\(/.test(panel) && /ctx\.current = ev\.ctx/.test(p
 
 // Round 3 (d): body cap before parsing, on the declared length and on the bytes actually read.
 const req = (body, headers = {}) => new Request("https://x.test/api/chat", { method: "POST", body, headers, duplex: "half" });
-eq(await readCapped(req('{"a":1}')), '{"a":1}', "small body read");
-eq(await readCapped(req("x".repeat(MAX_BODY_BYTES))), "x".repeat(MAX_BODY_BYTES), "body exactly at the cap read");
-eq(await readCapped(req("x".repeat(MAX_BODY_BYTES + 1))), null, "body one byte over the cap refused");
-eq(await readCapped(req("{}", { "content-length": String(MAX_BODY_BYTES + 1) })), null, "declared Content-Length over the cap refused");
+eq(await readCapped(req('{"a":1}')), { ok: true, text: '{"a":1}' }, "small body read");
+eq(await readCapped(req("x".repeat(MAX_BODY_BYTES))), { ok: true, text: "x".repeat(MAX_BODY_BYTES) }, "body exactly at the cap read");
+eq(await readCapped(req("x".repeat(MAX_BODY_BYTES + 1))), { ok: false, status: 413 }, "body one byte over the cap refused");
+eq(await readCapped(req("{}", { "content-length": String(MAX_BODY_BYTES + 1) })), { ok: false, status: 413 }, "declared Content-Length over the cap refused");
 const chunks = new ReadableStream({ start(c) { for (let i = 0; i < 40; i++) c.enqueue(new TextEncoder().encode("y".repeat(1024))); c.close(); } });
-eq(await readCapped(req(chunks)), null, "streamed body with no length header refused once it passes the cap");
+eq(await readCapped(req(chunks)), { ok: false, status: 413 }, "streamed body with no length header refused once it passes the cap");
+// A stream that breaks mid-read, or bytes that are not UTF-8, are a bad request (400), never a thrown error.
+const broken = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"messa')); c.error(new Error("connection reset")); } });
+eq(await readCapped(req(broken)), { ok: false, status: 400 }, "stream broken mid-read -> 400");
+eq(await readCapped(req(new Uint8Array([0x7b, 0xff, 0xfe, 0x7d]))), { ok: false, status: 400 }, "invalid UTF-8 body -> 400");
+const routeSrc = readFileSync(new URL("../app/api/chat/route.ts", import.meta.url), "utf8");
+ok(/if \(!read\.ok\)[\s\S]{0,200}read\.status\)/.test(routeSrc), "route returns the read's own status (400/413) before parsing");
 
 // Round 3 (c): session id from our cookie only; anything else gets a fresh one.
 const sidOf = (cookie) => sessionId(new Request("https://x.test", { headers: cookie ? { cookie } : {} }));
