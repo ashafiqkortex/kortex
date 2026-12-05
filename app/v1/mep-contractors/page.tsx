@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
+import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
 import "./mep.css";
 
 // Brief (MESSAGING_BRIEF.md, 3 Dec 2026): Kortex is presented as a custom AI +
@@ -47,6 +48,20 @@ const chain = [
   ["Payroll and compliance receive the right record", "Hours, classifications and required documentation follow the correct review path."],
   ["The office receives an invoice-ready job", "Approved information moves into QuickBooks or the accounting process without another round of reconstruction."],
 ];
+
+// Flow theme: the chain above, drawn. Words from the chain and the closer; the checkpoint is step 03's rule.
+const FLOW: FlowSpec = {
+  id: "mep",
+  tag: "Workflow diagram · sample data",
+  inLabel: "The technician closes the job once",
+  inputs: ["Notes", "photos", "labor", "materials", "customer approval"],
+  auto: ["Captures it while the work is still fresh", "Checks the job record for what is incomplete", "Sends hours to the correct review path"],
+  ai: [],
+  aiNone: "Not needed in this step. Rules do the checking.",
+  check: { by: "a rule", cap: "Missing information is caught immediately" },
+  ready: { pill: "invoice-ready", out: "The office receives an invoice-ready job", gain: "Less office correction." },
+  held: { pill: "incomplete", out: "A missing photo, flagged before the job disappears into an inbox." },
+};
 
 const modules = [
   ["FIELD SERVICE", "The technician closes the job once. The office gets everything it needs.", "A field service workflow can give technicians one clear place to receive work, document service, capture approvals and return a complete job record.", "Fewer missing details, faster review and a shorter path to billing."],
@@ -113,7 +128,8 @@ export default function MepContractorsPage() {
         <div><p className="section-index amber">FROM SERVICE REQUEST TO INVOICE-READY</p><h2>One job. One connected record.</h2></div>
         <p>The information should move with the work — not get rebuilt by the office afterward.</p>
       </div>
-      <ol className="mepx-chain">{chain.map(([t, c], i) => <li key={t}><span>0{i + 1}</span><div><h3>{t}</h3><p>{c}</p></div></li>)}</ol>
+      <Flow spec={FLOW} />
+      <ol className="mepx-chain">{chain.map(([t, c], i) => <li key={t}><span>0{i + 1}{i === 2 && <> <FlowMark /></>}</span><div><h3>{t}</h3><p>{c}</p></div></li>)}</ol>
       <p className="mepx-closer">Less technician chasing. Less office correction. Less completed work sitting between the field and the invoice.</p>
     </section>
 
