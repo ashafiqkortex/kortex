@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { track } from "@/lib/track";
 import { Arrow, Check } from "@/components/v1/icons";
+import { postLead } from "@/lib/lead";
 
 type Phase = "idle" | "sending" | "sent" | "error";
 
@@ -57,18 +58,14 @@ export function WorkflowReviewForm() {
       d.breaks || "—",
     ].join("\n");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const res = await postLead({
           name: d.name,
           email: d.email,
           phone: d.phone,
           company: d.company,
           website: d.website, // honeypot — empty for people
           message,
-        }),
-      });
+        });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) { setError(json.error ?? "Something went wrong."); setPhase("error"); return; }
       track("generate_lead", { form: "ai-agents-for-business" });

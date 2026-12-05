@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/track";
 import Link from "next/link";
 import { HOME as V2 } from "@/components/v1/home-v2-links";
@@ -113,7 +113,7 @@ const QUESTIONS: Q[] = [
       ent: "Whole teams reviewing AI output, because nobody can see where an answer came from.",
     },
     lane: "control",
-    item: "Answers that link to their source, so checking takes seconds instead of a redo",
+    item: "Make answers link to their source, so checking takes seconds instead of a redo",
   },
   {
     id: "oneplatform",
@@ -192,13 +192,19 @@ export function FitCheck() {
   const q = QUESTIONS[qi];
   const done = step >= total;
   useEffect(() => {
-    if (done) track("fit_check_complete", { size: size ?? "none", functions: funcs.length });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Only that it was finished: never the answers or the company size (live-ready walk K1).
+    if (done) track("fit_check_complete", {});
   }, [done]);
+  // Which step people reach, so drop-off can be seen (S12). The step number only.
+  useEffect(() => { if (step > 0 && !done) track("fit_check_step", { step }); }, [step, done]);
 
+  // A double tap must not skip a question (K5): ignore taps while the step change is pending.
+  const pending = useRef(false);
   const pick = (w: number) => {
+    if (pending.current) return;
+    pending.current = true;
     setA({ ...a, [q.id]: w });
-    window.setTimeout(() => setStep((n) => n + 1), 220);
+    window.setTimeout(() => { setStep((n) => n + 1); pending.current = false; }, 220);
   };
   const toggle = (f: Func) => setFuncs(funcs.includes(f) ? funcs.filter((x) => x !== f) : [...funcs, f]);
   const restart = () => { setSize(null); setFuncs([]); setA({}); setStep(0); };

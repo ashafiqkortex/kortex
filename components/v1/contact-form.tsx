@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { track } from "@/lib/track";
 import { Arrow, Check } from "./icons";
+import { postLead } from "@/lib/lead";
 
 type Phase = "idle" | "sending" | "sent" | "error";
 
@@ -17,11 +18,7 @@ export function ContactForm() {
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      const res = await postLead(data);
       const json = await res.json().catch(() => ({}));
       if (!res.ok) { setError(json.error ?? "Something went wrong."); setPhase("error"); return; }
       track("generate_lead", { form: "contact" });
@@ -37,7 +34,7 @@ export function ContactForm() {
       <div className="form-sent" role="status">
         <span className="form-sent-mark"><Check /></span>
         <h3>That&apos;s with us.</h3>
-        <p>We reply within one business day with times for your 30-minute call. If it&apos;s urgent, call <a href="tel:+13018898546">(301) 889-8546</a>.</p>
+        <p>We reply within one business day with times for your free 30-minute Straight Talk call. If it&apos;s urgent, call <a href="tel:+13018898546">(301) 889-8546</a>.</p>
       </div>
     );
   }
@@ -45,7 +42,7 @@ export function ContactForm() {
   return (
     <form className="v1-form" onSubmit={submit} noValidate>
       <p className="form-index">REQUEST A STRAIGHT TALK CALL</p>
-      <p className="form-how">Send a few lines. We reply within one business day with times for a 30-minute call.</p>
+      <p className="form-how">Send a few lines. We reply within one business day with times for your free 30-minute Straight Talk call.</p>
       <div className="form-row">
         <label><span className="field-label">Name <em aria-hidden="true">*</em></span>
           <input name="name" required autoComplete="name" />
@@ -75,7 +72,7 @@ export function ContactForm() {
       {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
       <button className="button" type="submit" disabled={phase === "sending"}>
-        {phase === "sending" ? "Sending…" : "Send my request"} <Arrow />
+        {phase === "sending" ? "Sending…" : "Request a Straight Talk call"} <Arrow />
       </button>
       <small className="form-note">
         Or skip the form and call <a href="tel:+13018898546">(301) 889-8546</a>. It goes to a person, not a queue.
