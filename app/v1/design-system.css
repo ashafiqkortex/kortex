@@ -358,7 +358,7 @@ main:focus{outline:none}
 .rs-fig>img{display:block;width:100%;height:auto;background:#fff}
 .rs-fig figcaption{padding:11px 14px;font:400 13.5px/1.45 var(--kx-barlow),system-ui,sans-serif;color:#b4b3af}
 .rs-fig .rs-note{color:#8f908d}
-dialog.img-zoom{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);max-height:92vh;outline:none}
+dialog.img-zoom{border:0;padding:0;margin:auto;background:transparent;max-width:min(1400px,94vw);max-height:92vh;outline:none}
 dialog.img-zoom::backdrop{background:rgba(12,13,14,.86);backdrop-filter:blur(3px)}
 dialog.img-zoom img{width:100%;height:auto;max-height:92vh;object-fit:contain;display:block;cursor:zoom-out;border:1px solid #3d3f43;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .rs-band{margin-top:28px}
