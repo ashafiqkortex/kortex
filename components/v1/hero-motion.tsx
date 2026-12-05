@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { CLIENT_HOT_COLD_LABEL, HERO_IDEAS } from "./labels";
+
+// The site's zoom lightbox (zoom-image.tsx), loaded only when someone asks to enlarge a screen (live-ready walk H8).
+const ZoomLightbox = dynamic(() => import("./zoom-image").then((m) => m.ZoomLightbox), { ssr: false });
 
 // Full-screen home hero (v5 "Data flow", chosen by Asim 4 Dec 2026). Streams of points flow in from the left, through a
 // bright lens, and fan out toward four real screens floating as glass cards. What we already run orbits the screens.
@@ -19,9 +23,12 @@ import { CLIENT_HOT_COLD_LABEL, HERO_IDEAS } from "./labels";
 // Orbit: the owner's list of engineering ideas (HERO_IDEAS), each explained in plain words on /v1/how-we-build, which
 // the hero links to (the canvas labels are decorative; the link and a screen-reader list carry the meaning).
 // Live-ready walk H1: labels keep 24px inside the hero, stay off the screen stack, and are hidden below 1100px.
+// Live-ready walk H8: the screens are readable. A click on the screen in front (or "Enlarge", or Enter/Space on it)
+// opens the site's zoom lightbox at full size; a click on any other screen still plays its scene. Phones crop each
+// scene to its important region (`ph`, else `hot`) filling the width, and a tap opens the lightbox panned to it.
 
 type Scene = {
-  img: string; alt: string; hot: [number, number, number, number]; chips: [string, string, string]; txt: string;
+  img: string; alt: string; hot: [number, number, number, number]; ph?: [number, number, number, number]; chips: [string, string, string]; txt: string;
   lit: [string, string]; input: string; step: string; out: string;
 };
 
@@ -44,7 +51,8 @@ const SCENES: Scene[] = [
     step: "Checks the approver's limit", out: "Sent to the person who can sign",
     txt: "Approval limits are built in: a bill above yours goes to the person who can sign it." },
   { img: "/hero/scene-4.webp", alt: "Evidence search: a plain question turned into filters you can check",
-    hot: [0.06, 0.3, 0.94, 0.6], chips: ["Built for a real legal matter", "AI sets the filters", "Sample data"],
+    // The whole search panel is too wide to read at phone width; phones show its first part: the question and filters.
+    hot: [0.06, 0.3, 0.94, 0.6], ph: [0.06, 0.3, 0.445, 0.5], chips: ["Built for a real legal matter", "AI sets the filters", "Sample data"],
     lit: ["Searches evidence", "Shows its sources"], input: "“Did he send company files to a personal email?”",
     step: "Turns the question into filters", out: "Results only from the sealed copies",
     txt: "A plain question becomes filters you can check. Results come only from the sealed copies." },
@@ -52,6 +60,7 @@ const SCENES: Scene[] = [
 
 const INTRO = 1.8, FAN = [3, 2, 1, 0];
 const pad2 = (k: number) => String(k + 1).padStart(2, "0");
+const mid = (h: Scene["hot"]): [number, number] => [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2];
 
 function Chips({ s }: { s: Scene }) {
   return <div className="hm-chips">{s.chips.map((c, j) => <span key={c} className={j === 1 ? "k" : undefined}>{c}</span>)}</div>;
@@ -73,8 +82,10 @@ export function HeroMotion({ children }: { children: ReactNode }) {
   const api = useRef<{ go: (k: number) => void } | null>(null);
   const [scene, setScene] = useState(0);
   const [cardOn, setCardOn] = useState(false);
+  // The enlarged screen; null when the lightbox is closed. `at` centres the important region on phones.
+  const [zoom, setZoom] = useState<{ k: number; pan: boolean; at: [number, number] } | null>(null);
 
-  const crop = useRef<HTMLDivElement>(null);
+  const crop = useRef<HTMLButtonElement>(null);
   const [pk, setPk] = useState(0);
   const [place, setPlace] = useState<{ img: React.CSSProperties; hl: React.CSSProperties } | null>(null);
 
@@ -237,6 +248,12 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         c.hl.style.left = tx + h0 * iw * b * sz - 6 + "px"; c.hl.style.top = ty + v0 * ih * b * sz - 6 + "px";
         c.hl.style.width = hw * sz + 12 + "px"; c.hl.style.height = hh * sz + 12 + "px";
         c.hl.style.opacity = String(zz); c.hl.style.setProperty("--dim", (0.55 * zz).toFixed(3));
+        const front = isCur && fa > 0.9; // the screen in front: a click enlarges it
+        if (front !== c.el.classList.contains("on")) { // only the front screen is a keyboard stop, and it enlarges
+          c.el.classList.toggle("on", front); c.el.tabIndex = front ? 0 : -1; c.el.title = front ? "Enlarge" : `Play scene ${k + 1}`;
+          if (front) { c.el.setAttribute("role", "button"); c.el.setAttribute("aria-label", `Enlarge screen: ${SCENES[k].alt}`); }
+          else { c.el.removeAttribute("role"); c.el.removeAttribute("aria-label"); }
+        }
       });
 
       // front: the input flies into the lens; the scene's two capabilities come out and sit on the screen
@@ -296,7 +313,11 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         lastDraw = 0; kick();
       },
     };
-    G.forEach((g, k) => { g.el.onclick = () => api.current?.go(k); });
+    const enlarge = (k: number) => setZoom({ k, pan: false, at: mid(SCENES[k].hot) });
+    G.forEach((g, k) => {
+      g.el.onclick = () => (g.el.classList.contains("on") ? enlarge(k) : api.current?.go(k));
+      g.el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enlarge(k); } };
+    });
 
     const ro = new ResizeObserver(size); ro.observe(el);
     const io = new IntersectionObserver((e) => { visible = e[0].isIntersecting; kick(); }); io.observe(el);
@@ -306,7 +327,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     size();
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis);
-      G.forEach((g) => { g.img.removeEventListener("load", onImg); g.el.onclick = null; }); api.current = null;
+      G.forEach((g) => { g.img.removeEventListener("load", onImg); g.el.onclick = null; g.el.onkeydown = null; }); api.current = null;
     };
   }, []);
 
@@ -325,8 +346,12 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     const S = SCENES[pk], img = new Image(); img.src = S.img;
     const doPlace = () => {
       const cw = box.clientWidth, ch = box.clientHeight - 24, iw = img.naturalWidth, ih = img.naturalHeight; if (!iw || !cw) return;
-      const [h0, v0, h1, v1] = S.hot, hw = (h1 - h0) * iw, hh = (v1 - v0) * ih, sc = Math.min((cw * 0.92) / hw, (ch * 0.5) / hh);
-      const w = iw * sc, h = ih * sc, left = cw / 2 - ((h0 + h1) / 2) * w, top = 24 + ch / 2 - ((v0 + v1) / 2) * h;
+      // H8: the important region fills the width (it was 92% of the width or half the height, whichever was smaller),
+      // and the screen never leaves an empty edge inside the frame.
+      const [h0, v0, h1, v1] = S.ph ?? S.hot, hw = (h1 - h0) * iw, hh = (v1 - v0) * ih, sc = Math.min((cw * 0.94) / hw, (ch * 0.8) / hh);
+      const w = iw * sc, h = ih * sc;
+      const fit = (p: number, size: number, room: number, off: number) => (size <= room ? off + (room - size) / 2 : Math.max(off + room - size, Math.min(off, p)));
+      const left = fit(cw / 2 - ((h0 + h1) / 2) * w, w, cw, 0), top = fit(24 + ch / 2 - ((v0 + v1) / 2) * h, h, ch, 24);
       setPlace({ img: { width: w, height: h, left, top },
         hl: { left: left + h0 * w - 5, top: top + v0 * h - 5, width: hw * sc + 10, height: hh * sc + 10 } });
     };
@@ -342,10 +367,11 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       <div className="hm-scrim" aria-hidden="true" />
       <div className="hm-deck" ref={deckRef}>
         {SCENES.map((s, k) => (
-          <div className="hm-g" data-k={k} key={s.img} title={`Play scene ${k + 1}`}>
+          <div className="hm-g" data-k={k} key={s.img} tabIndex={-1} title={`Play scene ${k + 1}`}>
             <div className="gb" aria-hidden="true"><i /><i /><i />&nbsp;SAMPLE DATA</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <div className="vp"><div className="zm"><img alt={`Real screen, sample data. ${s.alt}`} src={s.img} loading={k ? "lazy" : undefined} /></div><div className="hl" aria-hidden="true" /></div>
+            <span className="zh" aria-hidden="true">⤢ Click to enlarge</span>
           </div>
         ))}
       </div>
@@ -354,12 +380,14 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         <div className="hm-copy">
           {children}
           <div className="hm-phone">
-            <div className="hm-crop" ref={crop}>
-              <div className="hm-bar"><i /><i /><i />&nbsp;REAL SCREEN · SAMPLE DATA</div>
+            <button type="button" className="hm-crop" ref={crop} aria-label={`Enlarge screen: ${PS.alt}`}
+              onClick={() => setZoom({ k: pk, pan: true, at: mid(PS.ph ?? PS.hot) })}>
+              <span className="hm-bar" aria-hidden="true"><i /><i /><i />&nbsp;REAL SCREEN · SAMPLE DATA</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={PS.img} alt={PS.alt} style={place?.img} />
-              <div className="hm-hl" style={place?.hl} />
-            </div>
+              <img src={PS.img} alt="" style={place?.img} />
+              <span className="hm-hl" style={place?.hl} />
+              <span className="hm-zh" aria-hidden="true">⤢ Tap to enlarge</span>
+            </button>
             <Chips s={PS} />
             <p className="hm-txt">{PS.txt}</p>
             <Story s={PS} />
@@ -385,7 +413,11 @@ export function HeroMotion({ children }: { children: ReactNode }) {
           <button key={k} type="button" aria-label={`Scene ${k + 1}`} aria-current={k === scene} onClick={() => api.current?.go(k)}>{pad2(k)}</button>
         ))}
         <button type="button" className="arr" aria-label="Next scene" onClick={() => api.current?.go((scene + 1) % n)}>›</button>
+        <button type="button" className="hm-zoom" aria-label={`Enlarge screen ${scene + 1}`}
+          onClick={() => setZoom({ k: scene, pan: false, at: mid(SCENES[scene].hot) })}>⤢ Enlarge</button>
       </div>
+      {zoom && <ZoomLightbox src={SCENES[zoom.k].img} alt={`Real screen, sample data. ${SCENES[zoom.k].alt}`} pan={zoom.pan} at={zoom.at}
+        onClose={() => setZoom(null)} />}
     </section>
   );
 }

@@ -384,7 +384,7 @@
   .kx2 .hm-phone .hm-ctrl{margin-top:12px}
 }
 @media (max-width:600px){.kx2 .hm-wrap{padding-top:calc(68px + 32px)}}
-@media (prefers-reduced-motion:reduce){.kx2 .hm-card,.kx2 .hm-crop img,.kx2 .hm-hl{transition:none}}
+@media (prefers-reduced-motion:reduce){.kx2 .hm-card,.kx2 .hm-crop img,.kx2 .hm-hl,.kx2 .hm-g .zh{transition:none}}
 .kx2 .hm-story{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font:400 11px var(--mono);letter-spacing:.04em;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .kx2 .hm-story b{font-weight:500;color:var(--ink)} .kx2 .hm-story .ar{color:var(--teal)}
 
@@ -418,3 +418,21 @@
 .kx2 .hc-shot{position:relative;padding-bottom:150px;min-width:0}
 .kx2 .hc-shot .phone{right:-8px;bottom:0;border-radius:22px;width:min(270px,62%)}
 @media(max-width:600px){.kx2 .hc-shot{padding-bottom:0}.kx2 .hc-shot .phone{position:relative;right:auto;margin:-40px 12px 0 auto;width:min(290px,88%)}}
+/* Live-ready walk H8: the hero screens enlarge in the site's zoom lightbox (zoom-image.tsx). The screen in front shows
+   "Click to enlarge"; the phone crop shows "Tap to enlarge" and opens a lightbox you can drag around. */
+.kx2 .hm-g .zh,.kx2 .hm-zh{position:absolute;right:10px;bottom:10px;z-index:3;pointer-events:none;font:600 10px var(--mono);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--teal);background:rgba(28,29,31,.92);border:1px solid rgba(240,160,32,.7);border-radius:999px;padding:5px 10px}
+.kx2 .hm-g .zh{opacity:0;transition:opacity .3s}
+.kx2 .hm-g.on .zh{opacity:1}
+.kx2 .hm-g.on{cursor:zoom-in}
+.kx2 .hm-g:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.kx2 button.hm-crop{display:block;padding:0;font:inherit;color:inherit;text-align:left;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.kx2 button.hm-crop:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.kx2 .hm-ctrl button.hm-zoom{color:var(--teal);border-color:rgba(240,160,32,.6)}
+dialog.img-zoom .img-zoom-hint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:none;
+  white-space:nowrap;font:600 11px var(--mono);letter-spacing:.06em;color:#F0A020;background:rgba(28,29,31,.94);border:1px solid rgba(240,160,32,.7);border-radius:999px;padding:7px 12px}
+@media (max-width:899px){
+  dialog.img-zoom.pan{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;overflow:auto;overscroll-behavior:contain}
+  dialog.img-zoom.pan[open]{display:grid}
+  dialog.img-zoom.pan img{width:max(100%,1000px);max-width:none;max-height:none;margin:auto}
+}
