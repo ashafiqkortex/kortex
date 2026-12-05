@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Arrow, Check } from "@/components/v1/icons";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 import "./case-study.css";
 
 // Everything on this page is governed by the proof-honesty rules in the brain
@@ -84,6 +85,22 @@ const PAIRS: [string, string, string][] = [
     "Open the ticket. The photos are on it, with the unit and what was out of scope.",
   ],
 ];
+
+// Flow theme: row 01, drawn. Real client build, so labelled as such (never sample data, never its address).
+const FLOW: FlowSpec = {
+  id: "hc",
+  tag: "Workflow diagram · Hot & Cold build",
+  inLabel: "The record",
+  inputs: [],
+  ticket: { k: "Before", t: "Handwritten tickets, coming back oil-stained", miss: "missing a unit number" },
+  auto: ["Ticket entered once on the phone, at the job", "Checks it has a unit number", "Invoice built from the same record, two-way with QuickBooks"],
+  ai: [],
+  aiNone: "Not needed in this step. A rule does the check.",
+  check: { by: "a rule", cap: "A ticket without a unit number doesn't submit" },
+  ready: { pill: "What happens now", out: "Entered once on the phone, at the job", gain: "Nothing retyped." },
+  held: { pill: "doesn't submit" },
+  paper: true,
+};
 
 const RUNNING: [string, string][] = [
   ["Job tickets", "Entered on the phone at the job. A ticket without a unit number doesn't submit."],
@@ -194,6 +211,7 @@ export default function HotAndColdCaseStudy() {
                 <span>WHAT HAPPENS NOW</span>
                 <p>{after}</p>
               </div>
+              {i === 0 && <div className="hc-wide"><Flow spec={FLOW} /></div>}
             </div>
           ))}
         </div>

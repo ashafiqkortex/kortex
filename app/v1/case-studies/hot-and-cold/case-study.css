@@ -43,9 +43,9 @@
 .before-row h3{font:600 19px "Oswald",system-ui,sans-serif;letter-spacing:.02em;
   text-transform:uppercase;margin:0 0 7px;color:var(--ink)}
 .before-row p{font-size:15px;line-height:1.62;color:#5c5c5b;margin:0}
-.before-row>div:last-child{background:#d3d0c8;align-self:stretch;
+.before-row>div:nth-child(3){background:#d3d0c8;align-self:stretch;
   margin:-22px -12px -22px 0;padding:22px}
-.before-row>div:last-child span{display:block;font:500 8px "IBM Plex Mono",monospace;
+.before-row>div:nth-child(3) span{display:block;font:500 8px "IBM Plex Mono",monospace;
   letter-spacing:.13em;color:#8a877f;margin-bottom:8px}
 
 /* ---- what is running today ---- */
@@ -148,7 +148,7 @@
   .cs-hero{padding:126px 22px 0}
   .cs-spec{grid-template-columns:repeat(2,1fr);margin-top:42px}
   .before-row{grid-template-columns:24px 1fr;gap:14px}
-  .before-row>div:last-child{grid-column:2;margin:12px 0 0;padding:18px}
+  .before-row>div:nth-child(3){grid-column:2;margin:12px 0 0;padding:18px}
   .running-row{grid-template-columns:1fr;gap:12px}
   .running-note{grid-template-columns:1fr;gap:14px}
   .cs-metrics{grid-template-columns:1fr;gap:22px;padding:26px 24px}
@@ -171,3 +171,8 @@
   .build-steps h3{margin-top:8px}
   .build-steps p{margin-bottom:18px}
 }
+
+/* flow theme: row 01 drawn under its pair */
+.before-row .hc-wide{grid-column:2/-1;padding-top:6px}
+.before-row .hc-wide .kf{margin:12px 0 0}
+@media(max-width:900px){.before-row .hc-wide{grid-column:1/-1}}
