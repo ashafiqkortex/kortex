@@ -39,7 +39,7 @@ if (process.argv.includes("--plan")) {
   ];
   const tok = (chars) => Math.round(chars / 4);
   const fullTok = tok(rules.length + pack.length);
-  const ex = Q.map((q) => knowledgeFor(pack, q).length);
+  const ex = Q.map((q) => knowledgeFor(pack, q).text.length);
   const exTok = tok(ex.reduce((a, b) => a + b, 0) / ex.length);
   const rulesTok = tok(rules.length), gateTok = tok(gate.length) + 60;
   console.log(`Measured sizes: rules ${rules.length} chars, full pack ${pack.length} chars, retrieval excerpt ${Math.min(...ex)}-${Math.max(...ex)} chars (mean ${Math.round(ex.reduce((a, b) => a + b, 0) / ex.length)}).`);
@@ -75,21 +75,18 @@ for (const m of text.matchAll(/\{[^{}]*"evt"\s*:\s*"site_chat"[^{}]*\}/g)) {
   try { rows.push(JSON.parse(m[0])); } catch { /* skip */ }
 }
 if (!rows.length) { console.log("No site_chat log lines found."); process.exit(0); }
-const answered = rows.filter((r) => r.model || r.cached);
-let total = 0, n = 0, cachedHits = 0;
-const per = [];
-for (const r of answered) {
-  if (r.cached) { cachedHits++; per.push(0); continue; }
-  const full = (r.cw || 0) > 20000; // the full pack is written at the 1-hour rate
-  const c = cost(r.model, r, full ? 2 : 1.25) + cost("claude-haiku-5-5", { in: r.g_in, cr: r.g_cr, cw: r.g_cw, out: r.g_out }, 1.25);
-  per.push(c); total += c; n++;
-}
-// Gate-only refusals cost a gate call too.
-const gateOnly = rows.filter((r) => !r.model && r.g_in).reduce((s, r) => s + cost("claude-haiku-5-5", { in: r.g_in, out: r.g_out }, 1.25), 0);
-per.sort((a, b) => a - b);
-const all = total + gateOnly;
-const mean = all / Math.max(1, answered.length);
-console.log(`${rows.length} log lines, ${answered.length} answers (${cachedHits} from the answer cache, no model call), ${n} model answers.`);
-console.log(`Spend in these logs: ${usd(all)} (gate-only refusals ${usd(gateOnly)}).`);
-console.log(`Per answer: mean ${usd(mean)}, median ${usd(per[Math.floor(per.length / 2)] || 0)}, max ${usd(per[per.length - 1] || 0)}.`);
+// Outcomes (lib/chat-events.ts): answered, cached, rule_refused:*, gate_refused:*, handover:*, rate_limited:*, error.
+const answered = rows.filter((r) => r.outcome === "answered" || r.outcome === "cached");
+const rowCost = (r) => cost(r.model || "claude-haiku-5-5", r, (r.cw || 0) > 20000 ? 2 : 1.25) +
+  cost("claude-haiku-5-5", { in: r.g_in, out: r.g_out }, 1.25);
+const all = rows.reduce((s, r) => s + rowCost(r), 0);
+const per = answered.map(rowCost).sort((a, b) => a - b);
+const cachedHits = answered.filter((r) => r.outcome === "cached").length;
+const mean = all / Math.max(1, answered.length); // everything spent, per answer actually given
+const byKind = {};
+for (const r of rows) { const k = String(r.outcome).split(":")[0]; byKind[k] = (byKind[k] || 0) + 1; }
+console.log(`${rows.length} chat events: ${Object.entries(byKind).map(([k, v]) => `${k} ${v}`).join(", ")}.`);
+console.log(`${answered.length} answers, ${cachedHits} from the answer cache (no model call).`);
+console.log(`Spend in these logs: ${usd(all)}, including refusals and hand-overs that called a model.`);
+console.log(`Per answer: all-in mean ${usd(mean)}; single answer median ${usd(per[Math.floor(per.length / 2)] || 0)}, max ${usd(per[per.length - 1] || 0)}.`);
 console.log(`Projected answers per $${BUDGET}: ~${mean > 0 ? Math.round(BUDGET / mean) : "unlimited"}.`);

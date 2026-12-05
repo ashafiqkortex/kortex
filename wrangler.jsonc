@@ -54,6 +54,11 @@
 	"vars": {
 		"CHAT_ENABLED": "off"
 	},
+	// Site chat: one data point per message for the owner's daily email digest (field order: lib/chat-events.md).
+	// Workers Analytics Engine; the dataset is created on first write. Token counts and outcomes only, no text or IPs.
+	"analytics_engine_datasets": [
+		{ "binding": "CHAT_EVENTS", "dataset": "kortex_chat" }
+	],
 	// Site chat: exact per-visitor and all-visitors counters (Durable Object). The class lives in its own Worker,
 	// workers/chat-counter, so this Worker keeps its preview URLs. Until that Worker is deployed
 	// (npx wrangler deploy --config workers/chat-counter/wrangler.jsonc) the binding below stays commented out:

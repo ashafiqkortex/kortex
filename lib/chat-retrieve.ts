@@ -94,7 +94,7 @@ export function rank(pack: string, query: string): { title: string; score: numbe
  * `query` should be the new question plus the previous visitor turn, so short follow-ups ("and the monthly
  * fee?") still find their topic.
  */
-export function knowledgeFor(pack: string, query: string): string {
+export function knowledgeFor(pack: string, query: string): { text: string; sections: string[] } {
   const ix = index(pack);
   const scored = scoreAll(ix, query);
   const picked: Passage[] = [];
@@ -110,5 +110,10 @@ export function knowledgeFor(pack: string, query: string): string {
     `Pages on the site (only the excerpts below are given here; for anything else, hand over): ${ix.titles.join("; ")}.`,
     ...picked.map((p) => `## ${p.title}\n${p.text}`),
   ];
-  return parts.join("\n\n");
+  // Section ids for the chat events (lib/chat-events.ts): the page title as a slug, once per page.
+  const sections = [...new Set(picked.map((p) => sectionId(p.title)))];
+  return { text: parts.join("\n\n"), sections };
 }
+
+export const sectionId = (title: string) =>
+  title.replace(/\s*\(continued\)$/, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
