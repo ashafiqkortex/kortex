@@ -64,7 +64,7 @@ const DATA: IndustryPageProps = {
     ai: ["Drafts a follow-up for each one, in the wording the owner set"],
     check: { by: "a person", cap: "The office manager reviews them" },
     ready: { pill: "approved", out: "The follow-up goes out once", gain: "Quotes stop going quiet by accident." },
-    held: { pill: "waits for a person", out: "Sends wait for a person." },
+    held: { pill: "to a person", out: "Sends wait for a person." },
   },
   scenarios: [
     {

@@ -31,7 +31,7 @@ const DATA: SolutionAreaProps = {
     ai: ["Drafts the reply from your help content and the customer's record", "Shows the source"],
     check: { by: "a person", cap: "A person approves the reply before it goes out" },
     ready: { pill: "approved", out: "The reply goes out", gain: "Good people stop retyping answers already written down." },
-    held: { pill: "waits for a person", out: "Until that kind of reply has earned the right to go on its own." },
+    held: { pill: "to a person", out: "Until that kind of reply has earned the right to go on its own." },
   },
   pains: [
     {

@@ -40,7 +40,7 @@ const A0 = 240, A1 = 400; // automation card
 const B0 = 425, B1 = 585; // AI card
 const LX = 680, R = 24; // checkpoint lens
 const OX = 830; // outcomes
-const STEP = 50;
+const STEP = 56;
 
 type V = CSSProperties & Record<`--${string}`, string>;
 const pc = (x: number, y: number, h: number): V => ({ left: `${(x / W) * 100}%`, top: `${((y / h) * 100).toFixed(2)}%` });
