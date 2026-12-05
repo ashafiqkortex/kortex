@@ -41,13 +41,13 @@ const OX = 830; // outcomes
 const STEP = 56;
 
 type V = CSSProperties & Record<`--${string}`, string>;
-const pc = (x: number, y: number, h: number): V => ({ left: `${(x / W) * 100}%`, top: `${((y / h) * 100).toFixed(2)}%` });
+const pc = (x: number, y: number, h: number): V => ({ left: `${(x / W) * 100}%`, top: `${+((y / h) * 100).toFixed(1)}%` });
 const r = (n: number) => Math.round(n);
 const curve = (x0: number, y0: number, x1: number, y1: number, b = 0.5) => {
   const dx = (x1 - x0) * b;
   return `M${r(x0)} ${r(y0)}C${r(x0 + dx)} ${r(y0)} ${r(x1 - dx)} ${r(y1)} ${r(x1)} ${r(y1)}`;
 };
-const dl = (d: number): V => ({ "--d": `${d.toFixed(2)}s` });
+const dl = (d: number): V => ({ "--d": `${+d.toFixed(2)}s`.replace(/^0\./, ".") });
 
 /** Hero-style bundle: faint strands, one bright strand carrying a train of dots. */
 function Bundle({ x0, y0, x1, y1, d, k = 0.25, cream = true, out = false }: { x0: number; y0: number; x1: number; y1: number; d: number; k?: number; cream?: boolean; out?: boolean }) {
@@ -107,7 +107,7 @@ export function Flow({ spec }: { spec: FlowSpec }) {
       <div className="kf-d" style={{ aspectRatio: `${W}/${H}` }}>
         <svg className="kf-w" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           {ys.map((y, i) => (
-            <Bundle key={i} x0={ticket ? IX + 8 : IX + 6} y0={y} x1={A0} y1={ly} d={i * 0.06} k={ticket ? 0.2 : 0.3} />
+            <Bundle key={i} x0={ticket ? IX + 8 : IX + 6} y0={y} x1={A0} y1={ly} d={i * 0.06} k={ticket ? 0.2 : 0.3} cream={i % 2 === 0} />
           ))}
           <Bundle x0={A1} y0={ly} x1={B0} y1={ly} d={0.7} cream={false} />
           <Bundle x0={B1} y0={ly} x1={LX - R} y1={ly} d={1.0} />
