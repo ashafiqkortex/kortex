@@ -117,3 +117,14 @@ export function knowledgeFor(pack: string, query: string): { text: string; secti
 
 export const sectionId = (title: string) =>
   title.replace(/\s*\(continued\)$/, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** The page(s) a question is about, for the owner's daily digest (top topics). Used in every knowledge mode. */
+export function topicsFor(pack: string, query: string, n = 2): string[] {
+  const out: string[] = [];
+  for (const { p } of scoreAll(index(pack), query)) {
+    const id = sectionId(p.title);
+    if (!out.includes(id)) out.push(id);
+    if (out.length >= n) break;
+  }
+  return out;
+}

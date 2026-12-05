@@ -1,5 +1,5 @@
 {
-	// Atomic counters for the site chat. See index.js for why this is its own Worker.
+	// Atomic counters for the site chat, and the owner's daily chat digest email. See index.js and SETUP.md.
 	"$schema": "../../node_modules/wrangler/config-schema.json",
 	"name": "kortex-chat-counter",
 	"main": "index.js",
@@ -9,5 +9,14 @@
 	"durable_objects": {
 		"bindings": [{ "name": "CHAT_COUNTER", "class_name": "ChatCounter" }]
 	},
-	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatCounter"] }]
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatCounter"] }],
+	// Daily digest at 12:00 UTC (7am US Eastern in winter, 8am in summer): yesterday's chat totals and the budget.
+	"triggers": { "crons": ["0 12 * * *"] },
+	// Plain settings. Secrets (set in the dashboard, never here): RESEND_API_KEY (needed to send),
+	// DIGEST_PREVIEW_TOKEN (optional; turns on GET /digest-preview).
+	"vars": {
+		"DIGEST_TO": "ashafiq@kortexconsulting.com",
+		"MONTHLY_BUDGET_USD": "20"
+	},
+	"observability": { "enabled": true }
 }

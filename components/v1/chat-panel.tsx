@@ -28,6 +28,13 @@ type Msg = { role: "user" | "assistant"; content: string; escalate?: boolean; pe
 // cannot change it; only a new signed answer replaces it.
 type ChatContext = { turns: { role: "user" | "assistant"; content: string }[]; exp: number; sig: string };
 
+// A team-button press, for GA and for the owner's daily chat digest (counted server-side; no text, no ids).
+// sendBeacon survives the page leaving for mailto:/tel:/the contact page; a failure is ignored.
+function pressed(via: "email" | "phone" | "call_request") {
+  track("chat_escalate", { via });
+  try { navigator.sendBeacon?.("/api/chat", JSON.stringify({ click: via })); } catch { /* counting only */ }
+}
+
 function sessionCount(add = 0): number {
   try {
     const n = Number(sessionStorage.getItem("ask-kortex-n") || 0) + add;
@@ -159,9 +166,9 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
             )}
             {m.role === "assistant" && m.escalate && !m.pending && (
               <div className="ask-esc">
-                <a href={`mailto:${EMAIL}`} onClick={() => track("chat_escalate", { via: "email" })}>Email us</a>
-                <a href={PHONE_HREF} onClick={() => track("chat_escalate", { via: "phone" })}>Call {PHONE}</a>
-                <Link className="main" href="/v1/contact" onClick={() => { track("chat_escalate", { via: "call_request" }); onClose(); }}>Request a Straight Talk call</Link>
+                <a href={`mailto:${EMAIL}`} onClick={() => pressed("email")}>Email us</a>
+                <a href={PHONE_HREF} onClick={() => pressed("phone")}>Call {PHONE}</a>
+                <Link className="main" href="/v1/contact" onClick={() => { pressed("call_request"); onClose(); }}>Request a Straight Talk call</Link>
               </div>
             )}
           </div>

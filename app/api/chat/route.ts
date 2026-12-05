@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CHAT_KNOWLEDGE } from "@/lib/chat-knowledge";
-import { knowledgeFor } from "@/lib/chat-retrieve";
+import { knowledgeFor, topicsFor } from "@/lib/chat-retrieve";
 import { recordChatEvent, type ChatEvent } from "@/lib/chat-events";
 import {
   CONTACT, LIMITS, clean, ruleCheck, postCheck, REFUSAL_TEXT, SAFE_ESCALATION, ESCALATE_MARK, hasMarker, stripMarker,
@@ -85,10 +85,10 @@ const GATE_TIMEOUT_MS = 6000;
 type InMsg = { role?: unknown; content?: unknown };
 type RateLimiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
 type CounterWindow = { name: string; seconds: number; max: number };
-type CounterStub = { take(w: CounterWindow[]): Promise<{ ok: boolean; window?: string }> };
+type CounterStub = { take(w: CounterWindow[]): Promise<{ ok: boolean; window?: string }>; record(e: ChatEvent): Promise<unknown> };
 type CounterNs = { idFromName(n: string): unknown; get(id: unknown): CounterStub };
 type ChatEnv = {
-  CHAT_RATE_LIMITER?: RateLimiter; CHAT_COUNTER?: CounterNs; CHAT_EVENTS?: Parameters<typeof recordChatEvent>[0];
+  CHAT_RATE_LIMITER?: RateLimiter; CHAT_COUNTER?: CounterNs;
   CHAT_ENABLED?: string; ANTHROPIC_API_KEY?: string; CHAT_SIGNING_SECRET?: string;
 };
 
@@ -206,6 +206,18 @@ function chatEnv(): ChatEnv {
   };
 }
 
+// Runs work after the reply is sent (chat events for the digest). Outside Workers there is nothing to wait on.
+function waitUntil(): ((p: Promise<unknown>) => void) | undefined {
+  try {
+    const ctx = getCloudflareContext().ctx as { waitUntil?: (p: Promise<unknown>) => void } | undefined;
+    return ctx?.waitUntil ? (p) => ctx.waitUntil!(p) : undefined;
+  } catch { return undefined; }
+}
+
+// Chat events go to the "stats" instance of the counter (workers/chat-counter record()), for the daily digest.
+const deliverTo = (ns: CounterNs | undefined) => (ns ? (e: ChatEvent) => ns.get(ns.idFromName("stats")).record(e) : undefined);
+const CLICKS = new Set(["email", "phone", "call_request"]);
+
 const isOn = (env: ChatEnv) => env.CHAT_ENABLED === "on" && !!env.ANTHROPIC_API_KEY;
 
 // Atomic check-and-count in the Durable Object (workers/chat-counter). Anything other than a clear "ok"
@@ -247,8 +259,12 @@ export async function POST(req: NextRequest) {
   const t0 = Date.now();
   const env = chatEnv();
   if (!isOn(env)) return json({ kind: "off" }, 404);
-  // Every outcome is recorded once (lib/chat-events.ts: Analytics Engine for the daily digest, plus logs).
-  const rec = (e: ChatEvent) => recordChatEvent(env.CHAT_EVENTS, { ms: Date.now() - t0, ...e });
+  // Every outcome is recorded once (lib/chat-events.ts: the counter's daily totals for the digest, plus logs).
+  // In the background and failure-proof: it never delays or breaks a reply.
+  const deliver = deliverTo(env.CHAT_COUNTER);
+  const bg = waitUntil();
+  let first = false;
+  const rec = (e: ChatEvent) => recordChatEvent({ ms: Date.now() - t0, first, ...e }, deliver, bg);
 
   const read = await readCapped(req);
   if (!read.ok) {
@@ -258,6 +274,17 @@ export async function POST(req: NextRequest) {
   let body: { messages?: InMsg[]; ctx?: unknown; website?: unknown };
   try { body = JSON.parse(read.text); } catch { return json({ error: "bad_request" }, 400); }
   if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
+
+  // A visitor pressed one of the team buttons (components/v1/chat-panel.tsx, sent as a beacon). Counted for the
+  // digest, nothing else; only the three known names are accepted.
+  const click = (body as { click?: unknown }).click;
+  if (typeof click === "string") {
+    if (!CLICKS.has(click)) return json({ error: "bad_request" }, 400);
+    rec({ outcome: `click:${click as "email" | "phone" | "call_request"}` });
+    return new Response(null, { status: 204 });
+  }
+  // The browser sends a signed context only after an answer, so a message without one starts a chat.
+  first = !body.ctx;
 
   // Honeypot: a hidden field people never see. Bots that fill it get a polite non-answer.
   if (typeof body.website === "string" && body.website.trim()) {
@@ -322,7 +349,7 @@ export async function POST(req: NextRequest) {
       const hit = await edgeCache()?.match(await answerKey(question));
       const stored = hit ? ((await hit.json()) as { text?: string; escalate?: boolean }) : null;
       if (stored?.text && !postCheck(stored.text)) {
-        rec({ outcome: "cached", escalate: !!stored.escalate });
+        rec({ outcome: "cached", escalate: !!stored.escalate, topics: topicsFor(CHAT_KNOWLEDGE, question) });
         return new Response(sse({ t: "done", text: stored.text, escalate: !!stored.escalate, ...(await sign(stored.text)) }), {
           headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store", "Set-Cookie": session.cookie },
         });
@@ -367,6 +394,7 @@ export async function POST(req: NextRequest) {
   const messages = [...history, { role: "user" as const, content: question }].map(wrap);
   const turns = messages.length;
   // Retrieval looks at this question and the visitor's previous one, so short follow-ups keep their topic.
+  const topics = topicsFor(CHAT_KNOWLEDGE, question);
   const knowledge = systemFor(`${question}\n${history.filter((t) => t.role === "user").slice(-1).map((t) => t.content).join("")}`);
 
   const stream = new ReadableStream({
@@ -382,7 +410,7 @@ export async function POST(req: NextRequest) {
       const finish = async (text: string, escalate: boolean, outcome: ChatEvent["outcome"]) => {
         controller.enqueue(sse({ t: "done", text, escalate, ...(await sign(text)) }));
         controller.close();
-        rec({ outcome, turns, escalate, model: CHAT_ANSWER_MODEL, sections: knowledge.sections, mode: KNOWLEDGE_MODE, ...answerTokens(usage), ...gateLog });
+        rec({ outcome, turns, escalate, model: CHAT_ANSWER_MODEL, sections: knowledge.sections, topics, mode: KNOWLEDGE_MODE, ...answerTokens(usage), ...gateLog });
       };
       try {
         const ms = client.beta.messages.stream({

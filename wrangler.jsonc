@@ -54,20 +54,12 @@
 	"vars": {
 		"CHAT_ENABLED": "off"
 	},
-	// Site chat: one data point per message for the owner's daily email digest (field order: lib/chat-events.md).
-	// Workers Analytics Engine; token counts and outcomes only, no text or IPs. Commented out (5 Dec 2026): with it,
-	// Workers Builds failed on this branch, most likely because Analytics Engine has not been enabled on the
-	// account yet (dashboard: Workers & Pages > Analytics Engine > enable). Until then the chat writes the same
-	// events to Workers Logs only (lib/chat-events.ts skips the binding when it is absent). After enabling it,
-	// uncomment these lines and push.
-	// "analytics_engine_datasets": [
-	// 	{ "binding": "CHAT_EVENTS", "dataset": "kortex_chat" }
-	// ],
 	// Site chat: exact per-visitor and all-visitors counters (Durable Object). The class lives in its own Worker,
 	// workers/chat-counter, so this Worker keeps its preview URLs. Until that Worker is deployed
 	// (npx wrangler deploy --config workers/chat-counter/wrangler.jsonc) the binding below stays commented out:
 	// a binding to a Worker that doesn't exist fails the upload. Without it the chat hands every question to
-	// the team (fails closed), so switching CHAT_ENABLED on needs this binding first.
+	// the team (fails closed), so switching CHAT_ENABLED on needs this binding first. The same binding carries the
+	// chat's events to the owner's daily digest (lib/chat-events.md; workers/chat-counter/SETUP.md).
 	// "durable_objects": {
 	// 	"bindings": [
 	// 		{ "name": "CHAT_COUNTER", "class_name": "ChatCounter", "script_name": "kortex-chat-counter" }
