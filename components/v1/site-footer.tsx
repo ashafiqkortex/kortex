@@ -1,50 +1,9 @@
 import Link from "next/link";
 import { v1 } from "./paths";
-import { PHONE, PHONE_HREF, EMAIL } from "./nav-data";
+import { PHONE, PHONE_HREF, EMAIL, FOOTER, FOOTER_BOTTOM, SOCIAL } from "./nav-data";
 
-const COLUMNS = [
-  { title: "WHAT WE SOLVE", links: [
-    ["/solutions", "What we solve"],
-    ["/industries", "Industries"],
-    ["/work", "Our work"],
-    ["/process", "Our process"],
-    ["/ai-agents-for-business", "AI agents"],
-    ["/ai-customer-service", "Customer service"],
-    ["/ai-receptionist", "Calls and bookings"],
-    ["/ai-sdr", "Sales follow-up"],
-    ["/answer-engine-optimization", "AI search visibility"],
-  ]},
-  { title: "CONTRACTORS", links: [
-    ["/mep-contractors", "MEP contractors"],
-    ["/hvac-operations-software", "HVAC"],
-    ["/electrical-contractor-software", "Electrical"],
-    ["/plumbing-software", "Plumbing"],
-    ["/construction-contractors", "Self-performing trades"],
-    ["/builders-and-general-contractors", "Builders and GCs"],
-    ["/custom-field-service-software", "Field-service software, built for you"],
-    ["/custom-construction-software", "Construction software, built for you"],
-    ["/certified-payroll", "Certified payroll"],
-  ]},
-  { title: "FREE", links: [
-    ["/fit-check", "AI + Automation Fit Check"],
-    ["/contact", "Straight Talk call"],
-    ["/tools", "Free calculators"],
-    ["/blog", "Blog"],
-  ]},
-  { title: "COMPANY", links: [
-    ["/about", "About"],
-    ["/security", "Security, hosting and data"],
-    ["/privacy", "Privacy notice"],
-    ["/terms", "Website terms"],
-    ["/contact", "Contact"],
-    // Search doorways, footer only, never primary nav.
-    ["/ai-consultant-washington-dc", "Washington DC AI consulting"],
-    ["/ai-agent-development", "AI agent development"],
-    ["/ai-employee", "AI employee"],
-    ["/best-answering-service", "Choosing an answering service"],
-  ]},
-] as const;
-
+// Built from the same NAV data as the header (live-ready walk S10), so a page added to the menu
+// appears here too, under the same name.
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -56,25 +15,27 @@ export function SiteFooter() {
         <p>Custom AI + Automation platforms, built around your business and owned by you.</p>
       </div>
 
-      {COLUMNS.map((col) => (
+      {FOOTER.map((col) => (
         <div className="footer-column" key={col.title}>
           <strong>{col.title}</strong>
-          {col.links.map(([href, label]) => <Link key={href} href={v1(href)}>{label}</Link>)}
+          {col.links.map((l) => <Link key={l.href + l.label} href={v1(l.href)}>{l.label}</Link>)}
         </div>
       ))}
 
-      {/* NAP must match the Google Business Profile character for character —
-          that consistency plus sameAs is what moves the brand SERP. */}
+      {/* NAP must match the Google Business Profile character for character. */}
       <div className="footer-trust">
         <strong>CONTACT KORTEX</strong>
         <a href={PHONE_HREF}>{PHONE}</a>
         <address>6604 Millwood Rd<br />Bethesda, MD 20817</address>
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         <div>
-          <a href="https://www.linkedin.com/company/kortexconsulting">LinkedIn</a>
-          <a href="https://www.google.com/search?q=Kortex+Consulting+Bethesda">Google Business Profile</a>
+          {SOCIAL.map((s) => <a key={s.href} href={s.href} data-social={s.name.toLowerCase()} rel="me noopener" target="_blank">{s.name}</a>)}
         </div>
       </div>
+
+      <nav className="footer-bottom" aria-label="Legal and guides">
+        {FOOTER_BOTTOM.map((l) => <Link key={l.href} href={v1(l.href)}>{l.label}</Link>)}
+      </nav>
 
       <span className="copyright">© 2026 KORTEX</span>
     </footer>

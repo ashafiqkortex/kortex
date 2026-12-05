@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CLIENT_HOT_COLD_LABEL } from "./labels";
+import { CLIENT_HOT_COLD_LABEL, HERO_IDEAS } from "./labels";
 
 // Full-screen home hero (v5 "Data flow", chosen by Asim 4 Dec 2026). Streams of points flow in from the left, through a
 // bright lens, and fan out toward four real screens floating as glass cards. What we already run orbits the screens.
@@ -16,16 +16,16 @@ import { CLIENT_HOT_COLD_LABEL } from "./labels";
 //  2 finance: the bill is read against its document; the difference waits for a person to confirm or dismiss.
 //  3 finance: approval authority check ("needs approval authority of 4850.00; yours is 2500.00").
 //  4 legal: the AI only turns the question into filters; results come from the sealed copies (live vault: hosted model).
-// Orbit: LIVE items from strategy/.../MAUJI_FOR_CUSTOMERS.md (3 Dec). "Earned autonomy" is on Asim's ruling (4 Dec);
-// that list marked it unbuilt, so it stays a label only, with no claim sentence anywhere on the site.
+// Orbit: the owner's list of engineering ideas (HERO_IDEAS), each explained in plain words on /v1/how-we-build, which
+// the hero links to (the canvas labels are decorative; the link and a screen-reader list carry the meaning).
+// Live-ready walk H1: labels keep 24px inside the hero, stay off the screen stack, and are hidden below 1100px.
 
 type Scene = {
   img: string; alt: string; hot: [number, number, number, number]; chips: [string, string, string]; txt: string;
   lit: [string, string]; input: string; step: string; out: string;
 };
 
-const ORBIT = ["Context optimization", "Cost optimization", "Multi-model routing", "Agent design",
-  "End-to-end operations automation", "Earned autonomy", "Company memory", "Dry run before it runs", "Role-based access"];
+const ORBIT = HERO_IDEAS;
 
 const SCENES: Scene[] = [
   { img: "/hero/scene-1.webp", alt: "Job ticket warning: two labor lines have no customer rate yet",
@@ -134,11 +134,17 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     }
 
     // lo: leftmost x a label may start at. Orbit labels pass the text column's right edge so they never sit behind the copy.
-    function pill(c: CanvasRenderingContext2D, x: number, y: number, text: string, on: boolean, alpha: number, lo = 8) {
+    function pill(c: CanvasRenderingContext2D, x: number, y: number, text: string, on: boolean, alpha: number, lo = 8,
+      avoid?: { l: number; t: number; r: number; b: number }) {
       c.save(); c.globalAlpha = alpha; c.font = `${on ? 600 : 500} ${on ? 13 : 12.5}px ${MONO}`; c.textBaseline = "middle";
-      const wd = c.measureText(text).width + (on ? 22 : 0), h = on ? 24 : 16;
-      if (lo + wd > W - 12) { c.restore(); return; } // no room beside the copy: skip rather than clip
-      const x0 = Math.max(lo, Math.min(W - wd - 12, x - wd / 2));
+      const wd = c.measureText(text).width + (on ? 22 : 0), h = on ? 24 : 16, edge = on ? 12 : 24;
+      if (lo + wd > W - edge) { c.restore(); return; } // no room beside the copy: skip rather than clip
+      const x0 = Math.max(lo, Math.min(W - wd - edge, x - wd / 2));
+      if (avoid && x0 < avoid.r && x0 + wd > avoid.l && y + h / 2 > avoid.t && y - h / 2 < avoid.b) {
+        // inside the screen stack's box: move to the nearer edge above or below it, or skip if that leaves the hero
+        y = y - avoid.t < avoid.b - y ? avoid.t - h : avoid.b + h;
+        if (y < TOP + h || y > H - 12) { c.restore(); return; }
+      }
       if (on) {
         c.fillStyle = "rgba(36,28,14,.92)"; c.strokeStyle = "rgba(240,160,32,.95)"; c.lineWidth = 1;
         c.shadowColor = "rgba(240,160,32,.6)"; c.shadowBlur = 14; c.beginPath(); c.roundRect(x0, y - h / 2, wd, h, 12); c.fill(); c.stroke(); c.shadowBlur = 0;
@@ -191,13 +197,15 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         const y2 = -lz * Math.sin(1.15), z2 = lz * Math.cos(1.15), f = 3 / (3 + z2);
         return { name, ox: bx + lx * R * f, oy: by + y2 * R * f * 0.78, depth: clamp((1 - z2) / 2 + 0.15, 0.12, 1) };
       }).sort((a, b) => a.depth - b.depth);
-      for (const s of slots) {
-        const fade = (0.3 + 0.7 * s.depth) * st.intro * (1 - 0.35 * st.f) * (1 - 0.9 * st.z);
-        if (fade > 0.03) pill(ctx, s.ox, s.oy, s.name, false, fade, LEFT + 24);
-      }
-
       // the glass deck
       const cw = Math.min(Wn.w * 0.58, Wn.h * 0.62 * 1.6), ch = cw / 1.6, vpW = cw, vpH = ch - 26;
+      if (innerWidth >= 1100) {
+        const box = { l: Wn.cx - cw * 0.72, r: Wn.cx + cw * 0.72, t: Wn.cy - ch * 0.66, b: Wn.cy + ch * 0.66 };
+        for (const s of slots) {
+          const fade = (0.3 + 0.7 * s.depth) * st.intro * (1 - 0.35 * st.f) * (1 - 0.9 * st.z);
+          if (fade > 0.03) pill(ctx, s.ox, s.oy, s.name, false, fade, LEFT + 24, box);
+        }
+      }
       const S2 = Math.min((Wn.w * 0.97) / cw, (Wn.h * 0.97) / ch);
       deck!.style.perspectiveOrigin = `${bx}px ${by}px`;
       FAN.forEach((k, i) => {

@@ -4,6 +4,7 @@ import { HeroAsk } from "./hero-ask";
 import { HeroMotion } from "./hero-motion";
 import { Journey } from "./journey";
 import { KX2 } from "@/components/v1/kx2";
+import { HERO_IDEAS } from "./labels";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
 //  - No absolutes ("every", "always", "never") about what our systems do.
@@ -57,7 +58,11 @@ export default function KortexHomeV2() {
           <Link className="btn" href={V2.book}>Request a Straight Talk call</Link>
         </div>
         <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
-        <p className="hm-behind">Behind this text: real screens from systems we built, filled with sample data.</p>
+        <p className="hm-behind">Real screens from systems we built, filled with sample data.</p>
+        <p className="hm-how">
+          <Link href="/v1/how-we-build">How we build it →</Link>
+          <span className="sr-only">: {HERO_IDEAS.join(", ")}.</span>
+        </p>
       </HeroMotion>
 
       <section className="sec hm-try" id="try">

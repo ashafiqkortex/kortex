@@ -410,3 +410,7 @@
 .kx2 .hm .hm-back,.kx2 .hm .hm-front,.kx2 .hm-deck{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 76px,#000 150px);mask-image:linear-gradient(180deg,transparent 0,transparent 76px,#000 150px)}
 .kx2 .hm-g{cursor:pointer;pointer-events:auto}
 .kx2 .hm-ctrl button.arr{font-size:14px;padding:5px 13px}
+/* Live-ready walk H1: the hero's engineering ideas are explained on /v1/how-we-build. */
+.kx2 .hm-how{margin:8px 0 0;font-size:14px}
+.kx2 .hm-how a{color:var(--teal);font-weight:600;text-decoration:none}
+.kx2 .hm-how a:hover,.kx2 .hm-how a:focus-visible{text-decoration:underline}

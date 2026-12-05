@@ -11,3 +11,8 @@ export const OWN_SOFTWARE_LABEL = "Client work · name withheld. Built and teste
 
 /** Client work with the name withheld, built and tested, not yet in a release (e.g. the support permission). */
 export const NOT_RELEASED_LABEL = "Client work · name withheld. Built and tested, not yet released.";
+
+/** The engineering ideas in the home hero (the owner's list, 4-5 Dec 2026). Each one is explained in plain
+ *  words, with where it shows up, on /v1/how-we-build; the hero links there. */
+export const HERO_IDEAS = ["Context optimization", "Cost optimization", "Multi-model routing", "Agent design",
+  "End-to-end operations automation", "Earned autonomy", "Company memory", "Dry run before it runs", "Role-based access"];

@@ -309,3 +309,25 @@ main:focus{outline:none}
   .site-header .nav-cta svg{display:none}
   .site-header .header-contact{gap:8px}
 }
+
+/* ---- Live-ready walk, 5 Dec 2026: six-group menu (S3/S14). Below 1180px the bar switches to the
+        mobile menu, so the lockup keeps its full size and the bar never crowds. ---- */
+@media(max-width:1180px){
+  .main-nav,.site-header nav{display:none}
+  .site-header .header-contact{display:flex;margin-left:auto}
+  .mobile-navigation{display:block;order:3}
+  .mobile-panel{position:absolute;top:68px;left:0;right:0;background:#17181a;border-top:1px solid var(--rules);padding:14px 22px 24px;display:flex;flex-direction:column;box-shadow:0 28px 45px rgba(0,0,0,.4);max-height:calc(100dvh - 68px);overflow-y:auto}
+  .mobile-panel .mobile-lead{border-left:2px solid var(--amber);color:var(--text)}
+}
+.mobile-pinned{display:flex;flex-direction:column;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rules)}
+.mobile-pinned-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:var(--amber);color:#1C1D1F;font:600 14px var(--kx-oswald),sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.mobile-pinned-cta svg{width:15px}
+.mobile-pinned-call{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--rules);color:var(--text);font:600 15px var(--kx-oswald),sans-serif;letter-spacing:.04em}
+/* Footer built from NAV: seven columns, then a bottom row for legal and search pages. */
+.site-footer{grid-template-columns:1.3fr repeat(4,1fr)}
+.site-footer .footer-brand{grid-row:span 2}
+.footer-bottom{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--rules);padding-top:20px;margin-top:6px}
+.footer-bottom a{font:400 13px/1.5 var(--kx-barlow);color:#8f908d}
+.footer-bottom a:hover,.footer-column a:hover{color:var(--amber)}
+@media(max-width:1180px){.site-footer{grid-template-columns:repeat(3,1fr)}.site-footer .footer-brand{grid-row:auto;grid-column:1/-1}}
+@media(max-width:700px){.site-footer{grid-template-columns:repeat(2,1fr);gap:30px 20px}}

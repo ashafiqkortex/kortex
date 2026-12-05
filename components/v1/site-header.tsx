@@ -5,9 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Arrow } from "./icons";
 import { v1 } from "./paths";
-import { NAV, PHONE, PHONE_HREF, type NavGroup, type NavLink } from "./nav-data";
-
-const isGroup = (item: NavGroup | NavLink): item is NavGroup => "items" in item;
+import { NAV, PHONE, PHONE_HREF } from "./nav-data";
 
 // Hover opens the menu immediately; leaving closes it after a short grace
 // period so a diagonal mouse path to the panel doesn't dismiss it.
@@ -74,8 +72,7 @@ export function SiteHeader() {
       </Link>
 
       <nav className="main-nav" aria-label="Primary">
-        {NAV.map((item) =>
-          isGroup(item) ? (
+        {NAV.map((item) => (
             <div
               key={item.label}
               className={`nav-menu${open === item.label ? " is-open" : ""}`}
@@ -97,9 +94,9 @@ export function SiteHeader() {
                   <div className="dropdown-section" key={section.heading ?? i}>
                     {section.heading && <p>{section.heading}</p>}
                     {section.lead && (
-                      <Link className={section.lead.note && item.width ? "resource-lead" : "dropdown-lead"} href={v1(section.lead.href)}>
+                      <Link className="dropdown-lead" href={v1(section.lead.href)}>
                         <span>{section.lead.label}</span>
-                        {section.lead.note && (item.width ? <small>{section.lead.note}</small> : <strong>{section.lead.note}</strong>)}
+                        {section.lead.note && <strong>{section.lead.note}</strong>}
                       </Link>
                     )}
                     {section.nested && (
@@ -112,10 +109,7 @@ export function SiteHeader() {
                 ))}
               </div>
             </div>
-          ) : (
-            <Link key={item.href} href={v1(item.href)}>{item.label}</Link>
-          )
-        )}
+        ))}
       </nav>
 
       <div className="header-contact">
@@ -137,8 +131,7 @@ export function SiteHeader() {
         </button>
         {mobileOpen && (
           <div className="mobile-panel">
-            {NAV.map((item) =>
-              isGroup(item) ? (
+            {NAV.map((item) => (
                 <div className={`mobile-section${mobileSection === item.label ? " is-open" : ""}`} key={item.label}>
                   <button type="button" aria-expanded={mobileSection === item.label}
                     onClick={() => setMobileSection(mobileSection === item.label ? null : item.label)}>
@@ -161,10 +154,11 @@ export function SiteHeader() {
                     </div>
                   )}
                 </div>
-              ) : (
-                <Link key={item.href} href={v1(item.href)}>{item.label}</Link>
-              )
-            )}
+            ))}
+            <div className="mobile-pinned">
+              <Link className="mobile-pinned-cta" href={v1("/contact")}>Request a Straight Talk call <Arrow /></Link>
+              <a className="mobile-pinned-call" href={PHONE_HREF}>Call {PHONE}</a>
+            </div>
           </div>
         )}
       </div>
