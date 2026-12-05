@@ -160,7 +160,7 @@ export default function V1AiReceptionistPage() {
               those rules goes to a person.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
               <a className="inline-link" href="#hear-a-call">Read a sample call <Arrow /></a>
             </div>
             <p className="rcp-support">
@@ -305,7 +305,7 @@ export default function V1AiReceptionistPage() {
             </ul>
             <p className="rcp-honest">If the numbers do not support it, we will tell you.</p>
             <div className="actions">
-              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
               <a className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></a>
             </div>
             <p className="rcp-reassure">FREE &middot; 30 MINUTES &middot; NO OBLIGATION</p>
@@ -391,7 +391,7 @@ export default function V1AiReceptionistPage() {
                 <label>Phone<input type="tel" name="phone" autoComplete="tel" /></label>
               </div>
             </fieldset>
-            <button className="button" type="submit">Book a Straight Talk call <Arrow /></button>
+            <button className="button" type="submit">Request a Straight Talk call <Arrow /></button>
             <p className="rcp-form-note">
               We read what you send and reply within one business day to arrange your free 30-minute Straight Talk call.
             </p>

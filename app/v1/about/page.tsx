@@ -122,7 +122,7 @@ export default function AboutPage() {
           <h1>The person who advises you is the person who builds it.</h1>
           <p className="abt-lede">An AI + Automation platform touches how your work is quoted, documented, approved and billed. Kortex is a Bethesda-based firm that builds these platforms around a company&rsquo;s own documents, systems and teams. You own the code and the data, and you should know who built them.</p>
           <div className="actions">
-            <a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a>
+            <a className="button" href="#workflow-form">Request a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
         </div>

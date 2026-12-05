@@ -6,7 +6,7 @@ import "./contact.css";
 export const metadata: Metadata = {
   title: "Contact Kortex | Tell us your toughest business challenge",
   description:
-    "Call (301) 889-8546 or book a free 30-minute Straight Talk call with the person who would build your AI + Automation platform. Leave with the one fix worth doing first.",
+    "Call (301) 889-8546 or request a free 30-minute Straight Talk call with the person who would build your AI + Automation platform. Leave with the one fix worth doing first.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://kortexconsulting.com/contact" },
 };
@@ -56,7 +56,7 @@ export default function V1ContactPage() {
         <p className="contact-lede">
           A free 30-minute Straight Talk call with the person who would build it. Tell us what slows
           the business down, and leave with the one fix worth doing first, whether or not you hire
-          us.
+          us. Send a few lines below and we reply within one business day with times for the call.
         </p>
         <div className="contact-direct">
           <a className="contact-phone" href="tel:+13018898546">(301) 889-8546</a>

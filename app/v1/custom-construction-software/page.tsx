@@ -198,7 +198,7 @@ export default function CustomConstructionSoftwarePage() {
               what goes unused is retired, so the running cost follows what you actually use.
             </p>
             <div className="actions">
-              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#fit-review-form">Request a Straight Talk call <Arrow /></a>
               <a className="inline-link" href="#comparison">See the difference <span aria-hidden="true">&darr;</span></a>
             </div>
             <p className="pcx-support">
@@ -372,7 +372,7 @@ export default function CustomConstructionSoftwarePage() {
                 A product demonstration shows what the software can do. Following one real workflow
                 shows what the company will still have to do around it.
               </p>
-              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#fit-review-form">Request a Straight Talk call <Arrow /></a>
             </div>
           </div>
         </div>
@@ -428,7 +428,7 @@ export default function CustomConstructionSoftwarePage() {
             </p>
             <p className="pcx-honest-line">If what you have is enough, we will say so.</p>
             <div className="pcx-review-cta">
-              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#fit-review-form">Request a Straight Talk call <Arrow /></a>
               <span className="pcx-reassure">ONE WORKFLOW &middot; STRAIGHT ANSWER &middot; NO OBLIGATION</span>
             </div>
             <p className="pcx-support">On a free 30-minute Straight Talk call with the person who would build it, you leave with the one fix worth doing first, whether or not you hire us.</p>

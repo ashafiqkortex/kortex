@@ -209,7 +209,7 @@ export default function V1AiCustomerServicePage() {
               brings anything unusual to the right person.
             </p>
             <div className="actions">
-              <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="acs-support">
@@ -363,7 +363,7 @@ export default function V1AiCustomerServicePage() {
                 If the sample is enough to estimate the staff time tied up in the current process, we will say so on the call and explain how any estimate is made.
               </p>
               <div className="actions">
-                <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
+                <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
               </div>
               <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
               <p className="acs-reassure">
@@ -407,7 +407,7 @@ export default function V1AiCustomerServicePage() {
             pursuing.
           </p>
           <div className="actions">
-            <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
+            <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           </div>
         </div>

@@ -46,7 +46,7 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>{title} <span>{accent}</span></h1>
         <p className="lede">{lede}</p>
         <div className="ctas">
-          <Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link>
+          <Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link>
           <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
         </div>
         {flow && <Flow spec={flow} />}

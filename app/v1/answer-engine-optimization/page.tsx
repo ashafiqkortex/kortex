@@ -104,7 +104,7 @@ export default function V1AeoPage() {
             recommended and whether the information about your business is accurate.
           </p>
           <div className="actions">
-            <a className="button" href="#aeo-form">Book a Straight Talk call <Arrow /></a>
+            <a className="button" href="#aeo-form">Request a Straight Talk call <Arrow /></a>
             <a className="inline-link" href="/v1/fit-check">Or take the AI + Automation Fit Check <Arrow /></a>
           </div>
           <p className="aeo-support">
@@ -229,7 +229,7 @@ export default function V1AeoPage() {
                 Kortex can control what AI says.
               </p>
               <div className="actions">
-                <a className="button" href="#aeo-form">Book a Straight Talk call <Arrow /></a>
+                <a className="button" href="#aeo-form">Request a Straight Talk call <Arrow /></a>
               </div>
               <p className="aeo-support">
                 Tell us what work and locations matter most. We will handle the technical part.
@@ -391,7 +391,7 @@ export default function V1AeoPage() {
             <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
           </div>
           <label>Email<input name="email" type="email" autoComplete="email" /></label>
-          <button className="button" type="submit">Book a Straight Talk call <Arrow /></button>
+          <button className="button" type="submit">Request a Straight Talk call <Arrow /></button>
           <p className="aeo-form-note">
             <span>AFTER YOU SUBMIT</span>
             Thank you. We will contact you within one business day to arrange your free

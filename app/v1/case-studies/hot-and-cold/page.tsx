@@ -372,7 +372,7 @@ export default function HotAndColdCaseStudy() {
           leave it alone, whether or not you hire us.
         </p>
         <div className="contact-actions">
-          <a className="button" href="/v1/contact">Book a Straight Talk call <Arrow /></a>
+          <a className="button" href="/v1/contact">Request a Straight Talk call <Arrow /></a>
           <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
         </div>

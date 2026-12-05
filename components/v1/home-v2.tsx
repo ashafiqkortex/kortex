@@ -52,7 +52,7 @@ export default function KortexHomeV2() {
         <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so checking it takes seconds, not a redo. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
         <div className="ctas">
           <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
-          <Link className="btn" href={V2.book}>Book a Straight Talk call</Link>
+          <Link className="btn" href={V2.book}>Request a Straight Talk call</Link>
         </div>
         <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
         <p className="hm-behind">Behind this text: real screens from systems we built, filled with sample data.</p>
@@ -178,7 +178,7 @@ export default function KortexHomeV2() {
           <h2>Two free ways to get a straight answer.</h2>
           <div className="offer">
             <div className="o"><div className="p">Free · 2 minutes</div><h3>AI + Automation Fit Check</h3><p>Pick your company size and answer eight questions. See which parts of your business need AI, which need automation, and which to leave alone.</p><Link className="btn" href={V2.fitCheck}>Take the Fit Check</Link></div>
-            <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={V2.book}>Book a Straight Talk call</Link></div>
+            <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={V2.book}>Request a Straight Talk call</Link></div>
           </div>
           <p className="sub" style={{ marginTop: 24 }}><b style={{ color: "var(--ink)" }}>Then, if it&rsquo;s worth it:</b> we quote the build, hand you the system to own, and keep it running for you only if you want us to.</p>
         </div>

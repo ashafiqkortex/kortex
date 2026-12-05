@@ -173,7 +173,7 @@ export function FollowUpAuditForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Request a Straight Talk call"} <Arrow />
         </button>
       </div>
 
@@ -183,7 +183,7 @@ export function FollowUpAuditForm() {
       </div>
 
       <small className="form-note">
-        Or skip the form and call <a href="tel:+13018898546">(301) 889-8546</a>. It goes to a
+        We reply within one business day with times for the call. Or skip the form and call <a href="tel:+13018898546">(301) 889-8546</a>. It goes to a
         person, not a queue.
       </small>
     </form>

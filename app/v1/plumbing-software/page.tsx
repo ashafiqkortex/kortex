@@ -201,7 +201,7 @@ export default function PlumbingSoftwarePage() {
             recorded once, with the photos on the ticket and the totals in QuickBooks.
           </p>
           <div className="actions">
-            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/mep-contractors")}>How we work with MEP trades <Arrow /></a>
           </div>
           <p className="pl-cta-note">Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
@@ -256,7 +256,7 @@ export default function PlumbingSoftwarePage() {
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
         <div className="pl-effect"><strong>BUSINESS EFFECT</strong><p>{fx}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a></div>
     </section>
 
     {/* 04 — proof, cross-trade and honest. No mechanical numbers wall here;
@@ -332,7 +332,7 @@ export default function PlumbingSoftwarePage() {
       <h2>Show us one call, street to paid invoice.</h2>
       <p>Bring the workflow that costs your office the most — the six a.m. emergency, the jetting calendar in one person&rsquo;s head, the photos scattered across three phones. On a free 30-minute Straight Talk call, tell us where it breaks and we will tell you the one fix worth doing first.</p>
       <div className="contact-actions">
-        <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+        <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
         <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>

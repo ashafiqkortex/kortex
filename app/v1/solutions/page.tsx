@@ -86,7 +86,7 @@ export default function SolutionsHubPage() {
           <h2>The parts come after the problem.</h2>
           <p className="sub">AI agents, customer service, call answering, sales follow-up and showing up in AI search are pieces we build inside these solutions, when they earn their place. Each area page links to how that part is built.</p>
           <div className="ctas" style={{ marginTop: 28 }}>
-            <Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link>
+            <Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link>
             <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
           </div>
         </div>

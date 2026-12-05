@@ -187,7 +187,7 @@ export default function AiConsultantWashingtonDcPage() {
           <h1>A local AI consultant who starts with the work&mdash;<em>not the technology.</em></h1>
           <p className="wdc-lede">Based in Bethesda, Kortex builds custom AI + Automation platforms for businesses across DC, Maryland and Northern Virginia, around your own documents, systems and teams. We start with one workflow where AI&mdash;or plain automation&mdash;can remove real office work, with sources behind every answer and approvals where it matters.</p>
           <div className="actions">
-            <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+            <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
           </div>
           <p className="wdc-cta-note">A free 30-minute Straight Talk call about your toughest challenge. Meet online, in Bethesda or at your office when geography allows.</p>
@@ -278,7 +278,7 @@ export default function AiConsultantWashingtonDcPage() {
           </div>
         </div>
         <p className="wdc-honest">If there is no meaningful opportunity&mdash;or AI is not the right answer&mdash;we will say so.</p>
-        <div className="actions"><a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a></div>
+        <div className="actions"><a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a></div>
         <p className="wdc-reassure">30 MINUTES <i>&middot;</i> DIRECT WITH KORTEX <i>&middot;</i> NO OBLIGATION</p>
         <p className="wdc-verify">Free, with the person who would build it. You leave with the one fix worth doing first, whether or not you hire us.</p>
       </div>

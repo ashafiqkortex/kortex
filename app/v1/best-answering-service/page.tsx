@@ -231,7 +231,7 @@ export default function BestAnsweringServicePage() {
               accomplish&mdash;not only the monthly price.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
               <a className="inline-link" href={v1("/ai-receptionist") + "#hear-a-call"}>Read a sample AI receptionist call <Arrow /></a>
             </div>
             <p className="bas-support">
@@ -442,7 +442,7 @@ export default function BestAnsweringServicePage() {
             </ul>
             <p className="bas-honest">If a live service is the better answer, we will tell you.</p>
             <div className="bas-review-cta">
-              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
               <span className="bas-reassure">FREE &middot; 30 MINUTES &middot; FAIR RECOMMENDATION &middot; NO OBLIGATION</span>
             </div>
             <p className="bas-note">With the person who would build it.</p>

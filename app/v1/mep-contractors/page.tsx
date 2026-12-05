@@ -102,7 +102,7 @@ export default function MepContractorsPage() {
       <p className="eyebrow"><span /> AI + AUTOMATION FOR MEP CONTRACTORS</p>
       <h1>Add more field capacity. <em>Not more office chaos.</em></h1>
       <p className="mepx-lede">Admin in the evenings, every job typed twice, tools that don&rsquo;t talk to each other. Kortex builds custom AI + Automation platforms you own. For an MEP contractor, that means dispatch, technicians, job records, payroll and billing connected and recorded once, built around the way your company already works.</p>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a></div>
       <p className="mepx-cta-note">A free 30-minute Straight Talk call about the process creating the most chasing, correction or delay. Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
       <div className="mepx-trust"><span>BUILT AROUND YOUR OPERATION · TESTED WITH YOUR CREW · OWNED BY YOUR COMPANY</span></div>
     </section>
@@ -142,7 +142,7 @@ export default function MepContractorsPage() {
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
         <div className="mepx-effect"><strong>BUSINESS EFFECT</strong><p>{fx}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a></div>
     </section>
 
     <section className="mepx-growth section-pad">
@@ -173,7 +173,7 @@ export default function MepContractorsPage() {
         <ul className="mepx-checks">{pilotChecks.map((c) => <li key={c}><Check />{c}</li>)}</ul>
         <aside><strong>BEFORE YOU DECIDE ANYTHING</strong><p>Spend five minutes looking at the workflow with the person who would use it most.</p></aside>
       </div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a></div>
     </section>
 
     <section className="mepx-case section-pad">
@@ -200,7 +200,7 @@ export default function MepContractorsPage() {
       <h2>Let&rsquo;s improve one workflow first.</h2>
       <p>On a free 30-minute Straight Talk call, tell us about the process creating the most chasing, correction or delay. We will tell you the one fix worth doing first, and whether it needs AI, automation or neither.</p>
       <div className="contact-actions">
-        <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+        <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
         <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>

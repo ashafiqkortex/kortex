@@ -194,7 +194,7 @@ export default function BuildersAndGeneralContractorsPage() {
           <p className="eyebrow"><span /> AI + AUTOMATION FOR BUILDERS AND GENERAL CONTRACTORS</p>
           <h1>Know which projects need attention <em>before the monthly report</em> tells you.</h1>
           <p className="bgc-lede">Pay-app backup rebuilt by hand, the same status typed into three trackers, tools that don&rsquo;t talk to each other. Kortex builds custom AI + Automation platforms you own. For a builder or GC, that means subcontractor readiness, open decisions, change exposure and pay-application gaps connected across the company, without replacing the systems your teams already use.</p>
-          <div className="actions"><a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a></div>
+          <div className="actions"><a className="button" href="#workflow-form">Request a Straight Talk call <Arrow /></a></div>
           <p className="bgc-cta-note">A free 30-minute Straight Talk call about one handoff affecting margin, cash or payment. Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
         </div>
         <div className="bgc-hero-visual" aria-hidden="true">
@@ -299,7 +299,7 @@ export default function BuildersAndGeneralContractorsPage() {
         </article>)}
       </div>
       <p className="bgc-starts-note">Once one workflow is working, the same definitions can be used across projects so leadership sees where attention is required without becoming the reporting system.</p>
-      <div className="actions"><a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a></div>
+      <div className="actions"><a className="button" href="#workflow-form">Request a Straight Talk call <Arrow /></a></div>
     </section>
 
     {/* ---- 04 Existing systems: keep / fix ---- */}
@@ -332,7 +332,7 @@ export default function BuildersAndGeneralContractorsPage() {
         <h2>Do not begin with a company-wide software rollout.</h2>
         <p>On a free 30-minute Straight Talk call, tell us about a workflow where missing information, an unclear responsibility or a late decision affects margin, cash, compliance or payment. We will tell you the one fix worth doing first.</p>
         <ol>{pilotSteps.map((s, i) => <li key={s}><span>0{i + 1}</span>{s}</li>)}</ol>
-        <div className="actions"><a className="button" href="#workflow-form">Book a Straight Talk call <Arrow /></a></div>
+        <div className="actions"><a className="button" href="#workflow-form">Request a Straight Talk call <Arrow /></a></div>
         <p className="bgc-reassure">ONE LIVE JOB <i>&middot;</i> ONE DEFINED HANDOFF <i>&middot;</i> NO COMPANY-WIDE COMMITMENT</p>
       </div>
     </section>

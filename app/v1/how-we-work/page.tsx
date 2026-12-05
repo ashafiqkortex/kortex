@@ -68,7 +68,7 @@ export default function HowWeWorkPage() {
           <h2>How we make sure it solves the right problem, is worth what it costs, and keeps working.</h2>
           <Journey />
           <div className="ctas" style={{ marginTop: 28 }}>
-            <Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link>
+            <Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link>
             <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
           </div>
         </div>

@@ -66,7 +66,7 @@ export default function RentVsOwnPage() {
           <Link href="/v1/fit-check">Take the AI + Automation Fit Check</Link>.
         </p>
         <div className="tools-close-actions">
-          <Link className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></Link>
+          <Link className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></Link>
           <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
         </div>
       </section>

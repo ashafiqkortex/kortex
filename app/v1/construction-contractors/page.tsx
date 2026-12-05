@@ -133,7 +133,7 @@ export default function ConstructionContractorsPage() {
         <p className="eyebrow"><span /> AI + AUTOMATION FOR CONSTRUCTION CONTRACTORS</p>
         <h1>See margin problems while there is <em>still time to act.</em></h1>
         <p className="conx-lede">Backup typed twice, approvals stuck in inboxes, tools that don&rsquo;t talk to each other. Kortex builds custom AI + Automation platforms you own. For a contractor, that means field records, change work, approvals, cost exposure and billing connected in one dependable project workflow.</p>
-        <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+        <div className="actions"><a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a></div>
         <p className="conx-cta-note">Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
       </div>
       <div className="conx-trust"><span>BUILT AROUND YOUR OPERATION</span><i>·</i><span>TESTED ON YOUR OWN DATA</span><i>·</i><span>OWNED BY YOUR COMPANY</span></div>
@@ -172,7 +172,7 @@ export default function ConstructionContractorsPage() {
         <div className="conx-module-head"><span>0{i + 1}</span><h3>{t}</h3></div>
         <div><p>{c}</p><p className="conx-effect"><strong>BUSINESS EFFECT</strong>{e}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a></div>
     </section>
 
     <section className="conx-stack section-pad">
@@ -201,7 +201,7 @@ export default function ConstructionContractorsPage() {
         <aside className="conx-roles">
           <strong>WHO SEES WHAT</strong>
           <ul>{roles.map((r) => <li key={r}><Check />{r}</li>)}</ul>
-          <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+          <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
         </aside>
       </div>
     </section>
@@ -242,7 +242,7 @@ export default function ConstructionContractorsPage() {
           <h2>Let&rsquo;s improve one project workflow first.</h2>
           <p>Bring us the process where information arrives too late, responsibilities become unclear or margin is exposed. On a free 30-minute Straight Talk call with the person who would build it, leave with the one fix worth doing first, whether or not you hire us.</p>
           <div className="conx-contact-actions">
-            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
           </div>

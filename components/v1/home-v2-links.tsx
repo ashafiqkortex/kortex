@@ -18,7 +18,7 @@ export function CtaBand() {
         </div>
         <div className="ctas">
           <Link className="btn inv" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
-          <Link className="btn" href={HOME.book}>Book a Straight Talk call</Link>
+          <Link className="btn" href={HOME.book}>Request a Straight Talk call</Link>
         </div>
       </div>
     </section>

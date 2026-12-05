@@ -219,7 +219,7 @@ export default function V1AiAgentDevelopmentPage() {
               Start with one workflow, measure it against today, then expand.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="agd-support">
@@ -383,7 +383,7 @@ export default function V1AiAgentDevelopmentPage() {
               </ul>
               <p className="agd-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
-                <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+                <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
                 <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
               </div>
               <p className="agd-reassure">30 MINUTES &middot; ONE WORKFLOW &middot; HONEST GO / NO-GO VIEW</p>

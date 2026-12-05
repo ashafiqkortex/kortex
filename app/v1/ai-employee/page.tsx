@@ -198,7 +198,7 @@ export default function V1AiEmployeePage() {
               real decisions to your team.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="aie-support">
@@ -437,7 +437,7 @@ export default function V1AiEmployeePage() {
             AI + Automation platform you own.
           </p>
           <div className="actions aie-final-actions">
-            <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+            <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           </div>
         </div>

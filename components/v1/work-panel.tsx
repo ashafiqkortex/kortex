@@ -245,7 +245,7 @@ export function WorkPage({ d }: { d: WorkData }) {
               <span className="p">30 minutes</span>
               <h3>Straight Talk call</h3>
               <p>With the person who would build it. You leave with the one fix worth doing first, whether or not you hire us.</p>
-              <Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link>
+              <Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link>
             </div>
             <div className="o">
               <span className="p">2 minutes · eight questions</span>

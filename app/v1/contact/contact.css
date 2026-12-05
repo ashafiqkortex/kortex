@@ -46,6 +46,7 @@
 .v1-form ::placeholder{color:#9c9992}
 .v1-form .button{align-self:flex-start;margin-top:4px}
 .v1-form .button[disabled]{opacity:.6;cursor:progress}
+.form-how{font-size:15px;line-height:1.5;color:#3d3c39;margin:6px 0 4px}
 .form-note{font-size:13.5px;line-height:1.55;color:#6d6b66}
 .form-note a{color:#754600;border-bottom:1px solid #d6c3ab}
 .form-error{margin:0;padding:13px 15px;background:#fbe9e4;border-left:3px solid #a8492a;

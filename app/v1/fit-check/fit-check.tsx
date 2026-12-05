@@ -294,7 +294,7 @@ export function FitCheck() {
           </div>
           <p className="note">A starting point from your answers, not a diagnosis. In a free 30-minute call we look at the real work and tell you what is worth fixing first, whether or not you hire us.</p>
           <div className="ctas" style={{ marginTop: 16 }}>
-            <Link className="btn solid" href={V2.book}>Talk it through: book a Straight Talk call</Link>
+            <Link className="btn solid" href={V2.book}>Talk it through: request a Straight Talk call</Link>
             <button className="btn" type="button" onClick={restart}>Start again</button>
           </div>
         </section>

@@ -59,7 +59,7 @@ export default function WorkHub() {
           ))}
         </div>
         <div className="ctas" style={{ marginTop: 32 }}>
-          <Link className="btn solid" href="/v1/contact">Book a Straight Talk call</Link>
+          <Link className="btn solid" href="/v1/contact">Request a Straight Talk call</Link>
           <Link className="btn" href="/v1/fit-check">Take the AI + Automation Fit Check</Link>
         </div>
       </div>

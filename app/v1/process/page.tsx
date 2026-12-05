@@ -389,7 +389,7 @@ export default function ProcessPage() {
         <h1>Seven steps. Each one ends in something you can check.</h1>
         <p className="lede">No promises you can&rsquo;t verify. Here is exactly what we do at each step, what we need from you, and what you get to keep.</p>
         <div className="ctas">
-          <Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link>
+          <Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link>
           <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
         </div>
       </div>
@@ -463,7 +463,7 @@ export default function ProcessPage() {
           <h2>Two free ways to get a straight answer.</h2>
           <div className="offer">
             <div className="o"><div className="p">Free · 2 minutes</div><h3>AI + Automation Fit Check</h3><p>Pick your company size and answer eight questions. See which parts of your business need AI, which need automation, and which to leave alone.</p><Link className="btn" href={HOME.fitCheck}>Take the Fit Check</Link></div>
-            <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link></div>
+            <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link></div>
           </div>
           <p className="sub" style={{ marginTop: 18 }}>See how this looks in your world: <Link href="/v1/industries" style={{ color: "var(--teal)" }}>industries</Link>.</p>
         </div>

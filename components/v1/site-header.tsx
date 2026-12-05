@@ -123,7 +123,7 @@ export function SiteHeader() {
           <span className="phone-full">{PHONE}</span>
           <span className="phone-mobile" aria-label="Call Kortex">☎</span>
         </a>
-        <Link className="nav-cta" href={v1("/contact")}>Book a Straight Talk call <Arrow /></Link>
+        <Link className="nav-cta" href={v1("/contact")}>Request a Straight Talk call <Arrow /></Link>
       </div>
 
       <div className={`mobile-navigation${mobileOpen ? " is-open" : ""}`}>

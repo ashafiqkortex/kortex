@@ -213,7 +213,7 @@ export default function V1AiAgentsForBusinessPage() {
               you choose one workflow worth improving, and tell you when a simpler answer is better.
             </p>
             <div className="actions">
-              <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="afb-support">Automation where it works. AI where it earns its place. You where it matters. No AI knowledge required.</p>
@@ -385,7 +385,7 @@ export default function V1AiAgentsForBusinessPage() {
               </ul>
               <p className="afb-honest">If an agent is unnecessary, we will say so.</p>
               <div className="actions">
-                <a className="button" href="#review-form">Book a Straight Talk call <Arrow /></a>
+                <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
                 <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
               </div>
               <p className="afb-reassure">30 MINUTES <i>&middot;</i> ONE WORKFLOW <i>&middot;</i> HONEST GO / NO-GO VIEW</p>

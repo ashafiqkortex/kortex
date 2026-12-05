@@ -201,7 +201,7 @@ export default function V1AiSdrPage() {
               team already uses&mdash;then brings genuine buying conversations to your sales team.
             </p>
             <div className="actions">
-              <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
               <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>
             </div>
             <p className="sdr-support">
@@ -270,7 +270,7 @@ export default function V1AiSdrPage() {
         </div>
         {/* Mid-page CTA — the same Straight Talk call, not a second offer. */}
         <div className="actions">
-          <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
+          <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
         </div>
       </section>
 
@@ -440,7 +440,7 @@ export default function V1AiSdrPage() {
             system connected to the rest of your operation.
           </p>
           <div className="contact-actions">
-            <a className="button" href="#audit-form">Book a Straight Talk call <Arrow /></a>
+            <a className="button" href="#audit-form">Request a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="/v1/fit-check">OR TAKE THE AI + AUTOMATION FIT CHECK</a>
           </div>
         </div>

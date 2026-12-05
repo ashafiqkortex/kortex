@@ -95,7 +95,7 @@ export function WorkflowReviewForm() {
   return (
     <form className="v1-form" onSubmit={submit} noValidate>
       <p className="abt-form-step">STEP {step} OF 2 &mdash; {step === 1 ? "THE WORKFLOW" : "CONTACT"}</p>
-      <p className="form-index">BOOK A STRAIGHT TALK CALL</p>
+      <p className="form-index">REQUEST A STRAIGHT TALK CALL</p>
 
       <div data-step="1" style={step === 1 ? undefined : { display: "none" }}>
         <div className="form-row">
@@ -139,7 +139,7 @@ export function WorkflowReviewForm() {
         {phase === "error" && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={phase === "sending"}>
-          {phase === "sending" ? "Sending…" : "Book a Straight Talk call"} <Arrow />
+          {phase === "sending" ? "Sending…" : "Request a Straight Talk call"} <Arrow />
         </button>
       </div>
 
@@ -149,7 +149,7 @@ export function WorkflowReviewForm() {
       </div>
 
       <small className="form-note">
-        Or skip the form and call <a href="tel:+13018898546">(301) 889-8546</a>. It goes to a
+        We reply within one business day with times for the call. Or skip the form and call <a href="tel:+13018898546">(301) 889-8546</a>. It goes to a
         person, not a queue.
       </small>
     </form>

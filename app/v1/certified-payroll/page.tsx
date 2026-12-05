@@ -555,7 +555,7 @@ export default function CertifiedPayrollPage() {
             what we build for. Plain automation where it works, AI only where it earns its place.
           </p>
           <div className="actions">
-            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/fit-check")}>Take the AI + Automation Fit Check <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">OR CALL (301) 889-8546</a>
           </div>

@@ -153,7 +153,7 @@ export default function CustomFieldServiceSoftwarePage() {
               actually use.
             </p>
             <div className="actions">
-              <a className="button" href="#fit-review">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#fit-review">Request a Straight Talk call <Arrow /></a>
               <a className="inline-link" href={v1("/tools/rent-vs-own")}>Use the rent-vs-own calculator <Arrow /></a>
             </div>
             <p className="st-support">
@@ -391,7 +391,7 @@ export default function CustomFieldServiceSoftwarePage() {
             </ul>
             <p className="st-honest">If what you have is enough, we will say so.</p>
             <div className="st-review-cta">
-              <a className="button" href="#fit-review-form">Book a Straight Talk call <Arrow /></a>
+              <a className="button" href="#fit-review-form">Request a Straight Talk call <Arrow /></a>
               <span className="st-reassure">ONE WORKFLOW · STRAIGHT ANSWER · NO OBLIGATION</span>
             </div>
             <p className="st-support">On a free 30-minute Straight Talk call with the person who would build it, you leave with the one fix worth doing first, whether or not you hire us.</p>

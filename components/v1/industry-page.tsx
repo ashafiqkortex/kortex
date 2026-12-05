@@ -43,7 +43,7 @@ export function IndustryPage({ industry, title, lede, audience, pains, quotes, u
         <p className="lede">{lede}</p>
         <div className="ctas">
           <Link className="btn solid" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
-          <Link className="btn" href={HOME.book}>Book a Straight Talk call</Link>
+          <Link className="btn" href={HOME.book}>Request a Straight Talk call</Link>
         </div>
       </div>
 
@@ -129,7 +129,7 @@ export function IndustryPage({ industry, title, lede, audience, pains, quotes, u
           <h2>Two free ways to get a straight answer.</h2>
           <div className="offer">
             <div className="o"><div className="p">Free · 2 minutes</div><h3>AI + Automation Fit Check</h3><p>Pick your company size and answer eight questions. See which parts of your {unit} need AI, which need automation, and which to leave alone.</p><Link className="btn" href={HOME.fitCheck}>Take the Fit Check</Link></div>
-            <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={HOME.book}>Book a Straight Talk call</Link></div>
+            <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link></div>
           </div>
           <p className="sub ind-foot">Then, if it&rsquo;s worth it: one per-project fee, a system you own, and support only if you want it. <Link href="/v1/process" style={{ color: "var(--teal)" }}>See our process</Link>.</p>
         </div>

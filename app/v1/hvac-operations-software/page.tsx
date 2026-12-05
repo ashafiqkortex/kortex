@@ -199,7 +199,7 @@ export default function HvacOperationsSoftwarePage() {
             invoicing recorded once, synced with QuickBooks. No per-seat fees.
           </p>
           <div className="actions">
-            <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+            <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
             <a className="inline-link" href={v1("/case-studies/hot-and-cold")}>See the first build <Arrow /></a>
           </div>
           <p className="hv-cta-note">Not ready to talk? <a href={v1("/fit-check")}>Take the 2-minute AI + Automation Fit Check</a>.</p>
@@ -253,7 +253,7 @@ export default function HvacOperationsSoftwarePage() {
         <span>{tag}</span><h3>{t}</h3><p>{c}</p>
         <div className="hv-effect"><strong>BUSINESS EFFECT</strong><p>{fx}</p></div>
       </article>)}</div>
-      <div className="actions"><a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a></div>
+      <div className="actions"><a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a></div>
     </section>
 
     {/* 04 — proof. The one trade page allowed to carry the full Hot & Cold
@@ -337,7 +337,7 @@ export default function HvacOperationsSoftwarePage() {
       <h2>Show us one job, first call to paid invoice.</h2>
       <p>Bring the workflow that costs your office the most hours — the dispatch board, the tune-up backlog, the tickets that come back half-blank. On a free 30-minute Straight Talk call, tell us where it breaks and we will tell you the one fix worth doing first.</p>
       <div className="contact-actions">
-        <a className="button" href={v1("/contact")}>Book a Straight Talk call <Arrow /></a>
+        <a className="button" href={v1("/contact")}>Request a Straight Talk call <Arrow /></a>
         <a className="inline-link" href={v1("/fit-check")}>Or take the AI + Automation Fit Check <Arrow /></a>
         <a className="direct-call" href="tel:+13018898546">Or call (301) 889-8546</a>
       </div>
