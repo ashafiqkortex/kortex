@@ -1,0 +1,63 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
+import { track } from "@/lib/track";
+import "./chat-launcher.css";
+
+// "Ask Kortex" launcher (owner's brief, 5 Dec 2026). Only this button ships with the page; the chat panel,
+// its styles and its logic load the first time a visitor reaches for it (hover, focus or tap), so the chat
+// costs nothing on page speed until it is used.
+//
+// Placement: stacked directly above the WhatsApp button rather than merged into it. WhatsApp keeps its
+// one-tap path (it is a known, tracked lead channel and recognisability is its point), and the two read as
+// one group in the corner. The open panel sits above both.
+
+type PanelProps = { open: boolean; onClose: () => void };
+let loader: Promise<ComponentType<PanelProps>> | null = null;
+const loadPanel = () => (loader ??= import("./chat-panel").then((m) => m.ChatPanel));
+
+export function ChatLauncher() {
+  const [Panel, setPanel] = useState<ComponentType<PanelProps> | null>(null);
+  const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+
+  const prefetch = useCallback(() => { void loadPanel(); }, []);
+  // The attribute hides the launcher and WhatsApp button while the panel is open; set it synchronously so
+  // focus can return to the launcher the moment the panel closes.
+  const show = useCallback((v: boolean) => { document.documentElement.toggleAttribute("data-chat-open", v); setOpen(v); }, []);
+  const openChat = useCallback(() => {
+    show(true);
+    track("chat_open", { page: window.location.pathname });
+    loadPanel().then((P) => setPanel(() => P)).catch(() => {
+      // Chunk failed to load (offline, blocked): send the visitor to the contact page instead of a dead button.
+      window.location.href = "/v1/contact";
+    });
+  }, [show]);
+  const close = useCallback(() => { show(false); btn.current?.focus(); }, [show]);
+
+  useEffect(() => () => document.documentElement.removeAttribute("data-chat-open"), []);
+
+  return (
+    <>
+      <button
+        ref={btn}
+        type="button"
+        className="ask-float"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="ask-kortex-panel"
+        onClick={open ? close : openChat}
+        onPointerEnter={prefetch}
+        onFocus={prefetch}
+        onTouchStart={prefetch}
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
+          <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Ask Kortex</span>
+      </button>
+      {Panel ? <Panel open={open} onClose={close} /> : open ? <div className="ask-loading" role="status">Loading the assistant…</div> : null}
+    </>
+  );
+}

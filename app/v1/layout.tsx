@@ -11,6 +11,7 @@ import { GoogleTagQueue, GoogleTagLibrary } from "@/components/google-tag";
 import { SiteHeader } from "@/components/v1/site-header";
 import { SiteFooter } from "@/components/v1/site-footer";
 import { WhatsAppButton } from "@/components/v1/whatsapp-button";
+import { ChatLauncher } from "@/components/v1/chat-launcher";
 import { ClickTracker } from "@/components/v1/click-tracker";
 
 export const metadata = siteMetadata;
@@ -39,6 +40,7 @@ export default function V1Layout({ children }: { children: React.ReactNode }) {
           <main id="main" tabIndex={-1}>{children}</main>
           <SiteFooter />
           <WhatsAppButton />
+          <ChatLauncher />
           <ClickTracker />
         </div>
         <GoogleTagLibrary />
