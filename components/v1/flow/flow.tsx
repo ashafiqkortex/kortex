@@ -30,8 +30,6 @@ export type FlowSpec = {
   held?: { pill: string; out?: string };
   /** Paper ground (light sections). */
   paper?: boolean;
-  /** Accessible summary; defaults to a sentence built from the parts. */
-  label?: string;
 };
 
 const W = 1000;
@@ -103,16 +101,11 @@ export function Flow({ spec }: { spec: FlowSpec }) {
   const ly = H / 2 + 12;
   const ys = ticket ? [ly] : inputs.map((_, i) => ly + (i - (n - 1) / 2) * STEP);
   const yr = ly - 78, yh = ly + 84;
-  const lbl =
-    spec.label ??
-    `${spec.tag}. ${ticket ? `${ticket.k}: ${ticket.t}, ${ticket.miss}` : inputs.map((x) => (typeof x === "string" ? x : x[0])).join(", ")}. ` +
-      `Automation: ${auto.join("; ")}. AI: ${ai.length ? ai.join("; ") : spec.aiNone ?? "not used here"}. ` +
-      `Checkpoint, ${check.by}: ${check.cap}. Ready: ${ready.out}${held ? `. Held: ${held.pill}` : ""}.`;
   return (
-    <figure className={`kf${spec.paper ? " xp" : ""}`} data-k={id} role="img" aria-label={lbl}>
+    <figure className={`kf${spec.paper ? " xp" : ""}`} data-k={id} aria-label={spec.tag}>
       <FlowPlay />
-      <div className="kf-d" style={{ aspectRatio: `${W}/${H}` }} aria-hidden="true">
-        <svg className="kf-w" viewBox={`0 0 ${W} ${H}`}>
+      <div className="kf-d" style={{ aspectRatio: `${W}/${H}` }}>
+        <svg className="kf-w" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           {ys.map((y, i) => (
             <Bundle key={i} x0={ticket ? IX + 8 : IX + 6} y0={y} x1={A0} y1={ly} d={i * 0.06} k={ticket ? 0.2 : 0.3} />
           ))}
