@@ -3,6 +3,7 @@ import { v1 } from "@/components/v1/paths";
 import { Arrow, Check } from "@/components/v1/icons";
 import { CustomerServiceAuditForm } from "./customer-service-audit-form";
 import "./customer-service.css";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-ai-customer-service-page-copy-and-design.md, Aug 2026).
@@ -176,6 +177,19 @@ const jsonLd = [
   },
 ];
 
+// Flow theme: the section's own steps, drawn.
+const FLOW: FlowSpec = {
+  id: "acs",
+  tag: "Workflow diagram · sample data",
+  inLabel: "A customer asks",
+  inputs: [["a customer request", "mail"], "the job or account", ["approved documents", "doc"]],
+  auto: ["Matches the customer and job", "Reads only what it is allowed to use", "Records the conversation"],
+  ai: ["Understands what the customer is asking", "Answers with the source kept alongside"],
+  check: { by: "a rule", cap: "Only permitted, low-risk steps go ahead" },
+  ready: { pill: "document sent", out: "The approved report goes back to the customer", gain: "Someone no longer stops to find it and resend it." },
+  held: { pill: "to a person", out: "A scope dispute goes to the manager, conversation attached." },
+};
+
 export default function V1AiCustomerServicePage() {
   return (
     <>
@@ -260,6 +274,7 @@ export default function V1AiCustomerServicePage() {
           access to the information behind the answer.
         </p>
         <p className="acs-workflow-label">A useful system follows a simple path:</p>
+        <Flow spec={FLOW} />
         <ol className="acs-steps">
           {WORKFLOW.map((s, i) => (
             <li key={s.t} className={s.human ? "acs-step-human" : undefined}>

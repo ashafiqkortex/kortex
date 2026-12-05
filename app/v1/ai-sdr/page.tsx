@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Arrow, Check } from "@/components/v1/icons";
 import { FollowUpAuditForm } from "./follow-up-audit-form";
 import "./sdr.css";
+import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 
 // Source of truth: the senior-reviewed copy + design doc
 // (kortex-ai-sdr-page-copy-and-design.md, Aug 2026).
@@ -168,6 +169,19 @@ const jsonLd = [
   },
 ];
 
+// Flow theme: the section's own steps, drawn.
+const FLOW: FlowSpec = {
+  id: "sdr",
+  tag: "Workflow diagram · sample data",
+  inLabel: "No reply yet",
+  inputs: ["approved leads", ["quotes", "doc"], "renewals"],
+  auto: ["Watches what needs a next step", "Sends only approved communication", "Records who replied and what has gone quiet"],
+  ai: ["Picks out questions, objections and buying signals in replies"],
+  check: { by: "a person", cap: "The conversation is brought to a person" },
+  ready: { pill: "handed over", out: "The salesperson picks it up, history attached", gain: "A person still earns the work." },
+  held: { pill: "stopped", out: "Stop when the situation changes." },
+};
+
 export default function V1AiSdrPage() {
   return (
     <>
@@ -269,6 +283,7 @@ export default function V1AiSdrPage() {
           A useful system does not send endless messages or pretend to hold a relationship. It
           handles the repeatable parts around the salesperson:
         </p>
+        <Flow spec={FLOW} />
         <ol className="sdr-flow-rows">
           {WORKFLOW.map((w, i) => (
             <li key={w.t} className={w.amber ? "sdr-flow-human" : undefined}>
