@@ -184,7 +184,8 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
               <div className="sol-cap" key={c.name}><b>{c.name}</b><p>{c.what}</p><span className={`sol-st ${c.st}`}>{ST[c.st]}</span></div>
             ))}
           </div>
-          <div className="sol-key mono">{statusKey.map((k) => (<p key={k}>{k}</p>))}</div>
+          {/* A key line that only repeats a badge shown above it is left out. */}
+          <div className="sol-key mono">{statusKey.filter((k) => !caps.some((c) => ST[c.st] === k.replace(/\.$/, ""))).map((k) => (<p key={k}>{k}</p>))}</div>
           <h3 style={{ fontSize: 22, margin: "48px 0 0" }}>What we can build for you</h3>
           <ul className="sol-build">
             {build.map(([b, t]) => (<li key={b}><b>{b}</b>{t}</li>))}

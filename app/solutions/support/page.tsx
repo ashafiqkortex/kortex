@@ -79,8 +79,8 @@ const DATA: SolutionAreaProps = {
       { t: "Permission is asked once, after the ticket" },
       { t: "The answer is theirs to change" },
       { t: "Checked again before each step" },
-      { t: "How we run our own support today: reproduce and prepare", d: "Support views the customer's page read-only, reproduces the problem and prepares the fix. This is our own support process, not a released feature; it is what we can build for you." },
-      { t: "How we run our own support today: a person decides", d: "Nothing is pushed to the customer on the AI's say-so. We can build this step for you too." },
+      { t: "How we run our own support today: reproduce and prepare", d: "Support views the customer's page read-only, reproduces the problem and prepares the fix." },
+      { t: "How we run our own support today: a person decides", d: "Nothing is pushed to the customer on the AI's say-so." },
       { t: "The customer is told support was in" },
     ],
     forYou: [
