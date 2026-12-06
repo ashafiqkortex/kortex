@@ -10,6 +10,14 @@ const CHAT_SWITCH = /^\s*"CHAT_ENABLED"\s*:\s*"on"/m.test(readFileSync(join(proc
 // Root move (owner decision, 6 Dec 2026): the site that lived under /v1 is the site at the root, and the old
 // root site is retired. Every address that ever existed answers with ONE permanent redirect to a live page
 // (never a 404, never two hops). The full map, with reasons, is strategy/2026-12-reposition/live-ready/ROOT_MOVE.md.
+const WORK_MERGED: [string, string][] = [
+  ["deal-truth", "revenue"],
+  ["finance-approvals", "finance"],
+  ["legal-case-vault", "legal"],
+  ["team-rooms", "knowledge"],
+  ["support-loop", "support"],
+  ["field-operations", "operations"],
+];
 const MOVED: [string, string][] = [
   // Owner rule (3 Dec 2026): the site never names a competitor. Pages and posts whose paths carried a vendor's
   // name were renamed; these old paths are the only place those names may remain.
@@ -37,8 +45,14 @@ const MOVED: [string, string][] = [
   ["/case-studies", "/work"],
   ["/case-studies/hvac", "/case-studies/hot-and-cold"],
   ["/case-studies/truth-layer", "/work"],
-  ["/case-studies/sales-intelligence", "/work/deal-truth"],
+  ["/case-studies/sales-intelligence", "/solutions/revenue#built"],
   ["/v2", "/"],
+  // One page per problem (owner decision, 6 Dec 2026): each "Our work" system page merged into its "What we
+  // solve" page, under the #built section. Old and /v1 addresses go there in one hop.
+  ...WORK_MERGED.flatMap(([slug, area]): [string, string][] => [
+    [`/work/${slug}`, `/solutions/${area}#built`],
+    [`/v1/work/${slug}`, `/solutions/${area}#built`],
+  ]),
   // Everything that lived under /v1 now lives at the same address without it. Kept last: the specific
   // /v1 entries above win, so they still take one hop.
   ["/v1", "/"],

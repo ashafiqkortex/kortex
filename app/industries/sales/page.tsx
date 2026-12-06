@@ -46,9 +46,9 @@ const DATA: IndustryPageProps = {
   ],
   workTitle: "Pieces we built and tested for revenue teams.",
   work: [
-    { href: "/work/deal-truth", title: "Deals read from the evidence, follow-ups that close the loop", text: "Each deal shows the buyer's own words with the source email and a prepared next move. When a thread goes quiet, a nudge is drafted and a person presses Send. After repeated silence, the manager sees it." },
-    { href: "/work/team-rooms", title: "Deal rooms where sales, finance and delivery decide together", text: "Each answer runs with the asker's own access. If someone isn't cleared to see a figure, the room asks a person who is, rather than deciding on its own." },
-    { href: "/work/support-loop", title: "After the sale: support that asks permission once", text: "After a customer files a request, support asks once whether it may open their page and fix the problem without them. The customer can change the answer at any time.", label: NOT_RELEASED_LABEL },
+    { href: "/solutions/revenue#built", title: "Deals read from the evidence, follow-ups that close the loop", text: "Each deal shows the buyer's own words with the source email and a prepared next move. When a thread goes quiet, a nudge is drafted and a person presses Send. After repeated silence, the manager sees it." },
+    { href: "/solutions/knowledge#built", title: "Deal rooms where sales, finance and delivery decide together", text: "Each answer runs with the asker's own access. If someone isn't cleared to see a figure, the room asks a person who is, rather than deciding on its own." },
+    { href: "/solutions/support#built", title: "After the sale: support that asks permission once", text: "After a customer files a request, support asks once whether it may open their page and fix the problem without them. The customer can change the answer at any time.", label: NOT_RELEASED_LABEL },
   ],
   scenariosTitle: "Three scenarios, step by step.",
   screen: { shot: "/work/deal-truth/02_suggestions_to_confirm.png", alt: "Suggested CRM updates waiting for the rep to confirm", note: "Client work, name withheld. Built and tested." },

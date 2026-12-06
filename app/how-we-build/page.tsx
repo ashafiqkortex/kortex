@@ -44,7 +44,7 @@ const IDEAS: Idea[] = [
   {
     id: "end-to-end", name: "End-to-end operations automation",
     plain: "We automate the whole path of a piece of work, not one step of it. At Hot & Cold, each job is typed once, from the ticket to the invoice.",
-    links: [["/case-studies/hot-and-cold", "Hot & Cold client story"], ["/work/field-operations", "Field operations"]],
+    links: [["/case-studies/hot-and-cold", "Hot & Cold client story"], ["/solutions/operations#built", "Field operations"]],
   },
   {
     id: "autonomy", name: "Earned autonomy",
@@ -64,7 +64,7 @@ const IDEAS: Idea[] = [
   {
     id: "access", name: "Role-based access",
     plain: "Access is set by role and checked by the server on each action, and the AI answers with the asker's own access, so joining a shared space never widens what a person may see.",
-    links: [["/security", "Security, hosting and data"], ["/work/team-rooms", "Team rooms"]],
+    links: [["/security", "Security, hosting and data"], ["/solutions/knowledge#built", "Team rooms"]],
   },
 ];
 

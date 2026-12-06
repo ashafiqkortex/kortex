@@ -10,10 +10,13 @@ import "../solutions.css";
 // "data never leaves" (the vault's AI steps call a hosted model) and encryption at rest (no code found);
 // both are offered only as what we can build. Sign-in is described as passkeys, not "two-step". No client,
 // country, language pair or domain is named.
+// #built (6 Dec 2026): the old /work/legal-case-vault page, merged here. Its status carries the next version (local
+// model + data-level encryption, built and proven on sample data); the LIVE vault still uses a hosted model until the
+// switch-over. Lines already said in the pains are not repeated: those steps keep only their title.
 export const metadata: Metadata = withShare({
-  title: "Legal and Documents | AI + Automation | Kortex",
+  title: "Legal and Documents | What We Solve and What We Built | Kortex",
   description:
-    "Case documents copied read-only and searchable in plain language, contract answers that quote the clause, and access you control. Built for confidential work.",
+    "Case documents copied read-only and searchable in plain language, contract answers that quote the clause, and access you control, with the evidence vault we built. In use on a real legal matter.",
   alternates: { canonical: "https://kortexconsulting.com/solutions/legal" },
 });
 
@@ -23,7 +26,7 @@ const DATA: SolutionAreaProps = {
   accent: "Know who has seen it.",
   lede:
     "We build AI + Automation for confidential work: case documents copied read-only and searchable in plain language, contract answers that quote the clause, and sign-in and access that you control.",
-  screen: { shot: "/work/legal-case-vault/04_ask_the_evidence.png", alt: "A plain question turned into filters over sealed evidence copies", note: "From a system in use on a real legal matter; names and data withheld." },
+  screen: { shot: "/work/legal-case-vault/04_ask_the_evidence.png", alt: "A plain question turned into filters over sealed evidence copies" },
   flow: {
     id: "legal",
     tag: "Workflow diagram · sample data",
@@ -54,7 +57,7 @@ const DATA: SolutionAreaProps = {
       h: "We can't have client files going into someone's personal AI.",
       ctx: "Staff will use AI anyway. The question is whether it is yours, under your rules.",
       auto: "Invite-only entry, sessions that expire, access removed at once when someone leaves, and a log of each view and download.",
-      ai: "Runs on the model you approve, under your rules. Where documents must stay on your servers, we build it to run there.",
+      ai: "Runs on the model you approve, under your rules.",
       you: "The owner approves who gets in and decides which work AI may touch at all.",
     },
     {
@@ -65,19 +68,47 @@ const DATA: SolutionAreaProps = {
       you: "Lawyers decide what gets cited.",
     },
   ],
+  built: {
+    title: "Dispute evidence you can find in seconds, prove unaltered, and control who sees.",
+    label: "Built and in use on a real legal matter. Names and data withheld.",
+    lede:
+      "A secure evidence vault for a legal dispute. Mailboxes and drives from several people are sealed into one read-only copy, organized case by case, searchable in plain language, in two languages, and open only to the people invited in.",
+    steps: [
+      { t: "Evidence is sealed, read-only" },
+      { t: "Each case has its own page" },
+      { t: "Ask the evidence in plain language" },
+      { t: "Add new evidence the same way" },
+      { t: "Research stays labeled as research" },
+      { t: "Two languages, one switch", d: "The whole interface switches between the two languages the team works in." },
+      { t: "Passkey sign-in, invite-only", d: "No passwords: Face ID, Touch ID, Windows Hello or a security key, tied to this site so it can't be phished. Entry is by a one-time owner invite or an access request the owner approves." },
+    ],
+    forYou: [
+      "Evidence from many mailboxes and drives in one place, organized case by case",
+      "The lawyers find “that email” by asking for it, and see where it came from",
+      "What was collected stays as it was collected, and you can show it",
+      "Only invited people get in, with no passwords to steal or share",
+      "Both languages your team works in, in the same system",
+    ],
+    status:
+      "The next version is built and tested on sample data: the AI runs on a model inside our own infrastructure, so documents never leave it, and every file and index is encrypted. Switching the live vault over is next; until then its AI steps use a hosted model.",
+    buildable: [
+      "Your own list of research sources, jurisdictions and languages",
+      "Matter-by-matter access so a person sees only the cases they are on",
+    ],
+    shotsNote: "Screenshots of the system itself, filled with a fictional firm and fictional cases. No real names, matters or figures.",
+    shots: [
+      { src: "/work/legal-case-vault/02_overview.png", alt: "Vault overview: deadlines, open items, cases and sealed evidence", caption: "Overview: every deadline, open item and case in one place, with the evidence sealed." },
+      { src: "/work/legal-case-vault/03_case_page.png", alt: "A case page with where it stands, strongest points, next moves and deadlines", caption: "One case: where it stands, the strongest points, what to ask counsel, what is missing." },
+      { src: "/work/legal-case-vault/04_ask_the_evidence.png", alt: "Ask the evidence: a question turned into filters, results from the sealed copies", caption: "Ask in plain language. The AI, running on a private server in the next version, only sets the filters; every result comes from the sealed copies." },
+      { src: "/work/legal-case-vault/05_protection_status.png", alt: "Protection page: local model running, every stored file and index encrypted, passkey sign-in", caption: "Protection (next version): the AI model runs on a private server, and every stored file and search index is encrypted on the data itself." },
+      { src: "/work/legal-case-vault/01_login.png", alt: "Passkey sign-in", caption: "Sign in with a passkey: face, fingerprint or security key. No passwords." },
+    ],
+  },
   caps: [
-    { name: "Read-only, fingerprinted evidence copies", what: "Mailboxes and drives copied read-only and fingerprinted, opened only for reading.", st: "matter" },
-    { name: "Ask the evidence in plain language", what: "AI turns the question into filters; the counts and emails shown come from the copies, not by the AI.", st: "matter" },
-    { name: "Case overview", what: "Deadlines, open items to answer and attach, the case files and evidence sets, per case.", st: "matter" },
-    { name: "Passkey sign-in, no passwords", what: "Face ID, Touch ID, Windows Hello or a security key. Entry by owner invite or an approved request; removing a person ends their sessions at once.", st: "matter" },
-    { name: "Access log", what: "Each view and download is logged.", st: "matter" },
-    { name: "Research limited to official sources", what: "AI research restricted to an allowlist of official government and legal sites, labeled as research.", st: "matter" },
-    { name: "Two languages", what: "The whole interface switches between two languages, with legal wording kept formal.", st: "matter" },
     { name: "Shared rooms with members-only files", what: "Answers run under each person's own access; outside guests get a named sponsor and an end date.", st: "tested" },
     { name: "Each client's information kept apart", what: "Work in one client's space doesn't inform another's, and an answer shows which spaces it drew on.", st: "running" },
   ],
   statusKey: [
-    "In use on a real legal matter. Names and data withheld.",
     "Client work, name withheld: built and tested on copies with sample companies.",
     "Client work, name withheld: in use.",
   ],
@@ -92,8 +123,7 @@ const DATA: SolutionAreaProps = {
     ["Your client inside the matter room", "A client or co-counsel invited into a room with their own limited assistant."],
   ],
   work: [
-    ["/work/legal-case-vault", "Legal case vault", "Evidence for a dispute, read-only, searchable, access-logged."],
-    ["/work/team-rooms", "Team rooms", "Need-to-know rooms where answers respect each person's access."],
+    ["/solutions/knowledge#built", "Team rooms", "Need-to-know rooms where answers respect each person's access."],
   ],
   parts: [
     ["/ai-agent-development", "Custom AI + Automation", "How we build a system around your data."],
@@ -110,7 +140,7 @@ const DATA: SolutionAreaProps = {
       <div className="wrap">
         <p className="kx-eyebrow">Straight about confidentiality</p>
         <h2>Where your documents go, in plain words.</h2>
-        <p className="sub">In the case vault we built, the AI steps use a hosted model today. The counts and documents you see come from the read-only copies, not from the AI, and AI can be switched off entirely. If your documents must not leave your own servers, we build the system to run its AI there, and we encrypt stored files when your matter calls for it. Where your data lives, and whether any model may learn from it, is agreed in writing before we start.</p>
+        <p className="sub">In the case vault we built, AI can be switched off entirely. If your documents must not leave your own servers, we build the system to run its AI there, and we encrypt stored files when your matter calls for it. Where your data lives, and whether any model may learn from it, is agreed in writing before we start.</p>
       </div>
     </section>
   ),

@@ -8,9 +8,9 @@ import "./work.css";
 import { KX2 } from "@/components/v1/kx2";
 import { shotImg } from "@/components/v1/work-shot";
 
-// "Our work" hub (3 Dec 2026, SITE_V3_PLAN.md). Six pieces grouped by business area. Each card
-// carries its honest label: one client (Hot & Cold), one built for a real legal matter with
-// names withheld, four built and tested in our own software. Labels must match the work pages.
+// "Our work" proof shelf (3 Dec 2026; 6 Dec 2026: each system's own page merged into its "What we solve" page, at
+// /solutions/<area>#built). The Hot & Cold story first, then one card per system: screen, area, title and its
+// honest label, linking to where the story is told. Labels must match the #built sections.
 export const metadata: Metadata = withShare({
   title: "Our Work | AI + Automation | Kortex",
   description:
@@ -22,14 +22,13 @@ const CLIENT = CLIENT_HOT_COLD_LABEL;
 const LEGAL = "Built and in use on a real legal matter. Names and data withheld.";
 const OWN = OWN_SOFTWARE_LABEL;
 
-// isQuote (default false): only a verbatim quote gets quote marks; paraphrased friction is a plain statement.
-const WORK: { area: string; title: string; friction: string; isQuote?: boolean; label: string; href: string; shot?: string }[] = [
-  { area: "Field & operations", title: "Each job typed once, from the ticket to the invoice", friction: "We were running a multimillion dollar business on spreadsheets, which is insane.", isQuote: true, label: CLIENT, href: "/work/field-operations", shot: "/work/field-operations/01_service_calls.png" },
-  { area: "Legal & documents", title: "A secure evidence vault for a legal dispute", friction: "Our dispute evidence is spread across several people's mailboxes and drives, in two languages.", label: LEGAL, href: "/work/legal-case-vault", shot: "/work/legal-case-vault/02_overview.png" },
-  { area: "Team knowledge", title: "Everyone decides from the same facts", friction: "Sales, finance and delivery each have half the picture.", label: OWN, href: "/work/team-rooms", shot: "/work/team-rooms/01_team_space.png" },
-  { area: "Revenue & deals", title: "What your pipeline really says", friction: "The CRM is either empty or wrong. Reps don't update it.", label: OWN, href: "/work/deal-truth", shot: "/work/deal-truth/01_pipeline_verdict.png" },
-  { area: "Finance & approvals", title: "See the document behind the number", friction: "Approvals happen in email, so nobody can prove what the approver actually looked at.", label: OWN, href: "/work/finance-approvals", shot: "/work/finance-approvals/02_approval_packet.png" },
-  { area: "Customer support", title: "The fix is prepared, a person decides", friction: "Support tickets wait for a person to reproduce the problem.", label: NOT_RELEASED_LABEL, href: "/work/support-loop", shot: "/work/support-loop/01_permission_ask.png" },
+const WORK: { area: string; title: string; label: string; href: string; shot?: string }[] = [
+  { area: "Field & operations", title: "Each job typed once, from the ticket to the invoice", label: CLIENT, href: "/solutions/operations#built", shot: "/work/field-operations/01_service_calls.png" },
+  { area: "Legal & documents", title: "A secure evidence vault for a legal dispute", label: LEGAL, href: "/solutions/legal#built", shot: "/work/legal-case-vault/02_overview.png" },
+  { area: "Team knowledge", title: "Everyone decides from the same facts", label: OWN, href: "/solutions/knowledge#built", shot: "/work/team-rooms/01_team_space.png" },
+  { area: "Revenue & deals", title: "What your pipeline really says", label: OWN, href: "/solutions/revenue#built", shot: "/work/deal-truth/01_pipeline_verdict.png" },
+  { area: "Finance & approvals", title: "See the document behind the number", label: OWN, href: "/solutions/finance#built", shot: "/work/finance-approvals/02_approval_packet.png" },
+  { area: "Customer support", title: "The fix is prepared, a person decides", label: NOT_RELEASED_LABEL, href: "/solutions/support#built", shot: "/work/support-loop/01_permission_ask.png" },
 ];
 
 export default function WorkHub() {
@@ -59,7 +58,6 @@ export default function WorkHub() {
               )}
               <span className="wk-area">{w.area}</span>
               <h3>{w.title}</h3>
-              <p className="wk-f">{w.isQuote ? <>&ldquo;{w.friction}&rdquo;</> : w.friction}</p>
               <span className="wk-cl">{w.label}</span>
               <span className="g">See how it works →</span>
             </Link>

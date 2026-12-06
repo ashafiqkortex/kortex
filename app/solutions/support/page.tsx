@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
+import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../solutions.css";
 
@@ -9,10 +10,14 @@ import "../solutions.css";
 // built in our own software but not in a release; the support queue is built but not connected, so it sits
 // under what we can build. Earned autonomy is presented as our METHOD, never as a running client feature;
 // the paper is unpublished and its thresholds are not quoted. Never "autonomous support is live".
+// #built (6 Dec 2026): the old /work/support-loop page, merged here. Built product parts: the once-asked
+// permission, the "support was here" notice, read-only view-as and screenshots on tickets. Reproducing and
+// preparing the fix is how support runs today, not a released feature. Its "ask for it" items were all already
+// on this page (What we can build, earned autonomy), so they are not repeated.
 export const metadata: Metadata = withShare({
-  title: "Customer Support | AI + Automation | Kortex",
+  title: "Customer Support | What We Solve and What We Built | Kortex",
   description:
-    "Support that answers repeat questions, reproduces the problem with permission, prepares the fix and brings the decision to a person. Built and owned by you.",
+    "Support that answers repeat questions, reproduces the problem with permission, prepares the fix and brings the decision to a person, with the support parts we built. Client work, name withheld.",
   alternates: { canonical: "https://kortexconsulting.com/solutions/support" },
 });
 
@@ -22,7 +27,7 @@ const DATA: SolutionAreaProps = {
   accent: "Then comes back to you for the decision.",
   lede:
     "We build AI + Automation that does the groundwork on each request: the reply drafted from your own answers, the problem reproduced with the customer’s permission, the fix prepared. A person decides, until that kind of work has earned more room.",
-  screen: { shot: "/work/support-loop/01_permission_ask.png", alt: "The customer is asked once for permission before support looks at their screen", note: "Client work, name withheld. Built and tested." },
+  screen: { shot: "/work/support-loop/01_permission_ask.png", alt: "The customer is asked once for permission before support looks at their screen" },
   flow: {
     id: "sup",
     tag: "Workflow diagram · sample data",
@@ -64,16 +69,39 @@ const DATA: SolutionAreaProps = {
       you: "You give the yes at each step up, and a failure steps it back down.",
     },
   ],
+  built: {
+    title: "The fix is prepared before anyone has to start. A person still decides.",
+    label: NOT_RELEASED_LABEL,
+    lede:
+      "The customer is asked once whether support may work without them, can change that answer at any time, and is told when support was in. Behind it is how we run our own support today: the problem reproduced, the fix prepared, and a person deciding. That part is what we can build for you.",
+    steps: [
+      { t: "The customer files a ticket", d: "With screenshots attached to the ticket, so the problem arrives with what the customer saw." },
+      { t: "Permission is asked once, after the ticket" },
+      { t: "The answer is theirs to change" },
+      { t: "Checked again before each step" },
+      { t: "How we run our own support today: reproduce and prepare", d: "Support views the customer's page read-only, reproduces the problem and prepares the fix. This is our own support process, not a released feature; it is what we can build for you." },
+      { t: "How we run our own support today: a person decides", d: "Nothing is pushed to the customer on the AI's say-so. We can build this step for you too." },
+      { t: "The customer is told support was in" },
+    ],
+    forYou: [
+      "Tickets arrive with what the customer saw",
+      "Customers are asked about unattended support once, and stay in control of the answer",
+      "Customers know when support has been in their account",
+    ],
+    status:
+      "Built and tested: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how that client runs its support today, not a released feature. We have no resolution-time or satisfaction figures to show. Earned autonomy, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",
+    shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company. These are the customer-side parts that are built and tested.",
+    shots: [
+      { src: "/work/support-loop/01_permission_ask.png", alt: "Asking the customer once for permission to work their ticket unattended, during hours they choose", caption: "Asked once: may support work this ticket without you, and during which hours?" },
+      { src: "/work/support-loop/02_support_was_here.png", alt: "A notice telling the user support viewed the app as them, when and why", caption: "Afterwards the user is told who looked, when, and why." },
+    ],
+  },
   caps: [
-    { name: "Unattended-support permission, asked once", what: "Asked after a ticket, not before; permanent or time-boxed; visible and revocable; checked before each unattended step.", st: "built" },
-    { name: "Notice that support was in", what: "The customer is told support viewed their page, and admins can view as a person, read-only.", st: "built" },
-    { name: "Screenshots on tickets", what: "Customers attach what they saw to the ticket.", st: "built" },
     { name: "Nothing runs until a person approves the plan", what: "Preparing a task doesn't run it; a changed plan asks again.", st: "running" },
     { name: "Dry run before anything happens", what: "Shows what a workflow will read, which permissions it uses and what it will spend, writing nothing.", st: "running" },
     { name: "Failed work explained, with the next step", what: "A failed job shows its evidence, the next step, its cost and who may take it.", st: "running" },
   ],
   statusKey: [
-    "Client work, name withheld: built and tested.",
     "Client work, name withheld: in use.",
   ],
   build: [
@@ -82,7 +110,6 @@ const DATA: SolutionAreaProps = {
     ["Calls answered with the context attached", "After-hours and overflow calls answered, with the caller's history passed to the person who calls back."],
   ],
   work: [
-    ["/work/support-loop", "Support loop", "Prepare the fix, come back for the decision, earn more room."],
   ],
   parts: [
     ["/ai-customer-service", "AI customer service", "How the reply and routing parts are built."],

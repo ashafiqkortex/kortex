@@ -111,9 +111,9 @@ export default function SecurityPage() {
           <p className="kx-eyebrow">See it in the work</p>
           <h2>Where these show up in systems we have built.</h2>
           <div className="sc-links">
-            <Link href="/work/legal-case-vault"><b>Evidence vault</b><span>Read-only, fingerprinted copies, passkey sign-in, and a log of each view and download.</span></Link>
-            <Link href="/work/finance-approvals"><b>Finance approvals</b><span>The record keeps what the approver saw; a requester can&rsquo;t approve their own request.</span></Link>
-            <Link href="/work/team-rooms"><b>Team rooms</b><span>Each answer runs with the asker&rsquo;s own access.</span></Link>
+            <Link href="/solutions/legal#built"><b>Evidence vault</b><span>Read-only, fingerprinted copies, passkey sign-in, and a log of each view and download.</span></Link>
+            <Link href="/solutions/finance#built"><b>Finance approvals</b><span>The record keeps what the approver saw; a requester can&rsquo;t approve their own request.</span></Link>
+            <Link href="/solutions/knowledge#built"><b>Team rooms</b><span>Each answer runs with the asker&rsquo;s own access.</span></Link>
             <Link href="/process"><b>Our process</b><span>The approval map, action log and monthly report you receive.</span></Link>
             <Link href="/industries/public-sector"><b>Public sector</b><span>Government contractors and agencies: payroll, approvals and records.</span></Link>
           </div>

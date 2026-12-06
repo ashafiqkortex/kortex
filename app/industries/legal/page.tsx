@@ -48,9 +48,9 @@ const DATA: IndustryPageProps = {
   ],
   workTitle: "Built for a real legal matter, and to the same standard since.",
   work: [
-    { href: "/work/legal-case-vault", title: "A secure evidence vault for a legal dispute", text: "Evidence from several mailboxes and drives copied read-only and fingerprinted, so anyone can show it is unaltered. Ask a question in plain language: the counts and emails shown come from the evidence copies, not from the AI, and it says so when nothing matches. Passkey sign-in, entry by invitation only, and a log of every view and download.", label: "Built and in use on a real legal matter. Names and data withheld." },
-    { href: "/work/team-rooms", title: "Matter rooms on a need-to-know basis", text: "Each answer runs with the asker's own access, so a room doesn't widen what anyone may see. Outside counsel can join as a guest with a sponsor and an end date." },
-    { href: "/work/finance-approvals", title: "Approvals that keep what the approver saw", text: "The packet shows the documents and duplicate checks. The person who asked can't approve their own request, and refused attempts are logged too." },
+    { href: "/solutions/legal#built", title: "A secure evidence vault for a legal dispute", text: "Evidence from several mailboxes and drives copied read-only and fingerprinted, so anyone can show it is unaltered. Ask a question in plain language: the counts and emails shown come from the evidence copies, not from the AI, and it says so when nothing matches. Passkey sign-in, entry by invitation only, and a log of every view and download.", label: "Built and in use on a real legal matter. Names and data withheld." },
+    { href: "/solutions/knowledge#built", title: "Matter rooms on a need-to-know basis", text: "Each answer runs with the asker's own access, so a room doesn't widen what anyone may see. Outside counsel can join as a guest with a sponsor and an end date." },
+    { href: "/solutions/finance#built", title: "Approvals that keep what the approver saw", text: "The packet shows the documents and duplicate checks. The person who asked can't approve their own request, and refused attempts are logged too." },
   ],
   scenariosTitle: "Three scenarios, step by step.",
   screen: { shot: "/work/legal-case-vault/02_overview.png", alt: "Evidence vault overview: sealed copies, documents and access log", note: "From a system in use on a real legal matter; names and data withheld." },

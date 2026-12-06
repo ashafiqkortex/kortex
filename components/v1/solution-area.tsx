@@ -40,9 +40,105 @@ export type SolutionAreaProps = {
   extra?: ReactNode;
   /** One real screen from a system we built, under the hero (live-ready walk B.5). */
   screen?: ScreenSpec;
+  /** The real system we built for this problem (merged from its old /work page, 6 Dec 2026), shown at #built. */
+  built?: BuiltSystem;
 };
 
-export function SolutionArea({ area, title, accent, lede, pains, flow, extra, caps, statusKey, build, work, parts, industries, screen }: SolutionAreaProps) {
+/** The system we built for an area: what used to be its own "Our work" page. Each line appears once per page:
+ *  a step whose description repeats a line above it keeps only its title (`d` left out). */
+export type BuiltSystem = {
+  title: string;
+  /** The status label, exactly as approved (CLIENT_HOT_COLD_LABEL, OWN_SOFTWARE_LABEL, the legal-matter label). */
+  label: string;
+  lede: string;
+  /** Left out where the problem is already stated in the pains above. */
+  friction?: string[];
+  /** True only when the friction lines are verbatim quotes (Hot & Cold); paraphrase renders without quote marks. */
+  isQuote?: boolean;
+  frictionBy?: string;
+  steps: { t: string; d?: string }[];
+  forYou: string[];
+  measured?: { n: string; d: string; src: string }[];
+  status: string;
+  /** Not built today: shown as "ask for it". */
+  buildable?: string[];
+  related?: { href: string; label: string };
+  /** Real screenshots on synthetic data. The page's top screen is left out of the gallery automatically. */
+  shots?: { src: string; alt: string; caption: string }[];
+  shotsNote?: string;
+};
+
+function Built({ b, topShot }: { b: BuiltSystem; topShot?: string }) {
+  const shots = (b.shots ?? []).filter((x) => x.src !== topShot);
+  return (
+    <section className="dark2 sec sol-built" id="built">
+      <div className="wrap">
+        <p className="kx-eyebrow">Our work</p>
+        <h2 style={{ maxWidth: "30ch" }}>{b.title}</h2>
+        <p className="wk-label">{b.label}</p>
+        <p className="sub" style={{ maxWidth: "62ch" }}>{b.lede}</p>
+        <div className="wk-grid">
+          <div className="wk-main">
+            {b.friction && b.friction.length > 0 && (
+              <>
+                <p className="kx-eyebrow">The friction</p>
+                {b.friction.map((q) =>
+                  b.isQuote ? <blockquote className="wk-q" key={q}>&ldquo;{q}&rdquo;</blockquote> : <p className="wk-q" key={q}>{q}</p>,
+                )}
+                {b.frictionBy && <p className="mono" style={{ marginTop: 8 }}>{b.frictionBy}</p>}
+              </>
+            )}
+            <p className="kx-eyebrow" style={b.friction?.length ? { marginTop: 40 } : undefined}>What we built, step by step</p>
+            <ol className="wk-steps">
+              {b.steps.map((s, n) => (
+                <li key={s.t}>
+                  <span className="wk-n">{String(n + 1).padStart(2, "0")}</span>
+                  <div><b>{s.t}</b>{s.d && <p>{s.d}</p>}</div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="wk-side">
+            <p className="kx-eyebrow">What it would do in your business</p>
+            <ul className="check" style={{ marginTop: 16 }}>
+              {b.forYou.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            {b.measured && (
+              <div className="wk-measured">
+                {b.measured.map((m) => (
+                  <div key={m.n}><span className="wk-mn">{m.n}</span><p>{m.d}</p><span className="mono">{m.src}</span></div>
+                ))}
+              </div>
+            )}
+            <div className="wk-status"><span className="mono">STATUS</span><p>{b.status}</p></div>
+            {b.related && <Link className="wk-more" href={b.related.href}>{b.related.label} →</Link>}
+          </div>
+        </div>
+        {shots.length > 0 && (
+          <>
+            <p className="kx-eyebrow" style={{ marginTop: 64 }}>The real screens, on synthetic data</p>
+            <h3 className="sol-h3">What the people using it see.</h3>
+            {b.shotsNote && <p className="sub">{b.shotsNote}</p>}
+            <div className="sol-shots">
+              {shots.map((x) => <RealScreen key={x.src} shot={x.src} alt={x.alt} caption={x.caption} />)}
+            </div>
+          </>
+        )}
+        {b.buildable && b.buildable.length > 0 && (
+          <>
+            <p className="kx-eyebrow" style={{ marginTop: 64 }}>Ask for it</p>
+            <h3 className="sol-h3">Not part of what is built today. Ask for it, and we design it in.</h3>
+            <ul className="wk-build">
+              {b.buildable.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function SolutionArea({ area, title, accent, lede, pains, flow, extra, caps, statusKey, build, work, parts, industries, screen, built }: SolutionAreaProps) {
   return (
     <div className={KX2}>
       <div className="wrap sec kx-top">
@@ -53,7 +149,6 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
           <Link className="btn solid" href={HOME.book}>Request a Straight Talk call</Link>
           <Link className="btn" href={HOME.fitCheck}>Take the AI + Automation Fit Check</Link>
         </div>
-        {flow && <Flow spec={flow} />}
         {screen && <div className="rs-band"><RealScreen {...screen} /></div>}
       </div>
 
@@ -73,10 +168,13 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
               </div>
             ))}
           </div>
+          {flow && <Flow spec={flow} />}
         </div>
       </section>
 
-      <section className="dark2 sec">
+      {built && <Built b={built} topShot={screen?.shot} />}
+
+      <section className={built ? "sec" : "dark2 sec"}>
         <div className="wrap">
           <p className="kx-eyebrow">Already built</p>
           <h2>What we have built, and where it stands.</h2>
@@ -98,13 +196,13 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
 
       <section className="sec">
         <div className="wrap sol-links">
-          <div>
+          {work.length > 0 && <div>
             <h3>See the work</h3>
             <p className="sub">What we built, the friction it removes, sample data only.</p>
             <ul className="sol-list">
               {work.map(([href, t, n]) => (<li key={href}><Link href={href}><span>{t}<small>{n}</small></span><span>→</span></Link></li>))}
             </ul>
-          </div>
+          </div>}
           <div>
             <h3>How this part is built</h3>
             <p className="sub">The pieces inside this solution, when they earn their place.</p>

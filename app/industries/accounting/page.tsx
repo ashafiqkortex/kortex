@@ -46,9 +46,9 @@ const DATA: IndustryPageProps = {
   ],
   workTitle: "Pieces we built and tested to the standard your reviewers expect.",
   work: [
-    { href: "/work/finance-approvals", title: "Approvals that keep what the approver saw", text: "The approver sees the packet with its documents, payee history and duplicate checks. The person who asked can't approve their own request. When the approver is away, a stand-in covers with their own permissions." },
-    { href: "/work/team-rooms", title: "One room per client engagement", text: "Each answer runs with the asker's own access. When two departments' figures disagree, the room shows both and names which one owns that kind of fact." },
-    { href: "/work/support-loop", title: "Client support that asks permission once", text: "After a client files a request, support asks once whether it may open their page and fix the problem without them. The client can change the answer at any time.", label: NOT_RELEASED_LABEL },
+    { href: "/solutions/finance#built", title: "Approvals that keep what the approver saw", text: "The approver sees the packet with its documents, payee history and duplicate checks. The person who asked can't approve their own request. When the approver is away, a stand-in covers with their own permissions." },
+    { href: "/solutions/knowledge#built", title: "One room per client engagement", text: "Each answer runs with the asker's own access. When two departments' figures disagree, the room shows both and names which one owns that kind of fact." },
+    { href: "/solutions/support#built", title: "Client support that asks permission once", text: "After a client files a request, support asks once whether it may open their page and fix the problem without them. The client can change the answer at any time.", label: NOT_RELEASED_LABEL },
   ],
   scenariosTitle: "Three scenarios, step by step.",
   screen: { shot: "/work/finance-approvals/01_needs_a_human.png", alt: "Findings that need a person, each with its source document", note: "Client work, name withheld. Built and tested." },

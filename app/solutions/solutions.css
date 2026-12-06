@@ -68,3 +68,29 @@
 .kx2 .sol-ladder li::before{counter-increment:rung;content:"STEP " counter(rung);display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--teal);margin-bottom:8px}
 @media(max-width:980px){.kx2 .sol-ladder{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.kx2 .sol-ladder{grid-template-columns:1fr}}
+
+/* #built: the real system we built for this problem (merged from the old /work pages, 6 Dec 2026). */
+.kx2 .wk-label{display:inline-block;margin:18px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--teal);border:1px solid var(--tealdim);background:rgba(240,160,32,.06);border-radius:6px;padding:5px 10px}
+.kx2 .wk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:8px}
+.kx2 .wk-main,.kx2 .wk-side{min-width:0}
+@media(max-width:960px){.kx2 .wk-grid{grid-template-columns:1fr}}
+.kx2 .wk-q{margin:14px 0 0;padding:4px 0 4px 18px;border-left:2px solid var(--teal);font-size:clamp(19px,1.8vw,23px);line-height:1.35;letter-spacing:-.01em}
+.kx2 .wk-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.kx2 .wk-steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.kx2 .wk-steps .wk-n{font-family:var(--mono);font-size:12px;color:var(--teal);padding-top:3px}
+.kx2 .wk-steps b{font-weight:600;font-size:16px}
+.kx2 .wk-steps p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.kx2 .wk-status{margin-top:28px;padding:14px 16px;border:1px solid rgba(240,160,32,.45);border-radius:10px;background:linear-gradient(180deg,rgba(240,160,32,.08),transparent)}
+.kx2 .wk-status .mono{color:var(--teal)}
+.kx2 .wk-status p{margin:4px 0 0;font-size:15.5px}
+.kx2 .wk-more{display:inline-block;margin-top:18px;color:var(--teal);font-weight:600;text-decoration:none}
+.kx2 .wk-measured{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:24px}
+.kx2 .wk-measured>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel);min-width:0}
+.kx2 .wk-mn{font-family:var(--mono);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em}
+.kx2 .wk-measured p{margin:4px 0 8px;font-size:14.5px;color:var(--ink)}
+.kx2 .wk-build{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
+.kx2 .wk-build li{padding:16px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--ink2);font-size:15px}
+.kx2 .sol-h3{font-size:clamp(22px,2.2vw,28px);margin:8px 0 0;max-width:34ch}
+.kx2 .sol-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:760px){.kx2 .sol-shots{grid-template-columns:1fr}}
+.kx2 .sol-built{scroll-margin-top:72px}

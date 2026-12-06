@@ -32,7 +32,8 @@ const PAGE_NAMES: Record<string, string[]> = (() => {
     ...CONTRACTOR_LINKS, ...FOOTER_BOTTOM,
   ];
   const names: Record<string, string[]> = {};
-  for (const l of all) (names[l.href] ??= []).push(l.label);
+  // A menu item that points into a page ("/solutions/revenue#built") names a section, not the page: skipped.
+  for (const l of all) if (!l.href.includes("#")) (names[l.href] ??= []).push(l.label);
   const lead = (path: string, ...first: string[]) => { names[path] = [...first, ...(names[path] ?? [])]; };
   lead("/", "home page");
   lead("/fit-check", "Fit Check");

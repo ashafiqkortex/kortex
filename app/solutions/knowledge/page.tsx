@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
+import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../solutions.css";
 
@@ -8,10 +9,12 @@ import "../solutions.css";
 // research-2026-12-03/WORK_INVENTORY.md §1 and MAUJI_FOR_CUSTOMERS.md #4, #5, #6 and #14. Rooms are built
 // and tested on copies with sample companies; company memory, source receipts and rules run in our own
 // software. "Cite or say unknown" on a client's files is built but not live, so it sits under what we can build.
+// #built (6 Dec 2026): the old /work/team-rooms page, merged here. The "two departments disagree" behavior is
+// described with no claim to be first. Lines already said in the pains are not repeated.
 export const metadata: Metadata = withShare({
-  title: "Team Knowledge | AI + Automation | Kortex",
+  title: "Team Knowledge | What We Solve and What We Built | Kortex",
   description:
-    "Shared rooms that respect who may see what, answers that show their source, and company memory that keeps the reason for each decision. Owned by you.",
+    "Shared rooms that respect who may see what, answers that show their source, and company memory that keeps the reason for each decision, with the team rooms we built. Client work, name withheld.",
   alternates: { canonical: "https://kortexconsulting.com/solutions/knowledge" },
 });
 
@@ -21,7 +24,7 @@ const DATA: SolutionAreaProps = {
   accent: "Each answer shows its source.",
   lede:
     "We build AI + Automation that brings your documents, email and systems into one place your team can ask, with each answer showing where it came from and each person seeing only what they are allowed to.",
-  screen: { shot: "/work/team-rooms/01_team_space.png", alt: "A team space for one renewal: conversation, members with their access, and sources", note: "Client work, name withheld. Built and tested." },
+  screen: { shot: "/work/team-rooms/01_team_space.png", alt: "A team space for one renewal: conversation, members with their access, and sources" },
   flow: {
     id: "know",
     tag: "Workflow diagram · sample data",
@@ -44,7 +47,7 @@ const DATA: SolutionAreaProps = {
     {
       h: "Sales, finance and delivery each have half the picture.",
       ctx: "Decisions happen by forwarding screenshots, and someone sees a number they shouldn't.",
-      auto: "Open a room on a deal or a topic. Files posted there stay with its members. When two departments disagree, the room shows both and names which one owns that fact, by rule.",
+      auto: "Open a room on a deal or a topic. Files posted there stay with its members.",
       ai: "Answers inside the room using each person's own access, and can bring in the finance, projects or sales view.",
       you: "If someone asks for a figure they may not see, the person entitled to it is asked in the room: share it, give a range, or keep it at team level. The choice is recorded.",
     },
@@ -70,18 +73,39 @@ const DATA: SolutionAreaProps = {
       you: "You approve the rules. A reworded rule needs a fresh sign-off.",
     },
   ],
+  built: {
+    title: "Everyone decides from the same facts, and nobody sees a number they shouldn't.",
+    label: OWN_SOFTWARE_LABEL,
+    lede:
+      "A shared space for one deal, job or decision. The people who need to decide are in it, the AI answers inside it, and what each person may see stays exactly what it was before they joined.",
+    steps: [
+      { t: "Open a space on a deal or a topic", d: "Add the colleagues who need to decide. An outsider can join as a guest with a named sponsor and an end date; after that date the guest is refused." },
+      { t: "Files stay with the people in it", d: "The AI reads them to answer, but they are not filed into company-wide search or deal records unless someone publishes them." },
+      { t: "The AI answers with the asker's own access", d: "Joining a space never widens what a person may see." },
+      { t: "A restricted figure is asked for, not leaked" },
+      { t: "When departments disagree, you see both", d: "If projects says a milestone slipped while finance says the invoice is clean, the space shows both statements and names which department owns that kind of fact. Fixed rules decide this, not the AI, and the result can be replayed." },
+      { t: "Nothing goes out that a member can't see", d: "Answers, attachments, citations and summaries are released only if each record they draw on is visible to the members. If that can't be checked, nothing is released." },
+      { t: "Threads, mentions and an AI budget", d: "Conversations stay threaded with read markers and @mentions, and each space has its own budget for AI spend." },
+    ],
+    forYou: [
+      "The people deciding see the same facts, in one place, instead of forwarded screenshots",
+      "Inviting a subcontractor, client or partner doesn't open up your numbers",
+      "Sensitive figures are shared on purpose, by the person who owns them, with a record",
+      "Disagreements between departments show up while you can still act on them",
+      "AI spend stays visible per decision space",
+    ],
+    status: "Tested end to end on a copy with fictional companies. We have no usage numbers to show.",
+    shots: [
+      { src: "/work/team-rooms/01_team_space.png", alt: "A team space for one renewal: conversation, members with their access level, and the sources in the space", caption: "Sales, delivery and leadership in one space for one renewal. Each person sees only what their own access allows." },
+    ],
+  },
   caps: [
-    { name: "Shared rooms with members-only files", what: "Rooms on a deal or topic, with threads, mentions and files that stay with the members.", st: "tested" },
-    { name: "Answers under each person's own access", what: "A room doesn't widen what anyone may see. If a figure is restricted, the entitled person is asked, and consent is recorded.", st: "tested" },
-    { name: "Guests with a sponsor and an end date", what: "Invite an outsider with a named sponsor; access ends on the date set.", st: "tested" },
-    { name: "Both sides shown when departments disagree", what: "Named owner per type of fact, decided by rules, not AI.", st: "tested" },
     { name: "Company memory that keeps the reason", what: "Decisions with who had authority, newest adopted decision first; a newer proposal doesn't override a ruling.", st: "running" },
     { name: "Answers that show what they checked", what: "Each answer carries a receipt of the scope and sources it used.", st: "running" },
     { name: "Each client's information kept apart", what: "Work in one space doesn't inform another's, and answers show which spaces they drew on.", st: "running" },
     { name: "Rules the AI follows, changed with sign-off", what: "Adopted with exact wording; reworded rules need a fresh approval.", st: "running" },
   ],
   statusKey: [
-    "Client work, name withheld: built and tested on copies with sample companies.",
     "Client work, name withheld: in use.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
@@ -94,8 +118,7 @@ const DATA: SolutionAreaProps = {
     ["Partners and clients in the room", "An outside partner or client invited in, with their own limited assistant."],
   ],
   work: [
-    ["/work/team-rooms", "Team rooms", "Departments deciding together, without anyone seeing more than they should."],
-    ["/work/legal-case-vault", "Legal case vault", "Plain-language questions over documents, answered from the source."],
+    ["/solutions/legal#built", "Legal case vault", "Plain-language questions over documents, answered from the source."],
   ],
   parts: [
     ["/ai-agents-for-business", "AI agents, in practice", "What an agent should and shouldn't do on its own."],

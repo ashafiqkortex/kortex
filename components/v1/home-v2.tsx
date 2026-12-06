@@ -38,9 +38,9 @@ const PROBLEMS: [string, string, string][] = [
 ];
 
 // Measured on systems we built and run, names withheld (sources checked 2 Dec 2026). The 4th field names the
-// system and its status where the work page cites the figure (19,547: /work/finance-approvals).
+// system and its status where the work page cites the figure (19,547: /solutions/finance#built).
 const PROOF: [string, string, string, [string, string]?][] = [
-  ["19,547", "financial figures, each one linked to the document it came from", "Figures link back to the document they came from, so a controller can check before signing.", ["/work/finance-approvals", "Finance & approvals · built and tested"]],
+  ["19,547", "financial figures, each one linked to the document it came from", "Figures link back to the document they came from, so a controller can check before signing.", ["/solutions/finance#built", "Finance & approvals · built and tested"]],
   ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
   ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
   ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],

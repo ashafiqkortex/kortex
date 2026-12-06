@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
+import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../solutions.css";
 
@@ -9,10 +10,13 @@ import "../solutions.css";
 // case study. The financial view and approval packet are on main but outside the current release, so they
 // are "not yet released". Not claimed: that every number traces to its document (binding not re-measured).
 // Accounting products other than QuickBooks (Hot & Cold's own) are not named.
+// #built (6 Dec 2026): the old /work/finance-approvals page, merged here. Nothing moves money. The one number is
+// from the approved list with its exact label. Parallel policies and rehearsing a policy are partly built, so they
+// sit under "What we can build". Lines already said in the pains are not repeated: those steps keep their title.
 export const metadata: Metadata = withShare({
-  title: "Finance and Approvals | AI + Automation | Kortex",
+  title: "Finance and Approvals | What We Solve and What We Built | Kortex",
   description:
-    "See the document behind each number, find gaps before month end, and prove what an approver saw. AI + Automation built around your books, owned by you.",
+    "See the document behind each number, find gaps before month end, and prove what an approver saw, with the financial view and approvals we built on real screens. Client work, name withheld.",
   alternates: { canonical: "https://kortexconsulting.com/solutions/finance" },
 });
 
@@ -22,7 +26,7 @@ const DATA: SolutionAreaProps = {
   accent: "Prove what the approver saw.",
   lede:
     "We build AI + Automation around your books: a read-only view tied to the invoices and contracts behind each figure, gap checks that run before month end, and approvals with a record of exactly what was signed.",
-  screen: { shot: "/work/finance-approvals/02_approval_packet.png", alt: "Approval packet showing what the approver saw and the approval limit", note: "Client work, name withheld. Built and tested." },
+  screen: { shot: "/work/finance-approvals/02_approval_packet.png", alt: "Approval packet showing what the approver saw and the approval limit" },
   flow: {
     id: "fin",
     tag: "Workflow diagram · sample data",
@@ -71,11 +75,45 @@ const DATA: SolutionAreaProps = {
       you: "A person approves each send, and it goes out once. Disputes and payment plans stay with you.",
     },
   ],
+  built: {
+    title: "A financial view tied to its documents, and approvals that keep what the approver saw.",
+    label: OWN_SOFTWARE_LABEL,
+    lede:
+      "A read-only view over your books and your documents that finds the gaps before month end, and an approval chain that records exactly what was put in front of the person who said yes.",
+    steps: [
+      { t: "It reads, it doesn't write" },
+      { t: "Gaps are found by rules, not guesses" },
+      { t: "The approval packet assembles itself" },
+      { t: "The approver signs what they saw", d: "The record keeps what they saw as well as who, when and why." },
+      { t: "No one approves their own request" },
+      { t: "Nobody away holds it up", d: "Sent-back requests can be fixed and resubmitted." },
+      { t: "It doesn't move money" },
+    ],
+    forYou: [
+      "Figures link back to the document they came from, so a controller can check before signing",
+      "Gaps are found during the month, not at close",
+      "Approvals carry their evidence, so audit questions have answers",
+      "An absent approver doesn't stall the queue, and doesn't loosen the rules",
+    ],
+    measured: [
+      {
+        n: "19,547",
+        d: "financial figures, each one linked to the document it came from",
+        src: "MEASURED ON THIS SYSTEM, WHICH WE BUILT, NAME WITHHELD, MAY TO NOVEMBER 2026. BUILT AND TESTED.",
+      },
+    ],
+    status:
+      "The stand-in for an absent approver passed our end-to-end test on a copy with fictional companies; the wider financial view is built and tested.",
+    buildable: [
+      "A full path back for every rejection, so a refused request is fixed and re-raised, not lost",
+    ],
+    shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company and a fictional supplier. No real names or figures.",
+    shots: [
+      { src: "/work/finance-approvals/02_approval_packet.png", alt: "Approval packet: a bill that differs from its document, with the evidence attached", caption: "The approver sees the bill, its document and the difference before deciding. Their own approval limit still applies." },
+      { src: "/work/finance-approvals/01_needs_a_human.png", alt: "Needs a human: findings to confirm or dismiss", caption: "What needs a person, in order: a bill that disagrees with its document, an invoice missing from the books." },
+    ],
+  },
   caps: [
-    { name: "Read-only financial view", what: "Reads the accounting system and a document folder, extracts facts from invoices and contracts and ties them to ledger rows. Figures come from the database, not the AI.", st: "tested" },
-    { name: "Gap checks without AI", what: "Trial balance out of tie, documents missing from the books, stale items.", st: "tested" },
-    { name: "Approval packet with a fingerprint", what: "Evidence, payee history, duplicate and segregation-of-duties flags, a rules-based recommendation, and a record of exactly what the approver saw.", st: "built" },
-    { name: "A stand-in when the approver is away", what: "Picks one cover, keeps their own permissions, no re-delegation and no automatic approval.", st: "tested" },
     { name: "Invoices built from the job record", what: "At Hot & Cold the invoice comes from the same record as the field ticket, two-way with QuickBooks.", st: "client" },
     { name: "Fringe benefits reconciled monthly", what: "At Hot & Cold, fringe benefits are reconciled to QuickBooks every month.", st: "rolling" },
     { name: "AI drafts the email, a person sends it once", what: "Each send needs its own approval. An interrupted send is reconciled so it goes out exactly once.", st: "running" },
@@ -84,7 +122,6 @@ const DATA: SolutionAreaProps = {
   statusKey: [
     "In use at a client: Hot & Cold, a union mechanical contractor.",
     "Client work, name withheld: in use.",
-    "Client work, name withheld: built and tested on copies with sample companies.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
   build: [
@@ -97,8 +134,7 @@ const DATA: SolutionAreaProps = {
     ["Payroll and the ledger in agreement", "Each pay run compared with the books, with mismatches in one list instead of a manual check of every run."],
   ],
   work: [
-    ["/work/finance-approvals", "Financial view and approvals", "Documents behind the numbers, packets an approver can trust."],
-    ["/work/field-operations", "Hot & Cold", "Invoices built from the same record as the field ticket."],
+    ["/solutions/operations#built", "Hot & Cold", "Invoices built from the same record as the field ticket."],
   ],
   parts: [
     ["/ai-agent-development", "Custom AI + Automation", "How we build a system around your data."],

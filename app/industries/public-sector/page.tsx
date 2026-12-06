@@ -75,9 +75,9 @@ const DATA: IndustryPageProps = {
   ],
   workTitle: "One client system, and the pieces we built to the same standard.",
   work: [
-    { href: "/work/field-operations", title: "Hot & Cold: union hours classified as they're logged", text: "For a union mechanical contractor, the contract, the shift window, the holiday calendar and the week's hours decide each line's category at entry. The office reviews each ticket, and original values are kept through each change.", label: CLIENT_HOT_COLD_LABEL, client: true },
-    { href: "/work/finance-approvals", title: "Approvals that keep what the approver saw", text: "The packet shows the documents behind the request. The person who asked can't approve their own request, and refused attempts stay on the record." },
-    { href: "/work/legal-case-vault", title: "An evidence vault with a log of each view", text: "Documents from several mailboxes and drives copied read-only and fingerprinted. Passkey sign-in, entry by invitation only, and a log of each view and download.", label: "Built and in use on a real legal matter. Names and data withheld." },
+    { href: "/solutions/operations#built", title: "Hot & Cold: union hours classified as they're logged", text: "For a union mechanical contractor, the contract, the shift window, the holiday calendar and the week's hours decide each line's category at entry. The office reviews each ticket, and original values are kept through each change.", label: CLIENT_HOT_COLD_LABEL, client: true },
+    { href: "/solutions/finance#built", title: "Approvals that keep what the approver saw", text: "The packet shows the documents behind the request. The person who asked can't approve their own request, and refused attempts stay on the record." },
+    { href: "/solutions/legal#built", title: "An evidence vault with a log of each view", text: "Documents from several mailboxes and drives copied read-only and fingerprinted. Passkey sign-in, entry by invitation only, and a log of each view and download.", label: "Built and in use on a real legal matter. Names and data withheld." },
   ],
   scenariosTitle: "Three scenarios, step by step.",
   screen: { shot: "/work/field-operations/04_union_hours.png", alt: "Union hours grouped by wage class", caption: "Real screen from the Hot & Cold system, filled with sample data." },

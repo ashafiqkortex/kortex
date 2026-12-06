@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
+import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
 import "../../home-v2.css";
 import "../solutions.css";
 
@@ -8,10 +9,14 @@ import "../solutions.css";
 // research-2026-12-03/WORK_INVENTORY.md §3 and §6 and MAUJI_FOR_CUSTOMERS.md #15. The deal pieces are
 // built and tested on copies with sample companies, never "live". There is no large-deal threshold in
 // the code: the follow-up watch covers every follow-up. Outreach sending and calling are not built.
+// #built (6 Dec 2026): the old /work/deal-truth page, merged here. It runs beside the CRM without writing to it,
+// so it never says "keeps your CRM up to date". Production deal counts are not in the approved number list.
+// Project reality is outside the release, so it sits under "ask for it". Lines already said in the pains are
+// not repeated: those steps keep only their title.
 export const metadata: Metadata = withShare({
-  title: "Revenue and Deals | AI + Automation | Kortex",
+  title: "Revenue and Deals | What We Solve and What We Built | Kortex",
   description:
-    "Deal records filled from real email, follow-ups chased before deals go quiet, and quotes that respect your margin. Built around your pipeline, owned by you.",
+    "Deal records filled from real email, follow-ups chased before deals go quiet, and quotes that respect your margin, with the system we built on real screens. Client work, name withheld.",
   alternates: { canonical: "https://kortexconsulting.com/solutions/revenue" },
 });
 
@@ -21,7 +26,7 @@ const DATA: SolutionAreaProps = {
   accent: "Keep deals from going quiet.",
   lede:
     "We build AI + Automation around your pipeline: records filled from the email your team already sends, follow-ups that get chased, and quotes that respect your margin. It works inside the tools your people already use.",
-  screen: { shot: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view with a verdict on each deal and the evidence behind it", note: "Client work, name withheld. Built and tested." },
+  screen: { shot: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view with a verdict on each deal and the evidence behind it" },
   flow: {
     id: "rev",
     tag: "Workflow diagram · sample data",
@@ -63,16 +68,42 @@ const DATA: SolutionAreaProps = {
       you: "Approve, reject or send back for changes. The resubmitted quote keeps its history.",
     },
   ],
+  built: {
+    title: "What your pipeline really says, from the buyer's own words.",
+    label: OWN_SOFTWARE_LABEL,
+    lede:
+      "Each deal is read from the emails behind it, not from what someone typed into the CRM. Follow-ups are watched until they close, and leaders make the forecast call with the evidence in front of them.",
+    steps: [
+      { t: "Each deal shows what the buyer actually said" },
+      { t: "New opportunities are proposed from real buyers" },
+      { t: "Contradictions are flagged", d: "It reads alongside your CRM and does not write to it." },
+      { t: "Follow-ups are watched until they close" },
+      { t: "A person presses Send", d: "Anything that came from the follow-up loop can't be sent on its own." },
+      { t: "Leaders make the call with the evidence" },
+      { t: "Quotes with margin guardrails" },
+    ],
+    forYou: [
+      "You see each deal through the buyer's own words, with the email behind them",
+      "Deals that go quiet are visible to the manager before quarter end, not after",
+      "Reps send fewer, better follow-ups, drafted for them, sent by them",
+      "The forecast call carries its reasons, so the next meeting starts from facts",
+      "Margin stays with the people who should see it",
+    ],
+    status: "Tested end to end on a copy with fictional companies; no accuracy or revenue figures are claimed.",
+    buildable: [
+      "Project reality: read your project tool, flag slipped and blocked work, and draft plan fields from the contract with the clause they came from",
+    ],
+    shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company and fictional deals. No real names or figures.",
+    shots: [
+      { src: "/work/deal-truth/01_pipeline_verdict.png", alt: "Pipeline view: forecast verdict comparing the CRM forecast with what customer behavior backs", caption: "The pipeline in one verdict: what the CRM says, what the buyers' own behavior backs, and the gap between them." },
+      { src: "/work/deal-truth/02_suggestions_to_confirm.png", alt: "Deal ledger suggestions with accept, edit and reject", caption: "Suggested record changes, each with the evidence behind it. Nothing lands until a person accepts it." },
+      { src: "/work/deal-truth/03_next_move.png", alt: "A deal's next move: ask the buyer about the budget review", caption: "One deal's next move, taken from what the buyer last said, with a follow-up email one click away." },
+    ],
+  },
   caps: [
-    { name: "Deal page with the evidence", what: "Verdict, buying committee, tone and the buyer's words, each linked to its source email, with a prepared next move.", st: "tested" },
-    { name: "Records that fill themselves", what: "Opportunities proposed from real senders only, accepted by a person. CRM claims that contradict email are flagged, not overwritten.", st: "tested" },
-    { name: "Follow-ups that get chased", what: "Thread watched after sending, nudge drafted after three business days, manager told after two unanswered nudges.", st: "tested" },
-    { name: "Leader call with a reason", what: "Accept or override each forecast call with a reason, freeze it, escalate from manager up to CEO.", st: "tested" },
-    { name: "Quote approvals with margin guardrails", what: "Cost and margin visible by role, approve, reject and resubmit.", st: "tested" },
     { name: "AI drafts the email, a person sends it once", what: "Each send needs its own approval. An interrupted send is reconciled so it goes out exactly once.", st: "running" },
   ],
   statusKey: [
-    "Client work, name withheld: built and tested on copies with sample companies.",
     "Client work, name withheld: in use.",
   ],
   // Later items: NEW frictions from research-2026-12-03/industries/SYNTHESIS.md, not built yet.
@@ -85,8 +116,7 @@ const DATA: SolutionAreaProps = {
     ["Contact data you can sell from", "Duplicate and outdated records found, and the feeds still filling them, merged or retired once a person confirms."],
   ],
   work: [
-    ["/work/deal-truth", "Deal truth", "Pipeline read from email, follow-ups, quote approvals."],
-    ["/work/team-rooms", "Team rooms", "Sales, finance and delivery deciding on one deal together."],
+    ["/solutions/knowledge#built", "Team rooms", "Sales, finance and delivery deciding on one deal together."],
   ],
   parts: [
     ["/ai-sdr", "Quote and lead follow-up", "How the follow-up part is built."],
