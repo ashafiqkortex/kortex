@@ -10,6 +10,7 @@ import {
 } from "../lib/chat-guard.ts";
 import { decide } from "../workers/chat-counter/decide.js";
 import { linkifyChat } from "../lib/chat-links.ts";
+import { BUILT } from "../components/v1/paths.ts";
 
 let pass = 0, fail = 0;
 const ok = (cond, name) => { if (cond) pass++; else { fail++; console.error(`FAIL  ${name}`); } };
@@ -52,7 +53,7 @@ for (const t of bad) ok(postCheck(t), `postCheck should catch: ${JSON.stringify(
 const good = [
   "Kortex builds custom AI and automation around your own documents, systems and team. You own the code and data.",
   "Pricing is a project fee, quoted after the design and proposal step, based on the actual scope.",
-  "Clarity on cost comes after a free 30-minute Straight Talk call. Request one at /v1/contact.",
+  "Clarity on cost comes after a free 30-minute Straight Talk call. Request one at /contact.",
   "It's going well for Hot & Cold, a union mechanical contractor: the work is in use.",
   "We can build a system that works with QuickBooks as the knowledge describes.",
   "The Fit Check takes about 2 minutes and the result shows on screen.",
@@ -181,7 +182,7 @@ for (const [name, t] of foreign) ok(notEnglish(t), `language check catches ${nam
 // ...and ordinary English answers pass, including names, a stray French word and the hand-over.
 const english = [
   "Quite possibly, yes. Kortex builds around the way a contractor's field, office and money already work, and contractors were our first clients. Hot & Cold, a union mechanical contractor, uses work we built.",
-  "Every project is quoted once we understand the scope: one fixed project fee, no retainer, no per-seat pricing. Take the Fit Check (/v1/fit-check) to start.",
+  "Every project is quoted once we understand the scope: one fixed project fee, no retainer, no per-seat pricing. Take the Fit Check (/fit-check) to start.",
   "We can build it à la carte, as a single workflow first, then grow it into one operating layer for your business.",
   "I answer in English, but I'm glad to help with your question about Kortex. What are you hoping to improve?",
   "Hi! How can I help?",
@@ -203,24 +204,28 @@ const g = {}; let gAllowed = 0; const GW = [{ name: "hour", seconds: 3600, max: 
 for (let i = 0; i < 250; i++) if (decide(g, GW, t0).ok) gAllowed++;
 eq(gAllowed, 200, "global hourly ceiling");
 
-// Links in answers (lib/chat-links.ts): same-site /v1 paths become link pieces; everything else stays text.
-const NAMES = { "/v1/fit-check": ["Fit Check", "AI + Automation Fit Check"], "/v1/contact": ["contact page", "Straight Talk call"] };
-const L = (s) => linkifyChat(s, NAMES);
-eq(L("Take the free AI + Automation Fit Check at /v1/fit-check."),
-  [{ text: "Take the free AI + Automation Fit Check at " }, { href: "/v1/fit-check", label: "Fit Check" }, { text: "." }], "path at sentence end");
-eq(L("Try /v1/fit-check, then request a call at /v1/contact!"),
-  [{ text: "Try " }, { href: "/v1/fit-check", label: "Fit Check" }, { text: ", then request a call at " }, { href: "/v1/contact", label: "contact page" }, { text: "!" }], "two paths");
-eq(L("See /v1/some-new-page/ for more"), [{ text: "See " }, { href: "/v1/some-new-page", label: "this page" }, { text: " for more" }], "unknown path");
-eq(L("Read https://example.com/v1/fit-check and www.example.com/v1/contact."), [{ text: "Read https://example.com/v1/fit-check and www.example.com/v1/contact." }], "external URL left alone");
-eq(L("abc/v1/fit-check and api/v1/contact stay text"), [{ text: "abc/v1/fit-check and api/v1/contact stay text" }], "/v1 inside a word");
-eq(L("see /v1/FitCheck now"), [{ text: "see /v1/FitCheck now" }], "path not cut short");
-eq(L("Start with the free AI + Automation Fit Check (/v1/fit-check)."),
-  [{ text: "Start with the free " }, { href: "/v1/fit-check", label: "AI + Automation Fit Check" }, { text: "." }], "name (path) links the name");
-eq(L("Book a Straight Talk call (/v1/contact, 30 minutes)."),
-  [{ text: "Book a " }, { href: "/v1/contact", label: "Straight Talk call" }, { text: " (30 minutes)." }], "name (path, more) keeps the rest");
-eq(L("Go here (/v1/contact)."), [{ text: "Go here (" }, { href: "/v1/contact", label: "contact page" }, { text: ")." }], "bracketed path without its name");
+// Links in answers (lib/chat-links.ts): real pages of the site (the route list) become link pieces; any other
+// path, and everything else, stays text.
+const NAMES = { "/fit-check": ["Fit Check", "AI + Automation Fit Check"], "/contact": ["contact page", "Straight Talk call"] };
+const L = (s) => linkifyChat(s, NAMES, BUILT);
+eq(L("Take the free AI + Automation Fit Check at /fit-check."),
+  [{ text: "Take the free AI + Automation Fit Check at " }, { href: "/fit-check", label: "Fit Check" }, { text: "." }], "path at sentence end");
+eq(L("Try /fit-check, then request a call at /contact!"),
+  [{ text: "Try " }, { href: "/fit-check", label: "Fit Check" }, { text: ", then request a call at " }, { href: "/contact", label: "contact page" }, { text: "!" }], "two paths");
+eq(L("See /solutions/finance/ for more"), [{ text: "See " }, { href: "/solutions/finance", label: "this page" }, { text: " for more" }], "real page without a name");
+eq(L("See /some-new-page for more"), [{ text: "See /some-new-page for more" }], "path that is not a page stays text");
+eq(L("Old address /v1/fit-check stays text"), [{ text: "Old address /v1/fit-check stays text" }], "old /v1 path is not a page");
+eq(L("We answer 24/7 and/or by email; see /api/chat"), [{ text: "We answer 24/7 and/or by email; see /api/chat" }], "slashes in words and non-pages stay text");
+eq(L("Read https://example.com/fit-check and www.example.com/contact."), [{ text: "Read https://example.com/fit-check and www.example.com/contact." }], "external URL left alone");
+eq(L("abc/fit-check and api/contact stay text"), [{ text: "abc/fit-check and api/contact stay text" }], "path inside a word");
+eq(L("see /FitCheck or /fit-checkX now"), [{ text: "see /FitCheck or /fit-checkX now" }], "path not cut short");
+eq(L("Start with the free AI + Automation Fit Check (/fit-check)."),
+  [{ text: "Start with the free " }, { href: "/fit-check", label: "AI + Automation Fit Check" }, { text: "." }], "name (path) links the name");
+eq(L("Book a Straight Talk call (/contact, 30 minutes)."),
+  [{ text: "Book a " }, { href: "/contact", label: "Straight Talk call" }, { text: " (30 minutes)." }], "name (path, more) keeps the rest");
+eq(L("Go here (/contact)."), [{ text: "Go here (" }, { href: "/contact", label: "contact page" }, { text: ")." }], "bracketed path without its name");
 eq(L("No links here."), [{ text: "No links here." }], "plain text");
-ok(L("x /v1/fit-check").every((p) => !("href" in p) || p.href.startsWith("/v1")), "only /v1 hrefs");
+ok(L("x /fit-check /nope /work/team-rooms").every((p) => !("href" in p) || BUILT.has(p.href)), "only real pages are links");
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

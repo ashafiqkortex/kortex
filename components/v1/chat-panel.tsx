@@ -5,7 +5,7 @@ import Link from "next/link";
 import { track } from "@/lib/track";
 import { linkifyChat } from "@/lib/chat-links";
 import { NAV, CONTRACTOR_LINKS, FOOTER_BOTTOM, type NavLink } from "./nav-data";
-import { v1 } from "./paths";
+import { BUILT } from "./paths";
 import "./chat-panel.css";
 
 // The "Ask Kortex" panel. Loaded only when a visitor opens the launcher (components/v1/chat-launcher.tsx).
@@ -24,7 +24,7 @@ const STARTERS = [
   "What do you build with AI vs plain automation?",
 ];
 
-// Friendly names for site paths in answers ("/v1/fit-check" -> "Fit Check"), read from the menu and footer, with
+// Friendly names for site paths in answers ("/fit-check" -> "Fit Check"), read from the menu and footer, with
 // the shorter names an answer reads best with first. lib/chat-links.ts turns the paths into links.
 const PAGE_NAMES: Record<string, string[]> = (() => {
   const all: NavLink[] = [
@@ -32,18 +32,18 @@ const PAGE_NAMES: Record<string, string[]> = (() => {
     ...CONTRACTOR_LINKS, ...FOOTER_BOTTOM,
   ];
   const names: Record<string, string[]> = {};
-  for (const l of all) (names[v1(l.href)] ??= []).push(l.label);
+  for (const l of all) (names[l.href] ??= []).push(l.label);
   const lead = (path: string, ...first: string[]) => { names[path] = [...first, ...(names[path] ?? [])]; };
-  lead("/v1", "home page");
-  lead("/v1/fit-check", "Fit Check");
-  lead("/v1/contact", "contact page", "Straight Talk call");
+  lead("/", "home page");
+  lead("/fit-check", "Fit Check");
+  lead("/contact", "contact page", "Straight Talk call");
   return names;
 })();
 
 function AnswerText({ text, onNavigate }: { text: string; onNavigate: () => void }) {
   return (
     <p>
-      {linkifyChat(text, PAGE_NAMES).map((piece, i) =>
+      {linkifyChat(text, PAGE_NAMES, BUILT).map((piece, i) =>
         "href" in piece
           ? <Link key={i} href={piece.href} onClick={onNavigate}>{piece.label}</Link>
           : piece.text,
@@ -201,7 +201,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
               <div className="ask-esc">
                 <a href={`mailto:${EMAIL}`} onClick={() => pressed("email")}>Email us</a>
                 <a href={PHONE_HREF} onClick={() => pressed("phone")}>Call {PHONE}</a>
-                <Link className="main" href="/v1/contact" onClick={() => { pressed("call_request"); onClose(); }}>Request a Straight Talk call</Link>
+                <Link className="main" href="/contact" onClick={() => { pressed("call_request"); onClose(); }}>Request a Straight Talk call</Link>
               </div>
             )}
           </div>
@@ -230,7 +230,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
         </button>
       </form>
       <p className="ask-foot" aria-live="polite">
-        {note || <>Please don’t share personal or confidential details. <Link href="/v1/privacy" onClick={onClose}>Privacy</Link></>}
+        {note || <>Please don’t share personal or confidential details. <Link href="/privacy" onClick={onClose}>Privacy</Link></>}
       </p>
     </div>
   );

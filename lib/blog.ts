@@ -1294,3 +1294,6 @@ export const POSTS: Post[] = [
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((p) => p.slug === slug);
 }
+
+/** A blog category name as its address: "Field Service" -> "field-service" (/blog/category/<slug>). */
+export const categorySlug = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

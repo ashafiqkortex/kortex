@@ -6,7 +6,7 @@
 export const CONTACT = {
   email: "hello@kortexconsulting.com",
   phone: "(301) 889-8546",
-  call: "/v1/contact",
+  call: "/contact",
 };
 
 export const LIMITS = {

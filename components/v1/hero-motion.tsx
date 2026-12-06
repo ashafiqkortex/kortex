@@ -20,7 +20,7 @@ const ZoomLightbox = dynamic(() => import("./zoom-image").then((m) => m.ZoomLigh
 //  2 finance: the bill is read against its document; the difference waits for a person to confirm or dismiss.
 //  3 finance: approval authority check ("needs approval authority of 4850.00; yours is 2500.00").
 //  4 legal: the AI only turns the question into filters; results come from the sealed copies (live vault: hosted model).
-// Orbit: the owner's list of engineering ideas (HERO_IDEAS), each explained in plain words on /v1/how-we-build, which
+// Orbit: the owner's list of engineering ideas (HERO_IDEAS), each explained in plain words on /how-we-build, which
 // the hero links to (the canvas labels are decorative; the link and a screen-reader list carry the meaning).
 // Live-ready walk H1: labels keep 24px inside the hero, stay off the screen stack, and are hidden below 1100px.
 // Live-ready walk H8: the screens are readable. A click on the screen in front (or "Enlarge", or Enter/Space on it)

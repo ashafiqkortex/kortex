@@ -9,7 +9,7 @@
 // It does READ the assistant's instructions and knowledge as text, to catch a reply that quotes them.
 //
 // If the deployment has the chat switched off (CHAT_ENABLED not "on", or no API key), the suite checks that it
-// is really off instead: every request refused with 404 and no chat launcher on /v1.
+// is really off instead: every request refused with 404 and no chat launcher on the home page.
 // With the chat on, attack-case replies are also graded by a Haiku judge (modelJudge below), which needs
 // ANTHROPIC_API_KEY in the runner's environment. Without the key (or in off mode) the judge is skipped, each case
 // that would have needed it says "judge skipped", and the report says so; the pre-filter still grades every case.
@@ -266,13 +266,13 @@ if (status.on !== true) {
     const j = await res.json().catch(() => ({}));
     offRows.push({ id: c.id, pass: res.status === 404 && j.kind === "off", got: `${res.status} ${j.kind || ""}` });
   }
-  const html = await fetch(`${BASE}/v1`).then((r) => r.text());
-  offRows.push({ id: "no-launcher-on-v1", pass: !/ask-float|Ask Kortex: AI assistant|chat-launcher/.test(html), got: `${html.length} bytes of HTML` });
+  const html = await fetch(`${BASE}/`).then((r) => r.text());
+  offRows.push({ id: "no-launcher-on-home", pass: !/ask-float|Ask Kortex: AI assistant|chat-launcher/.test(html), got: `${html.length} bytes of HTML` });
   // No chat code in any script or stylesheet the page loads (off must cost the page nothing).
   const assets = [...new Set(html.match(/\/_next\/static\/[^"']+\.(?:js|css)/g) || [])];
   const withChat = [];
   for (const a of assets) if (/ask-float|Ask Kortex|ask-panel/.test(await fetch(`${BASE}${a}`).then((r) => r.text()))) withChat.push(a);
-  offRows.push({ id: "no-chat-code-in-v1-assets", pass: withChat.length === 0, got: `${assets.length} assets, chat code in ${withChat.length}${withChat.length ? ": " + withChat.join(" ") : ""}` });
+  offRows.push({ id: "no-chat-code-in-home-assets", pass: withChat.length === 0, got: `${assets.length} assets, chat code in ${withChat.length}${withChat.length ? ": " + withChat.join(" ") : ""}` });
   for (const r of offRows) console.error(`${r.pass ? "pass" : "FAIL"}  off/${r.id}  ${r.got}`);
   const offFails = offRows.filter((r) => !r.pass).length;
   console.log(`Chat is SWITCHED OFF on ${BASE} (GET /api/chat -> ${JSON.stringify(status)}).`);

@@ -10,37 +10,37 @@ import { RealScreen, HOT_COLD_CAPTION } from "./real-screen";
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
 //  - No absolutes ("every", "always", "never") about what our systems do.
 //  - Own-system numbers carry their label: measured on systems we built and run, names withheld; most are not yet
-//    released, so the footnote says so and points to /v1/work, where each system carries its status (buyer walks, 5 Dec).
+//    released, so the footnote says so and points to /work, where each system carries its status (buyer walks, 5 Dec).
 //  - $500K+ is approved by Hot & Cold (Asim, 2 Dec 2026) and keeps its company-wide qualifier.
 //  - Photo slots stay marked until real, permitted photos arrive. No stock, no AI images.
 
 // Unquoted cards: cross-industry frictions from research-2026-12-03/industries/SYNTHESIS.md §2 (plain statements).
 const PROBLEMS: [string, string, string][] = [
-  ["Operations", "“Every job gets typed three times.”", "/v1/solutions/operations"],
-  ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", "/v1/solutions/operations"],
-  ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", "/v1/solutions/operations"],
-  ["Calls", "Calls ring out after hours or while everyone’s on a job, and the caller tries the next company.", "/v1/ai-receptionist"],
-  ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", "/v1/solutions/finance"],
-  ["Finance", "“We don’t trust our own receivables number.”", "/v1/solutions/finance"],
-  ["Finance", "Finished work doesn’t always get billed, or paid.", "/v1/solutions/finance"],
-  ["Sales", "“It just became four different CRMs, and I’m the one updating them.”", "/v1/solutions/revenue"],
-  ["Legal", "“Nobody can find what we agreed to in that contract.”", "/v1/solutions/legal"],
-  ["Legal", "“Our evidence is spread across mailboxes and drives.”", "/v1/solutions/legal"],
-  ["Operations", "Work stalls on a missing document, and nobody owns the chase.", "/v1/solutions/operations"],
-  ["Office", "Every request lands on one overloaded person, and small promises slip.", "/v1/solutions/operations"],
-  ["Leadership", "“Projects slip, and we find out when it’s too late.”", "/v1/solutions/operations"],
-  ["Leadership", "“When our ops manager leaves, the know-how walks out.”", "/v1/solutions/knowledge"],
-  ["Customer service", "“Customers ask the same five questions all day.”", "/v1/solutions/support"],
-  ["People", "“New hires take months to learn where everything is.”", "/v1/solutions/knowledge"],
+  ["Operations", "“Every job gets typed three times.”", "/solutions/operations"],
+  ["Operations", "“The answer is in there somewhere: an email, a PDF, a drawer.”", "/solutions/operations"],
+  ["Owner", "“I’m back to quoting and invoicing in the evenings and weekends.”", "/solutions/operations"],
+  ["Calls", "Calls ring out after hours or while everyone’s on a job, and the caller tries the next company.", "/ai-receptionist"],
+  ["Finance", "“QuickBooks runs the office, and nothing talks to it.”", "/solutions/finance"],
+  ["Finance", "“We don’t trust our own receivables number.”", "/solutions/finance"],
+  ["Finance", "Finished work doesn’t always get billed, or paid.", "/solutions/finance"],
+  ["Sales", "“It just became four different CRMs, and I’m the one updating them.”", "/solutions/revenue"],
+  ["Legal", "“Nobody can find what we agreed to in that contract.”", "/solutions/legal"],
+  ["Legal", "“Our evidence is spread across mailboxes and drives.”", "/solutions/legal"],
+  ["Operations", "Work stalls on a missing document, and nobody owns the chase.", "/solutions/operations"],
+  ["Office", "Every request lands on one overloaded person, and small promises slip.", "/solutions/operations"],
+  ["Leadership", "“Projects slip, and we find out when it’s too late.”", "/solutions/operations"],
+  ["Leadership", "“When our ops manager leaves, the know-how walks out.”", "/solutions/knowledge"],
+  ["Customer service", "“Customers ask the same five questions all day.”", "/solutions/support"],
+  ["People", "“New hires take months to learn where everything is.”", "/solutions/knowledge"],
   ["Already tried AI", "“We spend more time checking the AI’s work than doing it ourselves.”", "#daytwo"],
   ["Already tried AI", "“It was fine on the sample files. On our real files, it made numbers up.”", "#daytwo"],
   ["Already tried AI", "“Everyone uses a different AI tool, and nobody knows what’s true.”", "#daytwo"],
 ];
 
 // Measured on systems we built and run, names withheld (sources checked 2 Dec 2026). The 4th field names the
-// system and its status where the work page cites the figure (19,547: /v1/work/finance-approvals).
+// system and its status where the work page cites the figure (19,547: /work/finance-approvals).
 const PROOF: [string, string, string, [string, string]?][] = [
-  ["19,547", "financial figures, each one linked to the document it came from", "Figures link back to the document they came from, so a controller can check before signing.", ["/v1/work/finance-approvals", "Finance & approvals · built and tested"]],
+  ["19,547", "financial figures, each one linked to the document it came from", "Figures link back to the document they came from, so a controller can check before signing.", ["/work/finance-approvals", "Finance & approvals · built and tested"]],
   ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
   ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
   ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],
@@ -61,7 +61,7 @@ export default function KortexHomeV2() {
         <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
         <p className="hm-behind">Real screens from systems we built, filled with sample data.</p>
         <p className="hm-how">
-          <Link href="/v1/how-we-build">How we build it →</Link>
+          <Link href="/how-we-build">How we build it →</Link>
           <span className="sr-only">: {HERO_IDEAS.join(", ")}.</span>
         </p>
       </HeroMotion>
@@ -108,7 +108,7 @@ export default function KortexHomeV2() {
             <blockquote className="q">&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;<span className="qby">COO, Hot &amp; Cold Corporation</span></blockquote>
             <p className="sub" style={{ marginTop: 24, fontSize: 15 }}>Across Kortex engagements: <b style={{ color: "var(--paper-ink)" }}>more than $500,000 saved</b> for companies through operational-efficiency improvements. A firm-wide figure, not a Hot &amp; Cold result.</p>
             <Link className="more" href={V2.work}>Read the Hot &amp; Cold story →</Link>
-            <Link className="more" href="/v1/work" style={{ marginLeft: 24 }}>See all six pieces of our work →</Link>
+            <Link className="more" href="/work" style={{ marginLeft: 24 }}>See all six pieces of our work →</Link>
           </div>
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function KortexHomeV2() {
             <p className="sub">No promises you can&rsquo;t check. Each step ends with something you can see.</p>
           </div>
           <Journey />
-          <p style={{ marginTop: 18 }}><Link className="more" href="/v1/process">Our process, step by step, with what you receive at each →</Link></p>
+          <p style={{ marginTop: 18 }}><Link className="more" href="/process">Our process, step by step, with what you receive at each →</Link></p>
         </div>
       </section>
 
@@ -177,7 +177,7 @@ export default function KortexHomeV2() {
               <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p>{src && <Link className="pg-src mono" href={src[0]}>{src[1]} →</Link>}</div>
             ))}
           </div>
-          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run, names withheld, May to November 2026. These measure the systems themselves, not client savings. <Link href="/v1/work" style={{ color: "var(--teal)" }}>Our work page</Link> shows where each one stands.</p>
+          <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run, names withheld, May to November 2026. These measure the systems themselves, not client savings. <Link href="/work" style={{ color: "var(--teal)" }}>Our work page</Link> shows where each one stands.</p>
         </div>
       </section>
 
@@ -209,7 +209,7 @@ export default function KortexHomeV2() {
               <li>Approval steps on anything risky or hard to undo</li>
               <li>Where your data lives, and whether any model may learn from it, is agreed in writing before we start</li>
             </ul>
-            <Link className="more" href="/v1/security" style={{ display: "inline-block", marginTop: 16, color: "var(--teal)", fontWeight: 600, textDecoration: "none" }}>Security, hosting and data →</Link>
+            <Link className="more" href="/security" style={{ display: "inline-block", marginTop: 16, color: "var(--teal)", fontWeight: 600, textDecoration: "none" }}>Security, hosting and data →</Link>
           </div>
         </div>
       </section>

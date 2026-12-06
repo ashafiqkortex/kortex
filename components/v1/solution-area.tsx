@@ -6,7 +6,7 @@ import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
 import { KX2 } from "@/components/v1/kx2";
 import { RealScreen, type ScreenSpec } from "@/components/v1/real-screen";
 
-// Shared layout for the /v1/solutions/* area pages (site v3, 3 Dec 2026). Each page supplies its
+// Shared layout for the /solutions/* area pages (site v3, 3 Dec 2026). Each page supplies its
 // own words as data; the claims rules for each area stay in that page's comment.
 
 export type CapStatus = "client" | "rolling" | "matter" | "tested" | "running" | "built";
@@ -46,7 +46,7 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
   return (
     <div className={KX2}>
       <div className="wrap sec kx-top">
-        <p className="kx-eyebrow"><Link href="/v1/solutions" style={{ textDecoration: "none" }}>What we solve</Link> · {area}</p>
+        <p className="kx-eyebrow"><Link href="/solutions" style={{ textDecoration: "none" }}>What we solve</Link> · {area}</p>
         <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>{title} <span>{accent}</span></h1>
         <p className="lede">{lede}</p>
         <div className="ctas">

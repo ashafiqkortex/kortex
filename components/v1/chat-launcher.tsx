@@ -51,7 +51,7 @@ export function ChatLauncher() {
     track("chat_open", { page: window.location.pathname });
     loadPanel().then((P) => setPanel(() => P)).catch(() => {
       // Chunk failed to load (offline, blocked): send the visitor to the contact page instead of a dead button.
-      window.location.href = "/v1/contact";
+      window.location.href = "/contact";
     });
   }, [show]);
   const close = useCallback(() => { show(false); btn.current?.focus(); }, [show]);

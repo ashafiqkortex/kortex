@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Arrow } from "./icons";
-import { v1 } from "./paths";
 import { NAV, PHONE, PHONE_HREF } from "./nav-data";
 
 // Hover opens the menu immediately; leaving closes it after a short grace
@@ -66,7 +65,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header" ref={navRef as React.RefObject<HTMLElement>} onBlurCapture={onBlurCapture}>
-      <Link className="brand" href="/v1" aria-label="Kortex">
+      <Link className="brand" href="/" aria-label="Kortex">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/kortex-lockup-horizontal-field.svg" alt="Kortex" width={151} height={36} />
       </Link>
@@ -94,17 +93,17 @@ export function SiteHeader() {
                   <div className="dropdown-section" key={section.heading ?? i}>
                     {section.heading && <p>{section.heading}</p>}
                     {section.lead && (
-                      <Link className="dropdown-lead" href={v1(section.lead.href)}>
+                      <Link className="dropdown-lead" href={section.lead.href}>
                         <span>{section.lead.label}</span>
                         {section.lead.note && <strong>{section.lead.note}</strong>}
                       </Link>
                     )}
                     {section.nested && (
                       <div className="nested-links">
-                        {section.nested.map((l) => <Link key={l.href} href={v1(l.href)}>{l.label}</Link>)}
+                        {section.nested.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
                       </div>
                     )}
-                    {section.links?.map((l) => <Link key={l.href} href={v1(l.href)}>{l.label}</Link>)}
+                    {section.links?.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
                   </div>
                 ))}
               </div>
@@ -117,7 +116,7 @@ export function SiteHeader() {
           <span className="phone-full">{PHONE}</span>
           <span className="phone-mobile" aria-hidden="true">☎ Call</span>
         </a>
-        <Link className="nav-cta" href={v1("/contact")}>
+        <Link className="nav-cta" href="/contact">
           <span className="cta-full">Request a Straight Talk call</span>
           <span className="cta-short" aria-hidden="true">Request call</span>
           <Arrow />
@@ -143,12 +142,12 @@ export function SiteHeader() {
                         <div key={section.heading ?? i}>
                           {section.heading && <span>{section.heading}</span>}
                           {section.lead && (
-                            <Link className="mobile-lead" href={v1(section.lead.href)}>
+                            <Link className="mobile-lead" href={section.lead.href}>
                               {section.lead.label}{section.lead.note && <small>{section.lead.note}</small>}
                             </Link>
                           )}
-                          {section.nested?.map((l) => <Link key={l.href} href={v1(l.href)}>{l.label}</Link>)}
-                          {section.links?.map((l) => <Link key={l.href} href={v1(l.href)}>{l.label}</Link>)}
+                          {section.nested?.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+                          {section.links?.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
                         </div>
                       ))}
                     </div>
@@ -156,7 +155,7 @@ export function SiteHeader() {
                 </div>
             ))}
             <div className="mobile-pinned">
-              <Link className="mobile-pinned-cta" href={v1("/contact")}>Request a Straight Talk call <Arrow /></Link>
+              <Link className="mobile-pinned-cta" href="/contact">Request a Straight Talk call <Arrow /></Link>
               <a className="mobile-pinned-call" href={PHONE_HREF}>Call {PHONE}</a>
             </div>
           </div>

@@ -1,5 +1,4 @@
 import React from "react";
-import { v1 } from "./paths";
 
 // Inline markdown used inside lib/blog.ts block text: links, bold, underline,
 // italic and code. Ported from the original renderer so post bodies read the
@@ -31,10 +30,7 @@ export function inline(text: string): React.ReactNode {
 
   // Links first, so URLs are not mangled by the rules below.
   n = splitByRegex(n, "\\[([^\\]]+)\\]\\(([^)]+)\\)", (m, k) => {
-    let url = m[2];
-    // Post bodies cross-link to canonical paths; inside the preview they must
-    // resolve to their /v1 equivalents or the reader falls into the old design.
-    if (url.startsWith("/")) url = v1(url);
+    const url = m[2];
     const external = /^https?:\/\//.test(url);
     return (
       <a key={k} className="prose-link" href={url}

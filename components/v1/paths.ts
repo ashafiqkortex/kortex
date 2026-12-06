@@ -1,6 +1,6 @@
-// While the redesign lives under /v1 the whole site has to be navigable
-// without falling out into the old design. Every /v1 page is listed here
-// (scripts/check-v1-routes.mjs fails the build otherwise).
+// Every page of the site (blog posts aside), at its root address. The route list is the allowlist the chat
+// links from (lib/chat-links.ts), the sitemap (app/sitemap.ts) and the redirects (next.config.ts) are built
+// from; scripts/check-routes.mjs fails the build when a page under app/ is missing here.
 export const BUILT = new Set(["/", "/contact", "/blog", "/case-studies/hot-and-cold",
   "/ai-receptionist", "/answer-engine-optimization", "/mep-contractors", "/construction-contractors",
   "/custom-field-service-software", "/tools", "/tools/rent-vs-own", "/best-answering-service", "/builders-and-general-contractors", "/custom-construction-software",
@@ -41,12 +41,3 @@ export const BUILT = new Set(["/", "/contact", "/blog", "/case-studies/hot-and-c
   "/terms",
   "/how-we-build"]);
 
-
-/** Canonical site path -> the path to use inside the /v1 preview. */
-export function v1(path: string): string {
-  if (path.startsWith("/v1")) return path;
-  if (path.startsWith("#")) return path;
-  if (path === "/") return "/v1";
-  if (BUILT.has(path) || path.startsWith("/blog/")) return `/v1${path}`;
-  return path;
-}

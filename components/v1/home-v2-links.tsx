@@ -3,9 +3,9 @@ import Link from "next/link";
 // Links used by the new home page and the AI Fit Check (merged from /v2, 2 Dec 2026).
 // One public offer: the free 30-minute Straight Talk call, plus the AI Fit Check.
 export const HOME = {
-  fitCheck: "/v1/fit-check",
-  book: "/v1/contact",
-  work: "/v1/case-studies/hot-and-cold",
+  fitCheck: "/fit-check",
+  book: "/contact",
+  work: "/case-studies/hot-and-cold",
 } as const;
 
 export function CtaBand() {

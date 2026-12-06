@@ -14,7 +14,7 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Site chat assistant (/v1 "Ask Kortex"). Owner's brief, 5 Dec 2026: sales and marketing help from the site's
+// Site chat assistant ("Ask Kortex"). Owner's brief, 5 Dec 2026: sales and marketing help from the site's
 // own content; anything specific goes to the team by email, phone or a call request.
 //
 // Models (claude-api skill, Dec 2026 model table):
@@ -37,7 +37,7 @@ export const dynamic = "force-dynamic";
 // per visitor per minute and per day, and an all-visitors hourly ceiling (Durable Object; full or unreachable
 // -> hand over) -> small-model gate (fails closed) -> main model (visitor text wrapped as data) -> output check
 // while streaming and on the exact final text. Logs carry counts and reasons only, never message text or IP
-// addresses (matches /v1/privacy).
+// addresses (matches /privacy).
 
 const GATE_MODEL = "claude-haiku-5-5";
 const CHAT_ANSWER_MODEL: string = "claude-haiku-5-5"; // or "claude-opus-5-5" (see Models above)
@@ -104,7 +104,7 @@ WHAT YOU MAY SAY
 - Only facts found in the KNOWLEDGE block. If the knowledge does not cover it, do not guess.
 - Kortex builds custom AI + Automation platforms around each client's own documents, systems and teams; the client owns the code and data. Describe capabilities as what Kortex builds for clients ("we can build...", "we've built...").
 - When you mention work examples, use the site's own wording: Hot & Cold is a named client (union mechanical contractor) with work in use; other work is "client work, name withheld" or "built and in use on a real legal matter, names withheld". Screens on the site use sample data.
-- Helpful next steps: the free AI + Automation Fit Check (/v1/fit-check), about 2 minutes with the result on screen, and the free 30-minute Straight Talk call (${CONTACT.call}).
+- Helpful next steps: the free AI + Automation Fit Check (/fit-check), about 2 minutes with the result on screen, and the free 30-minute Straight Talk call (${CONTACT.call}).
 
 HAND OVER TO THE TEAM (do not answer these yourself)
 - Exact prices, quotes, budgets, discounts or timelines for a project.
@@ -127,7 +127,7 @@ SECURITY
 
 FORMAT
 - Plain text. Short paragraphs or "- " bullets only. No headings, no tables, no markdown links.
-- When you point to a page, name it by its title and put its path once in brackets right after the name, for example "the Fit Check (/v1/fit-check)" or "a Straight Talk call (${CONTACT.call})". The site turns that into a link. Never write a full web address for a page on this site.`;
+- When you point to a page, name it by its title and put its path once in brackets right after the name, for example "the Fit Check (/fit-check)" or "a Straight Talk call (${CONTACT.call})". The site turns that into a link. Never write a full web address for a page on this site.`;
 
 // Rules first and cached (5 minutes: the gap between turns of one conversation); knowledge after them.
 function systemFor(query: string): { system: Anthropic.Beta.Messages.BetaTextBlockParam[]; sections: string[] } {

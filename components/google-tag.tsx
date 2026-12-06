@@ -1,7 +1,6 @@
 import Script from "next/script";
 
-// Google tag, shared by both sections of the site (the older root pages and /v1), which
-// have separate root layouts. The tiny queue goes inline in <head>, so the measurement ID
+// Google tag, used by the root layout (app/layout.tsx). The tiny queue goes inline in <head>, so the measurement ID
 // is in the HTML and any event sent before the library arrives (page view, early clicks
 // via lib/track.ts) waits in dataLayer. The 180 KB library itself loads when the browser
 // is idle after page load (next/script lazyOnload), so it never competes with first paint.

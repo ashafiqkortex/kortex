@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Kortex",
     short_name: "Kortex",
     description: "Custom AI + Automation platforms, built around your business and owned by you.",
-    start_url: "/v1",
+    start_url: "/",
     display: "browser",
     background_color: "#1C1D1F",
     theme_color: "#1C1D1F",

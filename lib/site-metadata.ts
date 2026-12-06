@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-// Site-wide default metadata, shared by both root layouts (the older root pages and /v1).
+// Site-wide default metadata, used by the root layout (app/layout.tsx).
 // Pages override title, description and canonical with their own.
 export const siteMetadata: Metadata = {
   title: "AI Consulting & Automation for Business | Kortex",

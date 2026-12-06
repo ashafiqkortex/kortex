@@ -1,4 +1,4 @@
-import { v1 } from "./paths";
+import Link from "next/link";
 import { Arrow, Check } from "./icons";
 import { ZoomImage } from "./zoom-image";
 
@@ -119,7 +119,7 @@ export default function KortexHomeV11() {
             <p>Kortex turns the paperwork, double entry and follow-up between your field and office into one system your team can run. Keep what works. Replace what doesn&rsquo;t. Take on more jobs without adding the same office overhead.</p>
           </div>
           <div className="actions">
-            <a className="button" href={v1("/contact")}>Book my free workflow audit <Arrow/></a>
+            <Link className="button" href="/contact">Book my free workflow audit <Arrow/></Link>
           </div>
         </div>
         <div className="system-map" aria-label="Kortex connects the field, office, payroll and billing around your operation as one system">
@@ -160,12 +160,12 @@ export default function KortexHomeV11() {
           <div className="scenario-photo"><img src="/assets/scenario-growth.png" alt="Contractor working late over paperwork in a jobsite office"/><span>SCENARIO 01</span></div>
           <div className="scenario-body"><h4>We have the work. But we can&rsquo;t keep growing like this.</h4><p>Every new job means more paperwork, more follow-up and another reason to add office staff. The work is getting done, but too much time and margin are lost getting it ready to bill.</p>
           <p className="evidence-line">41% of contractors now hold over a year of secured work. The constraint isn&rsquo;t demand&mdash;it&rsquo;s the office.</p></div>
-          <a href={v1("/contact")}>That&rsquo;s us <Arrow/></a>
+          <Link href="/contact">That&rsquo;s us <Arrow/></Link>
         </article>
         <article>
           <div className="scenario-photo"><img src="/assets/scenario-stepaway.png" alt="Owner taking a call at dusk on an active jobsite"/><span>SCENARIO 02</span></div>
           <div className="scenario-body"><h4>If I step away, things start backing up.</h4><p>Your team can handle the work, but missing details, questions and approvals still wait for you. Even a day away leaves a pile of calls and decisions to come back to.</p></div>
-          <a href={v1("/contact")}>That&rsquo;s us <Arrow/></a>
+          <Link href="/contact">That&rsquo;s us <Arrow/></Link>
         </article>
       </div>
     </section>
@@ -264,7 +264,7 @@ export default function KortexHomeV11() {
       <div className="cta-card">
         <h2>What does your office have to chase on every job?</h2>
         <p>Show us what keeps slowing down the office or billing&mdash;we&rsquo;ll show you what to automate first.</p>
-        <a className="button" href={v1("/contact")}>Book my free workflow audit <Arrow/></a>
+        <Link className="button" href="/contact">Book my free workflow audit <Arrow/></Link>
       </div>
     </section>
 
@@ -285,14 +285,14 @@ export default function KortexHomeV11() {
           <span>01</span>
           <h3>Mechanical, electrical and plumbing contractors</h3>
           <p>Get service calls from dispatch to completed paperwork, payroll and billing without the office chasing technicians.</p>
-          <a href={v1("/mep-contractors")}>Explore MEP systems <Arrow/></a>
+          <Link href="/mep-contractors">Explore MEP systems <Arrow/></Link>
         </article>
         <article>
           <div className="industry-strip"><img src="/assets/gc-field.png" alt="General contractor superintendent reviewing blueprints on an active commercial construction site"/></div>
           <span>02</span>
           <h3>Builders and general contractors</h3>
           <p>Keep change work, approvals, job costs and pay applications from getting lost between the field and office.</p>
-          <a href={v1("/builders-and-general-contractors")}>Explore builder &amp; GC systems <Arrow/></a>
+          <Link href="/builders-and-general-contractors">Explore builder &amp; GC systems <Arrow/></Link>
         </article>
       </div>
     </section>
@@ -355,7 +355,7 @@ export default function KortexHomeV11() {
         <article><span>03</span><h3>Lower software and admin cost</h3><p>Keep only the tools that earn their place and remove the manual work they leave between them.</p></article>
       </div>
       <p className="evidence-line">35% of contractors name rising overhead a top 2026 risk&mdash;and just as many can&rsquo;t find the skilled labor to hire. Adding office staff isn&rsquo;t the answer available.</p>
-      <a className="support-link" href={v1("/custom-field-service-software")}>Already on field-service software? See when to keep, extend or replace it <Arrow/></a>
+      <Link className="support-link" href="/custom-field-service-software">Already on field-service software? See when to keep, extend or replace it <Arrow/></Link>
     </section>
 
     {/* Section 9 — FAQ. Compact rows, closed by default, one open at a time
@@ -378,7 +378,7 @@ export default function KortexHomeV11() {
       <h2>Need to take on more work&mdash;or get your time back?</h2>
       <p className="contact-body">We&rsquo;ll find where the work gets held up and what to automate first, so the business can handle more jobs without more office staff or more of your time.</p>
       <div className="contact-actions">
-        <a className="button dark" href={v1("/contact")}>Book my free workflow audit <Arrow/></a>
+        <Link className="button dark" href="/contact">Book my free workflow audit <Arrow/></Link>
         <a className="direct-call outline" href="tel:+13018898546">Prefer to talk? Call (301) 889-8546</a>
       </div>
       <p className="reassurance">No preparation needed. Tell us where the work keeps getting held up.</p>

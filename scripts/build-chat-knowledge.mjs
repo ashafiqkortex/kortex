@@ -1,5 +1,5 @@
 // Builds lib/chat-knowledge.ts: the only facts the site chat assistant may answer from.
-// Extracted from the /v1 page sources so it stays in sync with what the site says. No AI, no build needed.
+// Extracted from the page sources so it stays in sync with what the site says. No AI, no build needed.
 // Run: node scripts/build-chat-knowledge.mjs   (commit the generated file; CI does not regenerate it)
 //
 // Rules applied while extracting:
@@ -12,33 +12,33 @@ import fs from "node:fs";
 const PAGES = [
   ["Home", "components/v1/home-v2.tsx"],
   ["How an engagement runs (home page steps)", "components/v1/journey.tsx"],
-  ["What we solve (overview)", "app/v1/solutions/page.tsx"],
-  ["Revenue and deals", "app/v1/solutions/revenue/page.tsx"],
-  ["Finance and approvals", "app/v1/solutions/finance/page.tsx"],
-  ["Legal and documents", "app/v1/solutions/legal/page.tsx"],
-  ["Team knowledge", "app/v1/solutions/knowledge/page.tsx"],
-  ["Customer support", "app/v1/solutions/support/page.tsx"],
-  ["Field and operations", "app/v1/solutions/operations/page.tsx"],
-  ["Who we build for (industries overview)", "app/v1/industries/page.tsx"],
-  ["Industry: contractors", "app/v1/industries/contractors/page.tsx"],
-  ["Industry: legal", "app/v1/industries/legal/page.tsx"],
-  ["Industry: accounting firms", "app/v1/industries/accounting/page.tsx"],
-  ["Industry: sales organizations", "app/v1/industries/sales/page.tsx"],
-  ["Industry: business operations", "app/v1/industries/operations/page.tsx"],
-  ["Industry: public sector and government contractors", "app/v1/industries/public-sector/page.tsx"],
-  ["Our work (overview)", "app/v1/work/page.tsx"],
-  ["Work: field operations (Hot & Cold)", "app/v1/work/field-operations/page.tsx"],
-  ["Work: legal case vault", "app/v1/work/legal-case-vault/page.tsx"],
-  ["Work: team rooms", "app/v1/work/team-rooms/page.tsx"],
-  ["Work: deal truth", "app/v1/work/deal-truth/page.tsx"],
-  ["Work: finance approvals", "app/v1/work/finance-approvals/page.tsx"],
-  ["Work: support loop", "app/v1/work/support-loop/page.tsx"],
-  ["Our process", "app/v1/process/page.tsx"],
-  ["Three sizes of business", "app/v1/how-we-work/page.tsx"],
-  ["Security, hosting and data", "app/v1/security/page.tsx"],
-  ["AI + Automation Fit Check", "app/v1/fit-check/page.tsx"],
-  ["Contact and the Straight Talk call", "app/v1/contact/page.tsx"],
-  ["About", "app/v1/about/page.tsx"],
+  ["What we solve (overview)", "app/solutions/page.tsx"],
+  ["Revenue and deals", "app/solutions/revenue/page.tsx"],
+  ["Finance and approvals", "app/solutions/finance/page.tsx"],
+  ["Legal and documents", "app/solutions/legal/page.tsx"],
+  ["Team knowledge", "app/solutions/knowledge/page.tsx"],
+  ["Customer support", "app/solutions/support/page.tsx"],
+  ["Field and operations", "app/solutions/operations/page.tsx"],
+  ["Who we build for (industries overview)", "app/industries/page.tsx"],
+  ["Industry: contractors", "app/industries/contractors/page.tsx"],
+  ["Industry: legal", "app/industries/legal/page.tsx"],
+  ["Industry: accounting firms", "app/industries/accounting/page.tsx"],
+  ["Industry: sales organizations", "app/industries/sales/page.tsx"],
+  ["Industry: business operations", "app/industries/operations/page.tsx"],
+  ["Industry: public sector and government contractors", "app/industries/public-sector/page.tsx"],
+  ["Our work (overview)", "app/work/page.tsx"],
+  ["Work: field operations (Hot & Cold)", "app/work/field-operations/page.tsx"],
+  ["Work: legal case vault", "app/work/legal-case-vault/page.tsx"],
+  ["Work: team rooms", "app/work/team-rooms/page.tsx"],
+  ["Work: deal truth", "app/work/deal-truth/page.tsx"],
+  ["Work: finance approvals", "app/work/finance-approvals/page.tsx"],
+  ["Work: support loop", "app/work/support-loop/page.tsx"],
+  ["Our process", "app/process/page.tsx"],
+  ["Three sizes of business", "app/how-we-work/page.tsx"],
+  ["Security, hosting and data", "app/security/page.tsx"],
+  ["AI + Automation Fit Check", "app/fit-check/page.tsx"],
+  ["Contact and the Straight Talk call", "app/contact/page.tsx"],
+  ["About", "app/about/page.tsx"],
 ];
 
 // Status wording from components/v1/solution-area.tsx, minus release status.
@@ -123,10 +123,10 @@ function extract(src) {
 const HEADER = `KORTEX CONSULTING: FACTS FOR THE SITE ASSISTANT
 Kortex builds custom AI + Automation platforms around a company's own documents, systems and teams, for small business through enterprise. The client owns the code and data. Optional support after hand-off only if the client wants it.
 Two free ways to start:
-- AI + Automation Fit Check (/v1/fit-check): free, about 2 minutes, pick a company size and answer eight questions; the result shows on screen, no email needed.
-- Straight Talk call (request at /v1/contact): free, 30 minutes, with the person who would build the system. The visitor leaves with the one fix worth doing first, whether or not they hire Kortex.
+- AI + Automation Fit Check (/fit-check): free, about 2 minutes, pick a company size and answer eight questions; the result shows on screen, no email needed.
+- Straight Talk call (request at /contact): free, 30 minutes, with the person who would build the system. The visitor leaves with the one fix worth doing first, whether or not they hire Kortex.
 Pricing model: each build is quoted as a project fee after the design and proposal step, based on the actual scope. No per-seat rent and no subscription for the system you own. Optional ongoing support is scoped and priced separately, only if wanted. The site does not publish price figures.
-Contact: email hello@kortexconsulting.com · phone (301) 889-8546 · request a call at /v1/contact. Office: Bethesda, Maryland.
+Contact: email hello@kortexconsulting.com · phone (301) 889-8546 · request a call at /contact. Office: Bethesda, Maryland.
 Status labels used on the site for our work: "Client work · Hot & Cold" (named with permission, in use), "Built and in use on a real legal matter, names withheld", and "Client work · name withheld. Built and tested on sample data." Screens shown on the site are real screens filled with sample data.
 Figures on the home page are measurements of systems we built and run, names withheld, May to November 2026; they are not client savings. The one company-wide savings figure is: more than $500,000 saved for companies across Kortex engagements, through operational-efficiency improvements.`;
 
@@ -146,7 +146,7 @@ for (const re of FORBIDDEN) if (re.test(out)) { console.error(`forbidden text in
 
 // Release status is not something the assistant volunteers (owner, 5 Dec 2026); the site pages still carry it.
 out = out.replace(/,? and most of these systems are not yet offered as a release/gi, "").replace(/,? not yet (released|in a release)/gi, "");
-const ts = `// GENERATED by scripts/build-chat-knowledge.mjs from the /v1 page sources. Do not edit by hand:
+const ts = `// GENERATED by scripts/build-chat-knowledge.mjs from the page sources. Do not edit by hand:
 // change the page, then run \`node scripts/build-chat-knowledge.mjs\` and commit both.
 // The site chat assistant (app/api/chat/route.ts) answers only from this text.
 export const CHAT_KNOWLEDGE = ${JSON.stringify(out)};

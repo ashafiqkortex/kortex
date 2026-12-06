@@ -1,5 +1,10 @@
 # Search indexing: one launch switch
 
+**Status 6 Dec 2026: DONE in the root-move change (ROOT_MOVE.md).** Steps 1 to 5 below shipped together on
+`feat/v2`; step 6 runs after the coordinator pushes it live. Staging hosts stay out of search by `middleware.ts`
+(`X-Robots-Tag: noindex, nofollow` and a disallow-all robots.txt on every host but kortexconsulting.com).
+The text below is the plan as it was written on 5 Dec.
+
 Prepared 5 Dec 2026 (live-ready walk S9). **Indexing is OFF and stays off until the owner says launch.**
 This file lists every place that holds the new site out of search, and what flips at launch, so it is
 done in one deploy and never half-done.

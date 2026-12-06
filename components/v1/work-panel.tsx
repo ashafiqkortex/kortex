@@ -112,7 +112,7 @@ export function WorkPage({ d }: { d: WorkData }) {
   return (
     <div className={KX2}>
       <div className="wrap sec kx-top">
-        <p className="kx-eyebrow"><Link href="/v1/work" className="wk-crumb">Our work</Link> · {d.area}</p>
+        <p className="kx-eyebrow"><Link href="/work" className="wk-crumb">Our work</Link> · {d.area}</p>
         <h1 style={{ fontSize: "clamp(34px,4.2vw,56px)" }}>{d.title}</h1>
         <p className="wk-label">{d.label}</p>
         <p className="lede" style={{ maxWidth: "60ch" }}>{d.lede}</p>
@@ -191,11 +191,11 @@ export function WorkPage({ d }: { d: WorkData }) {
             <p className="kx-eyebrow">Where it fits</p>
             <p className="mono" style={{ margin: "16px 0 8px" }}>BUSINESS AREAS</p>
             <div className="wk-chips">
-              {d.areas.map((a) => <Link key={a.slug} href={`/v1/solutions/${a.slug}`}>{a.label}</Link>)}
+              {d.areas.map((a) => <Link key={a.slug} href={`/solutions/${a.slug}`}>{a.label}</Link>)}
             </div>
             <p className="mono" style={{ margin: "20px 0 8px" }}>INDUSTRIES</p>
             <div className="wk-chips">
-              {d.industries.map((a) => <Link key={a.slug} href={`/v1/industries/${a.slug}`}>{a.label}</Link>)}
+              {d.industries.map((a) => <Link key={a.slug} href={`/industries/${a.slug}`}>{a.label}</Link>)}
             </div>
             <div className="wk-status">
               <span className="mono">STATUS</span>

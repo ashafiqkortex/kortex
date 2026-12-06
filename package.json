@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/check-client-approvals.mjs && node scripts/check-v1-routes.mjs",
+    "prebuild": "node scripts/check-client-approvals.mjs && node scripts/check-routes.mjs",
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
