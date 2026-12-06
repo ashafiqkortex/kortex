@@ -429,6 +429,17 @@
 .kx2 .hm-how{margin:8px 0 0;font-size:14px}
 .kx2 .hm-how a{color:var(--teal);font-weight:600;text-decoration:none}
 .kx2 .hm-how a:hover,.kx2 .hm-how a:focus-visible{text-decoration:underline}
+/* Build-menu plan (6 Dec 2026): the four promises as words beneath the hero, each linking to its section. */
+.kx2 .hm-how{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:14px}
+.kx2 .hm-promises{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0}
+.kx2 .hm-promises li{display:inline-flex;align-items:baseline}
+.kx2 .hm-promises li+li::before{content:"·";color:var(--ink2);margin:0 9px}
+.kx2 .hm-promises a{color:var(--ink);font-weight:500}
+.kx2 .hm-promises a:hover,.kx2 .hm-promises a:focus-visible{color:var(--teal)}
+.kx2 .hm-roles{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin:22px 0 0}
+.kx2 .hm-roles .mono{text-transform:uppercase;letter-spacing:.08em}
+.kx2 .hm-roles a{color:var(--teal);font-weight:600;text-decoration:none}
+.kx2 .hm-roles a:hover,.kx2 .hm-roles a:focus-visible{text-decoration:underline}
 /* Live-ready walk B.1: the Hot & Cold band shows a real screen with the phone ticket overlapping it. */
 .kx2 .hc-shot{position:relative;padding-bottom:150px;min-width:0}
 .kx2 .hc-shot .phone{right:-8px;bottom:0;border-radius:22px;width:min(270px,62%)}
@@ -479,3 +490,26 @@ dialog.img-zoom .img-zoom-hint{position:fixed;left:50%;bottom:max(16px,env(safe-
   dialog.img-zoom.pan[open]{display:grid}
   dialog.img-zoom.pan img{width:max(100%,1000px);max-width:none;max-height:none;margin:auto}
 }
+/* /how-we-work role paths (build-menu plan, 6 Dec 2026): ordinary sections a link can land on. */
+.kx2 .hw-role{scroll-margin-top:72px}
+.kx2 .hw-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.kx2 .hw-jump a{font:600 15px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px;text-decoration:none;transition:border-color .2s}
+.kx2 .hw-jump a span{color:var(--teal)}
+.kx2 .hw-jump a:hover,.kx2 .hw-jump a:focus-visible{border-color:var(--teal)}
+.kx2 .hw-rgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;margin-top:24px;align-items:start}
+@media(max-width:900px){.kx2 .hw-rgrid{grid-template-columns:1fr;gap:28px}}
+.kx2 .hw-qa{margin:0;display:grid;gap:0}
+.kx2 .hw-qa div{padding:16px 0;border-top:1px solid var(--line)}
+.kx2 .hw-qa div:last-child{border-bottom:1px solid var(--line)}
+.kx2 .hw-qa dt{font-weight:600;color:var(--ink);font-size:17px;margin:0 0 6px}
+.kx2 .hw-qa dd{margin:0;color:var(--ink2);font-size:16px;line-height:1.6}
+.kx2 .hw-rlabel{margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.kx2 .hw-promises{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kx2 .hw-promises a{display:grid;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;transition:border-color .2s}
+.kx2 .hw-promises a:hover,.kx2 .hw-promises a:focus-visible{border-color:var(--teal)}
+.kx2 .hw-promises b{color:var(--teal);font-weight:600;font-size:15.5px}
+.kx2 .hw-promises span{color:var(--ink2);font-size:14px;line-height:1.45}
+.kx2 .hw-ractions{margin-top:20px}
+.kx2 .hw-rnote{margin:12px 0 0;color:var(--ink2);font-size:14px;line-height:1.5}
+.kx2 .hw-size{margin:44px 0 0;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);border-top:1px solid var(--line);padding-top:24px}
+.kx2 .hw-main h3{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:10px 0 12px}

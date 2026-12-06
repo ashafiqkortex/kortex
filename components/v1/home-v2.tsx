@@ -5,6 +5,8 @@ import { HeroMotion } from "./hero-motion";
 import { Journey } from "./journey";
 import { KX2 } from "@/components/v1/kx2";
 import { HERO_IDEAS } from "./labels";
+import { PROMISES, promiseHref } from "./promises";
+import { ROLE_PATHS } from "./nav-data";
 import { RealScreen, HOT_COLD_CAPTION } from "./real-screen";
 
 // Home page (merged from the /v2 preview, 2 Dec 2026). Claims rules (SYNTHESIS.md, 1 Dec 2026):
@@ -44,7 +46,7 @@ const PROOF: [string, string, string, [string, string]?][] = [
   ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
   ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
   ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],
-  ["529,396", "passages of company documents searchable, each answer citing its source", "Built to grow from one team to the whole company."],
+  ["529,396", "passages of company documents searchable, answers citing their source", "Built to grow from one team to the whole company."],
   ["149 s", "to restore a whole server from backup, in a timed drill", "If something breaks, you’re back in minutes."],
 ];
 
@@ -53,17 +55,22 @@ export default function KortexHomeV2() {
     <div className={KX2}>
       <HeroMotion>
         <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
-        <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Every answer shows its source, so checking it takes seconds, not a redo. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
+        <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Answers show the source they came from, so checking takes seconds, not a redo. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
         <div className="ctas">
           <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
           <Link className="btn" href={V2.book}>Request a Straight Talk call</Link>
         </div>
         <p className="note">Free. Pick your company size, answer eight questions. Your result shows on screen, no email needed.</p>
         <p className="hm-behind">Real screens from systems we built, filled with sample data.</p>
-        <p className="hm-how">
-          <Link href="/how-we-build">How we build it →</Link>
+        {/* Owner decision 2 (6 Dec 2026): the nine idea names stay in the moving picture; the four promises sit
+            beneath as words, each linking to its section on /how-we-build. */}
+        <div className="hm-how">
+          <Link className="hm-how-k" href="/how-we-build">How we build →</Link>
           <span className="sr-only">: {HERO_IDEAS.join(", ")}.</span>
-        </p>
+          <ul className="hm-promises" aria-label="Four promises">
+            {PROMISES.map((p) => <li key={p.id}><Link href={promiseHref(p.id)}>{p.name}</Link></li>)}
+          </ul>
+        </div>
       </HeroMotion>
 
       <section className="sec hm-try" id="try">
@@ -123,6 +130,9 @@ export default function KortexHomeV2() {
               <Link className="prob" href={href} key={s}><span className="d">{d}</span><span className="s">{s}</span><span className="g">This is us →</span></Link>
             ))}
           </div>
+          <p className="hm-roles"><span className="mono">Or start from your role</span>
+            {ROLE_PATHS.map((r) => <Link key={r.href} href={r.href}>{r.label} →</Link>)}
+          </p>
         </div>
       </section>
 
@@ -162,7 +172,7 @@ export default function KortexHomeV2() {
           <h2>Automation where it works. AI where it earns its place. You where it matters.</h2>
           <div className="lanes">
             <div className="lane"><div className="kk" style={{ color: "var(--ink2)" }}>Automation</div><h3>Rules, maths, moving data</h3><p>Cheaper, faster, and it gives the same answer twice. Most of your work lands here.</p><ul><li>Each job typed once, used everywhere</li><li>Invoices raised the moment work is signed off</li></ul></div>
-            <div className="lane"><div className="kk" style={{ color: "var(--teal)" }}>AI + Automation</div><h3>Your whole business, connected</h3><p>Contracts, emails, bills, messages and systems, read and linked, so you see how each one moves revenue, progress, productivity and cost. Every answer shows its source.</p><div className="outc"><span>Revenue</span><span>Progress</span><span>Productivity</span><span>Cost</span></div><ul><li>&ldquo;What did we agree to in contract 2207?&rdquo;</li><li>&ldquo;Which late invoices are holding up cash?&rdquo;</li></ul></div>
+            <div className="lane"><div className="kk" style={{ color: "var(--teal)" }}>AI + Automation</div><h3>Your whole business, connected</h3><p>Contracts, emails, bills, messages and systems, read and linked, so you see how each one moves revenue, progress, productivity and cost. Answers show the source they came from.</p><div className="outc"><span>Revenue</span><span>Progress</span><span>Productivity</span><span>Cost</span></div><ul><li>&ldquo;What did we agree to in contract 2207?&rdquo;</li><li>&ldquo;Which late invoices are holding up cash?&rdquo;</li></ul></div>
             <div className="lane"><div className="kk" style={{ color: "var(--amber)" }}>You stay in control</div><h3>Your rules, your approvals</h3><p>AI and automation prepare the work. Your rules decide who signs off on money, prices, contracts and anything hard to undo. Every step is logged.</p><ul><li>Supplier payment over your limit: owner approves</li><li>Quote below your margin floor: sales lead approves</li></ul></div>
           </div>
         </div>

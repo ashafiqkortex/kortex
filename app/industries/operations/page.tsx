@@ -43,7 +43,7 @@ const DATA: IndustryPageProps = {
   unit: "business",
   areas: [
     ["/solutions/operations", "Field & operations", "One place for everything waiting on a person", "Requests, approvals and stuck work in one list, each with its next step and who can take it."],
-    ["/solutions/knowledge", "Team knowledge", "Everyone works from the same facts", "Decisions and the reasons for them, kept and searchable, with each answer showing its source."],
+    ["/solutions/knowledge", "Team knowledge", "Everyone works from the same facts", "Decisions and the reasons for them, kept and searchable, with answers showing their source."],
     ["/solutions/support", "Customer support", "Support that fixes, with permission", "Requests answered with the customer's permission asked once, and drafts that wait for a person."],
     ["/solutions/finance", "Finance & approvals", "Approvals that don't wait on one person", "When the approver is away, a stand-in covers within their own permissions."],
   ],

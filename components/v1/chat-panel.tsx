@@ -38,6 +38,8 @@ const PAGE_NAMES: Record<string, string[]> = (() => {
   lead("/", "home page");
   lead("/fit-check", "Fit Check");
   lead("/contact", "contact page", "Straight Talk call");
+  // The role paths are anchors (skipped above); the page itself still needs a name (build-menu plan, 6 Dec 2026).
+  lead("/how-we-work", "Working with us", "a path for each role");
   return names;
 })();
 

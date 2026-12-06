@@ -22,7 +22,7 @@ const DATA: IndustryPageProps = {
   industry: "Accounting firms",
   title: "Less chasing. Answers your reviewers can check.",
   lede:
-    "We build AI + Automation platforms around your clients, documents and review steps. Each answer shows the records it used, each client stays separate, and anything that leaves the firm waits for a person’s approval.",
+    "We build AI + Automation platforms around your clients, documents and review steps. Answers show the records they used, each client stays separate, and anything that leaves the firm waits for a person’s approval.",
   audience: "accounting firms",
   pains: [
     ["The work keeps circling because something is missing.", "Receipts, statements and answers rarely arrive in one go. Staff write the same “we're still missing…” email to client after client, and track the replies by hand."],
@@ -41,7 +41,7 @@ const DATA: IndustryPageProps = {
   unit: "firm",
   areas: [
     ["/solutions/finance", "Finance & approvals", "Approvals with the evidence attached", "Each request carries its documents and checks, and the record keeps exactly what was approved."],
-    ["/solutions/knowledge", "Team knowledge", "Answers that show which records they used", "Each client kept separate, and each answer showing the records behind it."],
+    ["/solutions/knowledge", "Team knowledge", "Answers that show which records they used", "Each client kept separate, and answers showing the records behind them."],
     ["/solutions/operations", "Field & operations", "Recurring work that runs on schedule", "Document chasing, reminders and reports that run on their own and wait for a person where it matters."],
   ],
   workTitle: "Pieces we built and tested to the standard your reviewers expect.",
@@ -82,7 +82,7 @@ const DATA: IndustryPageProps = {
       steps: [
         "Each client's work lives in its own project.",
         "What the system learns on one client is not recalled for another.",
-        "Each answer shows which records it used, so a reviewer can check it.",
+        "Answers show which records they used, so a reviewer can check them.",
       ],
       res: "Staff use AI on client work without guessing what it might have mixed in.",
     },

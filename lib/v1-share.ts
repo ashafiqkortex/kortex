@@ -10,8 +10,8 @@ export const SITE = "https://kortexconsulting.com";
 const KICKERS: [string, string][] = [
   ["/solutions", "What we solve"], ["/industries", "Industries"], ["/work", "Our work"],
   ["/case-studies", "Client story"], ["/blog", "Field notes"], ["/tools", "Free tools"], ["/fit-check", "Free tools"],
-  ["/how-we-build", "How we build it"], ["/process", "How we work"], ["/how-we-work", "How we work"],
-  ["/security", "How we work"],
+  ["/how-we-build", "How we build"], ["/process", "Working with us"], ["/how-we-work", "Working with us"],
+  ["/security", "How we build"],
 ];
 
 /** The public path of a page, from its canonical ("https://kortexconsulting.com/solutions" -> "/solutions"). */

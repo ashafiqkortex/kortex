@@ -9,7 +9,7 @@ import "./home-v2.css";
 export const metadata: Metadata = withShare({
   title: "Kortex | Custom AI + Automation Platforms You Own",
   description:
-    "Custom AI + Automation platforms built around your documents, systems and teams. Every answer shows its source, risky steps wait for you, and you own it.",
+    "Custom AI + Automation platforms built around your documents, systems and teams. Answers show the source they came from, risky steps wait for you, and you own it.",
   alternates: { canonical: "https://kortexconsulting.com" },
 });
 

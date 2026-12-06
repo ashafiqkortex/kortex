@@ -41,7 +41,7 @@ const AREAS: { href: string; k: string; h: string; pain: string; what: string }[
   {
     href: "/solutions/knowledge",
     k: "Team knowledge",
-    h: "Everyone works from the same facts, and each answer shows its source.",
+    h: "Everyone works from the same facts, and answers show their source.",
     pain: "Sales, finance and delivery each have half the picture.",
     what: "Shared rooms that respect who may see what, company memory that keeps the reason for each decision.",
   },
@@ -50,7 +50,7 @@ const AREAS: { href: string; k: string; h: string; pain: string; what: string }[
     k: "Customer support",
     h: "Support that prepares the fix, then comes back to you for the decision.",
     pain: "Customers ask the same questions all day, and tickets wait for someone to reproduce the problem.",
-    what: "Replies and fixes prepared ahead of a person, with autonomy earned one kind of work at a time.",
+    what: "Replies and fixes prepared ahead of a person. Our method: more room one kind of work at a time, only with your approval.",
   },
   {
     href: "/solutions/operations",

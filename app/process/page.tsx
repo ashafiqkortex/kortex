@@ -365,7 +365,7 @@ const STEPS: Step[] = [
     figTag: "SAMPLE DATA · BASELINE VS TODAY + THE LADDER",
     extra: (
       <div className="pr-rules">
-        <div className="up"><b>Moves up</b>A record of checked outcomes on that task, an error rate inside the bar agreed with you, and a named person&rsquo;s yes.</div>
+        <div className="up"><b>Moves up</b>A record of checked outcomes on that task, an error rate inside the bar agreed with you, and your approval.</div>
         <div className="down"><b>Steps back</b>A serious mistake, a rising error rate, or a change to the model, instructions or tools it uses.</div>
         <div className="stay"><b>Stays with a person</b>Spending money, deleting, permissions, messages to customers, and anything that can&rsquo;t be undone.</div>
       </div>

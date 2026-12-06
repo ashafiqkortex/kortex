@@ -2,19 +2,24 @@ import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
 import { HOME, CtaBand } from "@/components/v1/home-v2-links";
-import { Scenarios } from "./scenarios";
+import { Scenario } from "./scenarios";
+import { PROMISES, promiseHref } from "@/components/v1/promises";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
 import "../home-v2.css";
 import { KX2 } from "@/components/v1/kx2";
 
-// "See how we work" (2 Dec 2026, Asim: replaces "No deck, no demo" on the contact page).
+// "See how we work" (2 Dec 2026, Asim: replaces "No deck, no demo" on the contact page). Build-menu plan (6 Dec 2026):
+// the size tabs became three ordinary sections, one per role path (#owners, #operations-finance, #it-security-risk),
+// each opening with the questions that role asks first. Role answers use only facts already on the site (home,
+// process, security) or the plan's status table, with its labels. Each path repeats the four promises and ends in
+// an action.
 // One walk-through per company size. Only Hot & Cold is a named client result; the
 // mid-market and enterprise walk-throughs are scenarios with sample data and say so.
 // No video slot until real screen recordings exist (VIDEO_PLAN.md); the proof card sits beside the steps instead.
 export const metadata: Metadata = withShare({
-  title: "Three Sizes of Business | How We Work | Kortex",
+  title: "A Path for Each Role | How We Work | Kortex",
   description:
-    "How Kortex builds AI + Automation for a small business, a mid-market company and an enterprise: what we look at, what we build, and the proof at each step.",
+    "How Kortex works with owners, COOs and CFOs, and IT, security and risk leaders: the questions each asks first, then a small business, mid-market and enterprise build, step by step.",
   alternates: { canonical: "https://kortexconsulting.com/how-we-work" },
 });
 
@@ -53,16 +58,86 @@ const ENT: FlowSpec = {
   held: { pill: "rolled back", out: "Per property, in minutes." },
 };
 
+type Role = {
+  id: string; size: "smb" | "mid" | "ent"; who: string; h: string;
+  qa: [string, string][];
+  actions: [string, string, boolean][];
+};
+
+const ROLES: Role[] = [
+  {
+    id: "owners", size: "smb", who: "Owners of smaller businesses",
+    h: "What you own, how long it takes, and what support is optional.",
+    qa: [
+      ["What do I own?", "The code, the data and the architecture, in writing. No per-seat rent. If you ever leave us, you keep everything."],
+      ["How long does it take?", "Each piece goes live on its own and is used on real work for a few weeks, fixed where it is wrong, before the next one starts. The proposal names the first piece and when it is expected to go live."],
+      ["What does it cost?", "A project fee, quoted after the design and proposal step from the actual scope."],
+      ["Is support optional?", "Yes. You get the code, the documentation and the operating manual at hand-off. Ongoing support is scoped separately, only if you want it."],
+    ],
+    actions: [[HOME.fitCheck, "Take the AI + Automation Fit Check", true], [HOME.book, "Request a Straight Talk call", false]],
+  },
+  {
+    id: "operations-finance", size: "mid", who: "COOs and CFOs",
+    h: "Who runs it, how much checking it takes, and what the AI uses.",
+    qa: [
+      ["Who operates it?", "Your team, inside the tools they already use, with a view for each role. Optional support after hand-off, only if you want it."],
+      ["How much checking does it take?", "Figures link back to the document they came from, so a controller checks by opening the source, not by redoing the work."],
+      ["Who approves what?", "Your rules decide who signs off on money, prices, contracts and anything hard to undo. A bill above someone's limit goes to the person who can sign it."],
+      ["What will the AI use?", "Model use runs against an allowance only the owner can raise, and a preview estimates calls and time from past runs. In use on systems we run. It is an estimate, not a guaranteed bill."],
+    ],
+    actions: [[HOME.book, "Request a Straight Talk call", true], ["/solutions/finance", "See Finance and approvals", false]],
+  },
+  {
+    id: "it-security-risk", size: "ent", who: "IT, security and risk leaders",
+    h: "Who approves, how changes are tested and undone, and where data lives.",
+    qa: [
+      ["Who approves?", "Access is set by role and checked on the server for each action. Approvals for money, permissions and releases need a fresh face or fingerprint sign-off, and a model may recommend a next step but cannot approve one. In use on systems we run."],
+      ["How are changes tested and undone?", "A higher-risk release goes ahead only if the exact version being released passed its tests, and releases can be rolled back. In use in how we build and release. A rollback cannot unsend an email or reverse a payment."],
+      ["Where does our data live?", "Where your data lives, and whether any model may learn from it, is agreed in writing before we start."],
+      ["How far has each practice gone?", "Each one on How we build carries its label: in use on systems we run, in use in how we build and release, our rule, or being built."],
+    ],
+    actions: [[HOME.book, "Ask for a written controls summary", true], ["/security", "Security, hosting and data", false]],
+  },
+];
+
+const FLOWS = { smb: <Flow spec={SMB} />, mid: <Flow spec={MID} />, ent: <Flow spec={ENT} /> };
+
 export default function HowWeWorkPage() {
   return (
     <div className={KX2}>
       <div className="wrap sec kx-top">
-        <p className="kx-eyebrow">How we work</p>
-        <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>One way of working. Three sizes of business.</h1>
-        <p className="lede">Pick the one closest to yours. Each walk-through shows what we look at, what we build, and the proof you get at every step.</p>
-        <Scenarios flows={{ smb: <Flow spec={SMB} />, mid: <Flow spec={MID} />, ent: <Flow spec={ENT} /> }} />
+        <p className="kx-eyebrow">Working with us</p>
+        <h1 style={{ fontSize: "clamp(36px,4.4vw,60px)" }}>One way of working. A path for each role.</h1>
+        <p className="lede">Pick the role closest to yours. Each path starts with the questions that role asks first, then walks through a build step by step, with the proof at each step: a small business, a mid-market company and an enterprise.</p>
+        <nav className="hw-jump" aria-label="Your path">
+          {ROLES.map((r) => <a key={r.id} href={`#${r.id}`}>{r.who} <span aria-hidden="true">↓</span></a>)}
+        </nav>
       </div>
-      <section className="dark2 sec">
+      {ROLES.map((r, i) => (
+        <section className={`sec hw-role${i % 2 ? "" : " dark2"}`} id={r.id} key={r.id}>
+          <div className="wrap">
+            <p className="kx-eyebrow">Your path · {r.who}</p>
+            <h2>{r.h}</h2>
+            <div className="hw-rgrid">
+              <dl className="hw-qa">
+                {r.qa.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}
+              </dl>
+              <div className="hw-rside">
+                <p className="mono hw-rlabel">The four promises</p>
+                <ul className="hw-promises">
+                  {PROMISES.map((p) => <li key={p.id}><Link href={promiseHref(p.id)}><b>{p.name}</b><span>{p.short}</span></Link></li>)}
+                </ul>
+                <div className="ctas hw-ractions">
+                  {r.actions.map(([href, label, solid]) => <Link key={label} className={`btn${solid ? " solid" : ""}`} href={href}>{label}</Link>)}
+                </div>
+                {r.id === "it-security-risk" && <p className="hw-rnote">The controls summary is written so procurement questions have answers before the call.</p>}
+              </div>
+            </div>
+            <Scenario id={r.size} flow={FLOWS[r.size]} />
+          </div>
+        </section>
+      ))}
+      <section className="sec">
         <div className="wrap">
           <p className="kx-eyebrow">The same seven steps, every time</p>
           <p className="sub" style={{ maxWidth: "62ch" }}>How we make sure it solves the right problem, is worth what it costs, and keeps working: <Link href="/process" style={{ color: "var(--teal)", fontWeight: 600 }}>see Our process, step by step →</Link></p>

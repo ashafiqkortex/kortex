@@ -156,7 +156,7 @@ const jsonLd = [
     name: "AI Customer Service",
     serviceType: "Custom AI + Automation for customer service",
     description:
-      "AI customer service that answers routine questions from your own approved records, shows where each answer came from, and brings unusual or sensitive cases to the right person.",
+      "AI customer service that answers routine questions from your own approved records, shows where its answers came from, and brings unusual or sensitive cases to the right person.",
     url: `${SITE}/ai-customer-service`,
     provider: {
       "@type": "Organization",
@@ -205,7 +205,7 @@ export default function V1AiCustomerServicePage() {
             <p className="acs-lede">
               Kortex builds customer service into a custom AI + Automation platform you own. It
               answers routine questions from your approved job, appointment and account records,
-              shows where each answer came from, works in the channels your team already uses, and
+              shows where its answers came from, works in the channels your team already uses, and
               brings anything unusual to the right person.
             </p>
             <div className="actions">

@@ -209,7 +209,7 @@ export default function V1AiAgentsForBusinessPage() {
             <p className="afb-lede">
               An AI agent can gather approved information, complete permitted steps and bring
               exceptions to the right person. Kortex builds agents as one part of a custom
-              AI + Automation platform you own, with the source shown behind each answer. We help
+              AI + Automation platform you own, with the source shown behind its answers. We help
               you choose one workflow worth improving, and tell you when a simpler answer is better.
             </p>
             <div className="actions">

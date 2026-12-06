@@ -250,6 +250,11 @@ body:has(.kx10){background:var(--ground);display:block}
 .nav-trigger:focus-visible{outline:2px solid var(--amber);outline-offset:6px}
 .dropdown[hidden]{display:none}
 .dropdown-section{display:flex;flex-direction:column;gap:4px}
+/* "What we solve": the six problems beside the five common starting points (build-menu plan, 6 Dec 2026). */
+.dropdown.solve-dropdown{width:620px;display:grid;grid-template-columns:1.1fr 1fr;column-gap:20px;align-items:start}
+.solve-dropdown .dropdown-section+.dropdown-section p{border-top:0;margin-top:0;padding-top:16px}
+.solve-dropdown .dropdown-section+.dropdown-section{border-left:1px solid var(--rules);padding-left:16px;align-self:stretch}
+.dropdown.solve-dropdown[hidden]{display:none}
 /* The panel sits flush under the header, so a diagonal mouse path from the
    trigger to the panel stays inside the menu and never dismisses it. */
 .nav-menu::after{content:"";position:absolute;top:100%;left:-20px;right:-20px;height:14px}

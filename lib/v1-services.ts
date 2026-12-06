@@ -64,7 +64,7 @@ export const SERVICES: Service[] = [
     tagline: "AI that knows your customers, your pricing, your business.",
     short: [
       "Your documents, customer history, operational knowledge, and internal processes become searchable operational intelligence your team can actually use.",
-      "Answers grounded in your business, each one showing its source, so checking it doesn't eat the saving.",
+      "Answers grounded in your business, showing their source, so checking it doesn't eat the saving.",
     ],
     deep: "Building an AI demo takes a weekend. Running it in production — with accuracy checks, cost controls, speed requirements, and a way to improve it — takes engineering. We build the full system: how it finds information, how it generates answers, how it says so when it can't back an answer. Your rules decide where your data lives.",
     deliverables: [

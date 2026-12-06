@@ -196,7 +196,7 @@ export default function V1AiEmployeePage() {
             <p className="aie-lede">
               The useful version of an AI employee is not a digital person. It is one responsibility
               inside a custom AI + Automation platform you own&mdash;checking what happened, showing
-              where each answer came from, moving approved next steps forward and bringing only the
+              where its answers came from, moving approved next steps forward and bringing only the
               real decisions to your team.
             </p>
             <div className="actions">

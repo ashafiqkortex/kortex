@@ -185,7 +185,7 @@ export default function AiConsultantWashingtonDcPage() {
         <div>
           <p className="eyebrow"><span /> AI CONSULTING FOR WASHINGTON DC-AREA BUSINESSES</p>
           <h1>A local AI consultant who starts with the work&mdash;<em>not the technology.</em></h1>
-          <p className="wdc-lede">Based in Bethesda, Kortex builds custom AI + Automation platforms for businesses across DC, Maryland and Northern Virginia, around your own documents, systems and teams. We start with one workflow where AI&mdash;or plain automation&mdash;can remove real office work, with sources behind every answer and approvals where it matters.</p>
+          <p className="wdc-lede">Based in Bethesda, Kortex builds custom AI + Automation platforms for businesses across DC, Maryland and Northern Virginia, around your own documents, systems and teams. We start with one workflow where AI&mdash;or plain automation&mdash;can remove real office work, with sources behind its answers and approvals where it matters.</p>
           <div className="actions">
             <a className="button" href="#review-form">Request a Straight Talk call <Arrow /></a>
             <a className="direct-call" href="tel:+13018898546">CALL (301) 889-8546</a>

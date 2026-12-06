@@ -45,7 +45,7 @@ const QUESTIONS: Q[] = [
       ent: "Across business units, regions and systems of record that don’t share a view.",
     },
     lane: "connect",
-    item: "Put your documents, emails and systems behind one question box, with the source on every answer",
+    item: "Put your documents, emails and systems behind one question box, with the source shown on its answers",
   },
   {
     id: "correlate",
@@ -101,7 +101,7 @@ const QUESTIONS: Q[] = [
       ent: "Shadow AI across units: siloed, unaudited, and outside your guardrails.",
     },
     lane: "control",
-    item: "Give everyone one AI with your rules, your data boundaries and a source on every answer",
+    item: "Give everyone one AI with your rules, your data boundaries and sources shown on its answers",
     yn: true,
   },
   {

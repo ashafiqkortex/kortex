@@ -39,7 +39,7 @@ const SITE = "https://kortexconsulting.com";
 export const metadata: Metadata = withShare({
   title: "AI Agent Development | AI + Automation | Kortex",
   description:
-    "AI agents built for one defined job inside a platform you own: tested on your real files, sources on every answer, and approvals where it matters.",
+    "AI agents built for one defined job inside a platform you own: tested on your real files, answers that show their sources, and approvals where it matters.",
   alternates: { canonical: `${SITE}/ai-agent-development` },
 });
 
@@ -166,7 +166,7 @@ const jsonLd = [
     name: "AI Agent Development",
     serviceType: "Custom AI agent development",
     description:
-      "Custom AI agent development for one defined workflow, inside an AI + Automation platform you own. Tested on your real files, sources on every answer, approvals where it matters.",
+      "Custom AI agent development for one defined workflow, inside an AI + Automation platform you own. Tested on your real files, answers that show their sources, approvals where it matters.",
     url: `${SITE}/ai-agent-development`,
     provider: {
       "@type": "Organization",

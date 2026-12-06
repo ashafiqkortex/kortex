@@ -1,6 +1,4 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 type S = {
@@ -60,21 +58,17 @@ const SCEN: S[] = [
   },
 ];
 
-/** flows: one server-rendered flow diagram per tab id (Data flow theme), shown under the walk-through. */
-export function Scenarios({ flows }: { flows?: Record<string, ReactNode> }) {
-  const [i, setI] = useState(0);
-  const s = SCEN[i];
+/** One walk-through, rendered as an ordinary section body (build-menu plan, 6 Dec 2026: the size tabs became
+ *  sections a link can land on). The copy is unchanged from the tabs; `flow` is its server-rendered diagram. */
+export function Scenario({ id, flow }: { id: "smb" | "mid" | "ent"; flow?: ReactNode }) {
+  const s = SCEN.find((x) => x.id === id)!;
   return (
     <div className="hw">
-      <div className="hw-tabs" role="tablist" aria-label="Company size">
-        {SCEN.map((x, n) => (
-          <button key={x.id} type="button" role="tab" aria-selected={n === i} className={n === i ? "on" : ""} onClick={() => setI(n)}>{x.tab}</button>
-        ))}
-      </div>
-      <div className="hw-body" key={s.id}>
+      <p className="mono hw-size">Walk-through · {s.tab}</p>
+      <div className="hw-body">
         <div className="hw-main">
           <p className="mono" style={{ color: "var(--teal)", margin: 0 }}>{s.label}</p>
-          <h2>{s.title}</h2>
+          <h3>{s.title}</h3>
           <p className="sub">{s.problem}</p>
           <ol className="hw-steps">
             {s.steps.map(([k, t]) => (
@@ -87,7 +81,7 @@ export function Scenarios({ flows }: { flows?: Record<string, ReactNode> }) {
           {s.link && <Link className="more" href={s.link[0]}>{s.link[1]}</Link>}
         </aside>
       </div>
-      {flows?.[s.id]}
+      {flow}
     </div>
   );
 }

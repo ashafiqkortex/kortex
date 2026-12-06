@@ -137,7 +137,7 @@ const DATA: SolutionAreaProps = {
           <li><b>Reports by exception</b>It acts and tells you only what needs you.</li>
         </ol>
         <ul className="check" style={{ marginTop: 28 }}>
-          <li>Moving up takes a record of outcomes over time, a low error rate, and a named person&rsquo;s yes.</li>
+          <li>Moving up takes a record of outcomes over time, a low error rate, and your approval.</li>
           <li>A serious failure, a rising error rate, or a change to the model or its instructions steps it back down.</li>
           <li>Spending money, deleting, changing permissions and anything you can&rsquo;t undo stay behind a person&rsquo;s approval.</li>
         </ul>

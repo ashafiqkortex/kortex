@@ -21,9 +21,9 @@ export const metadata: Metadata = withShare({
 const DATA: SolutionAreaProps = {
   area: "Team knowledge",
   title: "Everyone works from the same facts.",
-  accent: "Each answer shows its source.",
+  accent: "Answers show their source.",
   lede:
-    "We build AI + Automation that brings your documents, email and systems into one place your team can ask, with each answer showing where it came from and each person seeing only what they are allowed to.",
+    "We build AI + Automation that brings your documents, email and systems into one place your team can ask, with answers showing where they came from and each person seeing only what they are allowed to.",
   screen: { shot: "/work/team-rooms/01_team_space.png", alt: "A team space for one renewal: conversation, members with their access, and sources" },
   flow: {
     id: "know",

@@ -39,7 +39,7 @@ const STOPS = [
   {
     k: "Trace",
     t: "Show where answers come from",
-    d: "Every answer links to the document, email or record it came from. If it can’t be backed, it says so.",
+    d: "Answers link to the document, email or record they came from. Our rule: if an answer can’t be backed, it says so.",
     p: "Click any number and land on its source.",
   },
   {

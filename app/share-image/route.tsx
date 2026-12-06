@@ -4,7 +4,7 @@ import { LOCKUP_SVG } from "@/lib/brand-lockup";
 // The link-preview image for every page (live-ready walk B1): the official lockup on charcoal #1C1D1F with
 // amber #F0A020, the home headline, and an optional section kicker (?k=). Built from the real logo and
 // plain shapes only; no photos, no generated art.
-const ALLOWED = new Set(["What we solve", "Industries", "Our work", "Client story", "Field notes", "Free tools", "How we build it", "How we work"]);
+const ALLOWED = new Set(["What we solve", "Industries", "Our work", "Client story", "Field notes", "Free tools", "How we build it", "How we work", "How we build", "Working with us"]);
 const LOGO = `data:image/svg+xml;base64,${btoa(LOCKUP_SVG)}`;
 
 export function GET(req: Request) {

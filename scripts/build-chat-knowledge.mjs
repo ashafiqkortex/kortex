@@ -28,7 +28,8 @@ const PAGES = [
   ["Industry: public sector and government contractors", "app/industries/public-sector/page.tsx"],
   ["Our work (overview)", "app/work/page.tsx"],
   ["Our process", "app/process/page.tsx"],
-  ["Three sizes of business", "app/how-we-work/page.tsx"],
+  ["Working with us: a path for each role (owners, COOs and CFOs, IT, security and risk leaders)", "app/how-we-work/page.tsx"],
+  ["How we build: the four promises and where each practice stands", "app/how-we-build/page.tsx"],
   ["Security, hosting and data", "app/security/page.tsx"],
   ["AI + Automation Fit Check", "app/fit-check/page.tsx"],
   ["Contact and the Straight Talk call", "app/contact/page.tsx"],
@@ -79,6 +80,13 @@ function extract(src) {
     return "";
   });
   const Q = '"((?:[^"\\\\\\n]|\\\\.)*)"';
+  // How-we-build practices: one line each, with its status label in the page's own words (never upgraded).
+  const PST = { use: "In use on systems we run", build: "In use in how we build and release", rule: "Our rule", wip: "Being built" };
+  s = s.replace(new RegExp(`\\{\\s*text:\\s*${Q},\\s*st:\\s*\\[([^\\]]*)\\]\\s*\\}`, "g"), (_, t, st) => {
+    const labels = [...st.matchAll(/"(\w+)"/g)].map((x) => PST[x[1]] ?? x[1]);
+    lines.push(`${decode(t)} (Status: ${labels.join(" · ")})`);
+    return "";
+  });
   // Solution pains: one line per problem, with who does what.
   s = s.replace(new RegExp(`\\{\\s*h:\\s*${Q},\\s*ctx:\\s*${Q},\\s*auto:\\s*${Q},\\s*ai:\\s*${Q},\\s*you:\\s*${Q},?\\s*\\}`, "g"), (_, h, ctx, auto, ai, you) => {
     lines.push(`Problem: ${decode(h)} ${decode(ctx)} | Automation does: ${decode(auto)} | AI does: ${decode(ai)} | You stay in control: ${decode(you)}`);

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const siteMetadata: Metadata = {
   title: "AI Consulting & Automation for Business | Kortex",
   description:
-    "Kortex builds custom AI + Automation platforms around your business, for small companies through enterprise. Every answer shows its source, and the code and data are yours.",
+    "Kortex builds custom AI + Automation platforms around your business, for small companies through enterprise. Answers show the source they came from, and the code and data are yours.",
   alternates: { canonical: "https://kortexconsulting.com" },
   openGraph: {
     title:
