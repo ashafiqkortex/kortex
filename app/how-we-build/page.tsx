@@ -190,6 +190,7 @@ export default function HowWeBuildPage() {
             <a key={p.id} href={`#${p.id}`}><span className="mono">{String(i + 1).padStart(2, "0")}</span>{p.name}</a>
           ))}
         </nav>
+        <p className="mono hb-label" style={{ marginTop: 32 }}>How to read the labels</p>
         <dl className="hb-legend">
           {LEGEND.map(([s, d]) => (
             <div key={s}><dt><span className={`hb-st hb-st-${s}`}>{STATUS[s]}</span></dt><dd>{d}</dd></div>
@@ -227,7 +228,8 @@ export default function HowWeBuildPage() {
         <div className="wrap">
           <p className="kx-eyebrow">The basics we start from</p>
           <h2>Built around your work, and yours to keep.</h2>
-          <PracticeList items={BASICS} />
+          <p className="hb-basics-st"><Chips st={["rule"]} /><span>Applies to all five below.</span></p>
+          <ul className="hb-basics">{BASICS.map((p) => <li key={p.text}>{p.text}</li>)}</ul>
           <ul className="hb-list" style={{ marginTop: 28 }}>{[IDEA.agents, IDEA["end-to-end"]].map((x) => <IdeaCard x={x} key={x.id} />)}</ul>
         </div>
       </section>

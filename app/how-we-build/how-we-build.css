@@ -16,7 +16,7 @@
 .kx2 .hb-jump a{display:flex;gap:12px;align-items:baseline;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;line-height:1.35;transition:border-color .2s}
 .kx2 .hb-jump a .mono{color:var(--teal)}
 .kx2 .hb-jump a:hover,.kx2 .hb-jump a:focus-visible{border-color:var(--teal)}
-.kx2 .hb-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px 24px;margin:28px 0 0}
+.kx2 .hb-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px 24px;margin:0}
 .kx2 .hb-legend div{display:grid;gap:8px;align-content:start}
 .kx2 .hb-legend dt{margin:0}
 .kx2 .hb-legend dd{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
@@ -41,3 +41,8 @@
 .kx2 .hb-rev dd{margin:0;color:var(--ink);font-size:15.5px;line-height:1.55}
 .kx2 .hb-notclaimed{margin-top:24px}
 .kx2 .hb-notclaimed b{color:var(--ink)}
+.kx2 .hb-promise .wrap>div:not(.hb-two),.kx2 .hb-promise .hb-limits{max-width:880px}
+.kx2 .hb-basics-st{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;color:var(--ink2);font-size:15px}
+.kx2 .hb-basics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px 24px}
+.kx2 .hb-basics li{display:flex;gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.5;color:var(--ink)}
+.kx2 .hb-basics li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--teal);transform:translateY(-3px)}
