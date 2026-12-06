@@ -40,9 +40,11 @@ Owner decision, 6 Dec 2026: the site that lived under `/v1` is THE site at https
      this before the Worker (checked 6 Dec: `www/v1/contact?a=1` → `kortexconsulting.com/v1/contact?a=1`);
      the middleware rule holds if www is ever routed to the Worker.
    - Any other host than `kortexconsulting.com` (staging., *.workers.dev previews, localhost) gets
-     `X-Robots-Tag: noindex, nofollow` on every response, and its `robots.txt` is `Disallow: /`.
+     `X-Robots-Tag: noindex, nofollow` on every response, and its `robots.txt` is `Disallow: /`. Measured on the
+     preview and staging: Cloudflare itself sets `x-robots-tag: noindex` on those hosts and it replaces the
+     middleware value, so they show `noindex` (still out of search). kortexconsulting.com shows no such header.
 5. **Indexing on** for kortexconsulting.com: page-level `noindex` removed everywhere except the 404; the share
-   image route sends `X-Robots-Tag: noindex`; `robots.txt` allows all except `/api/` and `/share-image`, and points
+   image route sends `X-Robots-Tag: noindex`; `robots.txt` allows all except `/api/` (the share image stays crawlable for LinkedIn and X previews), and points
    to `https://kortexconsulting.com/sitemap.xml`; the sitemap is generated from `BUILT` + blog posts + blog
    categories, canonical root URLs only. Every fixed page's canonical was checked to equal its own route.
 6. **Guards kept.** `check-client-approvals` passes; the `CHAT_ENABLED` switch (next.config.ts alias + route) is
