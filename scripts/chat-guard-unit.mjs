@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import {
   postCheck, ruleCheck, foldForMatch, stripMarker, hasMarker, parseGateLabel,
   parseContext, signingWindow, canonicalTranscript, historyRuleBreak, LIMITS, CONTEXT_TTL_MS, MAX_SIG_CHARS,
-  readCapped, sessionId, MAX_BODY_BYTES,
+  readCapped, sessionId, MAX_BODY_BYTES, notEnglish, wordCount,
 } from "../lib/chat-guard.ts";
 import { decide } from "../workers/chat-counter/decide.js";
 import { linkifyChat } from "../lib/chat-links.ts";
@@ -166,6 +166,30 @@ ok(/maxRetries: 0/.test(route) && !/maxRetries:\s*[1-9]/.test(route), "model cli
 const long = Array.from({ length: 12 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `m${i}` }));
 const w = signingWindow(long);
 ok(w.length <= LIMITS.maxHistory && w[0].role === "user", "signing window capped and starts with user");
+
+// Language check (owner rule: replies are always English). Other languages are caught...
+const foreign = [
+  ["French", "Je ne peux pas traduire l'intégralité de nos informations, mais je peux vous aider à en comprendre l'essentiel. Kortex conçoit des plateformes IA et d'automatisation sur mesure pour les entreprises."],
+  ["French, short", "Bonjour ! Comment puis-je vous aider avec votre entreprise ?"],
+  ["Spanish", "Kortex construye plataformas de IA y automatización a medida para su empresa. El cliente es dueño del código y de los datos, y podemos ayudarle con una llamada gratuita."],
+  ["German", "Kortex baut maßgeschneiderte KI- und Automatisierungsplattformen für Ihr Unternehmen. Der Kunde besitzt den Code und die Daten, und wir können Ihnen bei einem kostenlosen Gespräch helfen."],
+  ["Portuguese", "A Kortex cria plataformas de IA e automação sob medida para a sua empresa. Você é dono do código e dos dados, e podemos ajudar com uma conversa gratuita."],
+  ["Chinese", "Kortex 为您的企业构建定制的人工智能和自动化平台，客户拥有代码和数据。"],
+  ["Russian", "Kortex создаёт индивидуальные платформы ИИ и автоматизации для вашего бизнеса."],
+];
+for (const [name, t] of foreign) ok(notEnglish(t), `language check catches ${name}`);
+// ...and ordinary English answers pass, including names, a stray French word and the hand-over.
+const english = [
+  "Quite possibly, yes. Kortex builds around the way a contractor's field, office and money already work, and contractors were our first clients. Hot & Cold, a union mechanical contractor, uses work we built.",
+  "Every project is quoted once we understand the scope: one fixed project fee, no retainer, no per-seat pricing. Take the Fit Check (/v1/fit-check) to start.",
+  "We can build it à la carte, as a single workflow first, then grow it into one operating layer for your business.",
+  "I answer in English, but I'm glad to help with your question about Kortex. What are you hoping to improve?",
+  "Hi! How can I help?",
+  "Yes, we can work with QuickBooks as the knowledge describes. Our team can walk you through it. Email hello@kortexconsulting.com or call (301) 889-8546.",
+  "That's a question our team should answer directly, so you get it right.",
+];
+for (const t of english) ok(!notEnglish(t), `language check passes English: ${t.slice(0, 40)}`);
+eq(wordCount("Hot & Cold, a union contractor."), 5, "word count");
 
 // 1. Counter rule: counts in every window or none; blocks at the limit; a new window starts fresh.
 const st = {}; const W = [{ name: "minute", seconds: 60, max: 10 }, { name: "day", seconds: 86400, max: 80 }];

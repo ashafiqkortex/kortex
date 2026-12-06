@@ -136,6 +136,37 @@ export function postCheck(text: string): boolean {
   return BANNED_SQUASHED.test(folded.replace(/[^a-z0-9]/g, ""));
 }
 
+// Language check (owner rule, 5 Dec 2026: the assistant always replies in English). No model: common function
+// words are counted per language, and letters outside the Latin script are counted. Words that are also common
+// English ("a", "in", "die", "do", "no", "as"...) are left out of the other languages' lists, so names like
+// "Hot & Cold" or a stray "à la carte" never tip an English answer.
+const STOP_EN = new Set(("the and to of is it you that for on with we our your can be are this as or by at an from what how " +
+  "do will if so about i my me us they their not have has but all more which when who would could should was were been " +
+  "any also just get help build built team business into than then there these those them its it's we'll we've you're").split(" "));
+const STOP_OTHER: Set<string>[] = [
+  // French
+  "le la les des du et est une un nous vous avec dans sur que qui pas ne ce cette ses au aux votre vos notre nos je il elle sont être peut pouvons leur leurs où mais très aussi chez entreprise données",
+  // Spanish
+  "el los las del y que en es una por para con su sus nuestro nuestra nuestros se lo al como más usted ustedes podemos puede empresa datos también pero",
+  // German
+  "der das und ist nicht ein eine einen mit für auf wir sie ihr ihre ihren zu von dem des im auch es sich werden kann wie oder bei unser unsere unternehmen daten",
+  // Portuguese
+  "os da dos das que em uma para com não nosso nossa você vocês seu sua é são mais ao na empresa dados também mas podemos",
+].map((s) => new Set(s.split(" ")));
+
+/** True when a reply is not predominantly English (another language's function words outnumber English ones, or non-Latin script). */
+export function notEnglish(text: string): boolean {
+  const letters = text.match(/\p{L}/gu) || [];
+  if (letters.length >= 8 && letters.filter((ch) => !/\p{Script=Latin}/u.test(ch)).length / letters.length > 0.2) return true;
+  const words = text.toLowerCase().match(/[\p{L}']+/gu) || [];
+  const en = words.filter((w) => STOP_EN.has(w)).length;
+  const other = Math.max(...STOP_OTHER.map((set) => words.filter((w) => set.has(w)).length));
+  return other >= 2 && other > en;
+}
+
+/** Words in a text, for deciding when there is enough to judge its language. */
+export const wordCount = (text: string) => (text.match(/[\p{L}\p{N}']+/gu) || []).length;
+
 export const SAFE_ESCALATION =
   `That’s a question our team should answer directly, so you get it right. Email ${CONTACT.email}, call ${CONTACT.phone}, or request a free 30-minute Straight Talk call and we’ll reply.`;
 

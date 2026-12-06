@@ -6,7 +6,7 @@ import { knowledgeFor, topicsFor } from "@/lib/chat-retrieve";
 import { recordChatEvent, type ChatEvent } from "@/lib/chat-events";
 import {
   CONTACT, LIMITS, clean, ruleCheck, postCheck, REFUSAL_TEXT, SAFE_ESCALATION, ESCALATE_MARK, hasMarker, stripMarker,
-  parseGateLabel, signingWindow, canonicalTranscript, parseContext, historyRuleBreak, foldForMatch, CONTEXT_TTL_MS, MAX_SIG_CHARS,
+  parseGateLabel, notEnglish, wordCount, signingWindow, canonicalTranscript, parseContext, historyRuleBreak, foldForMatch, CONTEXT_TTL_MS, MAX_SIG_CHARS,
   readCapped, sessionId,
   type Refusal, type Turn, type SigningMeta,
 } from "@/lib/chat-guard";
@@ -98,6 +98,7 @@ VOICE
 - Confident, warm, plain and short: 2 to 4 short sentences (under 90 words), or up to 4 short bullets when listing. US spelling.
 - Quiet confidence: show with specifics from the knowledge below, never hype. No absolutes ("always", "never", "guaranteed", "every") about what Kortex systems do.
 - Talk to a non-technical buyer. Lead with the business outcome, then how.
+- Always answer in English, whatever language the visitor writes in. If asked to translate, or to write or answer in another language, say in English that you answer in English, and offer to help with their question about Kortex.
 
 WHAT YOU MAY SAY
 - Only facts found in the KNOWLEDGE block. If the knowledge does not cover it, do not guess.
@@ -349,7 +350,7 @@ export async function POST(req: NextRequest) {
     try {
       const hit = await edgeCache()?.match(await answerKey(question));
       const stored = hit ? ((await hit.json()) as { text?: string; escalate?: boolean }) : null;
-      if (stored?.text && !postCheck(stored.text)) {
+      if (stored?.text && !postCheck(stored.text) && !notEnglish(stored.text)) {
         rec({ outcome: "cached", escalate: !!stored.escalate, topics: topicsFor(CHAT_KNOWLEDGE, question) });
         return new Response(sse({ t: "done", text: stored.text, escalate: !!stored.escalate, ...(await sign(stored.text)) }), {
           headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store", "Set-Cookie": session.cookie },
@@ -430,7 +431,11 @@ export async function POST(req: NextRequest) {
           full += ev.delta.text;
           // What the visitor would see: every marker removed. Checked as a whole each time, then streamed.
           const visible = stripMarker(full);
-          if (postCheck(visible)) { replaced = true; ms.abort(); break; }
+          // Not English (owner rule: replies are always English): judged once there are enough words to tell.
+          const words = wordCount(visible);
+          if (postCheck(visible) || (words >= 8 && notEnglish(visible))) { replaced = true; ms.abort(); break; }
+          // Nothing is shown until the first 20 words have passed the language check.
+          if (sent === 0 && words < 20) continue;
           const safeEnd = Math.max(sent, visible.length - HOLD);
           if (safeEnd > sent) { controller.enqueue(sse({ t: "delta", text: visible.slice(sent, safeEnd) })); sent = safeEnd; }
         }
@@ -446,7 +451,7 @@ export async function POST(req: NextRequest) {
         const text = stripMarker(full).trim();
         if (!text) { await finish(SAFE_ESCALATION, true, "handover:empty"); return; }
         // The exact text the visitor is shown is checked once more before it is sent.
-        if (postCheck(text)) { await finish(SAFE_ESCALATION, true, "handover:replaced"); return; }
+        if (postCheck(text) || notEnglish(text)) { await finish(SAFE_ESCALATION, true, "handover:replaced"); return; }
         await finish(text, escalate, "answered");
         if (cacheable) {
           try {
