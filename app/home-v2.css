@@ -203,17 +203,30 @@
 .kx2 .jr-head{margin-top:64px;max-width:760px}
 .kx2 .jr-head h3{font-size:clamp(22px,2.2vw,28px);line-height:1.25;margin:0}
 .kx2 .jr{margin-top:28px}
-.kx2 .jr-track{position:relative;padding-top:18px}
+/* 6 Dec 2026: the steps tour themselves (journey.tsx). The rail fill and dot glide from this stop toward the next over
+   the step's time (tour-glide, paused with the tour); the active step's thin line (tour-fill) shows the same time. */
+.kx2 .jr-ctl{display:flex;align-items:flex-start;gap:12px}
+.kx2 .jr-track{position:relative;flex:1;min-width:0;padding-top:18px}
 .kx2 .jr-rail{position:absolute;left:calc(100%/14);right:calc(100%/14);top:18px;height:2px;background:var(--line)}
-.kx2 .jr-fill{position:absolute;left:0;top:0;bottom:0;background:var(--teal);transition:width .9s cubic-bezier(.6,0,.2,1)}
-.kx2 .jr-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(240,160,32,.18),0 0 24px rgba(240,160,32,.7);transition:left .9s cubic-bezier(.6,0,.2,1)}
-.kx2 .jr-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr)}
-.kx2 .jr-stops button{width:100%;background:none;border:0;color:var(--ink2);font:600 15px var(--sans);padding:22px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.kx2 .jr-fill{position:absolute;inset:0;background:var(--teal);transform-origin:0 50%;transform:scaleX(var(--a));animation:jrFill linear forwards}
+.kx2 .jr-dot{position:absolute;left:calc(var(--a) * 100%);animation:jrDot linear forwards;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(240,160,32,.18),0 0 24px rgba(240,160,32,.7)}
+@keyframes jrFill{from{transform:scaleX(var(--a))}to{transform:scaleX(var(--b))}}
+@keyframes jrDot{from{left:calc(var(--a) * 100%)}to{left:calc(var(--b) * 100%)}}
+.kx2 .tour-still .tour-glide{animation:none}
+.kx2 .jr-stops{display:grid;grid-template-columns:repeat(7,1fr)}
+.kx2 .jr-stops button{position:relative;width:100%;background:none;border:0;border-radius:8px;color:var(--ink2);font:600 15px var(--sans);padding:22px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.kx2 .jr-stops button:hover{color:var(--ink)}
+.kx2 .jr-stops button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 .kx2 .jr-stops button.done{color:var(--ink)}
 .kx2 .jr-stops button.on{color:var(--teal)}
+.kx2 .jr-stops .tr{position:absolute;left:22%;right:22%;bottom:4px;height:2px;border-radius:2px;background:rgba(242,238,230,.13);overflow:hidden}
 .kx2 .jr-n{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink2)}
-.kx2 .jr-card{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:22px;animation:kxIn .5s ease both}
-.kx2 .jr-card>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0}
+/* The card arrives from the direction of travel; the proof follows 120 ms later so the eye lands on it. */
+.kx2 .jr-card{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:22px;border-radius:12px}
+.kx2 .jr-card:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.kx2 .jr-card>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0;animation:jrIn .35s cubic-bezier(.2,.7,.2,1) both}
+.kx2 .jr-card>.jr-proof{animation-delay:.12s}
+@keyframes jrIn{from{opacity:0;transform:translateX(var(--dx,16px))}to{opacity:1;transform:none}}
 .kx2 .jr-card h3{font-size:22px;margin:8px 0 6px}
 .kx2 .jr-card p{margin:0;color:var(--ink2);font-size:15.5px}
 .kx2 .jr-card .mono{color:var(--ink2)}
@@ -221,15 +234,18 @@
 .kx2 .jr-proof .mono{color:var(--teal)!important}
 .kx2 .jr-proof p:last-child{color:var(--ink);font-size:17px;margin-top:8px}
 .kx2 .jr-loop{min-height:20px;margin:12px 0 0;color:var(--teal)}
-@media(max-width:760px){
+@media(max-width:899px){
+  .kx2 .jr-ctl{align-items:center;gap:8px}
+  .kx2 .jr-track{padding-top:0}
   .kx2 .jr-rail{display:none}
-  .kx2 .jr-stops{display:flex;flex-wrap:wrap;gap:6px}
-  .kx2 .jr-stops li{flex:0 0 auto}
-  .kx2 .jr-stops button{flex-direction:row;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
-  .kx2 .jr-stops button.on{border-color:var(--teal)}
+  .kx2 .jr-stops{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px;overscroll-behavior-x:contain}
+  .kx2 .jr-stops::-webkit-scrollbar{display:none}
+  .kx2 .jr-stops button{flex:0 0 auto;width:auto;flex-direction:row;gap:6px;padding:8px 12px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+  .kx2 .jr-stops button.on{border-color:var(--teal);background:rgba(240,160,32,.09)}
+  .kx2 .jr-stops .tr{left:12px;right:12px;bottom:4px}
   .kx2 .jr-card{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.kx2 .jr-fill,.kx2 .jr-dot{transition:none}.kx2 .ask-body,.kx2 .jr-card{animation:none}}
+@media(prefers-reduced-motion:reduce){.kx2 .ask-body,.kx2 .jr-card>div{animation:none}}
 
 .kx2 .outc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .kx2 .outc span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--teal);border:1px solid var(--tealdim);border-radius:6px;padding:3px 8px}
@@ -438,18 +454,22 @@
 .kx2 .hm-ctrl .hm-tab:hover{color:var(--ink)}
 .kx2 .hm-ctrl .hm-tab[aria-selected="true"]{color:var(--teal);background:rgba(240,160,32,.09)}
 .kx2 .hm-tab .tr{position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:rgba(242,238,230,.13);overflow:hidden}
-.kx2 .hm-tab .hm-fill{display:block;height:100%;background:#F0A020;transform-origin:0 50%;transform:scaleX(0);animation:hmFill linear forwards}
-.kx2 .hm-tabs.paused .hm-fill{animation-play-state:paused}
-.kx2 .hm-tabs.still .hm-fill{animation:none;transform:none}
-@keyframes hmFill{to{transform:scaleX(1)}}
-.kx2 .hm-ctrl button.hm-pause{display:grid;place-items:center;width:36px;height:36px;padding:0;color:var(--ink)}
+/* Shared tour parts (components/v1/tour.tsx), used by the hero and the journey: the progress line, its paused and
+   reduced-motion states, and the pause toggle. One motion language across the site. */
+.kx2 .tour-fill{display:block;height:100%;background:#F0A020;transform-origin:0 50%;transform:scaleX(0);animation:tourFill linear forwards}
+.kx2 .tour-paused .tour-fill,.kx2 .tour-paused .tour-glide{animation-play-state:paused}
+.kx2 .tour-still .tour-fill{animation:none;transform:none}
+@keyframes tourFill{to{transform:scaleX(1)}}
+.kx2 button.tour-pause{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border-radius:999px;border:1px solid var(--line);background:rgba(20,21,23,.7);color:var(--ink);cursor:pointer}
+.kx2 button.tour-pause:hover{border-color:rgba(240,160,32,.6)}
+.kx2 button.tour-pause[aria-pressed="true"]{color:var(--teal);border-color:rgba(240,160,32,.6)}
+.kx2 button.tour-pause:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .kx2 .hm-dctrl button.hm-zoom{height:36px}
-.kx2 .hm-ctrl button.hm-pause[aria-pressed="true"]{color:var(--teal);border-color:rgba(240,160,32,.6)}
 @media (max-width:899px){
   .kx2 .hm-phone .hm-ctrl{flex-wrap:nowrap;align-items:flex-start;gap:8px}
   .kx2 .hm-phone .hm-tabs{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr}
   .kx2 .hm-phone .hm-tab{text-align:left}
-  .kx2 .hm-ctrl button.hm-pause{flex:none;width:40px;height:40px}
+  .kx2 button.tour-pause{width:40px;height:40px}
 }
 dialog.img-zoom .img-zoom-hint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:none;
   white-space:nowrap;font:600 11px var(--mono);letter-spacing:.06em;color:#F0A020;background:rgba(28,29,31,.94);border:1px solid rgba(240,160,32,.7);border-radius:999px;padding:7px 12px}

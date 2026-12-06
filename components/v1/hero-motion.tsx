@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { HOLD, PauseToggle, useCanTour, useTabHidden, type Bar } from "./tour";
 import dynamic from "next/dynamic";
 import { CLIENT_HOT_COLD_LABEL, HERO_IDEAS } from "./labels";
 
@@ -66,7 +67,7 @@ const SCENES: Scene[] = [
 const INTRO = 1.8, FAN = [3, 2, 1, 0];
 // Tour timing (seconds). A desktop scene's motion ends at 4.2 s (see state()); DWELL leaves ~2.4 s to read it.
 // Phone stills have no motion. A manual pick holds for HOLD seconds of un-paused time.
-const DWELL = 6.6, DWELL_PHONE = 6, HOLD = 10;
+const DWELL = 6.6, DWELL_PHONE = 6;
 const mid = (h: Scene["hot"]): [number, number] => [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2];
 
 function Chips({ s }: { s: Scene }) {
@@ -79,16 +80,6 @@ function Story({ s }: { s: Scene }) {
     </div>
   );
 }
-
-type Bar = { seq: number; held: boolean };
-
-// Browser facts the tour reads (false on the server, so the first paint never tours): motion allowed (not reduced
-// motion, not the screenshot test mode that pins a frame with window.__T), and whether the tab is hidden.
-const RM = "(prefers-reduced-motion: reduce)";
-const onRm = (cb: () => void) => { const m = matchMedia(RM); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
-const motionOk = () => !matchMedia(RM).matches && typeof (window as unknown as { __T?: number }).__T !== "number";
-const onVis = (cb: () => void) => { document.addEventListener("visibilitychange", cb); return () => document.removeEventListener("visibilitychange", cb); };
-const no = () => false;
 
 // The labelled steps (tabs). The active one carries the progress line; its animation's end advances the tour.
 function Steps({ id, panel, active, bar, dur, delay, run, onPick, onDone }: {
@@ -103,28 +94,18 @@ function Steps({ id, panel, active, bar, dur, delay, run, onPick, onDone }: {
     e.preventDefault(); const k = (to + n) % n; onPick(k); refs.current[k]?.focus();
   };
   return (
-    <div className={`hm-tabs${run === false ? " paused" : ""}${run === null ? " still" : ""}`} role="tablist" aria-label="Real screens" onKeyDown={key}>
+    <div className={`hm-tabs${run === false ? " tour-paused" : ""}${run === null ? " tour-still" : ""}`} role="tablist" aria-label="Real screens" onKeyDown={key}>
       {SCENES.map((s, k) => (
         <button key={k} ref={(b) => { refs.current[k] = b; }} type="button" role="tab" id={`${id}-${k}`} aria-controls={panel}
           aria-selected={k === active} tabIndex={k === active ? 0 : -1} className="hm-tab" onClick={() => onPick(k)}>
           {s.tab}
           <span className="tr" aria-hidden="true">
-            {k === active && <i key={bar.seq} className="hm-fill" style={{ animationDuration: `${bar.held ? HOLD : dur}s`, animationDelay: `${delay}s` }}
+            {k === active && <i key={bar.seq} className="tour-fill" style={{ animationDuration: `${bar.held ? HOLD : dur}s`, animationDelay: `${delay}s` }}
               onAnimationEnd={onDone} />}
           </span>
         </button>
       ))}
     </div>
-  );
-}
-
-function PauseToggle({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
-  return (
-    <button type="button" className="hm-pause" aria-label="Pause tour" aria-pressed={paused} title={paused ? "Play tour" : "Pause tour"} onClick={onToggle}>
-      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-        {paused ? <path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /> : <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" />}
-      </svg>
-    </button>
   );
 }
 
@@ -146,8 +127,8 @@ export function HeroMotion({ children }: { children: ReactNode }) {
 
   // Tour state. canTour: motion allowed (not reduced motion, not the screenshot test mode). bar.seq restarts the
   // progress line; bar.held makes it the 10 s hold after a manual pick. The rest are the pause reasons.
-  const canTour = useSyncExternalStore(onRm, motionOk, no);
-  const hidden = useSyncExternalStore(onVis, () => document.hidden, no);
+  const canTour = useCanTour();
+  const hidden = useTabHidden();
   const [bar, setBar] = useState<Bar>({ seq: 0, held: false });
   const [pbar, setPbar] = useState<Bar>({ seq: 0, held: false });
   const [paused, setPaused] = useState(false);
@@ -488,7 +469,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
             </div>
             <div className="hm-ctrl">
               <Steps id="hm-pt" panel="hm-ppanel" active={pk} bar={pbar} dur={DWELL_PHONE} delay={0} run={run} onPick={ppick} onDone={pnext} />
-              {canTour && <PauseToggle paused={paused} onToggle={() => setPaused((v) => !v)} />}
+              {canTour && <PauseToggle label="Pause tour" paused={paused} onToggle={() => setPaused((v) => !v)} />}
             </div>
           </div>
         </div>
@@ -503,7 +484,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       <div className="hm-ctrl hm-dctrl">
         <Steps id="hm-t" panel="hm-panel" active={scene} bar={bar} dur={DWELL} delay={bar.seq === 0 && scene === 0 ? INTRO : 0} run={run}
           onPick={pick} onDone={next} />
-        {canTour && <PauseToggle paused={paused} onToggle={() => setPaused((v) => !v)} />}
+        {canTour && <PauseToggle label="Pause tour" paused={paused} onToggle={() => setPaused((v) => !v)} />}
         <button type="button" className="hm-zoom" aria-label={`Enlarge screen ${scene + 1}`}
           onClick={() => setZoom({ k: scene, pan: false, at: mid(SCENES[scene].hot) })}>⤢ Enlarge</button>
       </div>

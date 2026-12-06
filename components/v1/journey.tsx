@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { HOLD, PauseToggle, useCanTour, useTabHidden, type Bar } from "./tour";
 
 // The day-two journey (Asim, 2 Dec 2026): not a static bar. A visitor watches one system move
 // from "find the real problem" to "evolve", and at every stop sees the proof they get, so
 // solving the right problem, cost and day-two upkeep are each shown, not promised.
-// Auto-plays only while on screen; pauses on hover or focus; respects reduced motion.
+// It tours itself in the hero's motion language (tour.tsx, 6 Dec 2026: the owner read the old jumping dot as static):
+// within each step the amber rail and its dot glide toward the next stop and the active step's thin line fills, both
+// CSS animations whose end advances the tour (no script per frame). It pauses only while the pointer is on the card
+// or the step controls, while keyboard focus is inside, off screen, in a hidden tab, or with the pause toggle
+// (WCAG 2.2.2). A manual pick holds that step for 10 s of un-paused time. Reduced motion: no touring, no glide.
 const STOPS = [
   {
     k: "Find",
@@ -51,11 +56,30 @@ const STOPS = [
   },
 ];
 
+// Seconds per step: about 6 s, longer for longer cards (3.5 s plus 0.08 s a word; the longest card, Build, gets 7.4 s).
+const words = (x: (typeof STOPS)[number]) => `${x.t} ${x.d} ${x.p}`.split(/\s+/).length;
+const DUR = STOPS.map((x) => +(3.5 + 0.08 * words(x)).toFixed(2));
+const N = STOPS.length;
+const at = (n: number) => n / (N - 1);
+// Where the pointer or keyboard focus pauses the tour: the card and the step controls (not the whole section).
+const ZONE = ".jr-card,.jr-ctl";
+const inZone = (t: EventTarget | null) => t instanceof Element && !!t.closest(ZONE);
+
 export function Journey() {
+  const id = useId();
   const [i, setI] = useState(0);
-  const [hold, setHold] = useState(false);
+  const [dir, setDir] = useState(1);
+  const [bar, setBar] = useState<Bar>({ seq: 0, held: false });
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [kbd, setKbd] = useState(false);
   const [seen, setSeen] = useState(false);
+  const canTour = useCanTour();
+  const hidden = useTabHidden();
+  const run = canTour ? !(paused || hover || kbd || !seen || hidden) : null;
   const ref = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     const el = ref.current;
@@ -65,47 +89,80 @@ export function Journey() {
     return () => io.disconnect();
   }, []);
 
+  // Phones: the step pills scroll inside their own row; keep the active one in view without moving the page.
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (hold || !seen || reduce) return;
-    const t = window.setTimeout(() => setI((n) => (n + 1) % STOPS.length), 5200);
-    return () => window.clearTimeout(t);
-  }, [i, hold, seen]);
+    const r = row.current, b = tabs.current[i];
+    if (!r || !b || r.scrollWidth <= r.clientWidth) return;
+    const left = b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2;
+    r.scrollTo({ left: Math.max(0, left), behavior: canTour ? "smooth" : "auto" });
+  }, [i, canTour]);
+
+  const go = (k: number, held: boolean) => {
+    setDir(k > i || (i === N - 1 && k === 0 && !held) ? 1 : -1);
+    setI(k);
+    setBar((b) => ({ seq: b.seq + 1, held }));
+  };
+  const pick = (k: number) => go(k, true);
+  const next = () => { if (canTour) go((i + 1) % N, false); };
+  const key = (e: KeyboardEvent) => {
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: N - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const k = (to + N) % N;
+    pick(k);
+    tabs.current[k]?.focus();
+  };
 
   const s = STOPS[i];
-  const pct = (i / (STOPS.length - 1)) * 100;
+  const dur = bar.held ? HOLD : DUR[i];
+  // The glide runs from this stop toward the next; the last stop (Evolve) holds full while its line fills.
+  const glide = { "--a": at(i), "--b": i === N - 1 ? 1 : at(i + 1), animationDuration: `${dur}s` } as React.CSSProperties;
 
   return (
     <div
-      className="jr"
+      className={`jr${run === false ? " tour-paused" : ""}${run === null ? " tour-still" : ""}`}
       ref={ref}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
+      onPointerMove={(e) => { if (e.pointerType === "mouse") setHover(inZone(e.target)); }}
+      onPointerLeave={() => setHover(false)}
+      onPointerDown={(e) => { if (e.pointerType !== "mouse" && inZone(e.target) && !(e.target as Element).closest("button")) setBar((b) => ({ seq: b.seq + 1, held: true })); }}
+      onFocus={(e) => setKbd((e.target as Element).matches(":focus-visible"))}
+      onBlur={(e) => { if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) setKbd(false); }}
     >
-      <div className="jr-track">
-        <div className="jr-rail" aria-hidden="true">
-          <span className="jr-fill" style={{ width: `${pct}%` }} />
-          <span className="jr-dot" style={{ left: `${pct}%` }} />
-        </div>
-        <ol className="jr-stops">
-          {STOPS.map((x, n) => (
-            <li key={x.k}>
+      <div className="jr-ctl">
+        <div className="jr-track">
+          <div className="jr-rail" aria-hidden="true">
+            <span key={`f${bar.seq}`} className="jr-fill tour-glide" style={glide} />
+            <span key={`d${bar.seq}`} className="jr-dot tour-glide" style={glide} />
+          </div>
+          <div className="jr-stops" ref={row} role="tablist" onKeyDown={key}>
+            {STOPS.map((x, n) => (
               <button
+                key={x.k}
+                ref={(b) => { tabs.current[n] = b; }}
                 type="button"
+                role="tab"
+                id={`${id}-t${n}`}
+                aria-controls={`${id}-p`}
+                aria-selected={n === i}
+                tabIndex={n === i ? 0 : -1}
                 className={n === i ? "on" : n < i ? "done" : ""}
-                aria-current={n === i ? "step" : undefined}
-                onClick={() => setI(n)}
+                onClick={() => pick(n)}
               >
                 <span className="jr-n">{String(n + 1).padStart(2, "0")}</span>
                 {x.k}
+                {n === i && (
+                  <span className="tr" aria-hidden="true">
+                    <i key={bar.seq} className="tour-fill" style={{ animationDuration: `${dur}s` }} onAnimationEnd={next} />
+                  </span>
+                )}
               </button>
-            </li>
-          ))}
-        </ol>
+            ))}
+          </div>
+        </div>
+        {canTour && <PauseToggle label="Pause steps" paused={paused} onToggle={() => setPaused((v) => !v)} />}
       </div>
-      <div className="jr-card" key={i} aria-live="polite">
+      <div className="jr-card" key={i} id={`${id}-p`} role="tabpanel" aria-labelledby={`${id}-t${i}`} tabIndex={0}
+        aria-live={run ? "off" : "polite"} style={{ "--dx": `${dir * 16}px` } as React.CSSProperties}>
         <div>
           <p className="mono">STEP {i + 1} OF {STOPS.length} · WHAT WE DO</p>
           <h3>{s.t}</h3>
