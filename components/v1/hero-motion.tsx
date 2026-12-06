@@ -109,7 +109,7 @@ function Steps({ id, panel, active, bar, dur, delay, run, onPick, onDone }: {
           aria-selected={k === active} tabIndex={k === active ? 0 : -1} className="hm-tab" onClick={() => onPick(k)}>
           {s.tab}
           <span className="tr" aria-hidden="true">
-            {k === active && <i key={bar.seq} className="pg" style={{ animationDuration: `${bar.held ? HOLD : dur}s`, animationDelay: `${delay}s` }}
+            {k === active && <i key={bar.seq} className="hm-fill" style={{ animationDuration: `${bar.held ? HOLD : dur}s`, animationDelay: `${delay}s` }}
               onAnimationEnd={onDone} />}
           </span>
         </button>

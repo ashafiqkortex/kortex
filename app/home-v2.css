@@ -434,15 +434,16 @@
    over the scene's time and its end advances the tour (hero-motion.tsx). Paused: the line stops where it is. */
 .kx2 .hm-ctrl{align-items:center}
 .kx2 .hm-tabs{display:flex;gap:2px;padding:3px;border-radius:10px;border:1px solid var(--line);background:rgba(20,21,23,.78);backdrop-filter:blur(6px)}
-.kx2 .hm-ctrl .hm-tab{position:relative;font:500 11px var(--mono);letter-spacing:.05em;color:var(--ink2);padding:8px 12px 11px;border:0;border-radius:7px;background:none;white-space:nowrap;cursor:pointer}
+.kx2 .hm-ctrl .hm-tab{position:relative;font:500 11px var(--mono);letter-spacing:.05em;color:var(--ink2);padding:7px 12px 10px;border:0;border-radius:7px;background:none;white-space:nowrap;cursor:pointer}
 .kx2 .hm-ctrl .hm-tab:hover{color:var(--ink)}
 .kx2 .hm-ctrl .hm-tab[aria-selected="true"]{color:var(--teal);background:rgba(240,160,32,.09)}
 .kx2 .hm-tab .tr{position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:rgba(242,238,230,.13);overflow:hidden}
-.kx2 .hm-tab .pg{display:block;height:100%;background:#F0A020;transform-origin:0 50%;transform:scaleX(0);animation:hmFill linear forwards}
-.kx2 .hm-tabs.paused .pg{animation-play-state:paused}
-.kx2 .hm-tabs.still .pg{animation:none;transform:none}
+.kx2 .hm-tab .hm-fill{display:block;height:100%;background:#F0A020;transform-origin:0 50%;transform:scaleX(0);animation:hmFill linear forwards}
+.kx2 .hm-tabs.paused .hm-fill{animation-play-state:paused}
+.kx2 .hm-tabs.still .hm-fill{animation:none;transform:none}
 @keyframes hmFill{to{transform:scaleX(1)}}
-.kx2 .hm-ctrl button.hm-pause{display:grid;place-items:center;width:34px;height:34px;padding:0;color:var(--ink)}
+.kx2 .hm-ctrl button.hm-pause{display:grid;place-items:center;width:36px;height:36px;padding:0;color:var(--ink)}
+.kx2 .hm-dctrl button.hm-zoom{height:36px}
 .kx2 .hm-ctrl button.hm-pause[aria-pressed="true"]{color:var(--teal);border-color:rgba(240,160,32,.6)}
 @media (max-width:899px){
   .kx2 .hm-phone .hm-ctrl{flex-wrap:nowrap;align-items:flex-start;gap:8px}
