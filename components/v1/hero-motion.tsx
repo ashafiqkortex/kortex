@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { CLIENT_HOT_COLD_LABEL, HERO_IDEAS } from "./labels";
 
@@ -9,11 +9,16 @@ const ZoomLightbox = dynamic(() => import("./zoom-image").then((m) => m.ZoomLigh
 
 // Full-screen home hero (v5 "Data flow", chosen by Asim 4 Dec 2026). Streams of points flow in from the left, through a
 // bright lens, and fan out toward four real screens floating as glass cards. What we already run orbits the screens.
-// Click-driven: scene 1 plays once on arrival, then it waits; the arrows, the numbers or a click on a glass screen play
-// a scene (input flies in, its two capabilities come out of the lens, the screen comes forward, turns flat and the
-// camera pushes to the line that matters) and it holds there until the next click.
+// It tours itself (owner walk, 6 Dec 2026: it looked stopped at the first screen): each scene plays (input flies in,
+// its two capabilities come out of the lens, the screen comes forward, turns flat and the camera pushes to the line
+// that matters), holds ~2.4 s to read, and the next one starts. Labelled steps under it name each scene; a thin amber
+// line under the active step fills over the scene's time. The tour pauses while the pointer is on the screens or
+// controls, keyboard focus is on them, the lightbox is open, the tab is hidden or the hero is off screen, and with
+// the pause toggle (WCAG 2.2.2). A manual pick (click, tap, arrow keys) holds that scene for 10 s, then touring resumes.
+// The tour clock is the active step's CSS animation (animationend advances), so it costs no script per frame.
 // 30 fps, DPR <= 1.5, stops off screen / hidden tab. Moving layers fade out below the menu bar.
-// Phones (<900px): still, readable crop with arrows. Reduced motion: stills, buttons step.
+// Phones (<900px): still, readable crop; the same steps, progress line and pause rules. Reduced motion: no
+// auto-advance; stills, the steps switch scenes.
 //
 // Claims (checked 4 Dec against each system's code):
 //  1 field-ops: labor lines with no customer rate are flagged before invoicing (a rule, no AI). Say "flagged".
@@ -28,29 +33,29 @@ const ZoomLightbox = dynamic(() => import("./zoom-image").then((m) => m.ZoomLigh
 // scene to its important region (`ph`, else `hot`) filling the width, and a tap opens the lightbox panned to it.
 
 type Scene = {
-  img: string; alt: string; hot: [number, number, number, number]; ph?: [number, number, number, number]; chips: [string, string, string]; txt: string;
+  img: string; alt: string; tab: string; hot: [number, number, number, number]; ph?: [number, number, number, number]; chips: [string, string, string]; txt: string;
   lit: [string, string]; input: string; step: string; out: string;
 };
 
 const ORBIT = HERO_IDEAS;
 
 const SCENES: Scene[] = [
-  { img: "/hero/scene-1.webp", alt: "Job ticket warning: two labor lines have no customer rate yet",
+  { img: "/hero/scene-1.webp", tab: "Job ticket", alt: "Job ticket warning: two labor lines have no customer rate yet",
     hot: [0.5, 0.195, 0.83, 0.245], chips: [CLIENT_HOT_COLD_LABEL.replace("Client work · ", "Client · "), "Automation · no AI", "Sample data"],
     lit: ["Plain automation", "Checks the numbers"], input: "Job ticket · 2 labor lines",
     step: "Checks each line has a customer rate", out: "Flagged before invoicing",
     txt: "Missing customer rates are flagged before invoicing. No AI needed." },
-  { img: "/hero/scene-2.webp", alt: "Finance finding: a bill disagrees with its document by 730.00",
+  { img: "/hero/scene-2.webp", tab: "Bill check", alt: "Finance finding: a bill disagrees with its document by 730.00",
     hot: [0.105, 0.83, 0.48, 0.95], chips: ["Client · name withheld", "AI reads the document", "Sample data"],
     lit: ["Reads documents", "Checks the numbers"], input: "Bill 1042 · PDF",
     step: "Reads the bill, compares it to the ledger", out: "$730 difference waits for a person",
     txt: "The bill is read against its document. The $730 difference waits for a person to confirm." },
-  { img: "/hero/scene-3.webp", alt: "Approval packet: this step needs approval authority of 4,850; yours is 2,500",
+  { img: "/hero/scene-3.webp", tab: "Approval limit", alt: "Approval packet: this step needs approval authority of 4,850; yours is 2,500",
     hot: [0.125, 0.775, 0.45, 0.835], chips: ["Client · name withheld", "Automation · approval limits", "Sample data"],
     lit: ["Approval limits", "Waits for a person"], input: "Bill 1042 · $4,850 to approve",
     step: "Checks the approver's limit", out: "Sent to the person who can sign",
     txt: "Approval limits are built in: a bill above yours goes to the person who can sign it." },
-  { img: "/hero/scene-4.webp", alt: "Evidence search: a plain question turned into filters you can check",
+  { img: "/hero/scene-4.webp", tab: "Evidence search", alt: "Evidence search: a plain question turned into filters you can check",
     // The whole search panel is too wide to read at phone width; phones show its first part: the question and filters.
     hot: [0.06, 0.3, 0.94, 0.6], ph: [0.06, 0.3, 0.445, 0.5], chips: ["Built for a real legal matter", "AI sets the filters", "Sample data"],
     lit: ["Searches evidence", "Shows its sources"], input: "“Did he send company files to a personal email?”",
@@ -59,7 +64,9 @@ const SCENES: Scene[] = [
 ];
 
 const INTRO = 1.8, FAN = [3, 2, 1, 0];
-const pad2 = (k: number) => String(k + 1).padStart(2, "0");
+// Tour timing (seconds). A desktop scene's motion ends at 4.2 s (see state()); DWELL leaves ~2.4 s to read it.
+// Phone stills have no motion. A manual pick holds for HOLD seconds of un-paused time.
+const DWELL = 6.6, DWELL_PHONE = 6, HOLD = 10;
 const mid = (h: Scene["hot"]): [number, number] => [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2];
 
 function Chips({ s }: { s: Scene }) {
@@ -73,13 +80,61 @@ function Story({ s }: { s: Scene }) {
   );
 }
 
+type Bar = { seq: number; held: boolean };
+
+// Browser facts the tour reads (false on the server, so the first paint never tours): motion allowed (not reduced
+// motion, not the screenshot test mode that pins a frame with window.__T), and whether the tab is hidden.
+const RM = "(prefers-reduced-motion: reduce)";
+const onRm = (cb: () => void) => { const m = matchMedia(RM); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
+const motionOk = () => !matchMedia(RM).matches && typeof (window as unknown as { __T?: number }).__T !== "number";
+const onVis = (cb: () => void) => { document.addEventListener("visibilitychange", cb); return () => document.removeEventListener("visibilitychange", cb); };
+const no = () => false;
+
+// The labelled steps (tabs). The active one carries the progress line; its animation's end advances the tour.
+function Steps({ id, panel, active, bar, dur, delay, run, onPick, onDone }: {
+  id: string; panel: string; active: number; bar: Bar; dur: number; delay: number; run: boolean | null;
+  onPick: (k: number) => void; onDone: () => void;
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const n = SCENES.length;
+  const key = (e: KeyboardEvent) => {
+    const to = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); const k = (to + n) % n; onPick(k); refs.current[k]?.focus();
+  };
+  return (
+    <div className={`hm-tabs${run === false ? " paused" : ""}${run === null ? " still" : ""}`} role="tablist" aria-label="Real screens" onKeyDown={key}>
+      {SCENES.map((s, k) => (
+        <button key={k} ref={(b) => { refs.current[k] = b; }} type="button" role="tab" id={`${id}-${k}`} aria-controls={panel}
+          aria-selected={k === active} tabIndex={k === active ? 0 : -1} className="hm-tab" onClick={() => onPick(k)}>
+          {s.tab}
+          <span className="tr" aria-hidden="true">
+            {k === active && <i key={bar.seq} className="pg" style={{ animationDuration: `${bar.held ? HOLD : dur}s`, animationDelay: `${delay}s` }}
+              onAnimationEnd={onDone} />}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function PauseToggle({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
+  return (
+    <button type="button" className="hm-pause" aria-label="Pause tour" aria-pressed={paused} title={paused ? "Play tour" : "Pause tour"} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+        {paused ? <path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /> : <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor" />}
+      </svg>
+    </button>
+  );
+}
+
 export function HeroMotion({ children }: { children: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
   const back = useRef<HTMLCanvasElement>(null);
   const front = useRef<HTMLCanvasElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const api = useRef<{ go: (k: number) => void } | null>(null);
+  const api = useRef<{ go: (k: number) => void; over: (x: number, y: number) => boolean } | null>(null);
   const [scene, setScene] = useState(0);
   const [cardOn, setCardOn] = useState(false);
   // The enlarged screen; null when the lightbox is closed. `at` centres the important region on phones.
@@ -88,6 +143,19 @@ export function HeroMotion({ children }: { children: ReactNode }) {
   const crop = useRef<HTMLButtonElement>(null);
   const [pk, setPk] = useState(0);
   const [place, setPlace] = useState<{ img: React.CSSProperties; hl: React.CSSProperties } | null>(null);
+
+  // Tour state. canTour: motion allowed (not reduced motion, not the screenshot test mode). bar.seq restarts the
+  // progress line; bar.held makes it the 10 s hold after a manual pick. The rest are the pause reasons.
+  const canTour = useSyncExternalStore(onRm, motionOk, no);
+  const hidden = useSyncExternalStore(onVis, () => document.hidden, no);
+  const [bar, setBar] = useState<Bar>({ seq: 0, held: false });
+  const [pbar, setPbar] = useState<Bar>({ seq: 0, held: false });
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [kbd, setKbd] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  const run = canTour ? !(paused || hover || kbd || zoom || !onScreen || hidden) : null;
+  const hold = () => { setBar((b) => ({ seq: b.seq + 1, held: true })); setPbar((b) => ({ seq: b.seq + 1, held: true })); };
 
   useEffect(() => {
     const el = hero.current, cv = back.current, cv2 = front.current, deck = deckRef.current, cardEl = cardRef.current;
@@ -307,6 +375,8 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     }
 
     api.current = {
+      // the screen area (the window the deck lives in), in hero coordinates: the pointer here pauses the tour
+      over: (x, y) => { if (narrow()) return false; const Wn = win(); return x >= Wn.x - 20 && y >= Wn.y && y <= Wn.y + Wn.h + 20; },
       go: (k) => {
         if (k === cur && clock - start < 4.4) return;
         prev = cur === k ? -1 : cur; cur = k; start = Math.max(clock, INTRO); if (reduce) start = clock - 6;
@@ -315,7 +385,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     };
     const enlarge = (k: number) => setZoom({ k, pan: false, at: mid(SCENES[k].hot) });
     G.forEach((g, k) => {
-      g.el.onclick = () => (g.el.classList.contains("on") ? enlarge(k) : api.current?.go(k));
+      g.el.onclick = () => { setBar((b) => ({ seq: b.seq + 1, held: true })); if (g.el.classList.contains("on")) enlarge(k); else api.current?.go(k); };
       g.el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enlarge(k); } };
     });
 
@@ -341,6 +411,13 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     return () => removeEventListener("load", idle);
   }, []);
 
+  // The tour also pauses while the hero is off screen. (The canvas loop keeps its own stop.)
+  useEffect(() => {
+    const el = hero.current; if (!el) return;
+    const io = new IntersectionObserver((e) => setOnScreen(e[0].isIntersecting)); io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     const box = crop.current; if (!box) return;
     const S = SCENES[pk], img = new Image(); img.src = S.img;
@@ -361,8 +438,24 @@ export function HeroMotion({ children }: { children: ReactNode }) {
   }, [pk]);
 
   const n = SCENES.length, S = SCENES[scene], PS = SCENES[pk];
+  // Where the pointer or keyboard focus pauses the tour: the screens, the caption card, the steps, the phone crop.
+  const ZONE = ".hm-g,.hm-card,.hm-ctrl,.hm-crop";
+  const inZone = (t: EventTarget | null) => t instanceof Element && !!t.closest(ZONE);
+  const pick = (k: number) => { hold(); api.current?.go(k); };
+  const ppick = (k: number) => { setPbar((b) => ({ seq: b.seq + 1, held: true })); setPk(k); };
+  const next = () => { if (!canTour) return; setBar((b) => ({ seq: b.seq + 1, held: false })); api.current?.go((scene + 1) % n); };
+  const pnext = () => { if (!canTour) return; setPbar((b) => ({ seq: b.seq + 1, held: false })); setPk((k) => (k + 1) % n); };
   return (
-    <section className="hm" id="top" ref={hero}>
+    <section className="hm" id="top" ref={hero}
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        setHover(inZone(e.target) || !!api.current?.over(e.clientX - r.left, e.clientY - r.top));
+      }}
+      onPointerLeave={() => setHover(false)}
+      onPointerDown={(e) => { if (e.pointerType !== "mouse" && inZone(e.target)) hold(); }}
+      onFocus={(e) => setKbd(inZone(e.target) && (e.target as Element).matches(":focus-visible"))}
+      onBlur={(e) => { if (!inZone(e.relatedTarget)) setKbd(false); }}>
       <canvas ref={back} className="hm-back" aria-hidden="true" />
       <div className="hm-scrim" aria-hidden="true" />
       <div className="hm-deck" ref={deckRef}>
@@ -380,6 +473,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         <div className="hm-copy">
           {children}
           <div className="hm-phone">
+            <div id="hm-ppanel" role="tabpanel" aria-labelledby={`hm-pt-${pk}`}>
             <button type="button" className="hm-crop" ref={crop} aria-label={`Enlarge screen: ${PS.alt}`}
               onClick={() => setZoom({ k: pk, pan: true, at: mid(PS.ph ?? PS.hot) })}>
               <span className="hm-bar" aria-hidden="true"><i /><i /><i />&nbsp;REAL SCREEN · SAMPLE DATA</span>
@@ -391,33 +485,30 @@ export function HeroMotion({ children }: { children: ReactNode }) {
             <Chips s={PS} />
             <p className="hm-txt">{PS.txt}</p>
             <Story s={PS} />
+            </div>
             <div className="hm-ctrl">
-              <button type="button" className="arr" aria-label="Previous scene" onClick={() => setPk((k) => (k + n - 1) % n)}>‹</button>
-              {SCENES.map((_, k) => (
-                <button key={k} type="button" aria-label={`Scene ${k + 1}`} aria-current={k === pk} onClick={() => setPk(k)}>{pad2(k)}</button>
-              ))}
-              <button type="button" className="arr" aria-label="Next scene" onClick={() => setPk((k) => (k + 1) % n)}>›</button>
+              <Steps id="hm-pt" panel="hm-ppanel" active={pk} bar={pbar} dur={DWELL_PHONE} delay={0} run={run} onPick={ppick} onDone={pnext} />
+              {canTour && <PauseToggle paused={paused} onToggle={() => setPaused((v) => !v)} />}
             </div>
           </div>
         </div>
       </div>
-      <div ref={cardRef} className={`hm-card${cardOn ? "" : " off"}`} aria-live="polite">
+      <div ref={cardRef} className={`hm-card${cardOn ? "" : " off"}`} id="hm-panel" role="tabpanel" aria-labelledby={`hm-t-${scene}`}
+        aria-live={run ? "off" : "polite"}>
         <Chips s={S} />
         <p className="hm-txt">{S.txt}</p>
         <Story s={S} />
         <span className="sr-only">{S.alt}</span>
       </div>
       <div className="hm-ctrl hm-dctrl">
-        <button type="button" className="arr" aria-label="Previous scene" onClick={() => api.current?.go((scene + n - 1) % n)}>‹</button>
-        {SCENES.map((_, k) => (
-          <button key={k} type="button" aria-label={`Scene ${k + 1}`} aria-current={k === scene} onClick={() => api.current?.go(k)}>{pad2(k)}</button>
-        ))}
-        <button type="button" className="arr" aria-label="Next scene" onClick={() => api.current?.go((scene + 1) % n)}>›</button>
+        <Steps id="hm-t" panel="hm-panel" active={scene} bar={bar} dur={DWELL} delay={bar.seq === 0 && scene === 0 ? INTRO : 0} run={run}
+          onPick={pick} onDone={next} />
+        {canTour && <PauseToggle paused={paused} onToggle={() => setPaused((v) => !v)} />}
         <button type="button" className="hm-zoom" aria-label={`Enlarge screen ${scene + 1}`}
           onClick={() => setZoom({ k: scene, pan: false, at: mid(SCENES[scene].hot) })}>⤢ Enlarge</button>
       </div>
       {zoom && <ZoomLightbox src={SCENES[zoom.k].img} alt={`Real screen, sample data. ${SCENES[zoom.k].alt}`} pan={zoom.pan} at={zoom.at}
-        onClose={() => setZoom(null)} />}
+        onClose={() => { setZoom(null); hold(); }} />}
     </section>
   );
 }
