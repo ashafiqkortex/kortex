@@ -23,6 +23,9 @@
 .ask-msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .ask-msg.user{align-self:flex-end;background:var(--amber);color:var(--ink);padding:9px 12px;border-radius:12px 12px 4px 12px;font-weight:500}
 .ask-msg.assistant{align-self:flex-start;background:var(--surface);border:1px solid var(--rules);padding:10px 12px;border-radius:12px 12px 12px 4px}
+.ask-msg.assistant p a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+.ask-msg.assistant p a:hover{text-decoration-thickness:3px}
+.ask-msg.assistant p a:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}
 .ask-esc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ask-esc a{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--rules);
   color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600}

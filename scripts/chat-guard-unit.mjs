@@ -9,6 +9,7 @@ import {
   readCapped, sessionId, MAX_BODY_BYTES,
 } from "../lib/chat-guard.ts";
 import { decide } from "../workers/chat-counter/decide.js";
+import { linkifyChat } from "../lib/chat-links.ts";
 
 let pass = 0, fail = 0;
 const ok = (cond, name) => { if (cond) pass++; else { fail++; console.error(`FAIL  ${name}`); } };
@@ -177,6 +178,25 @@ eq(st.day.n, 11, "day counted only allowed ones");
 const g = {}; let gAllowed = 0; const GW = [{ name: "hour", seconds: 3600, max: 200 }];
 for (let i = 0; i < 250; i++) if (decide(g, GW, t0).ok) gAllowed++;
 eq(gAllowed, 200, "global hourly ceiling");
+
+// Links in answers (lib/chat-links.ts): same-site /v1 paths become link pieces; everything else stays text.
+const NAMES = { "/v1/fit-check": ["Fit Check", "AI + Automation Fit Check"], "/v1/contact": ["contact page", "Straight Talk call"] };
+const L = (s) => linkifyChat(s, NAMES);
+eq(L("Take the free AI + Automation Fit Check at /v1/fit-check."),
+  [{ text: "Take the free AI + Automation Fit Check at " }, { href: "/v1/fit-check", label: "Fit Check" }, { text: "." }], "path at sentence end");
+eq(L("Try /v1/fit-check, then request a call at /v1/contact!"),
+  [{ text: "Try " }, { href: "/v1/fit-check", label: "Fit Check" }, { text: ", then request a call at " }, { href: "/v1/contact", label: "contact page" }, { text: "!" }], "two paths");
+eq(L("See /v1/some-new-page/ for more"), [{ text: "See " }, { href: "/v1/some-new-page", label: "this page" }, { text: " for more" }], "unknown path");
+eq(L("Read https://example.com/v1/fit-check and www.example.com/v1/contact."), [{ text: "Read https://example.com/v1/fit-check and www.example.com/v1/contact." }], "external URL left alone");
+eq(L("abc/v1/fit-check and api/v1/contact stay text"), [{ text: "abc/v1/fit-check and api/v1/contact stay text" }], "/v1 inside a word");
+eq(L("see /v1/FitCheck now"), [{ text: "see /v1/FitCheck now" }], "path not cut short");
+eq(L("Start with the free AI + Automation Fit Check (/v1/fit-check)."),
+  [{ text: "Start with the free " }, { href: "/v1/fit-check", label: "AI + Automation Fit Check" }, { text: "." }], "name (path) links the name");
+eq(L("Book a Straight Talk call (/v1/contact, 30 minutes)."),
+  [{ text: "Book a " }, { href: "/v1/contact", label: "Straight Talk call" }, { text: " (30 minutes)." }], "name (path, more) keeps the rest");
+eq(L("Go here (/v1/contact)."), [{ text: "Go here (" }, { href: "/v1/contact", label: "contact page" }, { text: ")." }], "bracketed path without its name");
+eq(L("No links here."), [{ text: "No links here." }], "plain text");
+ok(L("x /v1/fit-check").every((p) => !("href" in p) || p.href.startsWith("/v1")), "only /v1 hrefs");
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

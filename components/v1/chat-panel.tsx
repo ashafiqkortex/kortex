@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { track } from "@/lib/track";
+import { linkifyChat } from "@/lib/chat-links";
+import { NAV, CONTRACTOR_LINKS, FOOTER_BOTTOM, type NavLink } from "./nav-data";
+import { v1 } from "./paths";
 import "./chat-panel.css";
 
 // The "Ask Kortex" panel. Loaded only when a visitor opens the launcher (components/v1/chat-launcher.tsx).
@@ -20,6 +23,34 @@ const STARTERS = [
   "How does pricing work?",
   "What do you build with AI vs plain automation?",
 ];
+
+// Friendly names for site paths in answers ("/v1/fit-check" -> "Fit Check"), read from the menu and footer, with
+// the shorter names an answer reads best with first. lib/chat-links.ts turns the paths into links.
+const PAGE_NAMES: Record<string, string[]> = (() => {
+  const all: NavLink[] = [
+    ...NAV.flatMap((g) => g.items.flatMap((s) => [...(s.lead ? [s.lead] : []), ...(s.nested ?? []), ...(s.links ?? [])])),
+    ...CONTRACTOR_LINKS, ...FOOTER_BOTTOM,
+  ];
+  const names: Record<string, string[]> = {};
+  for (const l of all) (names[v1(l.href)] ??= []).push(l.label);
+  const lead = (path: string, ...first: string[]) => { names[path] = [...first, ...(names[path] ?? [])]; };
+  lead("/v1", "home page");
+  lead("/v1/fit-check", "Fit Check");
+  lead("/v1/contact", "contact page", "Straight Talk call");
+  return names;
+})();
+
+function AnswerText({ text, onNavigate }: { text: string; onNavigate: () => void }) {
+  return (
+    <p>
+      {linkifyChat(text, PAGE_NAMES).map((piece, i) =>
+        "href" in piece
+          ? <Link key={i} href={piece.href} onClick={onNavigate}>{piece.label}</Link>
+          : piece.text,
+      )}
+    </p>
+  );
+}
 
 type Msg = { role: "user" | "assistant"; content: string; escalate?: boolean; pending?: boolean };
 
@@ -161,6 +192,8 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
           <div key={i} className={`ask-msg ${m.role}`}>
             {m.role === "assistant" && m.pending && !m.content ? (
               <span className="ask-typing" aria-label="Writing an answer"><i /><i /><i /></span>
+            ) : m.role === "assistant" ? (
+              <AnswerText text={m.content} onNavigate={onClose} />
             ) : (
               <p>{m.content}</p>
             )}

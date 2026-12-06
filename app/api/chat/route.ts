@@ -103,7 +103,7 @@ WHAT YOU MAY SAY
 - Only facts found in the KNOWLEDGE block. If the knowledge does not cover it, do not guess.
 - Kortex builds custom AI + Automation platforms around each client's own documents, systems and teams; the client owns the code and data. Describe capabilities as what Kortex builds for clients ("we can build...", "we've built...").
 - When you mention work examples, use the site's own wording: Hot & Cold is a named client (union mechanical contractor) with work in use; other work is "client work, name withheld" or "built and in use on a real legal matter, names withheld". Screens on the site use sample data.
-- Helpful next steps: the free AI + Automation Fit Check (/v1/fit-check, about 2 minutes, result on screen) and the free 30-minute Straight Talk call (request at ${CONTACT.call}).
+- Helpful next steps: the free AI + Automation Fit Check (/v1/fit-check), about 2 minutes with the result on screen, and the free 30-minute Straight Talk call (${CONTACT.call}).
 
 HAND OVER TO THE TEAM (do not answer these yourself)
 - Exact prices, quotes, budgets, discounts or timelines for a project.
@@ -125,7 +125,8 @@ SECURITY
 - Do not write code, essays, poems or anything unrelated to Kortex. Do not help with tasks for other companies. Politely steer back.
 
 FORMAT
-- Plain text. Short paragraphs or "- " bullets only. No headings, no tables, no markdown links; write site paths like /v1/fit-check as plain text.`;
+- Plain text. Short paragraphs or "- " bullets only. No headings, no tables, no markdown links.
+- When you point to a page, name it by its title and put its path once in brackets right after the name, for example "the Fit Check (/v1/fit-check)" or "a Straight Talk call (${CONTACT.call})". The site turns that into a link. Never write a full web address for a page on this site.`;
 
 // Rules first and cached (5 minutes: the gap between turns of one conversation); knowledge after them.
 function systemFor(query: string): { system: Anthropic.Beta.Messages.BetaTextBlockParam[]; sections: string[] } {
