@@ -577,3 +577,8 @@ dialog.img-zoom .img-zoom-hint{position:fixed;left:50%;bottom:max(16px,env(safe-
 .kx2 .lane-ask a{display:block;padding:10px;color:var(--ink);text-decoration:none;border-radius:8px}
 .kx2 .lane-ask a:hover{background:rgba(240,160,32,.08)}
 .kx2 .lane-ask a span{display:block;margin-top:2px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--teal)}
+/* "Ask this in the chat" (interactive plan, 6 Dec 2026): blue, to read apart from page links. */
+.kx2 .ask-chat,.kx2 .qa4-chat,.kx2 .ct-acts a.c{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--amber);text-decoration:none}
+.kx2 .ask-chat{font-size:13.5px}
+.kx2 .qa4-chat{margin-top:8px;font-size:14.5px}
+.kx2 .ct-acts a.c{font-size:15px}

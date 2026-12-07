@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { AskInChat } from "./ask-in-chat";
 
 // Hero card: one person asks the platform a question; the answer comes back with its evidence
 // and, where something is hard to undo, waits for a person. Clicking a piece of evidence opens
@@ -146,6 +147,9 @@ const ASKS: Ask[] = [
   },
 ];
 
+// Shown if the assistant is busy when a sample question is asked there: two answers the site already gives.
+const SAMPLE_FALLBACK = "Answers link to the document they came from. We test on your own files, including the awkward cases. Failures are fixed and kept as tests.";
+
 function DocView({ d }: { d: Doc }) {
   if (d.kind === "pdf")
     return (
@@ -179,7 +183,7 @@ function DocView({ d }: { d: Doc }) {
   );
 }
 
-export function HeroAsk({ chat }: { chat?: (q: string) => React.ReactNode }) {
+export function HeroAsk() {
   const [i, setI] = useState(0);
   const [decided, setDecided] = useState(false);
   // Keyboard focus follows the decision: into the recorded outcome on try, back to the try button on reset.
@@ -279,7 +283,7 @@ export function HeroAsk({ chat }: { chat?: (q: string) => React.ReactNode }) {
             <div className="sd-row">
               <button type="button" onClick={() => { moved.current = true; setDecided(false); }}>Reset</button>
               <Link href={k.dec.page[0]}>{k.dec.page[1]} →</Link>
-              {chat?.(k.q)}
+              <AskInChat q={`How would “${k.q}” work on our own data?`} fallback={SAMPLE_FALLBACK} />
             </div>
           </div>
         )}

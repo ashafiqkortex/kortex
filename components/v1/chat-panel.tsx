@@ -7,6 +7,7 @@ import { linkifyChat } from "@/lib/chat-links";
 import { NAV, CONTRACTOR_LINKS, FOOTER_BOTTOM, type NavLink } from "./nav-data";
 import { BUILT } from "./paths";
 import "./chat-panel.css";
+import type { Prefill } from "./ask-in-chat";
 
 // The "Ask Kortex" panel. Loaded only when a visitor opens the launcher (components/v1/chat-launcher.tsx).
 // Talks to /api/chat. Nothing typed here is stored by us; analytics carry counts, never message text.
@@ -55,7 +56,9 @@ function AnswerText({ text, onNavigate }: { text: string; onNavigate: () => void
   );
 }
 
-type Msg = { role: "user" | "assistant"; content: string; escalate?: boolean; pending?: boolean };
+// `kept`: the assistant was busy or at its limit, so the question stays in the box; `staticA` is the site's own
+// answer to it, when the question came from an "Ask this in the chat" link (interactive plan, 6 Dec 2026).
+type Msg = { role: "user" | "assistant"; content: string; escalate?: boolean; pending?: boolean; kept?: string; staticA?: string };
 
 // The signed context the server returned with its last full answer, kept exactly as returned and sent back with
 // the next question. It is never rebuilt from the messages on screen, so a refusal or note shown in between
@@ -77,7 +80,7 @@ function sessionCount(add = 0): number {
   } catch { return 0; }
 }
 
-export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ChatPanel({ open, onClose, prefill }: { open: boolean; onClose: () => void; prefill?: Prefill | null }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -87,6 +90,19 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   const logRef = useRef<HTMLDivElement>(null);
   const honey = useRef<HTMLInputElement>(null);
   const ctx = useRef<ChatContext | null>(null);
+  const fallbacks = useRef<Record<string, string>>({});
+  const keep = (q: string): Partial<Msg> => ({ kept: q, staticA: fallbacks.current[q] });
+
+  // A question handed over by an "Ask this in the chat" link: typed into the box, never sent for the visitor.
+  useEffect(() => {
+    if (!prefill) return;
+    const q = prefill.q.slice(0, MAX_CHARS);
+    if (prefill.fallback) fallbacks.current[q] = prefill.fallback;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- copies a handed-over question into the box once per hand-over
+    setInput(q);
+    const t = window.setTimeout(() => { const el = inputRef.current; if (el) { el.focus(); el.setSelectionRange(q.length, q.length); } }, 0);
+    return () => window.clearTimeout(t);
+  }, [prefill]);
 
   // Focus the box when the panel opens and again when an answer finishes (it is disabled while busy).
   useEffect(() => { if (open && !busy) inputRef.current?.focus(); }, [open, busy]);
@@ -99,8 +115,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
     if (now - lastSend.current < MIN_GAP_MS) { setNote("One moment before the next question."); return; }
     if (sessionCount() >= SESSION_CAP) {
       setNote("");
-      setMsgs((m) => [...m, { role: "user", content: q }, { role: "assistant", content: "We’ve covered a lot here. The team can take it from here and answer the specifics directly.", escalate: true }]);
-      setInput("");
+      setMsgs((m) => [...m, { role: "assistant", content: "We’ve covered a lot here. The team can take it from here and answer the specifics directly.", escalate: true, ...keep(q) }]);
       return;
     }
     lastSend.current = now;
@@ -127,8 +142,10 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
       });
       const type = res.headers.get("content-type") || "";
       if (!type.includes("text/event-stream")) {
-        const j = (await res.json().catch(() => ({}))) as { text?: string; escalate?: boolean };
-        update({ content: j.text || "Something went wrong on our side.", escalate: j.escalate ?? !j.text, pending: false });
+        const j = (await res.json().catch(() => ({}))) as { text?: string; escalate?: boolean; kind?: string };
+        const busyish = j.kind === "limit" || res.status === 429 || res.status >= 500;
+        update({ content: j.text || "Something went wrong on our side.", escalate: busyish || (j.escalate ?? !j.text), pending: false, ...(busyish ? keep(q) : {}) });
+        if (busyish) setInput(q);
         if (j.escalate) track("chat_escalate", { via: "shown" });
         return;
       }
@@ -156,7 +173,8 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
       }
       update({ pending: false });
     } catch {
-      update({ content: "The connection dropped. You can try again, or reach the team directly.", escalate: true, pending: false });
+      update({ content: "The connection dropped. You can try again, or reach the team directly.", escalate: true, pending: false, ...keep(q) });
+      setInput(q);
     } finally {
       setBusy(false);
     }
@@ -199,6 +217,12 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
               <AnswerText text={m.content} onNavigate={onClose} />
             ) : (
               <p>{m.content}</p>
+            )}
+            {m.role === "assistant" && m.kept && (
+              <div className="ask-kept">
+                <p className="ask-kept-h">Your question is kept in the box below.</p>
+                {m.staticA && <><p className="ask-kept-q">{m.kept}</p><p>{m.staticA}</p></>}
+              </div>
             )}
             {m.role === "assistant" && m.escalate && !m.pending && (
               <div className="ask-esc">

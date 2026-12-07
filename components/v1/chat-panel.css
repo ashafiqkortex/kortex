@@ -50,3 +50,8 @@
   .ask-msg{max-width:92%}}
 @media(prefers-reduced-motion:reduce){.ask-typing i{animation:none;opacity:.7}}
 @media print{.ask-panel{display:none}}
+/* Busy or at its limit: the question stays in the box, with the site's own answer when there is one (6 Dec 2026). */
+.ask-kept{margin-top:10px;padding-top:10px;border-top:1px solid var(--rules)}
+.ask-kept p{margin:0 0 6px}
+.ask-kept-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ask-kept-q{font-weight:600}
