@@ -306,12 +306,12 @@ const STEPS: Step[] = [
     we: [
       "Map who can see what, who approves what, and what the system may not do on its own.",
       "Build those rules into the platform, not into a policy document.",
-      "Record every action: who did it, what changed and who approved it.",
+      "Log the steps: who did it, what changed and who approved it.",
       "Agree in writing where your data lives and whether any model may learn from it.",
     ],
     you: ["Decide the limits: amounts, margins, who signs.", "Name the approvers, and who stands in when they are away.", "Approve the map."],
     time: "Depends on scope. A working session on limits and approvers, then a review.",
-    get: "An approval map and a log of every action.",
+    get: "An approval map and an action log: who did it, what changed, who approved it.",
     fig: <Guard />,
     figTag: "SAMPLE DATA · APPROVAL MAP + ACTION LOG",
   },
@@ -327,7 +327,7 @@ const STEPS: Step[] = [
     ],
     you: ["Spot-check answers against their sources while we test.", "Tell us which documents count as the truth when two disagree."],
     time: "Light. Spot-checks during testing.",
-    get: "Click any number or answer and land on its source.",
+    get: "Each number and answer links to its source.",
     fig: <Trace />,
     figTag: "SAMPLE DATA · A SOURCE TRAIL",
   },
@@ -399,7 +399,7 @@ export default function ProcessPage() {
       <section className="dark2 sec">
         <div className="wrap">
           <p className="kx-eyebrow">The seven steps at a glance</p>
-          <h2>How we make sure it solves the right problem, is worth what it costs, and keeps working.</h2>
+          <h2>What happens, and what you receive at each step.</h2>
           <Journey />
         </div>
       </section>

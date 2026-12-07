@@ -349,7 +349,7 @@ export default function V1AiSdrPage() {
           animated number, no fake client logos. */}
       <section className="sdr-proof section-pad">
         <div className="sdr-proof-strip">
-          <p className="eyebrow"><span /> LIVE TODAY &middot; UNION MECHANICAL CONTRACTOR</p>
+          <p className="eyebrow"><span /> UNION MECHANICAL CONTRACTOR &middot; IN USE</p>
           <p className="sdr-proof-headline">
             Hot &amp; Cold ran the office on spreadsheets. Now <strong>each job is typed once.</strong>
           </p>

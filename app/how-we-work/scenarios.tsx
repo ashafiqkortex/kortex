@@ -40,7 +40,7 @@ const SCEN: S[] = [
       ["Build", "One platform: every figure opens its source document; each deal shows what the buyer actually said; slipping projects show up early."],
       ["Guard", "Each role sees only its own view. The AI drafts; anything it posts to the books waits for a person to approve it."],
     ],
-    proof: "The parts this scenario uses are measured on systems we built and run, names withheld, May to November 2026: 19,547 financial figures each linked to its source, and 1,297 project slips found in nearly 5 years of history, half of them flagged before the due date. Client work, names withheld; built and tested.",
+    proof: "The parts this scenario uses are measured on systems we built and run, names withheld, May to November 2026: 19,547 financial figures each linked to its source, and 1,297 date slips in nearly 5 years of task history; in 137 of 272 repeatedly delayed projects, the first move came before the original due date. Client work, names withheld; built and tested.",
   },
   {
     id: "ent",

@@ -85,6 +85,8 @@
 .kx2 .q{margin:28px 0 0;font-size:22px;line-height:1.35;letter-spacing:-.01em}
 .kx2 .q .qby{display:block;font-size:14px;color:var(--paper-ink2);margin-top:8px;letter-spacing:0}
 .kx2 .client .more{display:inline-block;margin-top:20px;font-weight:600;color:var(--paper-teal);text-decoration:none}
+.kx2 .client .more-row{display:flex;flex-wrap:wrap;gap:4px 24px;margin:20px 0 0}
+.kx2 .client .more-row .more{margin-top:0;padding:10px 0}
 
 /* problems */
 .kx2 .plist{margin-top:40px;border-top:1px solid var(--line)}

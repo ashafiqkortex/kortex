@@ -48,7 +48,7 @@ export const SERVICES: Service[] = [
       "AI systems that answer customers, schedule jobs, manage follow-up, and execute operational tasks inside your business.",
       "Built around your workflows. Connected to your systems. Designed for production — not demos.",
     ],
-    deep: "Making AI think is the easy part. Making it act safely inside your business? That's the job. We build agents with real tool access, memory that persists, approvals for what matters, and a log of every action. Support agents. Sales agents. Research agents. Running in your stack, tested on your own data. Not on a demo site.",
+    deep: "Making AI think is the easy part. Making it act safely inside your business? That's the job. We build agents with real tool access, memory that persists, approvals for what matters, and an action log. Support agents. Sales agents. Research agents. Running in your stack, tested on your own data. Not on a demo site.",
     deliverables: [
       "Production-ready agents with safety guardrails",
       "Multi-agent coordination systems",

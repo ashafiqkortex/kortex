@@ -43,19 +43,18 @@ const PROBLEMS: [string, string, string][] = [
 // system and its status where the work page cites the figure (19,547: /solutions/finance#built).
 const PROOF: [string, string, string, [string, string]?][] = [
   ["19,547", "financial figures, each one linked to the document it came from", "Figures link back to the document they came from, so a controller can check before signing.", ["/solutions/finance#built", "Finance & approvals · built and tested"]],
-  ["11,360", "emails read and indexed in 57 minutes, with 0 errors, for $10.22 of AI", "Years of email become searchable in an afternoon."],
-  ["$19.26", "for 15,595 AI calls in a day. Cheap models for routine work.", "AI cost you can see, per day, per task."],
-  ["1,297", "project slips found in nearly 5 years of task history. Half gave a warning before the due date.", "Late projects show up while you can still act."],
-  ["529,396", "passages of company documents searchable, answers citing their source", "Built to grow from one team to the whole company."],
-  ["149 s", "to restore a whole server from backup, in a timed drill", "If something breaks, you’re back in minutes."],
+  ["$19.26", "for 15,595 AI calls in a day.", "AI cost you can see, per day, per task."],
+  ["1,297", "date slips in nearly 5 years of task history. In 137 of 272 repeatedly delayed projects, the first move came before the original due date.", "Late projects show up while you can still act."],
+  ["529,396", "passages of company documents searchable", "Built to grow from one team to the whole company."],
+  ["149 s", "to restore a whole server from backup, in a timed drill; a second drill took 177 s", ""],
 ];
 
 export default function KortexHomeV2() {
   return (
     <div className={KX2}>
       <HeroMotion>
-        <h1>AI + Automation that knows your business. <span>Built as a platform you own.</span></h1>
-        <p className="lede">We build custom AI + Automation platforms around your documents, systems and teams. Answers show the source they came from, so checking takes seconds, not a redo. It works inside the tools your people already use, risky steps wait for your approval, and the code and data are yours.</p>
+        <h1>AI + Automation that knows your business. <span>Yours to own.</span></h1>
+        <p className="lede">Built around your documents, systems and teams. Answers show their sources, risky steps wait for your approval, and the code and data are yours.</p>
         <div className="ctas">
           <Link className="btn solid" href={V2.fitCheck}>Take the AI + Automation Fit Check</Link>
           <Link className="btn" href={V2.book}>Request a Straight Talk call</Link>
@@ -76,8 +75,8 @@ export default function KortexHomeV2() {
       <section className="sec hm-try" id="try">
         <div className="wrap hm-try-grid">
           <div>
-            <p className="kx-eyebrow">Try a sample answer</p>
-            <h2>Ask it like your team would.</h2>
+            <p className="kx-eyebrow">Ask it like your team would</p>
+            <h2>Try a sample question.</h2>
             <p className="lede">Pick a role. Each answer shows the documents behind it and who signs off on the next step. Sample data.</p>
           </div>
           <figure style={{ margin: 0, position: "relative" }}>
@@ -103,7 +102,7 @@ export default function KortexHomeV2() {
             </div>
           </div>
           <div>
-            <p className="mono" style={{ color: "var(--paper-teal)", letterSpacing: ".08em", margin: 0 }}>LIVE TODAY · UNION MECHANICAL CONTRACTOR</p>
+            <p className="mono" style={{ color: "var(--paper-teal)", letterSpacing: ".08em", margin: 0 }}>UNION MECHANICAL CONTRACTOR · IN USE</p>
             <h2>Hot &amp; Cold ran the office on spreadsheets. Now each job is typed once.</h2>
             <p className="sub">One system for field tickets, union payroll and the books, built around how their crews already work.</p>
             <dl className="facts">
@@ -114,8 +113,10 @@ export default function KortexHomeV2() {
             </dl>
             <blockquote className="q">&ldquo;We were running a multimillion dollar business on spreadsheets, which is insane.&rdquo;<span className="qby">COO, Hot &amp; Cold Corporation</span></blockquote>
             <p className="sub" style={{ marginTop: 24, fontSize: 15 }}>Across Kortex engagements: <b style={{ color: "var(--paper-ink)" }}>more than $500,000 saved</b> for companies through operational-efficiency improvements. A firm-wide figure, not a Hot &amp; Cold result.</p>
-            <Link className="more" href={V2.work}>Read the Hot &amp; Cold story →</Link>
-            <Link className="more" href="/work" style={{ marginLeft: 24 }}>See all six pieces of our work →</Link>
+            <p className="more-row">
+              <Link className="more" href={V2.work}>Read the Hot &amp; Cold story →</Link>
+              <Link className="more" href="/work">See all six pieces of our work →</Link>
+            </p>
           </div>
         </div>
       </section>
@@ -124,7 +125,7 @@ export default function KortexHomeV2() {
         <div className="wrap">
           <p className="kx-eyebrow">Start with the problem, not the technology</p>
           <h2>Which one sounds like you?</h2>
-          <p className="sub">Pick the one that stings. We&rsquo;ll show you what it costs and what fixing it looks like.</p>
+          <p className="sub">Pick the one that stings. See what fixing it looks like.</p>
           <div className="plist grid">
             {PROBLEMS.map(([d, s, href]) => (
               <Link className="prob" href={href} key={s}><span className="d">{d}</span><span className="s">{s}</span><span className="g">This is us →</span></Link>
@@ -158,7 +159,7 @@ export default function KortexHomeV2() {
             </div>
           </div>
           <div className="jr-head">
-            <h3>How we make sure it solves the right problem, is worth what it costs, and keeps working.</h3>
+            <h3>What happens, and what you receive at each step.</h3>
             <p className="sub">No promises you can&rsquo;t check. Each step ends with something you can see.</p>
           </div>
           <Journey />
@@ -173,7 +174,7 @@ export default function KortexHomeV2() {
           <div className="lanes">
             <div className="lane"><div className="kk" style={{ color: "var(--ink2)" }}>Automation</div><h3>Rules, maths, moving data</h3><p>Cheaper, faster, and it gives the same answer twice. Most of your work lands here.</p><ul><li>Each job typed once, used everywhere</li><li>Invoices raised the moment work is signed off</li></ul></div>
             <div className="lane"><div className="kk" style={{ color: "var(--teal)" }}>AI + Automation</div><h3>Your whole business, connected</h3><p>Contracts, emails, bills, messages and systems, read and linked, so you see how each one moves revenue, progress, productivity and cost. Answers show the source they came from.</p><div className="outc"><span>Revenue</span><span>Progress</span><span>Productivity</span><span>Cost</span></div><ul><li>&ldquo;What did we agree to in contract 2207?&rdquo;</li><li>&ldquo;Which late invoices are holding up cash?&rdquo;</li></ul></div>
-            <div className="lane"><div className="kk" style={{ color: "var(--amber)" }}>You stay in control</div><h3>Your rules, your approvals</h3><p>AI and automation prepare the work. Your rules decide who signs off on money, prices, contracts and anything hard to undo. Every step is logged.</p><ul><li>Supplier payment over your limit: owner approves</li><li>Quote below your margin floor: sales lead approves</li></ul></div>
+            <div className="lane"><div className="kk" style={{ color: "var(--amber)" }}>You stay in control</div><h3>Your rules, your approvals</h3><p>AI and automation prepare the work. Your rules decide who signs off on money, prices, contracts and anything hard to undo. Steps are logged: who did it, what changed, who approved it.</p><ul><li>Supplier payment over your limit: owner approves</li><li>Quote below your margin floor: sales lead approves</li></ul></div>
           </div>
         </div>
       </section>
@@ -184,7 +185,7 @@ export default function KortexHomeV2() {
           <h2>Numbers we measured, not numbers we hope for.</h2>
           <div className="pg pg6">
             {PROOF.map(([n, what, why, src]) => (
-              <div key={n}><div className="n">{n}</div><p>{what}</p><p className="why">{why}</p>{src && <Link className="pg-src mono" href={src[0]}>{src[1]} →</Link>}</div>
+              <div key={n}><div className="n">{n}</div><p>{what}</p>{why && <p className="why">{why}</p>}{src && <Link className="pg-src mono" href={src[0]}>{src[1]} →</Link>}</div>
             ))}
           </div>
           <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run, names withheld, May to November 2026. These measure the systems themselves, not client savings. <Link href="/work" style={{ color: "var(--teal)" }}>Our work page</Link> shows where each one stands.</p>

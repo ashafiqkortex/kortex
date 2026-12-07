@@ -105,7 +105,7 @@ const DATA: SolutionAreaProps = {
     status:
       "The stand-in for an absent approver passed our end-to-end test on a copy with fictional companies; the wider financial view is built and tested.",
     buildable: [
-      "A full path back for every rejection, so a refused request is fixed and re-raised, not lost",
+      "A way back after a rejection, so a refused request can be fixed and re-raised, not lost",
     ],
     shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company and a fictional supplier. No real names or figures.",
     shots: [

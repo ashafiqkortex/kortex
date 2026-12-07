@@ -34,13 +34,13 @@ const STOPS = [
     k: "Guard",
     t: "Write your rules in",
     d: "Who can see what, who approves what, and what the system may never do on its own.",
-    p: "A log of every action: who did it, what changed and who approved it.",
+    p: "Steps are logged: who did it, what changed, who approved it.",
   },
   {
     k: "Trace",
     t: "Show where answers come from",
     d: "Answers link to the document, email or record they came from. Our rule: if an answer can’t be backed, it says so.",
-    p: "Click any number and land on its source.",
+    p: "Each number links to its source in the system.",
   },
   {
     k: "Run",

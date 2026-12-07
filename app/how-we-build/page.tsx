@@ -46,7 +46,7 @@ const IDEA: Record<string, Idea> = {
   context: {
     id: "context", name: "Context optimization",
     plain: "The AI is handed the passages that answer the question, not whole folders, so answers stay on the question and show the source they came from.",
-    links: [["/solutions/knowledge", "Team knowledge"], ["/#proof", "529,396 passages searchable, answers citing their source"]],
+    links: [["/solutions/knowledge", "Team knowledge"], ["/#proof", "529,396 passages searchable"]],
   },
   memory: {
     id: "memory", name: "Company memory",
