@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 // Hero card: one person asks the platform a question; the answer comes back with its evidence
 // and, where something is hard to undo, waits for a person. Clicking a piece of evidence opens
@@ -14,7 +15,11 @@ type Doc =
   | { kind: "table"; title: string; cols: string[]; rows: string[][]; hi: number[]; foot?: string };
 
 type Src = { label: string; type: string; doc: Doc };
-type Ask = { role: string; q: string; a: string; src: Src[]; act: string; who: string };
+// The sample decision (interactive plan, 6 Dec 2026): a scripted simulation, not AI. Tap one picks a role, tap two
+// shows the draft, who decides and the recorded outcome, with reset. Each role keeps its stated boundary; nothing is
+// applied or sent. No reject-and-resubmit path is shown (finance lists it under "ask for it").
+type Decision = { draft: string; out: string; page: [string, string] };
+type Ask = { role: string; q: string; a: string; src: Src[]; act: string; who: string; dec: Decision };
 
 const ASKS: Ask[] = [
   {
@@ -43,6 +48,7 @@ const ASKS: Ask[] = [
     ],
     act: "Apply the $16,100 credit",
     who: "Controller approves",
+    dec: { draft: "Apply credit memo 118, $16,100, against Velvet Comet’s open invoices.", out: "Approved by Controller, 2:14 pm. Sample: nothing was applied.", page: ["/solutions/finance", "Finance and approvals"] },
   },
   {
     role: "Operations",
@@ -64,6 +70,7 @@ const ASKS: Ask[] = [
     ],
     act: "Send the scope to the crew lead",
     who: "Sends on its own",
+    dec: { draft: "Email the crew lead the contract 2207 scope: 14 rooftop units each quarter, filters and belts included, compressor repairs at change order 3 rates.", out: "Sent on its own to the crew lead, 2:14 pm. Sample: nothing was sent.", page: ["/solutions/operations", "Field and operations"] },
   },
   {
     role: "Finance",
@@ -85,6 +92,7 @@ const ASKS: Ask[] = [
     ],
     act: "Draft 9 reminders",
     who: "You approve before they go",
+    dec: { draft: "9 payment reminders, one per invoice over 60 days, each naming its invoice, amount and due date.", out: "Approved by you, 2:14 pm. Sample: nothing was sent.", page: ["/solutions/finance", "Finance and approvals"] },
   },
   {
     role: "Legal",
@@ -112,6 +120,7 @@ const ASKS: Ask[] = [
     ],
     act: "Ask the sender for the original",
     who: "Counsel approves",
+    dec: { draft: "Email the site lead asking for the original signed delivery note from the 12 October install.", out: "Approved by Counsel, 2:14 pm. Sample: nothing was sent.", page: ["/solutions/legal", "Legal and documents"] },
   },
   {
     role: "Sales",
@@ -133,6 +142,7 @@ const ASKS: Ask[] = [
     ],
     act: "Send the revised pricing",
     who: "Sales lead approves",
+    dec: { draft: "Revised three-year pricing for Lakeview’s annual service, from the current price list, to their procurement contact.", out: "Approved by Sales lead, 2:14 pm. Sample: nothing was sent.", page: ["/solutions/revenue", "Revenue and deals"] },
   },
 ];
 
@@ -169,8 +179,18 @@ function DocView({ d }: { d: Doc }) {
   );
 }
 
-export function HeroAsk() {
+export function HeroAsk({ chat }: { chat?: (q: string) => React.ReactNode }) {
   const [i, setI] = useState(0);
+  const [decided, setDecided] = useState(false);
+  // Keyboard focus follows the decision: into the recorded outcome on try, back to the try button on reset.
+  const tryBtn = useRef<HTMLButtonElement>(null);
+  const sdBox = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    if (!moved.current) return;
+    moved.current = false;
+    (decided ? sdBox.current : tryBtn.current)?.focus({ preventScroll: true });
+  }, [decided]);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   // Live-ready walk H9: the first tap on a role or a source stops the rotation for good, and on touch screens
@@ -179,6 +199,22 @@ export function HeroAsk() {
   const [inView, setInView] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const paused = hover || open !== null || stopped || !inView;
+  const pickRole = (n: number) => { setI(n); setOpen(null); setDecided(false); setStopped(true); };
+
+  // The home lanes link here (#ask-operations, #ask-finance): pick that role and bring the sample into view.
+  useEffect(() => {
+    const go = () => {
+      const m = /^#ask-([a-z]+)$/.exec(window.location.hash);
+      const n = m ? ASKS.findIndex((x) => x.role.toLowerCase() === m[1]) : -1;
+      if (n < 0) return;
+      setI(n); setOpen(null); setDecided(false); setStopped(true);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      box.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    };
+    const t = window.setTimeout(go, 0);
+    window.addEventListener("hashchange", go);
+    return () => { window.clearTimeout(t); window.removeEventListener("hashchange", go); };
+  }, []);
 
   useEffect(() => {
     const el = box.current;
@@ -209,7 +245,7 @@ export function HeroAsk() {
     <div className="ask" ref={box} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <div className="ask-roles" role="tablist" aria-label="Pick a role">
         {ASKS.map((x, n) => (
-          <button key={x.role} role="tab" aria-selected={n === i} className={n === i ? "on" : ""} onClick={() => { setI(n); setOpen(null); setStopped(true); }} type="button">
+          <button key={x.role} role="tab" aria-selected={n === i} className={n === i ? "on" : ""} onClick={() => pickRole(n)} type="button">
             {x.role}
           </button>
         ))}
@@ -225,10 +261,28 @@ export function HeroAsk() {
             </button>
           ))}
         </div>
-        <div className="ask-act">
-          <span className="ok">{k.act}</span>
-          <span className="who">{k.who}</span>
-        </div>
+        {!decided ? (
+          <div className="ask-act">
+            <button type="button" className="ok" ref={tryBtn} onClick={() => { moved.current = true; setDecided(true); setStopped(true); }}>
+              Try the sample decision: {k.act}
+            </button>
+            <span className="who">{k.who}</span>
+          </div>
+        ) : (
+          <div className="sd" hidden={open !== null} ref={sdBox} tabIndex={-1} aria-label="Sample decision">
+            <div className="sd-hd"><span className="mono">SAMPLE DECISION · {k.act.toUpperCase()}</span><span className="sd-tag">SAMPLE</span></div>
+            <dl>
+              <div><dt>Draft</dt><dd>{k.dec.draft}</dd></div>
+              <div><dt>{k.who === "Sends on its own" ? "Who decides" : "Approver"}</dt><dd>{k.who}</dd></div>
+            </dl>
+            <p className="out" role="status"><i aria-hidden="true">✓</i><span>{k.dec.out}</span></p>
+            <div className="sd-row">
+              <button type="button" onClick={() => { moved.current = true; setDecided(false); }}>Reset</button>
+              <Link href={k.dec.page[0]}>{k.dec.page[1]} →</Link>
+              {chat?.(k.q)}
+            </div>
+          </div>
+        )}
       </div>
       <div className="ask-bar" aria-hidden="true">
         <span key={`${i}-${paused}`} className={paused ? "" : "run"} />
