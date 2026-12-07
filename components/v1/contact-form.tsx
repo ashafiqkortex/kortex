@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { track } from "@/lib/track";
 import { Arrow, Check } from "./icons";
 import { postLead } from "@/lib/lead";
@@ -10,6 +10,15 @@ type Phase = "idle" | "sending" | "sent" | "error";
 export function ContactForm() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState("");
+  // Pre-filled from a link (contactWith in home-v2-links: the Fit Check result, an "Ask for this" item, the security
+  // questions). Read after mount so the page stays static; plain text only, length-capped, editable before sending.
+  const [pre, setPre] = useState<{ from: string; msg: string } | null>(null);
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const msg = (p.get("msg") ?? "").slice(0, 1500).trim();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one read of the URL after mount, not a sync loop
+    if (msg) setPre({ from: (p.get("from") ?? "").slice(0, 80).trim(), msg });
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,7 +49,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="v1-form" onSubmit={submit} noValidate>
+    <form className="v1-form" id="request" onSubmit={submit} noValidate>
       <p className="form-index">REQUEST A STRAIGHT TALK CALL</p>
       <p className="form-how">Send a few lines. We reply within one business day with times for your free 30-minute Straight Talk call.</p>
       <div className="form-row">
@@ -59,8 +68,9 @@ export function ContactForm() {
           <input name="phone" type="tel" autoComplete="tel" />
         </label>
       </div>
+      {pre && <p className="form-prefill">{pre.from && <><b>{pre.from}</b> · </>}Filled in for you. Edit anything before you send.</p>}
       <label><span className="field-label">What&apos;s your toughest business challenge? <em aria-hidden="true">*</em></span>
-        <textarea name="message" rows={5} required
+        <textarea name="message" rows={pre ? 8 : 5} required key={pre ? "pre" : "blank"} defaultValue={pre?.msg}
           placeholder="A sentence is plenty. A number you can't trust, information buried in documents, a process that stalls, AI tools that don't add up." />
       </label>
 

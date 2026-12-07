@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { HOME, CtaBand } from "@/components/v1/home-v2-links";
+import { HOME, CtaBand, contactWith } from "@/components/v1/home-v2-links";
 import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
 import { KX2 } from "@/components/v1/kx2";
@@ -72,7 +72,7 @@ export type BuiltSystem = {
   shotsNote?: string;
 };
 
-function Built({ b, topShot }: { b: BuiltSystem; topShot?: string }) {
+function Built({ b, topShot, area }: { b: BuiltSystem; topShot?: string; area: string }) {
   const shots = (b.shots ?? []).filter((x) => x.src !== topShot);
   return (
     <section className="dark2 sec sol-built" id="built">
@@ -133,7 +133,12 @@ function Built({ b, topShot }: { b: BuiltSystem; topShot?: string }) {
             <p className="kx-eyebrow" style={{ marginTop: 64 }}>Ask for it</p>
             <h3 className="sol-h3">Not part of what is built today. Ask for it, and we design it in.</h3>
             <ul className="wk-build">
-              {b.buildable.map((x) => <li key={x}>{x}</li>)}
+              {b.buildable.map((x) => (
+                <li key={x} className="afx">
+                  <span>{x}</span>
+                  <Link href={contactWith(`Ask for this · ${area}`, `I'd like to ask for this: ${x}.`)}>Ask for this</Link>
+                </li>
+              ))}
             </ul>
           </>
         )}
@@ -176,7 +181,7 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
         </div>
       </section>
 
-      {built && <Built b={built} topShot={screen?.shot} />}
+      {built && <Built b={built} topShot={screen?.shot} area={area} />}
 
       <section className={built ? "sec" : "dark2 sec"}>
         <div className="wrap">

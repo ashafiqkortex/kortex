@@ -81,3 +81,6 @@
 .contact-challenges li{font-size:15px;line-height:1.5}
 .contact-challenges li span{display:block;font-family:var(--mono,ui-monospace,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
 .contact-card .button{margin-top:14px}
+/* Message filled in from a link (interactive plan, 6 Dec 2026). */
+.form-prefill{margin:4px 0 12px;padding:10px 14px;border-left:2px solid #F0A020;background:rgba(240,160,32,.08);border-radius:0 8px 8px 0;font-size:14px;line-height:1.5;color:inherit;opacity:.92}
+.form-prefill b{font-weight:600}

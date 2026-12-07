@@ -8,6 +8,11 @@ export const HOME = {
   work: "/case-studies/hot-and-cold",
 } as const;
 
+/** The contact page with the message filled in (interactive plan, 6 Dec 2026). The visitor can edit it and still
+ *  presses Send themselves. `from` names where it came from, shown above the message. */
+export const contactWith = (from: string, msg: string) =>
+  `${HOME.book}?${new URLSearchParams({ from, msg }).toString()}#request`;
+
 export function CtaBand() {
   return (
     <section className="cta" id="cta">

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/track";
 import Link from "next/link";
-import { HOME as V2 } from "@/components/v1/home-v2-links";
+import { contactWith } from "@/components/v1/home-v2-links";
 
 // AI + Automation Fit Check (rewritten 2 Dec 2026 from Asim's brief): pick a company size,
 // pick the business functions that matter, then eight questions, one per screen. The hints
@@ -212,6 +212,14 @@ export function FitCheck() {
   const hits = QUESTIONS.filter((x) => (a[x.id] ?? 0) > 0).sort((x, y) => (a[y.id] ?? 0) - (a[x.id] ?? 0));
   const lanes = (Object.keys(LANE) as Lane[]).filter((l) => hits.some((h) => h.lane === l));
   const shownFuncs: Func[] = funcs.length ? funcs : ["Leadership", "Finance", "Operations"];
+  // "Talk it through" opens the contact form with this result filled in (editable; the visitor sends it).
+  const sizeName = SIZES.find((s) => s.id === size)?.name ?? "";
+  const resultMsg = [
+    `From my AI + Automation Fit Check (${sizeName}):`,
+    hits.length ? `Start with: ${hits[0].item.charAt(0).toLowerCase() + hits[0].item.slice(1)}.` : "Nothing looked urgent.",
+    hits.length > 1 ? `Also flagged: ${hits.slice(1).map((h) => h.item.charAt(0).toLowerCase() + h.item.slice(1)).join("; ")}.` : "",
+    funcs.length ? `Where to help first: ${funcs.join(", ")}.` : "",
+  ].filter(Boolean).join("\n");
 
   return (
     <div className="fc2">
@@ -300,7 +308,7 @@ export function FitCheck() {
           </div>
           <p className="note">A starting point from your answers, not a diagnosis. In a free 30-minute call we look at the real work and tell you what is worth fixing first, whether or not you hire us.</p>
           <div className="ctas" style={{ marginTop: 16 }}>
-            <Link className="btn solid" href={V2.book}>Talk it through: request a Straight Talk call</Link>
+            <Link className="btn solid" href={contactWith(`From your Fit Check result · ${sizeName}`, resultMsg)}>Talk it through: request a Straight Talk call</Link>
             <button className="btn" type="button" onClick={restart}>Start again</button>
           </div>
         </section>

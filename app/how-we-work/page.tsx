@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import Link from "next/link";
-import { HOME, CtaBand } from "@/components/v1/home-v2-links";
+import { HOME, CtaBand, contactWith } from "@/components/v1/home-v2-links";
 import { Scenario } from "./scenarios";
 import { PROMISES, promiseHref } from "@/components/v1/promises";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
@@ -100,7 +100,7 @@ const ROLES: Role[] = [
       ["Where does our data live?", "Where your data lives, and whether any model may learn from it, is agreed in writing before we start."],
       ["How far has each practice gone?", "Each one on How we build carries its label: in use on systems we run, in use in how we build and release, our rule, or being built."],
     ],
-    actions: [[HOME.book, "Ask for a written controls summary", true], ["/security", "Security, hosting and data", false]],
+    actions: [[contactWith("Your security questions", "We have security questions for the design. Our questionnaire covers: "), "Send us your security questions", true], ["/security", "Security, hosting and data", false]],
   },
 ];
 
@@ -134,7 +134,7 @@ export default function HowWeWorkPage() {
                 <div className="ctas hw-ractions">
                   {r.actions.map(([href, label, solid]) => <Link key={label} className={`btn${solid ? " solid" : ""}`} href={href}>{label}</Link>)}
                 </div>
-                {r.id === "it-security-risk" && <p className="hw-rnote">The controls summary is written so procurement questions have answers before the call.</p>}
+                {r.id === "it-security-risk" && <p className="hw-rnote">Bring your security questionnaire; the answers go into the proposal.</p>}
               </div>
             </div>
             <Scenario id={r.size} flow={FLOWS[r.size]} />

@@ -97,3 +97,8 @@
 .kx2 .sol-built{scroll-margin-top:72px}
 .kx2 .sol-built .wk-label+.sub{margin-top:14px}
 .kx2 .sol-built .wk-grid{margin-top:40px}
+/* "Ask for this" opens contact with the item named (interactive plan, 6 Dec 2026). */
+.kx2 .wk-build li.afx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px}
+.kx2 .wk-build li.afx span{flex:1 1 24ch;min-width:0}
+.kx2 .wk-build li.afx a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;border:1px solid var(--tealdim);border-radius:7px;padding:0 14px;white-space:nowrap}
+.kx2 .wk-build li.afx a:hover{background:rgba(240,160,32,.08)}
