@@ -582,3 +582,7 @@ dialog.img-zoom .img-zoom-hint{position:fixed;left:50%;bottom:max(16px,env(safe-
 .kx2 .ask-chat{font-size:13.5px}
 .kx2 .qa4-chat{margin-top:8px;font-size:14.5px}
 .kx2 .ct-acts a.c{font-size:15px}
+/* Staging walk (6 Dec 2026): 44px tap height for the answer links; the sample's chat link keeps the chat colour. */
+.kx2 .qa4 .a .go{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:4px}
+.kx2 .pg .wtc .wtc-more{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:2px}
+.kx2 .sd-row a.ask-chat{color:var(--amber)}
