@@ -4,6 +4,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CHAT_KNOWLEDGE } from "@/lib/chat-knowledge";
 import { knowledgeFor, topicsFor } from "@/lib/chat-retrieve";
 import { recordChatEvent, type ChatEvent } from "@/lib/chat-events";
+import { humanCheckOn, readToken, verifyHuman } from "@/lib/chat-human";
 import {
   CONTACT, LIMITS, clean, ruleCheck, postCheck, REFUSAL_TEXT, SAFE_ESCALATION, ESCALATE_MARK, hasMarker, stripMarker,
   parseGateLabel, notEnglish, wordCount, signingWindow, canonicalTranscript, parseContext, historyRuleBreak, foldForMatch, CONTEXT_TTL_MS, MAX_SIG_CHARS,
@@ -33,11 +34,12 @@ export const dynamic = "force-dynamic";
 // (wrangler.jsonc). Off, every request gets 404 and the launcher is not on the page at all.
 //
 // Defences, in order: switch -> honeypot -> input limits -> per-visitor rate limit -> rules on the new message
-// and every earlier one -> signed transcript (unsigned or edited earlier turns are dropped) -> atomic counters:
+// and every earlier one -> signed transcript (unsigned or edited earlier turns are dropped) -> human check
+// (Turnstile, once per conversation; only when both TURNSTILE_* values are set) -> atomic counters:
 // per visitor per minute and per day, and an all-visitors hourly ceiling (Durable Object; full or unreachable
 // -> hand over) -> small-model gate (fails closed) -> main model (visitor text wrapped as data) -> output check
 // while streaming and on the exact final text. Logs carry counts and reasons only, never message text or IP
-// addresses (matches /privacy).
+// addresses (matches /privacy). Every layer in plain words: lib/chat-protection.md.
 
 const GATE_MODEL = "claude-haiku-5-5";
 const CHAT_ANSWER_MODEL: string = "claude-haiku-5-5"; // or "claude-opus-5-5" (see Models above)
@@ -90,6 +92,7 @@ type CounterNs = { idFromName(n: string): unknown; get(id: unknown): CounterStub
 type ChatEnv = {
   CHAT_RATE_LIMITER?: RateLimiter; CHAT_COUNTER?: CounterNs;
   CHAT_ENABLED?: string; ANTHROPIC_API_KEY?: string; CHAT_SIGNING_SECRET?: string;
+  TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string;
 };
 
 const RULES_PROMPT = `You are "Ask Kortex", the assistant on the Kortex Consulting website. You help visitors (business owners, executives, IT and operations leads) understand what Kortex builds and whether it fits their business, and you guide them to the right next step.
@@ -203,6 +206,8 @@ function chatEnv(): ChatEnv {
   return {
     ...env,
     CHAT_ENABLED: env.CHAT_ENABLED ?? process.env.CHAT_ENABLED,
+    TURNSTILE_SITE_KEY: env.TURNSTILE_SITE_KEY ?? process.env.TURNSTILE_SITE_KEY,
+    TURNSTILE_SECRET_KEY: env.TURNSTILE_SECRET_KEY ?? process.env.TURNSTILE_SECRET_KEY,
     ANTHROPIC_API_KEY: env.ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY,
     CHAT_SIGNING_SECRET: env.CHAT_SIGNING_SECRET ?? process.env.CHAT_SIGNING_SECRET,
   };
@@ -252,9 +257,12 @@ async function gate(client: Anthropic, text: string, prevAssistant: string): Pro
   }
 }
 
-/** Whether the chat is switched on here. The launcher asks before it shows itself. */
+/** Whether the chat is switched on here. The launcher asks before it shows itself. With the human check on, the
+ *  answer also carries the public site key ("hv") the panel renders the invisible widget with. */
 export async function GET() {
-  return json({ on: isOn(chatEnv()) });
+  const env = chatEnv();
+  const on = isOn(env);
+  return json(on && humanCheckOn(env.TURNSTILE_SITE_KEY, env.TURNSTILE_SECRET_KEY) ? { on, hv: env.TURNSTILE_SITE_KEY } : { on });
 }
 
 export async function POST(req: NextRequest) {
@@ -266,14 +274,15 @@ export async function POST(req: NextRequest) {
   const deliver = deliverTo(env.CHAT_COUNTER);
   const bg = waitUntil();
   let first = false;
-  const rec = (e: ChatEvent) => recordChatEvent({ ms: Date.now() - t0, first, ...e }, deliver, bg);
+  let hv: ChatEvent["hv"]; // the human check's outcome for this message, when one was made
+  const rec = (e: ChatEvent) => recordChatEvent({ ms: Date.now() - t0, first, ...(hv ? { hv } : {}), ...e }, deliver, bg);
 
   const read = await readCapped(req);
   if (!read.ok) {
     if (read.status === 413) rec({ outcome: "rule_refused:too_long" });
     return json({ error: read.status === 413 ? "too_large" : "bad_request" }, read.status);
   }
-  let body: { messages?: InMsg[]; ctx?: unknown; website?: unknown };
+  let body: { messages?: InMsg[]; ctx?: unknown; website?: unknown; hv?: unknown };
   try { body = JSON.parse(read.text); } catch { return json({ error: "bad_request" }, 400); }
   if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
 
@@ -306,7 +315,8 @@ export async function POST(req: NextRequest) {
 
   // Rate limits, keyed by a hash of Cloudflare's own client address. Any other header (x-forwarded-for) can be
   // set by the visitor, so it is never used; without cf-connecting-ip everyone shares one anonymous bucket.
-  const ip = req.headers.get("cf-connecting-ip") || "anonymous-shared";
+  const cfIp = req.headers.get("cf-connecting-ip");
+  const ip = cfIp || "anonymous-shared";
   const ipHash = (await sha256Hex(`site-chat:${ip}`)).slice(0, 24);
   if (env.CHAT_RATE_LIMITER && !(await env.CHAT_RATE_LIMITER.limit({ key: ipHash }).catch(() => ({ success: true }))).success) {
     rec({ outcome: "rate_limited:per_minute", escalate: true });
@@ -328,13 +338,33 @@ export async function POST(req: NextRequest) {
   versionHash ??= sha256Hex(`${CHAT_ANSWER_MODEL}|${KNOWLEDGE_MODE}|${RULES_PROMPT}|${CHAT_KNOWLEDGE}`);
   const version = await versionHash;
   let history: Turn[] = [];
+  let humanOk = false; // the signed context says this conversation already passed the human check
   const sent = parseContext(body.ctx, Date.now());
-  if (sent && (await signing.verify(sent.turns, { sid: session.sid, exp: sent.exp, version }, sent.sig))) history = sent.turns;
-  else if (body.ctx) log({ outcome: "history_dropped", reason: sent ? "bad_signature" : "malformed_or_expired" });
+  if (sent && (await signing.verify(sent.turns, { sid: session.sid, exp: sent.exp, version, hv: sent.hv }, sent.sig))) {
+    history = sent.turns;
+    humanOk = sent.hv === true;
+  } else if (body.ctx) log({ outcome: "history_dropped", reason: sent ? "bad_signature" : "malformed_or_expired" });
   const pastBreak = historyRuleBreak(history);
   if (pastBreak) {
     log({ outcome: "history_dropped", reason: `rule_${pastBreak}` });
     history = [];
+    humanOk = false;
+  }
+
+  // Human check (Turnstile), once per conversation, before any answer is served (saved or AI) and before the
+  // model budget is counted. A verified conversation carries "hv" inside its signed context, so later turns need
+  // no new token. Fails closed: no token, a refused token or siteverify unreachable -> the hand-over reply (team
+  // buttons; the browser keeps the typed question in the box). Off unless both TURNSTILE_* values are set.
+  const humanOn = humanCheckOn(env.TURNSTILE_SITE_KEY, env.TURNSTILE_SECRET_KEY);
+  if (humanOn && !humanOk) {
+    const token = readToken(body.hv);
+    const r = token ? await verifyHuman(token, env.TURNSTILE_SECRET_KEY as string, cfIp) : "missing";
+    hv = r === "error" ? "failed" : r;
+    if (r !== "verified") {
+      rec({ outcome: `handover:human_check_${r}`, escalate: true });
+      return json({ kind: "human", text: SAFE_ESCALATION, escalate: true });
+    }
+    humanOk = true;
   }
   const prevAssistant = history.length ? history[history.length - 1].content : "";
 
@@ -343,7 +373,8 @@ export async function POST(req: NextRequest) {
   const sign = async (text: string) => {
     const window = signingWindow([...history, { role: "user", content: question }, { role: "assistant", content: text }]);
     const exp = Date.now() + CONTEXT_TTL_MS;
-    return { ctx: { turns: window, exp, sig: await signing.sign(window, { sid: session.sid, exp, version }) } };
+    const passed = humanOn && humanOk;
+    return { ctx: { turns: window, exp, sig: await signing.sign(window, { sid: session.sid, exp, version, hv: passed }), ...(passed ? { hv: true } : {}) } };
   };
   const cacheable = history.length === 0 && COMMON.has(normQuestion(question));
   if (cacheable) {

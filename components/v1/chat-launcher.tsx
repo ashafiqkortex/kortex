@@ -18,7 +18,7 @@ import { ASK_EVENT, type AskDetail, type Prefill } from "./ask-in-chat";
 // is on the page. When it is bundled, it still asks the server once, after the page is idle, and shows the
 // button only if the Worker also has its API key and the var is still "on".
 
-type PanelProps = { open: boolean; onClose: () => void; prefill?: Prefill | null };
+type PanelProps = { open: boolean; onClose: () => void; prefill?: Prefill | null; humanKey?: string };
 let loader: Promise<ComponentType<PanelProps>> | null = null;
 const loadPanel = () => (loader ??= import("./chat-panel").then((m) => m.ChatPanel));
 
@@ -26,6 +26,7 @@ export function ChatLauncher() {
   const [Panel, setPanel] = useState<ComponentType<PanelProps> | null>(null);
   const [open, setOpen] = useState(false);
   const [available, setAvailable] = useState(false);
+  const [humanKey, setHumanKey] = useState<string | undefined>(undefined); // Turnstile site key, when the check is on
   const [prefill, setPrefill] = useState<Prefill | null>(null);
   const btn = useRef<HTMLButtonElement>(null);
 
@@ -33,7 +34,11 @@ export function ChatLauncher() {
     let live = true;
     const ask = () => fetch("/api/chat", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : { on: false }))
-      .then((j: { on?: boolean }) => { if (live) setAvailable(j.on === true); })
+      .then((j: { on?: boolean; hv?: unknown }) => {
+        if (!live) return;
+        setAvailable(j.on === true);
+        if (typeof j.hv === "string" && j.hv) setHumanKey(j.hv);
+      })
       .catch(() => { /* off */ });
     // Asked once the page is idle, so it never competes with the page itself for the network.
     const idle = "requestIdleCallback" in window;
@@ -97,7 +102,7 @@ export function ChatLauncher() {
         </svg>
         <span className="ask-text">Ask Kortex</span>
       </button>
-      {Panel ? <Panel open={open} onClose={close} prefill={prefill} /> : open ? <div className="ask-loading" role="status">Loading the assistant…</div> : null}
+      {Panel ? <Panel open={open} onClose={close} prefill={prefill} humanKey={humanKey} /> : open ? <div className="ask-loading" role="status">Loading the assistant…</div> : null}
     </>
   );
 }

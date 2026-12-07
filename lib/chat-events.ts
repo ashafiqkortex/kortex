@@ -18,6 +18,8 @@ export type ChatEvent = {
   in?: number; cr?: number; cw?: number; out?: number;
   g_in?: number; g_out?: number;
   escalate?: boolean;
+  /** Human check (Turnstile) made on this message: passed, refused (or siteverify unreachable), or no token. */
+  hv?: "verified" | "failed" | "missing";
   ms?: number;
   turns?: number;
 };

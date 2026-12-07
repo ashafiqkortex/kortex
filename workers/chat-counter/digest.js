@@ -21,6 +21,9 @@ const REASON = {
   spam: "spam or gibberish",
   honeypot: "bots (filled the hidden form field)",
   too_long: "too long",
+  human_check_missing: "the human check sent no token (script blocked or failed to load)",
+  human_check_failed: "the human check refused the visitor",
+  human_check_error: "the human check service could not be reached",
   gate_error: "the screening check failed or timed out",
   global_ceiling: "the all-visitors hourly ceiling was reached",
   no_counter: "the site's usage counter was not connected",
@@ -107,6 +110,8 @@ export function renderDigest({ day, yesterday, month, budgetUsd }) {
         ...grouped(handovers, reasonText),
         [`${k.rate_limited ?? 0}`, `rate-limited ${plural(k.rate_limited ?? 0, "message")} (asked to slow down)`],
         ...grouped(limited, reasonText),
+        // Only once the human check (Turnstile) is switched on and has run.
+        ...(sum(y.human ?? {}) ? [[`${sum(y.human)}`, `human ${plural(sum(y.human), "check")} (${y.human.verified ?? 0} passed, ${y.human.failed ?? 0} refused or unreachable, ${y.human.missing ?? 0} with no token)`]] : []),
       ],
     });
     sections.push({

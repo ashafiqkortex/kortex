@@ -25,6 +25,7 @@ const FALLBACK_MODEL = "claude-opus-5-5";
 const MAX_KEYS = 200; // distinct reasons / topics / models kept per day
 const MAX_TOKENS = 5_000_000; // per field per event; far above any real message
 const CLICKS = new Set(["email", "phone", "call_request"]);
+const HUMAN = new Set(["verified", "failed", "missing"]); // human check (Turnstile) outcomes, app/api/chat/route.ts
 
 export const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
 
@@ -43,7 +44,7 @@ export function sanitize(e) {
   const model = typeof e.model === "string" && /^[a-z0-9-]{1,40}$/.test(e.model) ? e.model : "";
   return {
     outcome, model, mode: e.mode === "full" || e.mode === "retrieve" ? e.mode : "",
-    topics: ids(e.topics), first: e.first === true, escalate: e.escalate === true,
+    topics: ids(e.topics), first: e.first === true, escalate: e.escalate === true, hv: HUMAN.has(e.hv) ? e.hv : "",
     in: num(e.in), cr: num(e.cr), cw: num(e.cw), out: num(e.out), g_in: num(e.g_in), g_out: num(e.g_out),
   };
 }
@@ -58,6 +59,7 @@ export function emptyDay(day) {
     escalations: {}, // full outcome -> times the team buttons were shown with it
     clicks: {}, // email | phone | call_request -> times a visitor pressed it
     topics: {}, // page id -> questions about it
+    human: {}, // human check (Turnstile) outcome -> count: verified | failed | missing (days before it existed: absent)
     tokens: {}, // model -> { in, cr, cw5m, cw1h, out }
   };
 }
@@ -75,6 +77,7 @@ export function applyEvent(agg, e) {
   if (reason !== undefined) bump(agg.reasons, e.outcome);
   if (e.escalate) bump(agg.escalations, e.outcome);
   for (const t of e.topics) bump(agg.topics, t);
+  if (e.hv) bump((agg.human ??= {}), e.hv);
   const add = (model, f) => {
     if (!(model in agg.tokens) && Object.keys(agg.tokens).length >= MAX_KEYS) return;
     const t = (agg.tokens[model] ??= { in: 0, cr: 0, cw5m: 0, cw1h: 0, out: 0 });
@@ -94,7 +97,7 @@ export function mergeDays(days, label = "total") {
   for (const d of days) {
     if (!d) continue;
     t.messages += d.messages; t.chats += d.chats;
-    for (const f of ["kinds", "reasons", "escalations", "clicks", "topics"]) for (const [k, n] of Object.entries(d[f])) bump(t[f], k, n);
+    for (const f of ["kinds", "reasons", "escalations", "clicks", "topics", "human"]) for (const [k, n] of Object.entries(d[f] ?? {})) bump(t[f], k, n);
     for (const [m, u] of Object.entries(d.tokens)) {
       const x = (t.tokens[m] ??= { in: 0, cr: 0, cw5m: 0, cw1h: 0, out: 0 });
       for (const k of Object.keys(x)) x[k] += u[k] ?? 0;

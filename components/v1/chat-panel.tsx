@@ -8,6 +8,8 @@ import { NAV, CONTRACTOR_LINKS, FOOTER_BOTTOM, type NavLink } from "./nav-data";
 import { BUILT } from "./paths";
 import "./chat-panel.css";
 import type { Prefill } from "./ask-in-chat";
+import { createHumanCheck, type HumanCheck } from "./chat-human";
+import { HUMAN_ACTION } from "@/lib/chat-human";
 
 // The "Ask Kortex" panel. Loaded only when a visitor opens the launcher (components/v1/chat-launcher.tsx).
 // Talks to /api/chat. Nothing typed here is stored by us; analytics carry counts, never message text.
@@ -63,7 +65,8 @@ type Msg = { role: "user" | "assistant"; content: string; escalate?: boolean; pe
 // The signed context the server returned with its last full answer, kept exactly as returned and sent back with
 // the next question. It is never rebuilt from the messages on screen, so a refusal or note shown in between
 // cannot change it; only a new signed answer replaces it.
-type ChatContext = { turns: { role: "user" | "assistant"; content: string }[]; exp: number; sig: string };
+// `hv`: the server's signed note that this conversation passed the human check, so no new token is needed.
+type ChatContext = { turns: { role: "user" | "assistant"; content: string }[]; exp: number; sig: string; hv?: true };
 
 // A team-button press, for GA and for the owner's daily chat digest (counted server-side; no text, no ids).
 // sendBeacon survives the page leaving for mailto:/tel:/the contact page; a failure is ignored.
@@ -80,7 +83,7 @@ function sessionCount(add = 0): number {
   } catch { return 0; }
 }
 
-export function ChatPanel({ open, onClose, prefill }: { open: boolean; onClose: () => void; prefill?: Prefill | null }) {
+export function ChatPanel({ open, onClose, prefill, humanKey }: { open: boolean; onClose: () => void; prefill?: Prefill | null; humanKey?: string }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -91,6 +94,16 @@ export function ChatPanel({ open, onClose, prefill }: { open: boolean; onClose: 
   const honey = useRef<HTMLInputElement>(null);
   const ctx = useRef<ChatContext | null>(null);
   const fallbacks = useRef<Record<string, string>>({});
+  // Human check (Turnstile), only when the server gave a site key. Started when the panel first opens, so a token
+  // is usually ready before the first message; the script never loads with the page.
+  const hvBox = useRef<HTMLDivElement>(null);
+  const human = useRef<HumanCheck | null>(null);
+  useEffect(() => {
+    if (!open || !humanKey || !hvBox.current) return;
+    human.current ??= createHumanCheck(humanKey, hvBox.current, HUMAN_ACTION);
+    human.current.prepare();
+  }, [open, humanKey]);
+  useEffect(() => () => { human.current?.dispose(); human.current = null; }, []);
   const keep = (q: string): Partial<Msg> => ({ kept: q, staticA: fallbacks.current[q] });
 
   // A question handed over by an "Ask this in the chat" link: typed into the box, never sent for the visitor.
@@ -131,19 +144,24 @@ export function ChatPanel({ open, onClose, prefill }: { open: boolean; onClose: 
       setMsgs((m) => { const c = [...m]; c[c.length - 1] = { ...c[c.length - 1], ...patch }; return c; });
 
     try {
+      // Once per conversation: a token goes with the message until the server's signed context says it passed.
+      // None to be had (script blocked, challenge not finished): sent without; the server hands over to the team.
+      const token = humanKey && !ctx.current?.hv ? await human.current?.take() : null;
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           website: honey.current?.value ?? "",
           ...(ctx.current ? { ctx: ctx.current } : {}),
+          ...(token ? { hv: token } : {}),
           messages: [{ role: "user", content: q }],
         }),
       });
       const type = res.headers.get("content-type") || "";
       if (!type.includes("text/event-stream")) {
         const j = (await res.json().catch(() => ({}))) as { text?: string; escalate?: boolean; kind?: string };
-        const busyish = j.kind === "limit" || res.status === 429 || res.status >= 500;
+        // "human": the human check did not pass; like a limit, the question stays in the box to send again.
+        const busyish = j.kind === "limit" || j.kind === "human" || res.status === 429 || res.status >= 500;
         update({ content: j.text || "Something went wrong on our side.", escalate: busyish || (j.escalate ?? !j.text), pending: false, ...(busyish ? keep(q) : {}) });
         if (busyish) setInput(q);
         if (j.escalate) track("chat_escalate", { via: "shown" });
@@ -235,6 +253,7 @@ export function ChatPanel({ open, onClose, prefill }: { open: boolean; onClose: 
         ))}
       </div>
 
+      {humanKey && <div ref={hvBox} className="ask-hv" />}
       <form className="ask-form" onSubmit={onSubmit}>
         <label className="ask-hp" aria-hidden="true">
           Leave this empty

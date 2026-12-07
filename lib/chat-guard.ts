@@ -205,8 +205,10 @@ export function parseGateLabel(out: string): Refusal | null | "error" {
 // The browser sends back exactly the window the server returned (ChatContext), never one rebuilt from the screen.
 
 export type Turn = { role: "user" | "assistant"; content: string };
-export type ChatContext = { turns: Turn[]; exp: number; sig: string };
-export type SigningMeta = { sid: string; exp: number; version: string };
+// `hv`: the human check (Turnstile) passed earlier in this conversation. Signed with the rest, so a browser can't
+// claim it; absent (not false) when the check is off, which keeps the signed bytes exactly as before.
+export type ChatContext = { turns: Turn[]; exp: number; sig: string; hv?: true };
+export type SigningMeta = { sid: string; exp: number; version: string; hv?: boolean };
 
 export const CONTEXT_TTL_MS = 2 * 60 * 60 * 1000;
 // An HMAC-SHA256 signature in base64 is 44 characters; anything longer is refused before it is decoded.
@@ -224,7 +226,7 @@ export function signingWindow(turns: Turn[]): Turn[] {
 
 /** The exact bytes that are signed. Versioned so a format change invalidates old signatures. */
 export function canonicalTranscript(turns: Turn[], meta: SigningMeta): string {
-  return `kx-chat-v3\n${meta.version}\n${meta.sid}\n${meta.exp}\n${JSON.stringify(turns.map((t) => [t.role, t.content]))}`;
+  return `kx-chat-v3\n${meta.version}\n${meta.sid}\n${meta.exp}\n${meta.hv ? "hv:1\n" : ""}${JSON.stringify(turns.map((t) => [t.role, t.content]))}`;
 }
 
 /**
@@ -234,7 +236,7 @@ export function canonicalTranscript(turns: Turn[], meta: SigningMeta): string {
  */
 export function parseContext(raw: unknown, now: number): ChatContext | null {
   if (!raw || typeof raw !== "object") return null;
-  const { turns, exp, sig } = raw as { turns?: unknown; exp?: unknown; sig?: unknown };
+  const { turns, exp, sig, hv } = raw as { turns?: unknown; exp?: unknown; sig?: unknown; hv?: unknown };
   if (typeof sig !== "string" || !sig || sig.length > MAX_SIG_CHARS) return null;
   if (typeof exp !== "number" || !Number.isFinite(exp) || exp < now || exp > now + CONTEXT_TTL_MS + 60_000) return null;
   if (!Array.isArray(turns) || !turns.length || turns.length > LIMITS.maxHistory || turns.length % 2) return null;
@@ -245,7 +247,7 @@ export function parseContext(raw: unknown, now: number): ChatContext | null {
     if (!t || t.role !== role || typeof t.content !== "string") return null;
     out.push(asTurn(role, t.content));
   }
-  return { turns: out, exp, sig };
+  return { turns: out, exp, sig, ...(hv === true ? { hv: true as const } : {}) };
 }
 
 /** Rules run on every earlier visitor turn too, not only the newest one. */

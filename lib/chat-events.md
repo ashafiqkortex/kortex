@@ -15,7 +15,7 @@ or break a reply. Without the `CHAT_COUNTER` binding nothing is delivered (the c
 
 | Field | Meaning |
 |---|---|
-| `outcome` | `answered`, `cached`, `rule_refused:<injection\|offtopic\|abuse\|spam\|honeypot\|too_long>`, `gate_refused:<injection\|offtopic\|abuse\|spam>`, `handover:<gate_error\|global_ceiling\|no_counter\|counter_error\|model_refusal\|cut_off\|replaced\|empty>`, `rate_limited:<per_minute\|per_minute_cap\|per_day>`, `error:<http status, 0 if none>`, or `click:<email\|phone\|call_request>` (a visitor pressed a team button; not a message) |
+| `outcome` | `answered`, `cached`, `rule_refused:<injection\|offtopic\|abuse\|spam\|honeypot\|too_long>`, `gate_refused:<injection\|offtopic\|abuse\|spam>`, `handover:<human_check_missing\|human_check_failed\|human_check_error\|gate_error\|global_ceiling\|no_counter\|counter_error\|model_refusal\|cut_off\|replaced\|empty>`, `rate_limited:<per_minute\|per_minute_cap\|per_day>`, `error:<http status, 0 if none>`, or `click:<email\|phone\|call_request>` (a visitor pressed a team button; not a message) |
 | `first` | The message came with no earlier answer: the start of a chat |
 | `model` | Answer model, e.g. `claude-haiku-5-5` (absent when no answer model was called) |
 | `sections` | Knowledge sections sent with the question (`retrieve` mode only; logs only, not stored) |
@@ -24,6 +24,7 @@ or break a reply. Without the `CHAT_COUNTER` binding nothing is delivered (the c
 | `in`, `cr`, `cw`, `out` | Answer tokens: input (not from cache), cache read, cache write, output |
 | `g_in`, `g_out` | Screening (gate, `claude-haiku-5-5`) input and output tokens |
 | `escalate` | The team buttons were shown with this reply |
+| `hv` | Human check (Turnstile) made on this message: `verified`, `failed` (refused, or siteverify unreachable) or `missing` (no token). Absent when no check was made (check off, or the conversation already passed it). Counted per day under `human` |
 | `ms`, `turns` | Milliseconds to reply; conversation turns sent to the model (logs only, not stored) |
 
 What a day's totals hold (`aggregate.js` `emptyDay`): messages, chats started, counts by outcome kind

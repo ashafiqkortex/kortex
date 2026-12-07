@@ -157,5 +157,24 @@ if (process.argv.includes("--render")) {
   console.log(`rendered to ${dir}`);
 }
 
+// Human check (Turnstile) counts: kept per day, merged across days (including days stored before it existed),
+// and shown in the digest only once there are any.
+{
+  const h = emptyDay("2026-12-06");
+  add(h, { outcome: "answered", first: true, hv: "verified", model: "claude-haiku-5-5", mode: "full", in: 10, out: 10 });
+  add(h, { outcome: "handover:human_check_missing", first: true, escalate: true, hv: "missing" });
+  add(h, { outcome: "handover:human_check_failed", first: true, escalate: true, hv: "failed" });
+  add(h, { outcome: "answered", hv: "maybe" });
+  eq(h.human, { verified: 1, missing: 1, failed: 1 }, "human check counts (unknown values dropped)");
+  const old = emptyDay("2026-12-05"); delete old.human; // a day stored before the check existed
+  add(old, { outcome: "answered", hv: "verified" });
+  eq(old.human, { verified: 1 }, "old stored day gains the human counts");
+  const r = renderDigest({ day: "2026-12-06", yesterday: h, month: [old, h], budgetUsd: 20 });
+  ok(/3\s+human checks \(1 passed, 1 refused or unreachable, 1 with no token\)/.test(r.text), "digest shows the human check row");
+  ok(/the human check sent no token/.test(r.text), "digest explains a missing-token hand-over");
+  const plain = renderDigest({ day: "2026-12-04", yesterday: d, month: [d], budgetUsd: 20 });
+  ok(!/human check/.test(plain.text), "no human check row while the check is off");
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

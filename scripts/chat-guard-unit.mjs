@@ -11,6 +11,7 @@ import {
 import { decide } from "../workers/chat-counter/decide.js";
 import { linkifyChat } from "../lib/chat-links.ts";
 import { BUILT } from "../components/v1/paths.ts";
+import { verifyHuman, readToken, humanCheckOn, SITEVERIFY_URL, MAX_TOKEN_CHARS, HUMAN_ACTION } from "../lib/chat-human.ts";
 
 let pass = 0, fail = 0;
 const ok = (cond, name) => { if (cond) pass++; else { fail++; console.error(`FAIL  ${name}`); } };
@@ -226,6 +227,39 @@ eq(L("Book a Straight Talk call (/contact, 30 minutes)."),
 eq(L("Go here (/contact)."), [{ text: "Go here (" }, { href: "/contact", label: "contact page" }, { text: ")." }], "bracketed path without its name");
 eq(L("No links here."), [{ text: "No links here." }], "plain text");
 ok(L("x /fit-check /nope /work/team-rooms").every((p) => !("href" in p) || BUILT.has(p.href)), "only real pages are links");
+
+// Human check (Turnstile; lib/chat-human.ts and the hv flag in the signed context). No network: siteverify is faked.
+{
+  // Off unless both values are set; with the check off the signed bytes are exactly as before (no "hv" line).
+  ok(!humanCheckOn(undefined, undefined) && !humanCheckOn("site", "") && !humanCheckOn("", "secret") && humanCheckOn("site", "secret"), "switch needs both keys");
+  eq(canonicalTranscript(t1, META), canonicalTranscript(t1, { ...META, hv: false }), "hv false signs the same bytes as before");
+  ok(canonicalTranscript(t1, META) !== canonicalTranscript(t1, { ...META, hv: true }), "hv true is part of the signed bytes");
+  // The browser can't claim the check passed: a context signed without hv, sent back with hv: true, fails.
+  const acceptHv = (raw) => { const c = parseContext(raw, NOW); return !!c && sign(c.turns, { ...META, exp: c.exp, hv: c.hv }) === c.sig; };
+  ok(!acceptHv({ ...ctx1, hv: true }), "hv added by the browser: rejected");
+  const ctxHv = { turns: signingWindow(t1), exp: META.exp, sig: sign(signingWindow(t1), { ...META, hv: true }), hv: true };
+  ok(acceptHv(ctxHv) && parseContext(ctxHv, NOW).hv === true, "context signed with hv verifies and keeps hv");
+  ok(!acceptHv({ ...ctxHv, hv: undefined }), "hv removed from a signed context: rejected");
+  eq(parseContext({ ...ctx1, hv: "yes" }, NOW)?.hv, undefined, "hv other than true is ignored");
+  // Tokens: shape only.
+  eq(readToken("tok"), "tok", "token kept"); eq(readToken(""), null, "empty token"); eq(readToken(42), null, "non-string token");
+  eq(readToken("x".repeat(MAX_TOKEN_CHARS + 1)), null, "oversize token refused before siteverify");
+  // siteverify: success with our action passes; anything else fails closed; errors are "error".
+  const fake = (status, body, seen = {}) => async (url, init) => {
+    seen.url = url; seen.body = String(init.body);
+    if (body instanceof Error) throw body;
+    return new Response(typeof body === "string" ? body : JSON.stringify(body), { status });
+  };
+  const seen = {};
+  eq(await verifyHuman("tok", "sec", "203.0.113.9", fake(200, { success: true, action: HUMAN_ACTION }, seen)), "verified", "siteverify success");
+  ok(seen.url === SITEVERIFY_URL && /secret=sec/.test(seen.body) && /response=tok/.test(seen.body) && /remoteip=203\.0\.113\.9/.test(seen.body), "posts secret, token and address to siteverify");
+  eq(await verifyHuman("tok", "sec", null, fake(200, { success: true, action: "login" })), "failed", "token minted for another action");
+  eq(await verifyHuman("tok", "sec", null, fake(200, { success: false, "error-codes": ["timeout-or-duplicate"] })), "failed", "expired or reused token");
+  eq(await verifyHuman("tok", "sec", null, fake(200, { success: "true" })), "failed", "success must be literally true");
+  eq(await verifyHuman("tok", "sec", null, fake(500, {})), "error", "siteverify 500");
+  eq(await verifyHuman("tok", "sec", null, fake(200, "not json")), "error", "siteverify nonsense");
+  eq(await verifyHuman("tok", "sec", null, fake(200, new Error("offline"))), "error", "siteverify unreachable");
+}
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
