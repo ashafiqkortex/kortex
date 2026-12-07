@@ -123,6 +123,46 @@ function extract(src) {
   });
 }
 
+// Problem pages (app/solutions/*) are one DATA object passed to <SolutionArea>. The generic pass above loses them
+// (the metadata strip runs to the DATA object's closing "};"), and a full extraction would be ~45k characters of
+// screenshot captions and diagram labels. So each one is read as data and summarised compactly: what it solves,
+// what we built with its status label, what we can build. Cost and timing are the shared answers already listed
+// under "Common questions" (components/v1/cost-block.tsx renders the same COST and HOW_LONG), so they are not repeated.
+const firstSentence = (s) => (s.match(/^.*?[.!?](?=\s|$)/) ?? [s])[0];
+const LABEL_IDS = {
+  OWN_SOFTWARE_LABEL: "Client work · name withheld. Built and tested.",
+  NOT_RELEASED_LABEL: "Client work · name withheld. Built and tested.",
+  CLIENT_HOT_COLD_LABEL: "Client work · Hot & Cold",
+  FALLS_ON_US: ["What falls on us?", ""],
+};
+function solutionSummary(src, file) {
+  const body = src.match(/const DATA: SolutionAreaProps = (\{[\s\S]*?\n\});/);
+  if (!body) { console.error(`no DATA object in ${file}`); process.exit(1); }
+  const extraJsx = (body[1].match(/\n  extra: \(([\s\S]*?)\n  \),/) ?? [])[1] ?? "";
+  const objSrc = body[1].replace(/\n  extra: \([\s\S]*?\n  \),/, "").replace(/^\s*\/\/.*$/gm, "");
+  const d = new Function(...Object.keys(LABEL_IDS), `return (${objSrc});`)(...Object.values(LABEL_IDS));
+  const L = [];
+  L.push(`${d.title} ${d.accent} ${d.lede}`);
+  for (const p of d.pains) L.push(`Solves: ${p.h} Automation: ${firstSentence(p.auto)} AI: ${firstSentence(p.ai)} Control: ${firstSentence(p.you)}`);
+  if (d.built) {
+    const b = d.built;
+    const status = b.status.split(/(?<=\.)\s+/).filter((x) => !/releas/i.test(x)).join(" "); // release status is not volunteered
+    L.push(`What we built (${b.label}): ${b.title} ${b.steps.map((x) => x.t).join("; ")}. Status: ${status}`);
+    for (const m of b.measured ?? []) L.push(`Figure: ${m.n} ${m.d} (${m.src.toLowerCase()})`);
+    if (b.buildable?.length) L.push(`Also buildable on it: ${b.buildable.join("; ")}`);
+  }
+  for (const c of d.caps) L.push(`Built capability: ${c.name}. ${firstSentence(c.what)} (Status: ${STATUS[c.st] ?? "built and tested"})`);
+  L.push(`We can build for you: ${d.build.map(([t]) => t).join("; ")}`);
+  if (extraJsx) {
+    // The page's own section (legal: confidentiality; support: the earned-autonomy ladder): heading, intro, step names, rules.
+    const pick = (re) => [...extraJsx.matchAll(re)].map((x) => x[1].replace(/\s+/g, " ").trim());
+    const steps = pick(/<b>([^<]+)<\/b>/g);
+    L.push([...pick(/<h2>([^<]+)<\/h2>/g), ...pick(/<p className="sub">([^<]+)<\/p>/g), steps.length ? `Steps: ${steps.join(" → ")}.` : "", ...pick(/<li>([^<]+)<\/li>/g)].filter(Boolean).join(" "));
+  }
+  if (d.costExtra?.length) L.push(`Cost, timing and your part: as in Common questions, including "What falls on us?"`);
+  return L.map((l) => decode(l).replace("documents never leave it", "documents stay inside it"));
+}
+
 const HEADER = `KORTEX CONSULTING: FACTS FOR THE SITE ASSISTANT
 Kortex builds custom AI + Automation platforms around a company's own documents, systems and teams, for small business through enterprise. The client owns the code and data. Optional support after hand-off only if the client wants it.
 Two free ways to start:
@@ -137,7 +177,8 @@ let out = HEADER + "\n";
 let pages = 0;
 for (const [title, file] of PAGES) {
   if (!fs.existsSync(file)) { console.error(`missing page source: ${file}`); process.exit(1); }
-  const lines = extract(fs.readFileSync(file, "utf8"));
+  const src = fs.readFileSync(file, "utf8");
+  const lines = src.includes("<SolutionArea") ? solutionSummary(src, file) : extract(src);
   if (!lines.length) continue;
   pages++;
   out += `\n## ${title}\n` + lines.map((l) => `- ${l}`).join("\n") + "\n";
