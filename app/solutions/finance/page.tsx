@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { withShare } from "@/lib/v1-share";
 import { SolutionArea, type SolutionAreaProps } from "@/components/v1/solution-area";
 import { OWN_SOFTWARE_LABEL } from "@/components/v1/labels";
+import { FALLS_ON_US } from "@/components/v1/answers";
 import "../../home-v2.css";
 import "../solutions.css";
 
@@ -22,6 +23,7 @@ export const metadata: Metadata = withShare({
 
 const DATA: SolutionAreaProps = {
   area: "Finance & approvals",
+  costExtra: [FALLS_ON_US],
   title: "See the document behind the number.",
   accent: "Prove what the approver saw.",
   lede:

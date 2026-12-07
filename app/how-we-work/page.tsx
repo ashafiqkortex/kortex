@@ -5,6 +5,7 @@ import { HOME, CtaBand } from "@/components/v1/home-v2-links";
 import { Scenario } from "./scenarios";
 import { PROMISES, promiseHref } from "@/components/v1/promises";
 import { Flow, type FlowSpec } from "@/components/v1/flow/flow";
+import { COST, FALLS_ON_US, IT_APPROVE, OWNER_IT } from "@/components/v1/answers";
 import "../home-v2.css";
 import { KX2 } from "@/components/v1/kx2";
 
@@ -71,7 +72,8 @@ const ROLES: Role[] = [
     qa: [
       ["What do I own?", "The code, the data and the architecture, in writing. No per-seat rent. If you ever leave us, you keep everything."],
       ["How long does it take?", "Each piece goes live on its own and is used on real work for a few weeks, fixed where it is wrong, before the next one starts. The proposal names the first piece and when it is expected to go live."],
-      ["What does it cost?", "A project fee, quoted after the design and proposal step from the actual scope."],
+      COST,
+      OWNER_IT,
       ["Is support optional?", "Yes. You get the code, the documentation and the operating manual at hand-off. Ongoing support is scoped separately, only if you want it."],
     ],
     actions: [[HOME.fitCheck, "Take the AI + Automation Fit Check", true], [HOME.book, "Request a Straight Talk call", false]],
@@ -83,6 +85,7 @@ const ROLES: Role[] = [
       ["Who operates it?", "Your team, inside the tools they already use, with a view for each role. Optional support after hand-off, only if you want it."],
       ["How much checking does it take?", "Figures link back to the document they came from, so a controller checks by opening the source, not by redoing the work."],
       ["Who approves what?", "Your rules decide who signs off on money, prices, contracts and anything hard to undo. A bill above someone's limit goes to the person who can sign it."],
+      FALLS_ON_US,
       ["What will the AI use?", "Model use runs against an allowance only the owner can raise, and a preview estimates calls and time from past runs. In use on systems we run. It is an estimate, not a guaranteed bill."],
     ],
     actions: [[HOME.book, "Request a Straight Talk call", true], ["/solutions/finance", "See Finance and approvals", false]],
@@ -91,6 +94,7 @@ const ROLES: Role[] = [
     id: "it-security-risk", size: "ent", who: "IT, security and risk leaders",
     h: "Who approves, how changes are tested and undone, and where data lives.",
     qa: [
+      IT_APPROVE,
       ["Who approves?", "Access is set by role and checked on the server for each action. Approvals for money, permissions and releases need a fresh face or fingerprint sign-off, and a model may recommend a next step but cannot approve one. In use on systems we run."],
       ["How are changes tested and undone?", "A higher-risk release goes ahead only if the exact version being released passed its tests, and releases can be rolled back. In use in how we build and release. A rollback cannot unsend an email or reverse a payment."],
       ["Where does our data live?", "Where your data lives, and whether any model may learn from it, is agreed in writing before we start."],

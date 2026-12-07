@@ -3,6 +3,9 @@ import { HOME as V2, CtaBand } from "./home-v2-links";
 import { HeroAsk } from "./hero-ask";
 import { HeroMotion } from "./hero-motion";
 import { Journey } from "./journey";
+import { Day400 } from "./day-400";
+import { CostBlock } from "./cost-block";
+import { HOW_LONG, OWNER_IT } from "./answers";
 import { KX2 } from "@/components/v1/kx2";
 import { HERO_IDEAS } from "./labels";
 import { PROMISES, promiseHref } from "./promises";
@@ -148,14 +151,7 @@ export default function KortexHomeV2() {
             </div>
             <div>
               <p className="mono" style={{ margin: "0 0 10px" }}>THE QUESTIONS NOBODY ASKED</p>
-              <div className="qs">
-                <p><b>Does it work on our real data?</b>The demo used clean examples. Your business doesn&rsquo;t.</p>
-                <p><b>What happens on day two?</b>When the data changes, or the person who built it moves on.</p>
-                <p><b>Where did that answer come from?</b>Without a source you can check, nobody trusts it.</p>
-                <p><b>What is it allowed to do?</b>Without rules, it does what it guesses you meant.</p>
-                <p><b>Who looks after it?</b>Someone has to watch it, fix it and improve it next month.</p>
-                <p><b>Is it worth what it costs?</b>Without a baseline, nobody can say what it saved.</p>
-              </div>
+              <Day400 />
             </div>
           </div>
           <div className="jr-head">
@@ -163,6 +159,7 @@ export default function KortexHomeV2() {
             <p className="sub">No promises you can&rsquo;t check. Each step ends with something you can see.</p>
           </div>
           <Journey />
+          <p className="jr-long"><b>{HOW_LONG[0]}</b>{HOW_LONG[1]}</p>
           <p style={{ marginTop: 18 }}><Link className="more" href="/process">Our process, step by step, with what you receive at each →</Link></p>
         </div>
       </section>
@@ -202,6 +199,7 @@ export default function KortexHomeV2() {
             <div className="o main"><div className="p">Free · 30 minutes</div><h3>Straight Talk call</h3><p>Talk it through with the person who would build it. Leave with the one fix worth doing first, whether or not you hire us.</p><Link className="btn solid" href={V2.book}>Request a Straight Talk call</Link></div>
           </div>
           <p className="sub" style={{ marginTop: 24 }}><b style={{ color: "var(--ink)" }}>Then, if it&rsquo;s worth it:</b> we quote the build, hand you the system to own, and keep it running for you only if you want us to.</p>
+          <CostBlock extra={[OWNER_IT]} />
         </div>
       </section>
 

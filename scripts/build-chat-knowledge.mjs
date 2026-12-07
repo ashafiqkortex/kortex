@@ -11,6 +11,7 @@ import fs from "node:fs";
 
 const PAGES = [
   ["Home", "components/v1/home-v2.tsx"],
+  ["Common questions: cost, timing, IT, what falls on the client, day 400", "components/v1/answers.ts"],
   ["How an engagement runs (home page steps)", "components/v1/journey.tsx"],
   ["What we solve (overview)", "app/solutions/page.tsx"],
   ["Revenue and deals", "app/solutions/revenue/page.tsx"],

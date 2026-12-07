@@ -5,6 +5,8 @@ import { NOT_RELEASED_LABEL } from "@/components/v1/labels";
 import { Flow, FlowMark, type FlowSpec } from "@/components/v1/flow/flow";
 import { KX2 } from "@/components/v1/kx2";
 import { RealScreen, type ScreenSpec } from "@/components/v1/real-screen";
+import { CostBlock } from "@/components/v1/cost-block";
+import type { QA } from "@/components/v1/answers";
 
 // Shared layout for the /solutions/* area pages (site v3, 3 Dec 2026). Each page supplies its
 // own words as data; the claims rules for each area stay in that page's comment.
@@ -42,6 +44,8 @@ export type SolutionAreaProps = {
   screen?: ScreenSpec;
   /** The real system we built for this problem (merged from its old /work page, 6 Dec 2026), shown at #built. */
   built?: BuiltSystem;
+  /** Questions answered beside cost and timing, before the last button (Finance: "What falls on us?"). */
+  costExtra?: QA[];
 };
 
 /** The system we built for an area: what used to be its own "Our work" page. Each line appears once per page:
@@ -138,7 +142,7 @@ function Built({ b, topShot }: { b: BuiltSystem; topShot?: string }) {
   );
 }
 
-export function SolutionArea({ area, title, accent, lede, pains, flow, extra, caps, statusKey, build, work, parts, industries, screen, built }: SolutionAreaProps) {
+export function SolutionArea({ area, title, accent, lede, pains, flow, extra, caps, statusKey, build, work, parts, industries, screen, built, costExtra }: SolutionAreaProps) {
   return (
     <div className={KX2}>
       <div className="wrap sec kx-top">
@@ -219,6 +223,10 @@ export function SolutionArea({ area, title, accent, lede, pains, flow, extra, ca
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="dark2 sec" id="cost">
+        <div className="wrap"><CostBlock extra={costExtra} /></div>
       </section>
 
       <CtaBand />

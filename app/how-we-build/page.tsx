@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/v1/home-v2-links";
 import { RealScreen, type ScreenSpec } from "@/components/v1/real-screen";
 import { PROMISES } from "@/components/v1/promises";
+import { IT_APPROVE, ROLLBACK_LIMIT } from "@/components/v1/answers";
 import "../home-v2.css";
 import "../security/security.css";
 import "./how-we-build.css";
@@ -40,7 +41,7 @@ const LEGEND: [Status, string][] = [
 
 type Practice = { text: string; st: Status[] };
 type Idea = { id: string; name: string; plain: string; links: [string, string][] };
-type Section = { id: string; kind: string; practices: Practice[]; limits?: string; screen?: ScreenSpec; ideas: Idea[] };
+type Section = { id: string; kind: string; practices: Practice[]; limits?: string; ask?: [string, string]; screen?: ScreenSpec; ideas: Idea[] };
 
 const IDEA: Record<string, Idea> = {
   context: {
@@ -130,7 +131,8 @@ const SECTIONS: Section[] = [
       { text: "A higher-risk release goes ahead only if the exact version being released passed its tests. No evidence means “not yet”.", st: ["build"] },
       { text: "Workflow versions and releases can be rolled back.", st: ["build"] },
     ],
-    limits: "A rollback restores the software. It cannot unsend an email or reverse a payment.",
+    limits: ROLLBACK_LIMIT,
+    ask: IT_APPROVE,
     ideas: [],
   },
 ];
@@ -210,6 +212,7 @@ export default function HowWeBuildPage() {
                   <p className="mono hb-label">What we do today</p>
                   <PracticeList items={sec.practices} />
                   {sec.limits && <p className="hb-limits"><span className="mono">Where it stops</span>{sec.limits}</p>}
+                  {sec.ask && <p className="hb-limits hb-ask"><span className="mono">{sec.ask[0]}</span>{sec.ask[1]}</p>}
                 </div>
                 {sec.screen && <RealScreen {...sec.screen} />}
               </div>
