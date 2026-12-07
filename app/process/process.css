@@ -127,3 +127,9 @@
   .kx2 .pr-cards td[data-l]{display:flex;justify-content:space-between;gap:12px;text-align:right}
   .kx2 .pr-cards td[data-l]::before{content:attr(data-l);font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);text-align:left}
 }
+/* Source marks open the quoted line (interactive plan, 6 Dec 2026). The button keeps a 44px tap area around the small mark. */
+.kx2 .pr-mark{position:relative;font:500 11px var(--mono);color:var(--amber);background:rgba(127,196,232,.1);border:1px solid rgba(127,196,232,.35);border-radius:4px;padding:1px 4px;margin:0 2px;vertical-align:2px;cursor:pointer}
+.kx2 .pr-mark::after{content:"";position:absolute;inset:-14px -8px}
+.kx2 .pr-mark.on{background:var(--amber);color:#1C1D1F;border-color:var(--amber)}
+.kx2 .pr-srcs li.on{border-color:var(--amber);background:rgba(127,196,232,.12)}
+.kx2 .pr-srcs .pr-tap{display:block;color:var(--ink2);font-size:12px;margin-top:2px;opacity:.8}

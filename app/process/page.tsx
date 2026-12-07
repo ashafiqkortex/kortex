@@ -7,6 +7,7 @@ import { Journey } from "@/components/v1/journey";
 import "../home-v2.css";
 import "./process.css";
 import { KX2 } from "@/components/v1/kx2";
+import { SourceTrail } from "./source-trail";
 
 // Our process (site v3, 3 Dec 2026; SITE_V3_PLAN.md §5). The seven steps of the journey
 // (components/v1/journey.tsx) in full detail, with the artifact the client receives at each,
@@ -156,13 +157,8 @@ function Guard() {
 
 function Trace() {
   return (
-    <Doc title="Source trail" meta="CLICK A NUMBER, LAND ON ITS SOURCE">
-      <div className="pr-q">What did we agree to on retention in contract 2207?</div>
-      <p className="pr-a">5% retention, released 30 days after final acceptance<sup>[1]</sup>. Change order 3 lowered it to 3% for phase two<sup>[2]</sup>.</p>
-      <ul className="pr-srcs">
-        <li><span>[1]</span><span>Contract 2207.pdf · page 14 · clause 9.2<em>&ldquo;Retention of five percent (5%) shall be released thirty (30) days after Final Acceptance.&rdquo;</em></span></li>
-        <li><span>[2]</span><span>Email · Re: Change order 3 · from the client&rsquo;s project manager<em>&ldquo;Agreed, retention for phase two at 3%.&rdquo;</em></span></li>
-      </ul>
+    <Doc title="Source trail" meta="TAP A MARK, SEE ITS SOURCE">
+      <SourceTrail />
       <div className="pr-q" style={{ marginTop: 18 }}>Did the client agree to weekend work on this job?</div>
       <p className="pr-none"><b>No source found.</b> Nothing in the contract, change orders or emails I can see says so. I won&rsquo;t guess. Ask the project manager, or add the document that covers it.</p>
     </Doc>

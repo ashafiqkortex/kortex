@@ -6,6 +6,7 @@ import { Journey } from "./journey";
 import { Day400 } from "./day-400";
 import { CostBlock } from "./cost-block";
 import { HOW_LONG, OWNER_IT } from "./answers";
+import { WhereFromToggle, type WhereFrom } from "./where-from";
 import { KX2 } from "@/components/v1/kx2";
 import { HERO_IDEAS } from "./labels";
 import { PROMISES, promiseHref } from "./promises";
@@ -44,12 +45,16 @@ const PROBLEMS: [string, string, string][] = [
 
 // Measured on systems we built and run, names withheld (sources checked 2 Dec 2026). The 4th field names the
 // system and its status where the work page cites the figure (19,547: /solutions/finance#built).
-const PROOF: [string, string, string, [string, string]?][] = [
+const PROOF: [string, string, string, [string, string]?, WhereFrom?][] = [
   ["19,547", "financial figures, each one linked to the document it came from", "Figures link back to the document they came from, so a controller can check before signing.", ["/solutions/finance#built", "Finance & approvals · built and tested"]],
-  ["$19.26", "for 15,595 AI calls in a day.", "AI cost you can see, per day, per task."],
-  ["1,297", "date slips in nearly 5 years of task history. In 137 of 272 repeatedly delayed projects, the first move came before the original due date.", "Late projects show up while you can still act."],
-  ["529,396", "passages of company documents searchable", "Built to grow from one team to the whole company."],
-  ["149 s", "to restore a whole server from backup, in a timed drill; a second drill took 177 s", ""],
+  ["$19.26", "for 15,595 AI calls in a day.", "AI cost you can see, per day, per task.", undefined,
+    { rows: [["Date", "24 h to 30 Aug 2026"], ["Status", "Platform record, on a system we built and run"], ["Limit", "One day on one system"]], more: ["/how-we-build#ai-use", "AI use you can see and limit"] }],
+  ["1,297", "date slips in nearly 5 years of task history. In 137 of 272 repeatedly delayed projects, the first move came before the original due date.", "Late projects show up while you can still act.", undefined,
+    { rows: [["Date", "Validation report, 20 Aug 2026"], ["Status", "Measured on a system we built and run, names withheld"], ["Limit", "Task history from Oct 2021 to Aug 2026; measures the system, not client savings"]], more: ["/solutions/operations", "Field and operations"] }],
+  ["529,396", "passages of company documents searchable", "Built to grow from one team to the whole company.", undefined,
+    { rows: [["Date", "Platform record, 29 Aug 2026"], ["Status", "On a system we built and run"], ["Limit", "A count of what is searchable, not of answers"]], more: ["/solutions/knowledge", "Team knowledge"] }],
+  ["149 s", "to restore a whole server from backup, in a timed drill; a second drill took 177 s", "", undefined,
+    { rows: [["Date", "Late Nov 2026, two timed drills"], ["Status", "On a system we built and run"], ["Limit", "Our own server, not your recovery time"]], more: ["/security", "Security, hosting and data"] }],
 ];
 
 export default function KortexHomeV2() {
@@ -181,8 +186,8 @@ export default function KortexHomeV2() {
           <p className="kx-eyebrow">Proof from systems we built and run</p>
           <h2>Numbers we measured, not numbers we hope for.</h2>
           <div className="pg pg6">
-            {PROOF.map(([n, what, why, src]) => (
-              <div key={n}><div className="n">{n}</div><p>{what}</p>{why && <p className="why">{why}</p>}{src && <Link className="pg-src mono" href={src[0]}>{src[1]} →</Link>}</div>
+            {PROOF.map(([n, what, why, src, wf]) => (
+              <div key={n}><div className="n">{n}</div><p>{what}</p>{why && <p className="why">{why}</p>}{src && <Link className="pg-src mono" href={src[0]}>{src[1]} →</Link>}{wf && <WhereFromToggle w={wf} />}</div>
             ))}
           </div>
           <p className="mono" style={{ margin: "6px 0 0" }}>Measured on systems we built and run, names withheld, May to November 2026. These measure the systems themselves, not client savings. <Link href="/work" style={{ color: "var(--teal)" }}>Our work page</Link> shows where each one stands.</p>
