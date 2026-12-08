@@ -51,8 +51,13 @@
 	// here and push; the chat then also needs the ANTHROPIC_API_KEY secret on the Worker, or it stays hidden.
 	// One config serves the live site and branch previews (wrangler has no per-branch vars), so "on" here is
 	// on wherever this commit is deployed. Read at build by next.config.ts and at run time by app/api/chat.
+	// TURNSTILE_SITE_KEY is the PUBLIC key of the "Kortex chat human check" Turnstile widget (Managed; hosts
+	// kortexconsulting.com, www, feat-v2-kortex.ashafiq.workers.dev). It lives here, not in the dashboard, because a
+	// deploy replaces dashboard text vars with this block. Its pair, TURNSTILE_SECRET_KEY, is a Worker secret set in
+	// the dashboard (Production + Previews). The human check runs only when both are present (lib/chat-human.ts).
 	"vars": {
-		"CHAT_ENABLED": "on"
+		"CHAT_ENABLED": "on",
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAGlOOIfhQoD3h324"
 	},
 	// Site chat: exact per-visitor and all-visitors counters (Durable Object). The class lives in its own Worker,
 	// workers/chat-counter, so this Worker keeps its preview URLs. Until that Worker is deployed
