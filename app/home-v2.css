@@ -587,3 +587,6 @@ dialog.img-zoom .img-zoom-hint{position:fixed;left:50%;bottom:max(16px,env(safe-
 .kx2 .qa4 .a .go{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:4px}
 .kx2 .pg .wtc .wtc-more{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:2px}
 .kx2 .sd-row a.ask-chat{color:var(--amber)}
+/* 8 Dec 2026: 700-899px keeps the motion hero (was the phone layout); its controls stay on one line. Phones cap the still. */
+@media (min-width:700px) and (max-width:899px){.kx2 .hm-dctrl{right:max(84px,calc(4vw + 64px));flex-wrap:nowrap;gap:4px}.kx2 .hm-dctrl button{padding:7px 9px}}
+@media (max-width:699px){.kx2 .hm-phone{max-width:560px}}
