@@ -18,7 +18,7 @@ const ZoomLightbox = dynamic(() => import("./zoom-image").then((m) => m.ZoomLigh
 // the pause toggle (WCAG 2.2.2). A manual pick (click, tap, arrow keys) holds that scene for 10 s, then touring resumes.
 // The tour clock is the active step's CSS animation (animationend advances), so it costs no script per frame.
 // 30 fps, DPR <= 1.5, stops off screen / hidden tab. Moving layers fade out below the menu bar.
-// Phones (<900px): still, readable crop; the same steps, progress line and pause rules. Reduced motion: no
+// Phones (<700px; narrowed desktop windows and tablets keep the motion hero): still, readable crop; the same steps, progress line and pause rules. Reduced motion: no
 // auto-advance; stills, the steps switch scenes.
 //
 // Claims (checked 4 Dec against each system's code):
@@ -145,7 +145,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     if (!c0 || !c1) return;
     const ctx = c0, fx = c1;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const narrow = () => innerWidth < 900;
+    const narrow = () => innerWidth < 700;
     const w = window as unknown as { __T?: number; __K?: number };
     const testing = typeof w.__T === "number";
     const MONO = (getComputedStyle(el).getPropertyValue("--font-geist-mono").trim() || "") + ", ui-monospace, Menlo, monospace";

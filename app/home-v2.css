@@ -371,6 +371,7 @@
   background:linear-gradient(90deg,rgba(28,29,31,.96) 0%,rgba(28,29,31,.93) 32%,rgba(28,29,31,.55) 45%,rgba(28,29,31,0) 58%)}
 .kx2 .hm-wrap{position:relative;z-index:4;width:100%;padding-top:calc(80px + clamp(40px,6vh,72px));padding-bottom:clamp(120px,16vh,180px)}
 .kx2 .hm-copy{max-width:min(560px,42vw)}
+@media (min-width:700px) and (max-width:1099px){.kx2 .hm h1{font-size:clamp(32px,4.4vw,44px)}.kx2 .hm-copy{max-width:46vw}.kx2 .hm-txt,.kx2 .hm-copy>p{font-size:15px}}
 .kx2 .hm h1{font-size:clamp(38px,4vw,60px);line-height:1.04}
 .kx2 .hm-behind{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);margin-top:10px}
 .kx2 .hm-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -387,7 +388,7 @@
 .kx2 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border-width:0}
 .kx2 .hm-try-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:48px;align-items:center}
 .kx2 .hm-try h2{font-size:clamp(28px,3vw,40px);line-height:1.1;margin:10px 0 0}
-@media (max-width:899px){
+@media (max-width:699px){
   .kx2 .hm{min-height:0;display:block}
   .kx2 .hm-scrim{background:linear-gradient(180deg,rgba(28,29,31,.55),rgba(28,29,31,.88) 45%,rgba(28,29,31,.96))}
   .kx2 .hm-wrap{padding-bottom:40px}
@@ -423,7 +424,7 @@
 .kx2 .hm-g .zm img{display:block;width:100%;height:100%;max-width:none}
 .kx2 .hm-g .hl{position:absolute;border:2px solid var(--teal);border-radius:4px;opacity:0;box-shadow:0 0 0 9999px rgba(14,15,17,var(--dim,0)),0 0 18px rgba(240,160,32,.75)}
 .kx2 .hm-g::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 35%)}
-@media (max-width:899px){.kx2 .hm-deck,.kx2 .hm .hm-front{display:none}}
+@media (max-width:699px){.kx2 .hm-deck,.kx2 .hm .hm-front{display:none}}
 /* v5 (4 Dec 2026): moving layers fade out below the menu bar; glass screens are clickable; arrows */
 .kx2 .hm .hm-back,.kx2 .hm .hm-front,.kx2 .hm-deck{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 76px,#000 150px);mask-image:linear-gradient(180deg,transparent 0,transparent 76px,#000 150px)}
 .kx2 .hm-g{cursor:pointer;pointer-events:auto}
@@ -481,7 +482,7 @@
 .kx2 button.tour-pause[aria-pressed="true"]{color:var(--teal);border-color:rgba(240,160,32,.6)}
 .kx2 button.tour-pause:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .kx2 .hm-dctrl button.hm-zoom{height:36px}
-@media (max-width:899px){
+@media (max-width:699px){
   .kx2 .hm-phone .hm-ctrl{flex-wrap:nowrap;align-items:flex-start;gap:8px}
   .kx2 .hm-phone .hm-tabs{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr}
   .kx2 .hm-phone .hm-tab{text-align:left}
