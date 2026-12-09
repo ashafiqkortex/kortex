@@ -211,7 +211,7 @@ function Evolve() {
         </div>
         <div className="pr-key"><span>Baseline</span><span className="n">Today</span></div>
       </Doc>
-      <Doc title="Task clearance · Missing-document chasers" meta="EARNED, NOT SWITCHED ON">
+      <Doc title="Independence ladder · Missing-document chasers" meta="EARNED, NOT SWITCHED ON">
         <ol className="pr-ladder">
           <li><span className="r">01</span><span><b>Suggest</b><em>It proposes. A person does the work.</em></span><span className="pr-chip ok">Passed</span></li>
           <li className="here"><span className="r">02</span><span><b>Draft for approval</b><em>It prepares each email. A person approves each send.</em></span><span className="pr-chip warn">Here now</span></li>
