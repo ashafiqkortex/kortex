@@ -65,7 +65,7 @@ const IDEA: Record<string, Idea> = {
     links: [["/solutions/support", "Customer support"], ["/industries/contractors", "Contractors"], ["/industries/sales", "Sales organizations"]],
   },
   autonomy: {
-    id: "autonomy", name: "Earned autonomy",
+    id: "autonomy", name: "Task clearance",
     plain: "Our method for deciding how much a system does on its own. It starts by suggesting, and it is given more room one kind of work at a time, only after measured results and your approval. Spending, deleting and permission changes stay behind a person.",
     links: [["/solutions/support", "Customer support"], ["/process", "Our process"]],
   },

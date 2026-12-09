@@ -89,7 +89,7 @@ const DATA: SolutionAreaProps = {
       "Customers know when support has been in their account",
     ],
     status:
-      "Built and tested: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how that client runs its support today, not a released feature. We have no resolution-time or satisfaction figures to show. Earned autonomy, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",
+      "Built and tested: the permission asked once, the notice that support was in, read-only view-as and screenshots on tickets. Reproducing the problem and preparing the fix is how that client runs its support today, not a released feature. We have no resolution-time or satisfaction figures to show. Task clearance, below, is how we decide how far a system may act; it is our method, not a feature running for a client.",
     shotsNote: "Screenshots of a client system (name withheld), filled with a fictional company. These are the customer-side parts that are built and tested.",
     shots: [
       { src: "/work/support-loop/01_permission_ask.png", alt: "Asking the customer once for permission to work their ticket unattended, during hours they choose", caption: "Asked once: may support work this ticket without you, and during which hours?" },
@@ -126,7 +126,7 @@ const DATA: SolutionAreaProps = {
   extra: (
     <section className="sec" style={{ paddingBottom: 0 }}>
       <div className="wrap">
-        <p className="kx-eyebrow">Our method: earned autonomy</p>
+        <p className="kx-eyebrow">Our method: task clearance</p>
         <h2>A system earns the right to do more, one kind of work at a time.</h2>
         <p className="sub">This is how we decide with you how much any system we build does on its own. The unit is a kind of work, like password resets or refund replies, not the whole system.</p>
         <ol className="sol-ladder">

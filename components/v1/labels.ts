@@ -22,4 +22,4 @@ export const NOT_RELEASED_LABEL = OWN_SOFTWARE_LABEL;
 /** The engineering ideas in the home hero (the owner's list, 4-5 Dec 2026). Each one is explained in plain
  *  words, with where it shows up, on /how-we-build; the hero links there. */
 export const HERO_IDEAS = ["Context optimization", "Cost optimization", "Multi-model routing", "Agent design",
-  "End-to-end operations automation", "Earned autonomy", "Company memory", "Dry run before it runs", "Role-based access"];
+  "End-to-end operations automation", "Task clearance", "Company memory", "Dry run before it runs", "Role-based access"];
